@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF5EA">
+<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 100 core Korean patterns with 200 examples, 100 regional dialects, 150 survival phrases across 10 travel categories, 100 viral slang, 60 original K-cinema lines, 5 regions compared — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
+<title>MalPop Korean — Learn Real Korean &amp; Regional Dialects</title>
+<link rel="canonical" href="https://korean.malpop.com/">
+<link rel="icon" type="image/png" href="assets/malpop-logo-v2.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Web preview banner — shown on the standalone site (korean.malpop.com) -->
+  <div class="webpreview-bar" role="note">
+    <a class="wp-back" href="https://malpop.com/">← MalPop</a>
+    <span class="wp-txt wp-lang wp-lang-en">Web preview — Google Play Closed Beta coming soon</span>
+    <span class="wp-txt wp-lang wp-lang-ja">Webプレビュー — Google Play クローズドベータ近日公開</span>
+    <span class="wp-txt wp-lang wp-lang-zh">網頁預覽 — Google Play 封閉測試即將推出</span>
+    <span class="wp-txt wp-lang wp-lang-es">Vista previa web — beta cerrada de Google Play próximamente</span>
+    <span class="wp-txt wp-lang wp-lang-id">Pratinjau web — Google Play Closed Beta segera hadir</span>
+    <span class="wp-txt wp-lang wp-lang-vi">Xem trước trên web — Google Play Closed Beta sắp ra mắt</span>
+    <span class="wp-txt wp-lang wp-lang-th">ตัวอย่างเว็บ — Google Play Closed Beta เร็ว ๆ นี้</span>
+    <span class="wp-txt wp-lang wp-lang-pt">Prévia na web — beta fechado do Google Play em breve</span>
+    <span class="wp-txt wp-lang wp-lang-fr">Aperçu web — bêta fermée Google Play bientôt disponible</span>
+    <span class="wp-txt wp-lang wp-lang-de">Web-Vorschau — Google Play Closed Beta bald verfügbar</span>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <img class="logo-img" src="assets/malpop-logo-v2.png" alt="MalPop app icon">
+      <span class="brand-name">Mal<span class="pop">Pop</span></span>
+      <span class="brand-sub">Korean</span>
+    </div>
+    <div class="top-right">
+      <button class="pro-pill" type="button" id="proTopBtn"><span>👑</span> Pro</button>
+    </div>
+  </header>
+
+  <!-- 10 learner languages — compact horizontally scrollable chip bar (fits 320px, no overflow) -->
+  <div class="lang-bar-wrap">
+    <div class="lang-switch" role="group" aria-label="Learner language" id="langSwitch">
+      <button class="lang-btn is-active" type="button" data-lang="en" id="langEn" aria-pressed="true" lang="en" title="English">EN</button>
+      <button class="lang-btn" type="button" data-lang="ja" id="langJa" aria-pressed="false" lang="ja" title="日本語">日本語</button>
+      <button class="lang-btn" type="button" data-lang="zh" id="langZh" aria-pressed="false" lang="zh" title="中文">中文</button>
+      <button class="lang-btn" type="button" data-lang="es" id="langEs" aria-pressed="false" lang="es" title="Español">ES</button>
+      <button class="lang-btn" type="button" data-lang="id" id="langId" aria-pressed="false" lang="id" title="Bahasa Indonesia">ID</button>
+      <button class="lang-btn" type="button" data-lang="vi" id="langVi" aria-pressed="false" lang="vi" title="Tiếng Việt">VI</button>
+      <button class="lang-btn" type="button" data-lang="th" id="langTh" aria-pressed="false" lang="th" title="ไทย">ไทย</button>
+      <button class="lang-btn" type="button" data-lang="pt" id="langPt" aria-pressed="false" lang="pt" title="Português">PT</button>
+      <button class="lang-btn" type="button" data-lang="fr" id="langFr" aria-pressed="false" lang="fr" title="Français">FR</button>
+      <button class="lang-btn" type="button" data-lang="de" id="langDe" aria-pressed="false" lang="de" title="Deutsch">DE</button>
+    </div>
+  </div>
+
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-main">
+      <div class="mascot"><img src="assets/malpop-mascot.png" alt="Malpopi, the MalPop Korean mascot"></div>
+      <div class="hero-txt">
+        <span class="streak" id="streakBadge">🔥 Day 1 streak</span>
+        <h1 id="heroTitle" data-i18n-html="heroTitle">Speak real Korean,<br>one pop at a time.</h1>
+        <p class="hero-sub" id="heroSub" data-i18n="heroSub">100 core patterns · 100 dialects · 150 survival</p>
+      </div>
+    </div>
+    <div class="phon-row">
+      <div class="phon-label">
+        <span class="phon-title" data-i18n="phonTitle">Easy Phonetic</span>
+        <span class="phon-sample" data-i18n="phonSample">“bop moot-nah?” style</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="phonToggle" checked aria-label="Easy Phonetic">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <div class="tabs-wrap">
+    <nav class="mode-tabs" role="tablist" aria-label="Modes">
+      <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-tab="dialects" id="tab-dialects" data-i18n="tabDialects">Dialects (100)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="survival" id="tab-survival" data-i18n="tabSurvival">Survival (150)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="patterns" id="tab-patterns" data-i18n="tabPatterns">Patterns (100)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="compare" id="tab-compare" data-i18n="tabCompare">Compare</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="slang" id="tab-slang" data-i18n="tabSlang">Slang (100)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="cinema" id="tab-cinema" data-i18n="tabCinema">Cinema (60)</button>
+    </nav>
+  </div>
+
+  <main>
+    <section class="panel" id="panel-dialects" role="tabpanel" aria-labelledby="tab-dialects">
+      <div class="pills" id="regionPills" aria-label="Region filter"></div>
+      <div class="pills" id="sitPills" aria-label="Situation filter"></div>
+      <div class="list-meta">
+        <span class="count" id="dialectCount">100 expressions</span>
+        <span data-i18n="metaHintDialect">Tap 🔊 to hear it</span>
+      </div>
+      <div class="card-list" id="dialectList"></div>
+      <div class="empty" id="dialectEmpty" hidden data-i18n="emptyDialect">No expressions match those filters.</div>
+    </section>
+
+    <section class="panel" id="panel-survival" role="tabpanel" aria-labelledby="tab-survival" hidden>
+      <div class="pills" id="catPills" aria-label="Category filter"></div>
+      <div class="cat-banner" id="catBanner"></div>
+      <div class="list-meta">
+        <span class="count" id="survivalCount">10 expressions</span>
+        <span data-i18n="metaHintSurvival">First 3 free in every category</span>
+      </div>
+      <div class="card-list" id="survivalList"></div>
+    </section>
+
+    <section class="panel" id="panel-patterns" role="tabpanel" aria-labelledby="tab-patterns" hidden>
+      <div class="pills" id="patternCatPills" aria-label="Pattern category filter"></div>
+      <div class="cat-banner" id="patternBanner"></div>
+      <div class="list-meta">
+        <span class="count" id="patternCount">10 patterns</span>
+        <span data-i18n="metaHintPatterns">1st pattern in every category is free</span>
+      </div>
+      <div class="card-list" id="patternList"></div>
+    </section>
+
+    <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="compare-intro">
+        <h2 data-i18n="compareTitle">Same phrase, five flavors</h2>
+        <p data-i18n-html="compareIntro">Tap any phrase to see how <b>Seoul · Busan · Jeolla · Chungcheong · Jeju</b> say the exact same thing.</p>
+      </div>
+      <div class="card-list" id="compareList"></div>
+    </section>
+
+    <section class="panel" id="panel-slang" role="tabpanel" aria-labelledby="tab-slang" hidden>
+      <div class="pills" id="slangPills" aria-label="Slang category filter"></div>
+      <div class="list-meta">
+        <span class="count" id="slangCount">100 expressions</span>
+        <span data-i18n="metaHintSlang">Tap ▶ to hear it · 1.0x / 0.75x</span>
+      </div>
+      <div class="card-list" id="slangList"></div>
+      <div class="empty" id="slangEmpty" hidden data-i18n="emptySlang">No slang matches that filter.</div>
+    </section>
+
+    <section class="panel" id="panel-cinema" role="tabpanel" aria-labelledby="tab-cinema" hidden>
+      <div class="pills" id="cinemaPills" aria-label="Cinema mood filter"></div>
+      <div class="pack-note" id="cinemaNote"><span aria-hidden="true">🎬</span><span data-i18n="cinemaNote">Original lines — not from any real movie</span></div>
+      <div class="list-meta">
+        <span class="count" id="cinemaCount">60 expressions</span>
+        <span data-i18n="metaHintCinema">Tap ▶ to hear it · 1.0x / 0.75x</span>
+      </div>
+      <div class="card-list" id="cinemaList"></div>
+      <div class="empty" id="cinemaEmpty" hidden data-i18n="emptyCinema">No cinema lines match that mood.</div>
+    </section>
+
+    <p class="foot"><span>MalPop Korean</span> · <a href="privacy.html" target="_blank" rel="noopener" data-i18n="footPrivacy">Privacy Policy</a> · <a href="mailto:onviatrading365@gmail.com">onviatrading365@gmail.com</a></p>
+  </main>
+</div>
+
+<!-- ───────── 3-Step Repeat Loop Modal ───────── -->
+<div class="modal" id="repeatModal" hidden>
+  <div class="modal-backdrop" data-close="repeatModal"></div>
+  <div class="sheet repeat-sheet" role="dialog" aria-modal="true" aria-labelledby="repHangul">
+    <div class="sheet-grip"></div>
+    <button class="sheet-close" type="button" data-close="repeatModal" aria-label="Close">✕</button>
+    <span class="rep-kicker" data-i18n="repKicker">🔁 3-Step Repeat Loop</span>
+    <div class="rep-steps" id="repSteps">
+      <div class="rep-step" data-step="1"><span class="rep-num">1</span><span class="rep-lbl" data-i18n="repStep1">1.0x Listen</span></div>
+      <span class="rep-link"></span>
+      <div class="rep-step" data-step="2"><span class="rep-num">2</span><span class="rep-lbl" data-i18n="repStep2">0.75x Slow</span></div>
+      <span class="rep-link"></span>
+      <div class="rep-step" data-step="3"><span class="rep-num">3</span><span class="rep-lbl" data-i18n="repStep3">Say it!</span></div>
+    </div>
+    <div class="rep-card" id="repCard">
+      <div class="card-top" id="repChips"></div>
+      <h2 class="hangul notranslate" translate="no" lang="ko" id="repHangul"></h2>
+      <p class="phonetic notranslate" translate="no" id="repPhon"></p>
+      <p class="meaning" id="repMeaning"></p>
+    </div>
+    <div class="rep-stage" id="repStage"></div>
+    <div class="rep-foot">
+      <span class="rep-count" id="repCount">0 repeats completed</span>
+      <span class="rep-left" id="repLeft" hidden></span>
+      <span class="rep-audio-note" id="repAudioNote" hidden data-i18n="repAudioNote">🔇 Audio isn’t available here — read it out loud, then tap Next.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────── MalPop Korean Pro modal ───────── -->
+<div class="modal" id="proModal" hidden>
+  <div class="modal-backdrop" data-close="proModal"></div>
+  <div class="sheet pro-sheet" role="dialog" aria-modal="true" aria-labelledby="proTitle">
+    <div class="sheet-grip"></div>
+    <button class="sheet-close" type="button" data-close="proModal" aria-label="Close">✕</button>
+    <div class="pro-hero">
+      <div class="pro-crown">👑</div>
+      <span class="pro-kicker">MALPOP KOREAN</span>
+      <h2 id="proTitle" data-i18n-html="proTitle">Go <span>Pro</span></h2>
+      <p data-i18n="proSub">Unlock Core Patterns 100, every Survival phrase, every region comparison, every cultural tip — and unlimited 3× repeats.</p>
+    </div>
+    <p class="pro-note" id="proNote" hidden></p>
+    <ul class="pro-features">
+      <li><span>🧩</span><div><b data-i18n="proF0t">Core Patterns 100 (90 unlocked)</b><small data-i18n="proF0s">1st pattern in each of the 10 categories free · unlock the other 90</small></div></li>
+      <li><span>🔓</span><div><b data-i18n="proF1t">All 150 Survival Korean phrases</b><small data-i18n="proF1s">3 free in every category · unlock the other 120</small></div></li>
+      <li><span>🗺️</span><div><b data-i18n="proF2t">All 20 region comparisons</b><small data-i18n="proF2s">Sets #01–#03 are free · unlock the other 17</small></div></li>
+      <li><span>✨</span><div><b data-i18n="proF3t">Every cultural tip</b><small data-i18n="proF3s">Free on the first 3 sets · unlock the other 85</small></div></li>
+      <li><span>🔁</span><div><b data-i18n="proF4t">Unlimited 3× Repeat Loops</b><small data-i18n="proF4s">3 free loops a day · unlimited with Pro</small></div></li>
+    </ul>
+    <div class="price-grid">
+      <button class="price-card" type="button" data-plan="monthly" aria-pressed="false">
+        <span class="price-tag" data-i18n="priceMonthly">Monthly</span>
+        <span class="price"><b data-price="monthly">$6.99</b><small data-i18n="perMo">/mo</small></span>
+        <span class="price-sub" data-i18n="priceMonthlySub">Cancel anytime</span>
+      </button>
+      <button class="price-card is-selected" type="button" data-plan="yearly" aria-pressed="true">
+        <span class="ribbon" data-i18n="saveBadge">SAVE 40%</span>
+        <span class="price-tag" data-i18n="priceYearly">Yearly</span>
+        <span class="price"><b data-price="yearly">$49.99</b><small data-i18n="perYr">/yr</small></span>
+        <span class="price-sub" data-i18n="priceYearlySub">7-day free trial · $4.17/mo</span>
+      </button>
+      <button class="price-card price-card-wide" type="button" data-plan="lifetime" aria-pressed="false">
+        <span class="price-tag" data-i18n="priceLifetime">Launch Lifetime</span>
+        <span class="price"><b data-price="lifetime">$24.99</b><small data-i18n="once">once</small></span>
+        <span class="price-sub" data-i18n="priceLifetimeSub">Launch price · keep forever</span>
+      </button>
+    </div>
+    <button class="btn-primary big pro-cta" type="button" id="proCtaBtn">Start 7-day free trial</button>
+    <p class="pro-fine" id="proFine">7 days free, then $49.99/yr · Auto-renews · Cancel anytime in Google Play.</p>
+    <div class="pro-utils">
+      <button class="btn-secondary" type="button" id="restoreBtn" data-i18n="restoreBtn">Restore purchases</button>
+      <button class="btn-secondary" type="button" id="manageBtn" data-i18n="manageBtn">Manage subscription</button>
+    </div>
+    <button class="pro-later" type="button" data-close="proModal" data-i18n="proLater">Maybe later</button>
+  </div>
+</div>
+
+<!-- ───────── AdMob banner slot (shown only inside the native app; hidden on the web preview) ───────── -->
+<div class="adbar" id="adbar" aria-hidden="true" style="display: none;">
+  <div class="adbar-in"><b>AD</b> <span>AdMob banner slot · Remove ads with Pro</span></div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Progressive-enhancement flag: lets CSS/JS distinguish JS-enabled WebViews (app logic lives in app.js). */
+document.documentElement.className += ' js';
+</script>
+<script src="catalog-data.js"></script>
+<script src="data-dialects.js"></script>
+<script src="data-survival.js"></script>
+<script src="data-patterns.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

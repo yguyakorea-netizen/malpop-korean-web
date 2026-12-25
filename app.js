@@ -1,0 +1,2489 @@
+/* MalPop Korean — app logic (EN | 日本語 | 中文 | ES | ID | VI | TH | PT | FR | DE — 10 learner languages)
+   Data: data-dialects.js (100 expressions, 5 regions, 20 compare sets)
+         data-survival.js (150 survival expressions, 10 categories, 3 free + 12 pro each)
+         data-patterns.js (100 core patterns × 2 examples = 200, 10 categories, 1 free + 9 pro each)
+         catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 100 viral slang + 60 original
+         K-cinema lines with 160 bundled MP3s in assets/audio/ (11-language meanings) — adds the
+         Slang (100) & Cinema (60) tabs on top of the shared v1.4 app.
+*/
+(function () {
+  'use strict';
+
+  var D = window.MALPOP_KR_DIALECTS;
+  var S = window.MALPOP_KR_SURVIVAL;
+  var P = window.MALPOP_KR_PATTERNS;
+  var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 100 · Cinema 60) */
+  if (!D || !S || !P) { console.error('MalPop Korean: data files failed to load'); return; }
+
+  var LS_PHON = 'malpop_kr_phon_v1';
+  var LS_LANG = 'malpop_kr_lang_v1';
+  var LS_REPEAT = 'malpop_kr_repeat_v1';
+  var LS_STREAK = 'malpop_kr_streak_v1';
+  var LS_PRO = 'malpop_kr_pro_v1';
+  var LS_REPEAT_DAY = 'malpop_kr_repeat_day_v1';
+  var FREE_SET_COUNT = 3;        /* compare sets #01–#03: free comparison sample + free cultural tips */
+  var FREE_REPEATS_PER_DAY = 3;  /* 3× Repeat Loops free per day; unlimited with Pro */
+
+  /* ───────── i18n ───────── */
+  var I18N = {
+    en: {
+      docTitle: 'MalPop Korean — Learn Real Korean & Regional Dialects',
+      heroTitle: 'Speak real Korean,<br>one pop at a time.',
+      heroSub: '100 core patterns · 100 dialects · 150 survival',
+      phonTitle: 'Easy Phonetic',
+      phonSample: '“bop moot-nah?” style',
+      tabDialects: 'Dialects (100)',
+      tabSurvival: 'Survival (150)',
+      tabPatterns: 'Patterns (100)',
+      tabCompare: 'Compare',
+      metaHintDialect: 'Tap 🔊 to hear it',
+      metaHintSurvival: 'First 3 free in every category',
+      metaHintPatterns: '1st pattern in every category is free',
+      catFreePatterns: '1 free · 9 pro',
+      patternFree: 'FREE',
+      examplesLabel: 'Examples',
+      countPatterns: function (n) { return n + (n === 1 ? ' pattern' : ' patterns'); },
+      lockPatternRow: '🔒 Unlock this pattern with MalPop Pro',
+      emptyDialect: 'No expressions match those filters.',
+      compareTitle: 'Same phrase, five flavors',
+      compareIntro: 'Tap any phrase to see how <b>Seoul · Busan · Jeolla · Chungcheong · Jeju</b> say the exact same thing.',
+      footPrivacy: 'Privacy Policy',
+      all: 'All',
+      tipTag: 'TIP',
+      actListen: '▶ 1.0x Listen',
+      actSlow: '🐢 0.75x Slow',
+      actRepeat: '🔁 Repeat 3×',
+      listen: 'Listen',
+      streakOne: '🔥 Day 1 streak',
+      streakMany: function (n) { return '🔥 ' + n + '-day streak'; },
+      countExpr: function (n) { return n + (n === 1 ? ' expression' : ' expressions'); },
+      politeLabel: '🙇 Polite · 존댓말',
+      casualLabel: '😎 Casual · 반말',
+      lockRow: '🔒 Unlock this phrase with MalPop Pro',
+      lockCompareRow: '🔒 Unlock this comparison with Pro',
+      tipProBadge: '✨ PRO',
+      tipLockHint: 'Unlock cultural tip with Pro',
+      catFree: '3 free · 12 pro',
+      toastPhonOn: 'Easy Phonetic ON — say it like it sounds',
+      toastPhonOff: 'Easy Phonetic OFF',
+      toastNoAudio: '🔇 No speech audio available here — read it out loud!',
+      toastRepeat: function (n) { return '🎉 3× repeat complete! Total: ' + n; },
+      soonToast: 'Available after store release — nothing was charged.',
+      repKicker: '🔁 3-Step Repeat Loop',
+      repStep1: '1.0x Listen',
+      repStep2: '0.75x Slow',
+      repStep3: 'Say it!',
+      repPlay1: '▶ Listen at 1.0x',
+      repPlay2: '🐢 Listen slowly at 0.75x',
+      repHint1: 'First, hear it at normal speed.',
+      repHint2: 'Now hear every sound stretched out.',
+      repSkip: 'Skip ›',
+      repNext: 'Next ›',
+      repTurnTitle: 'Your turn — say it out loud!',
+      repMic: '🎤 Try with mic',
+      repSaid: 'I said it! ✓',
+      repListening: '🎙️ Listening… say it out loud!',
+      repHeard: '🎙️ Got it! Nice pronunciation!',
+      repError: 'Couldn’t hear you — no problem, say it out loud and tap “I said it! ✓”.',
+      repUnsupported: 'Mic isn’t available in this browser — just say it out loud and tap “I said it! ✓”.',
+      repDoneTitle: 'Great job — 3× complete!',
+      repDoneP: function (ko, n) { return 'You practiced <b>' + ko + '</b> · Total repeats: <b>' + n + '</b>'; },
+      repAgain: '↺ Practice again',
+      repDoneBtn: 'Done',
+      repCount: function (n) { return n + (n === 1 ? ' repeat completed' : ' repeats completed'); },
+      repLeft: function (left) { return 'Free repeats left today: ' + left; },
+      repAudioNote: '🔇 Audio isn’t available here — read it out loud, then tap Next.',
+      proTitle: 'Go <span>Pro</span>',
+      proSub: 'Unlock Core Patterns 100, every Survival phrase, every region comparison, every cultural tip — and unlimited 3× repeats.',
+      proF0t: 'Core Patterns 100 (90 unlocked)',
+      proF0s: '1st pattern in each of the 10 categories free · unlock the other 90',
+      proF1t: 'All 150 Survival Korean phrases',
+      proF1s: '3 free in every category · unlock the other 120',
+      proF2t: 'All 20 region comparisons',
+      proF2s: 'Sets #01–#03 are free · unlock the other 17',
+      proF3t: 'Every cultural tip',
+      proF3s: 'Free on the first 3 sets · unlock the other 85',
+      proF4t: 'Unlimited 3× Repeat Loops',
+      proF4s: '3 free loops a day · unlimited with Pro',
+      priceMonthly: 'Monthly',
+      perMo: '/mo',
+      priceMonthlySub: 'Cancel anytime',
+      priceYearly: 'Yearly',
+      perYr: '/yr',
+      saveBadge: 'SAVE 40%',
+      priceYearlySub: '7-day free trial · $4.17/mo',
+      priceLifetime: 'Launch Lifetime',
+      once: 'once',
+      priceLifetimeSub: 'Launch price · keep forever',
+      proCtaTrial: 'Start 7-day free trial',
+      proCtaLifetime: 'Unlock Lifetime',
+      proFineMonthly: '7 days free, then $6.99/mo · Auto-renews · Cancel anytime in Google Play.',
+      proFineYearly: '7 days free, then $49.99/yr · Auto-renews · Cancel anytime in Google Play.',
+      proFineLifetime: 'One-time $24.99 · keep it forever · Billed through Google Play.',
+      restoreBtn: 'Restore purchases',
+      manageBtn: 'Manage subscription',
+      proNoteRepeat: 'You’ve used today’s 3 free repeat loops — Pro makes them unlimited.',
+      proNoteCompare: 'Sets #04–#20 are included with Pro. Free preview: #01–#03.',
+      proNoteTip: 'This cultural tip is included with Pro. Free tip preview: the first 3 sets.',
+      proNoteSurvival: 'Survival Korean: the first 3 phrases in each category are free — the other 120 are Pro.',
+      proNotePatterns: 'Core Patterns: the 1st pattern in every category is free — the other 90 are Pro.',
+      proLater: 'Maybe later'
+    },
+    ja: {
+      docTitle: 'MalPop Korean — 本物の韓国語と方言をひとくちずつ',
+      heroTitle: '本物の韓国語を、<br>ひとくちずつ。',
+      heroSub: '核心パターン 100 · 方言 100 · サバイバル 150',
+      phonTitle: 'かんたん発音',
+      phonSample: '「パプ ムンナ？」みたいに',
+      tabDialects: '方言 (100)',
+      tabSurvival: 'サバイバル (150)',
+      tabPatterns: 'パターン (100)',
+      tabCompare: '地域くらべ',
+      metaHintDialect: '🔊 をタップして聞く',
+      metaHintSurvival: '各カテゴリ最初の3つは無料',
+      metaHintPatterns: '各カテゴリの1つ目は無料',
+      catFreePatterns: '1つ無料 · 9つPro',
+      patternFree: '無料',
+      examplesLabel: '例文',
+      countPatterns: function (n) { return n + 'パターン'; },
+      lockPatternRow: '🔒 MalPop Pro でこのパターンを解放',
+      emptyDialect: '条件に合うフレーズがありません。',
+      compareTitle: '同じ意味、5つの味',
+      compareIntro: 'フレーズをタップすると、<b>ソウル・釜山・全羅道・忠清道・済州島</b>での言い方を並べて比べられます。',
+      footPrivacy: 'プライバシーポリシー',
+      all: 'すべて',
+      tipTag: 'ひとこと',
+      actListen: '▶ 1.0倍 聞く',
+      actSlow: '🐢 0.75倍 ゆっくり',
+      actRepeat: '🔁 3回リピート',
+      listen: '聞く',
+      streakOne: '🔥 1日連続',
+      streakMany: function (n) { return '🔥 ' + n + '日連続'; },
+      countExpr: function (n) { return n + 'フレーズ'; },
+      politeLabel: '🙇 敬語・존댓말',
+      casualLabel: '😎 タメ語・반말',
+      lockRow: '🔒 MalPop Pro でこのフレーズを解放',
+      lockCompareRow: '🔒 この比較を Pro で解放',
+      tipProBadge: '✨ PRO',
+      tipLockHint: '文化メモを Pro で解放',
+      catFree: '3つ無料・12 Pro',
+      toastPhonOn: 'かんたん発音 ON — 響きのまま読んでみよう',
+      toastPhonOff: 'かんたん発音 OFF',
+      toastNoAudio: '🔇 この環境では音声を再生できません — 声に出して読んでみよう！',
+      toastRepeat: function (n) { return '🎉 3回リピート完了！ 累計 ' + n + '回'; },
+      soonToast: 'ストア公開後にご利用いただけます — 請求はありません。',
+      repKicker: '🔁 3ステップ・リピート',
+      repStep1: '1.0倍 聞く',
+      repStep2: '0.75倍 ゆっくり',
+      repStep3: '言ってみる！',
+      repPlay1: '▶ 1.0倍で聞く',
+      repPlay2: '🐢 0.75倍でゆっくり聞く',
+      repHint1: 'まずは普通の速さで聞いてみましょう。',
+      repHint2: '今度はゆっくり、音を確かめて。',
+      repSkip: 'スキップ ›',
+      repNext: '次へ ›',
+      repTurnTitle: 'あなたの番 — 声に出してみよう！',
+      repMic: '🎤 マイクで試す',
+      repSaid: '言えた！✓',
+      repListening: '🎙️ 聞いています… 声に出してね！',
+      repHeard: '🎙️ バッチリ聞こえたよ！',
+      repError: '聞き取れませんでした。声に出して「言えた！✓」を押してね。',
+      repUnsupported: 'このブラウザではマイクが使えません。声に出して「言えた！✓」を押してね。',
+      repDoneTitle: 'お見事 — 3回完了！',
+      repDoneP: function (ko, n) { return '<b>' + ko + '</b> を練習しました · 累計リピート <b>' + n + '</b>回'; },
+      repAgain: '↺ もう一度',
+      repDoneBtn: '完了',
+      repCount: function (n) { return 'リピート累計 ' + n + '回'; },
+      repLeft: function (left) { return '今日の無料リピート残り ' + left + '回'; },
+      repAudioNote: '🔇 この環境では音声を再生できません — 声に出して読んでから「次へ」を押してね！',
+      proTitle: '<span>Pro</span> にアップグレード',
+      proSub: '核心パターン100・サバイバル韓国語・地域くらべ・文化メモのすべてと、3回リピート無制限を解放。',
+      proF0t: '核心パターン 100（90個を解放）',
+      proF0s: '10カテゴリ各1つ目は無料 · 残り90個を解放',
+      proF1t: 'サバイバル韓国語 150フレーズすべて',
+      proF1s: '各カテゴリ3つは無料 · 残り120フレーズを解放',
+      proF2t: '地域くらべ 20セットすべて',
+      proF2s: 'セット#01〜#03は無料 · 残り17セットを解放',
+      proF3t: '文化メモ100個すべて',
+      proF3s: '最初の3セットは無料 · 残り85個を解放',
+      proF4t: '3回リピートが無制限',
+      proF4s: '1日3回までは無料 · Proで無制限',
+      priceMonthly: '月額',
+      perMo: '/月',
+      priceMonthlySub: 'いつでも解約OK',
+      priceYearly: '年額',
+      perYr: '/年',
+      saveBadge: '40%お得',
+      priceYearlySub: '7日間無料 · 月あたり約$4.17',
+      priceLifetime: 'ローンチ永久版',
+      once: '一括',
+      priceLifetimeSub: 'ローンチ記念価格・ずっと使える',
+      proCtaTrial: '7日間無料で試す',
+      proCtaLifetime: '永久版を購入',
+      proFineMonthly: '7日間無料、その後 $6.99/月 · 自動更新 · Google Play でいつでも解約',
+      proFineYearly: '7日間無料、その後 $49.99/年 · 自動更新 · Google Play でいつでも解約',
+      proFineLifetime: '一回 $24.99 · ずっと使える · Google Play で安全に決済',
+      restoreBtn: '購入を復元',
+      manageBtn: 'サブスクリプション管理',
+      proNoteRepeat: '今日の無料リピート3回を使い切りました — Proなら無制限。',
+      proNoteCompare: 'セット#04〜#20はProに含まれます。無料お試しは #01〜#03。',
+      proNoteTip: 'この文化メモはProに含まれます。お試しは最初の3セット。',
+      proNoteSurvival: 'サバイバル韓国語は各カテゴリ最初の3つが無料、残り120フレーズがPro。',
+      proNotePatterns: '核心パターンは各カテゴリの1つ目が無料、残り90個がProです。',
+      proLater: 'あとで'
+    },
+    zh: {
+      docTitle: 'MalPop Korean — 學會真正的韓語與方言',
+      heroTitle: '說出真正的韓語，<br>一口一口學會。',
+      heroSub: '100 個核心句型 · 100 句方言 · 150 句生存韓語',
+      phonTitle: '注音發音',
+      phonSample: '像「帕普 莫勾搜喲？」這樣',
+      tabDialects: '方言 (100)',
+      tabSurvival: '生存 (150)',
+      tabPatterns: '句型 (100)',
+      tabCompare: '地區對比',
+      metaHintDialect: '點 🔊 聆聽發音',
+      metaHintSurvival: '每類前 3 句免費',
+      metaHintPatterns: '每類第 1 個句型免費',
+      catFreePatterns: '1 個免費 · 9 個 Pro',
+      patternFree: '免費',
+      examplesLabel: '例句',
+      countPatterns: function (n) { return n + ' 個句型'; },
+      lockPatternRow: '🔒 用 MalPop Pro 解鎖這個句型',
+      emptyDialect: '沒有符合條件的句子。',
+      compareTitle: '同一句話，五種味道',
+      compareIntro: '點選任一句子，看看<b>首爾 · 釜山 · 全羅道 · 忠清道 · 濟州島</b>各自怎麼說。',
+      footPrivacy: '隱私權政策',
+      all: '全部',
+      tipTag: '小知識',
+      actListen: '▶ 1.0倍 聆聽',
+      actSlow: '🐢 0.75倍 慢速',
+      actRepeat: '🔁 重複 3 次',
+      listen: '聆聽',
+      streakOne: '🔥 連續 1 天',
+      streakMany: function (n) { return '🔥 連續 ' + n + ' 天'; },
+      countExpr: function (n) { return n + ' 句'; },
+      politeLabel: '🙇 敬語 · 존댓말',
+      casualLabel: '😎 半語 · 반말',
+      lockRow: '🔒 用 MalPop Pro 解鎖這句',
+      lockCompareRow: '🔒 用 Pro 解鎖這組對比',
+      tipProBadge: '✨ PRO',
+      tipLockHint: '用 Pro 解鎖文化小知識',
+      catFree: '3 句免費 · 12 句 Pro',
+      toastPhonOn: '注音發音 ON — 照著唸就對了',
+      toastPhonOff: '注音發音 OFF',
+      toastNoAudio: '🔇 此環境沒有語音可播放 — 大聲唸出來試試看！',
+      toastRepeat: function (n) { return '🎉 重複 3 次完成！累計 ' + n + ' 次'; },
+      soonToast: '商店上架後即可使用 — 不會收取費用。',
+      repKicker: '🔁 三步重複練習',
+      repStep1: '1.0倍 聆聽',
+      repStep2: '0.75倍 慢速',
+      repStep3: '開口說！',
+      repPlay1: '▶ 用 1.0 倍聆聽',
+      repPlay2: '🐢 用 0.75 倍慢慢聽',
+      repHint1: '先用正常速度聽一次。',
+      repHint2: '再聽一次放慢的每個音。',
+      repSkip: '跳過 ›',
+      repNext: '下一步 ›',
+      repTurnTitle: '換你了 — 大聲說出來！',
+      repMic: '🎤 用麥克風試試',
+      repSaid: '我說了！✓',
+      repListening: '🎙️ 正在聆聽… 大聲說出來！',
+      repHeard: '🎙️ 收到了！發音很棒！',
+      repError: '沒聽清楚 — 沒關係，大聲說出來再按「我說了！✓」。',
+      repUnsupported: '這個瀏覽器無法使用麥克風 — 大聲唸出來再按「我說了！✓」。',
+      repDoneTitle: '太棒了 — 完成 3 次！',
+      repDoneP: function (ko, n) { return '你練習了 <b>' + ko + '</b> · 累計重複 <b>' + n + '</b> 次'; },
+      repAgain: '↺ 再練一次',
+      repDoneBtn: '完成',
+      repCount: function (n) { return '已重複 ' + n + ' 次'; },
+      repLeft: function (left) { return '今日免費重複次數剩 ' + left + ' 次'; },
+      repAudioNote: '🔇 此環境無法播放語音 — 大聲唸出來再按「下一步」！',
+      proTitle: '升級 <span>Pro</span>',
+      proSub: '解鎖核心句型 100、全部生存韓語、所有地區對比、所有文化小知識，以及無限次 3 次重複練習。',
+      proF0t: '核心句型 100（解鎖 90 個）',
+      proF0s: '10 個類別各第 1 個免費 · 解鎖其餘 90 個',
+      proF1t: '全部 150 句生存韓語',
+      proF1s: '每類 3 句免費 · 解鎖其餘 120 句',
+      proF2t: '全部 20 組地區對比',
+      proF2s: '#01–#03 免費 · 解鎖其餘 17 組',
+      proF3t: '全部 100 則文化小知識',
+      proF3s: '前 3 組免費 · 解鎖其餘 85 則',
+      proF4t: '無限次 3 次重複練習',
+      proF4s: '每天 3 次免費 · Pro 無限使用',
+      priceMonthly: '月付',
+      perMo: '/月',
+      priceMonthlySub: '隨時可取消',
+      priceYearly: '年付',
+      perYr: '/年',
+      saveBadge: '省 40%',
+      priceYearlySub: '免費試用 7 天 · 每月約 $4.17',
+      priceLifetime: '上市終身版',
+      once: '一次',
+      priceLifetimeSub: '上市價 · 永久使用',
+      proCtaTrial: '免費試用 7 天',
+      proCtaLifetime: '解鎖終身版',
+      proFineMonthly: '免費 7 天，之後 $6.99/月 · 自動續訂 · 可隨時在 Google Play 取消',
+      proFineYearly: '免費 7 天，之後 $49.99/年 · 自動續訂 · 可隨時在 Google Play 取消',
+      proFineLifetime: '一次付 $24.99 · 永久使用 · 透過 Google Play 安全結帳',
+      restoreBtn: '恢復購買',
+      manageBtn: '管理訂閱',
+      proNoteRepeat: '今天的 3 次免費重複已用完 — 升級 Pro 即可無限使用。',
+      proNoteCompare: '#04–#20 組對比包含在 Pro 內。免費體驗：#01–#03。',
+      proNoteTip: '這則文化小知識包含在 Pro 內。免費體驗：前 3 組。',
+      proNoteSurvival: '生存韓語每類前 3 句免費，其餘 120 句為 Pro。',
+      proNotePatterns: '核心句型每類第 1 個免費，其餘 90 個為 Pro。',
+      proLater: '再看看'
+    },
+    /* @langs-new:start */
+    es: {
+      docTitle: "MalPop Korean — Aprende coreano real y sus dialectos",
+      heroTitle: "Habla coreano de verdad,<br>poquito a poco.",
+      heroSub: "100 patrones clave · 100 dialectos · 150 de supervivencia",
+      phonTitle: "Fonética fácil",
+      phonSample: "“bop moot-nah?” — romanización en inglés",
+      tabDialects: "Dialectos (100)",
+      tabSurvival: "Supervivencia (150)",
+      tabPatterns: "Patrones (100)",
+      tabCompare: "Comparar",
+      metaHintDialect: "Toca 🔊 para escucharlo",
+      metaHintSurvival: "Las 3 primeras de cada categoría son gratis",
+      metaHintPatterns: "El 1.er patrón de cada categoría es gratis",
+      catFreePatterns: "1 gratis · 9 Pro",
+      patternFree: "GRATIS",
+      examplesLabel: "Ejemplos",
+      countPatterns: function (n) { return fmt({one:"{n} patrón",other:"{n} patrones"}, { n: n }); },
+      lockPatternRow: "🔒 Desbloquea este patrón con MalPop Pro",
+      emptyDialect: "No hay expresiones que coincidan con esos filtros.",
+      compareTitle: "La misma frase, cinco acentos",
+      compareIntro: "Toca cualquier frase para ver cómo dicen exactamente lo mismo en <b>Seúl · Busan · Jeolla · Chungcheong · Jeju</b>.",
+      footPrivacy: "Política de privacidad",
+      all: "Todos",
+      tipTag: "CONSEJO",
+      actListen: "▶ 1.0x Escuchar",
+      actSlow: "🐢 0.75x Lento",
+      actRepeat: "🔁 Repetir 3×",
+      listen: "Escuchar",
+      streakOne: "🔥 Racha de 1 día",
+      streakMany: function (n) { return fmt("🔥 Racha de {n} días", { n: n }); },
+      countExpr: function (n) { return fmt({one:"{n} expresión",other:"{n} expresiones"}, { n: n }); },
+      politeLabel: "🙇 Formal · 존댓말",
+      casualLabel: "😎 Informal · 반말",
+      lockRow: "🔒 Desbloquea esta frase con MalPop Pro",
+      lockCompareRow: "🔒 Desbloquea esta comparación con Pro",
+      tipProBadge: "✨ PRO",
+      tipLockHint: "Desbloquea el consejo cultural con Pro",
+      catFree: "3 gratis · 12 Pro",
+      toastPhonOn: "Fonética fácil ACTIVADA — léelo tal como suena",
+      toastPhonOff: "Fonética fácil DESACTIVADA",
+      toastNoAudio: "🔇 No hay audio disponible aquí — ¡léelo en voz alta!",
+      toastRepeat: function (n) { return fmt("🎉 ¡3 repeticiones completas! Total: {n}", { n: n }); },
+      soonToast: "Disponible tras el lanzamiento en la tienda — no se ha cobrado nada.",
+      repKicker: "🔁 Repetición en 3 pasos",
+      repStep1: "1.0x Escuchar",
+      repStep2: "0.75x Lento",
+      repStep3: "¡Dilo!",
+      repPlay1: "▶ Escuchar a 1.0x",
+      repPlay2: "🐢 Escuchar despacio a 0.75x",
+      repHint1: "Primero, escúchalo a velocidad normal.",
+      repHint2: "Ahora escucha cada sonido bien despacio.",
+      repSkip: "Saltar ›",
+      repNext: "Siguiente ›",
+      repTurnTitle: "Tu turno — ¡dilo en voz alta!",
+      repMic: "🎤 Probar con micrófono",
+      repSaid: "¡Lo dije! ✓",
+      repListening: "🎙️ Escuchando… ¡dilo en voz alta!",
+      repHeard: "🎙️ ¡Muy bien! ¡Buena pronunciación!",
+      repError: "No se pudo oír — sin problema, dilo en voz alta y toca “¡Lo dije! ✓”.",
+      repUnsupported: "El micrófono no está disponible en este navegador — dilo en voz alta y toca “¡Lo dije! ✓”.",
+      repDoneTitle: "¡Genial — 3 repeticiones completas!",
+      repDoneP: function (ko, n) { return fmt("Practicaste <b>{ko}</b> · Repeticiones totales: <b>{n}</b>", { ko: ko, n: n }); },
+      repAgain: "↺ Practicar otra vez",
+      repDoneBtn: "Listo",
+      repCount: function (n) { return fmt({one:"{n} repetición completada",other:"{n} repeticiones completadas"}, { n: n }); },
+      repLeft: function (left) { return fmt("Repeticiones gratis que quedan hoy: {left}", { left: left }); },
+      repAudioNote: "🔇 Aquí no hay audio — léelo en voz alta y toca Siguiente.",
+      proTitle: "Hazte <span>Pro</span>",
+      proSub: "Desbloquea los 100 patrones clave, todas las frases de supervivencia, todas las comparaciones regionales, todos los consejos culturales y repeticiones 3× ilimitadas.",
+      proF0t: "Patrones clave 100 (90 desbloqueados)",
+      proF0s: "1.er patrón de cada una de las 10 categorías gratis · desbloquea los otros 90",
+      proF1t: "Las 150 frases de coreano de supervivencia",
+      proF1s: "3 gratis en cada categoría · desbloquea las otras 120",
+      proF2t: "Las 20 comparaciones regionales",
+      proF2s: "Los sets #01–#03 son gratis · desbloquea los otros 17",
+      proF3t: "Todos los consejos culturales",
+      proF3s: "Gratis en los 3 primeros sets · desbloquea los otros 85",
+      proF4t: "Repeticiones 3× ilimitadas",
+      proF4s: "3 repeticiones gratis al día · ilimitadas con Pro",
+      priceMonthly: "Mensual",
+      perMo: "/mes",
+      priceMonthlySub: "Cancela cuando quieras",
+      priceYearly: "Anual",
+      perYr: "/año",
+      saveBadge: "AHORRA 40 %",
+      priceYearlySub: "Prueba gratis de 7 días · 4,17 $/mes",
+      priceLifetime: "Lifetime de lanzamiento",
+      once: "pago único",
+      priceLifetimeSub: "Precio de lanzamiento · para siempre",
+      proCtaTrial: "Empezar prueba gratis de 7 días",
+      proCtaLifetime: "Desbloquear Lifetime",
+      proFineMonthly: "7 días gratis y luego 6,99 $/mes · Se renueva automáticamente · Cancela cuando quieras en Google Play.",
+      proFineYearly: "7 días gratis y luego 49,99 $/año · Se renueva automáticamente · Cancela cuando quieras en Google Play.",
+      proFineLifetime: "Pago único de 24,99 $ · para siempre · Se cobra a través de Google Play.",
+      restoreBtn: "Restaurar compras",
+      manageBtn: "Gestionar suscripción",
+      proNoteRepeat: "Ya usaste tus 3 repeticiones gratis de hoy — con Pro son ilimitadas.",
+      proNoteCompare: "Los sets #04–#20 están incluidos con Pro. Vista previa gratis: #01–#03.",
+      proNoteTip: "Este consejo cultural está incluido con Pro. Vista previa gratis: los 3 primeros sets.",
+      proNoteSurvival: "Supervivencia: las 3 primeras frases de cada categoría son gratis — las otras 120 son Pro.",
+      proNotePatterns: "Patrones clave: el 1.er patrón de cada categoría es gratis — los otros 90 son Pro.",
+      proLater: "Quizás más tarde"
+    },
+    id: {
+      docTitle: "MalPop Korean — Belajar Bahasa Korea Asli & Dialeknya",
+      heroTitle: "Bicara bahasa Korea asli,<br>sedikit demi sedikit.",
+      heroSub: "100 pola inti · 100 dialek · 150 ungkapan darurat",
+      phonTitle: "Ejaan mudah",
+      phonSample: "“bop moot-nah?” — cara baca bahasa Inggris",
+      tabDialects: "Dialek (100)",
+      tabSurvival: "Darurat (150)",
+      tabPatterns: "Pola (100)",
+      tabCompare: "Bandingkan",
+      metaHintDialect: "Ketuk 🔊 untuk mendengar",
+      metaHintSurvival: "3 pertama di tiap kategori gratis",
+      metaHintPatterns: "Pola ke-1 di tiap kategori gratis",
+      catFreePatterns: "1 gratis · 9 Pro",
+      patternFree: "GRATIS",
+      examplesLabel: "Contoh",
+      countPatterns: function (n) { return fmt("{n} pola", { n: n }); },
+      lockPatternRow: "🔒 Buka pola ini dengan MalPop Pro",
+      emptyDialect: "Tidak ada ungkapan yang cocok dengan filter itu.",
+      compareTitle: "Kalimat sama, lima cita rasa",
+      compareIntro: "Ketuk kalimat mana pun untuk melihat bagaimana <b>Seoul · Busan · Jeolla · Chungcheong · Jeju</b> mengucapkan hal yang sama persis.",
+      footPrivacy: "Kebijakan Privasi",
+      all: "Semua",
+      tipTag: "TIPS",
+      actListen: "▶ 1.0x Dengar",
+      actSlow: "🐢 0.75x Pelan",
+      actRepeat: "🔁 Ulang 3×",
+      listen: "Dengar",
+      streakOne: "🔥 Streak 1 hari",
+      streakMany: function (n) { return fmt("🔥 Streak {n} hari", { n: n }); },
+      countExpr: function (n) { return fmt("{n} ungkapan", { n: n }); },
+      politeLabel: "🙇 Sopan · 존댓말",
+      casualLabel: "😎 Akrab · 반말",
+      lockRow: "🔒 Buka ungkapan ini dengan MalPop Pro",
+      lockCompareRow: "🔒 Buka perbandingan ini dengan Pro",
+      tipProBadge: "✨ PRO",
+      tipLockHint: "Buka tips budaya dengan Pro",
+      catFree: "3 gratis · 12 Pro",
+      toastPhonOn: "Ejaan mudah AKTIF — baca seperti bunyinya",
+      toastPhonOff: "Ejaan mudah NONAKTIF",
+      toastNoAudio: "🔇 Tidak ada audio di sini — baca dengan suara keras!",
+      toastRepeat: function (n) { return fmt("🎉 3× ulang selesai! Total: {n}", { n: n }); },
+      soonToast: "Tersedia setelah rilis di toko — tidak ada biaya yang ditagihkan.",
+      repKicker: "🔁 Ulangi 3 Langkah",
+      repStep1: "1.0x Dengar",
+      repStep2: "0.75x Pelan",
+      repStep3: "Ucapkan!",
+      repPlay1: "▶ Dengar 1.0x",
+      repPlay2: "🐢 Dengar pelan 0.75x",
+      repHint1: "Pertama, dengarkan dengan kecepatan normal.",
+      repHint2: "Sekarang dengarkan tiap bunyi diperlambat.",
+      repSkip: "Lewati ›",
+      repNext: "Lanjut ›",
+      repTurnTitle: "Giliranmu — ucapkan dengan suara keras!",
+      repMic: "🎤 Coba dengan mikrofon",
+      repSaid: "Sudah kuucapkan! ✓",
+      repListening: "🎙️ Mendengarkan… ucapkan dengan suara keras!",
+      repHeard: "🎙️ Bagus! Pelafalanmu mantap!",
+      repError: "Tidak terdengar — tidak masalah, ucapkan dengan suara keras lalu ketuk “Sudah kuucapkan! ✓”.",
+      repUnsupported: "Mikrofon tidak tersedia di browser ini — ucapkan dengan suara keras lalu ketuk “Sudah kuucapkan! ✓”.",
+      repDoneTitle: "Hebat — 3× selesai!",
+      repDoneP: function (ko, n) { return fmt("Kamu berlatih <b>{ko}</b> · Total ulangan: <b>{n}</b>", { ko: ko, n: n }); },
+      repAgain: "↺ Latih lagi",
+      repDoneBtn: "Selesai",
+      repCount: function (n) { return fmt("{n} ulangan selesai", { n: n }); },
+      repLeft: function (left) { return fmt("Sisa ulangan gratis hari ini: {left}", { left: left }); },
+      repAudioNote: "🔇 Audio tidak tersedia di sini — baca dengan suara keras lalu ketuk Lanjut.",
+      proTitle: "Jadi <span>Pro</span>",
+      proSub: "Buka 100 Pola Inti, semua ungkapan Darurat, semua perbandingan daerah, semua tips budaya — dan ulangan 3× tanpa batas.",
+      proF0t: "100 Pola Inti (90 terbuka)",
+      proF0s: "Pola ke-1 di tiap 10 kategori gratis · buka 90 lainnya",
+      proF1t: "Semua 150 ungkapan Darurat",
+      proF1s: "3 gratis di tiap kategori · buka 120 lainnya",
+      proF2t: "Semua 20 perbandingan daerah",
+      proF2s: "Set #01–#03 gratis · buka 17 lainnya",
+      proF3t: "Semua tips budaya",
+      proF3s: "Gratis di 3 set pertama · buka 85 lainnya",
+      proF4t: "Ulangan 3× tanpa batas",
+      proF4s: "3 ulangan gratis sehari · tanpa batas dengan Pro",
+      priceMonthly: "Bulanan",
+      perMo: "/bln",
+      priceMonthlySub: "Batal kapan saja",
+      priceYearly: "Tahunan",
+      perYr: "/thn",
+      saveBadge: "HEMAT 40%",
+      priceYearlySub: "Uji coba gratis 7 hari · $4,17/bln",
+      priceLifetime: "Lifetime Peluncuran",
+      once: "sekali bayar",
+      priceLifetimeSub: "Harga peluncuran · simpan selamanya",
+      proCtaTrial: "Mulai uji coba gratis 7 hari",
+      proCtaLifetime: "Buka Lifetime",
+      proFineMonthly: "Gratis 7 hari, lalu $6,99/bln · Perpanjang otomatis · Batal kapan saja di Google Play.",
+      proFineYearly: "Gratis 7 hari, lalu $49,99/thn · Perpanjang otomatis · Batal kapan saja di Google Play.",
+      proFineLifetime: "Sekali bayar $24,99 · simpan selamanya · Ditagih melalui Google Play.",
+      restoreBtn: "Pulihkan pembelian",
+      manageBtn: "Kelola langganan",
+      proNoteRepeat: "Kamu sudah memakai 3 ulangan gratis hari ini — dengan Pro jadi tanpa batas.",
+      proNoteCompare: "Set #04–#20 termasuk dalam Pro. Pratinjau gratis: #01–#03.",
+      proNoteTip: "Tips budaya ini termasuk dalam Pro. Pratinjau gratis: 3 set pertama.",
+      proNoteSurvival: "Darurat: 3 ungkapan pertama di tiap kategori gratis — 120 lainnya Pro.",
+      proNotePatterns: "Pola Inti: pola ke-1 di tiap kategori gratis — 90 lainnya Pro.",
+      proLater: "Nanti saja"
+    },
+    vi: {
+      docTitle: "MalPop Korean — Học tiếng Hàn thực tế & phương ngữ",
+      heroTitle: "Nói tiếng Hàn thật,<br>từng chút một.",
+      heroSub: "100 mẫu câu cốt lõi · 100 phương ngữ · 150 câu sinh tồn",
+      phonTitle: "Phiên âm dễ",
+      phonSample: "“bop moot-nah?” — phiên âm tiếng Anh",
+      tabDialects: "Phương ngữ (100)",
+      tabSurvival: "Sinh tồn (150)",
+      tabPatterns: "Mẫu câu (100)",
+      tabCompare: "So sánh",
+      metaHintDialect: "Nhấn 🔊 để nghe",
+      metaHintSurvival: "3 câu đầu mỗi mục miễn phí",
+      metaHintPatterns: "Mẫu câu đầu mỗi mục miễn phí",
+      catFreePatterns: "1 miễn phí · 9 Pro",
+      patternFree: "MIỄN PHÍ",
+      examplesLabel: "Ví dụ",
+      countPatterns: function (n) { return fmt("{n} mẫu câu", { n: n }); },
+      lockPatternRow: "🔒 Mở khóa mẫu câu này với MalPop Pro",
+      emptyDialect: "Không có câu nào khớp với bộ lọc.",
+      compareTitle: "Cùng một câu, năm sắc thái",
+      compareIntro: "Nhấn vào bất kỳ câu nào để xem <b>Seoul · Busan · Jeolla · Chungcheong · Jeju</b> nói cùng một ý như thế nào.",
+      footPrivacy: "Chính sách quyền riêng tư",
+      all: "Tất cả",
+      tipTag: "MẸO",
+      actListen: "▶ 1.0x Nghe",
+      actSlow: "🐢 0.75x Chậm",
+      actRepeat: "🔁 Lặp 3×",
+      listen: "Nghe",
+      streakOne: "🔥 Chuỗi 1 ngày",
+      streakMany: function (n) { return fmt("🔥 Chuỗi {n} ngày", { n: n }); },
+      countExpr: function (n) { return fmt("{n} câu", { n: n }); },
+      politeLabel: "🙇 Lịch sự · 존댓말",
+      casualLabel: "😎 Thân mật · 반말",
+      lockRow: "🔒 Mở khóa câu này với MalPop Pro",
+      lockCompareRow: "🔒 Mở khóa so sánh này với Pro",
+      tipProBadge: "✨ PRO",
+      tipLockHint: "Mở khóa mẹo văn hóa với Pro",
+      catFree: "3 miễn phí · 12 Pro",
+      toastPhonOn: "Đã BẬT phiên âm dễ — đọc theo âm là được",
+      toastPhonOff: "Đã TẮT phiên âm dễ",
+      toastNoAudio: "🔇 Ở đây không có âm thanh — hãy đọc to lên nhé!",
+      toastRepeat: function (n) { return fmt("🎉 Hoàn thành lặp 3×! Tổng cộng: {n}", { n: n }); },
+      soonToast: "Có sau khi phát hành trên cửa hàng — chưa có khoản nào bị trừ.",
+      repKicker: "🔁 Lặp 3 bước",
+      repStep1: "1.0x Nghe",
+      repStep2: "0.75x Chậm",
+      repStep3: "Nói đi!",
+      repPlay1: "▶ Nghe ở tốc độ 1.0x",
+      repPlay2: "🐢 Nghe chậm ở tốc độ 0.75x",
+      repHint1: "Đầu tiên, nghe ở tốc độ bình thường.",
+      repHint2: "Giờ nghe từng âm thật chậm.",
+      repSkip: "Bỏ qua ›",
+      repNext: "Tiếp ›",
+      repTurnTitle: "Đến lượt bạn — hãy nói to lên!",
+      repMic: "🎤 Thử với micrô",
+      repSaid: "Tôi đã nói! ✓",
+      repListening: "🎙️ Đang nghe… hãy nói to lên!",
+      repHeard: "🎙️ Tuyệt! Phát âm chuẩn đấy!",
+      repError: "Không nghe rõ — không sao, hãy nói to lên rồi nhấn “Tôi đã nói! ✓”.",
+      repUnsupported: "Trình duyệt này không dùng được micrô — cứ nói to lên rồi nhấn “Tôi đã nói! ✓”.",
+      repDoneTitle: "Giỏi lắm — hoàn thành 3×!",
+      repDoneP: function (ko, n) { return fmt("Bạn đã luyện <b>{ko}</b> · Tổng số lần lặp: <b>{n}</b>", { ko: ko, n: n }); },
+      repAgain: "↺ Luyện lại",
+      repDoneBtn: "Xong",
+      repCount: function (n) { return fmt("{n} lần lặp hoàn thành", { n: n }); },
+      repLeft: function (left) { return fmt("Lượt lặp miễn phí còn lại hôm nay: {left}", { left: left }); },
+      repAudioNote: "🔇 Ở đây không có âm thanh — hãy đọc to rồi nhấn Tiếp.",
+      proTitle: "Nâng cấp <span>Pro</span>",
+      proSub: "Mở khóa 100 mẫu câu cốt lõi, toàn bộ câu sinh tồn, mọi so sánh vùng miền, mọi mẹo văn hóa và lặp 3× không giới hạn.",
+      proF0t: "100 mẫu câu cốt lõi (mở 90)",
+      proF0s: "Mẫu câu đầu tiên mỗi mục trong 10 mục miễn phí · mở 90 mẫu còn lại",
+      proF1t: "Toàn bộ 150 câu tiếng Hàn sinh tồn",
+      proF1s: "3 câu miễn phí mỗi mục · mở 120 câu còn lại",
+      proF2t: "Toàn bộ 20 bộ so sánh vùng miền",
+      proF2s: "Bộ #01–#03 miễn phí · mở 17 bộ còn lại",
+      proF3t: "Mọi mẹo văn hóa",
+      proF3s: "Miễn phí ở 3 bộ đầu · mở 85 mẹo còn lại",
+      proF4t: "Lặp 3× không giới hạn",
+      proF4s: "3 lượt miễn phí mỗi ngày · không giới hạn với Pro",
+      priceMonthly: "Theo tháng",
+      perMo: "/tháng",
+      priceMonthlySub: "Hủy bất cứ lúc nào",
+      priceYearly: "Theo năm",
+      perYr: "/năm",
+      saveBadge: "TIẾT KIỆM 40%",
+      priceYearlySub: "Dùng thử 7 ngày miễn phí · $4,17/tháng",
+      priceLifetime: "Bản trọn đời ra mắt",
+      once: "một lần",
+      priceLifetimeSub: "Giá ra mắt · giữ mãi mãi",
+      proCtaTrial: "Bắt đầu dùng thử 7 ngày miễn phí",
+      proCtaLifetime: "Mở khóa trọn đời",
+      proFineMonthly: "Miễn phí 7 ngày, sau đó $6,99/tháng · Tự động gia hạn · Hủy bất cứ lúc nào trong Google Play.",
+      proFineYearly: "Miễn phí 7 ngày, sau đó $49,99/năm · Tự động gia hạn · Hủy bất cứ lúc nào trong Google Play.",
+      proFineLifetime: "Trả một lần $24,99 · giữ mãi mãi · Thanh toán qua Google Play.",
+      restoreBtn: "Khôi phục giao dịch mua",
+      manageBtn: "Quản lý gói đăng ký",
+      proNoteRepeat: "Bạn đã dùng hết 3 lượt lặp miễn phí hôm nay — có Pro thì không giới hạn.",
+      proNoteCompare: "Các bộ #04–#20 có trong gói Pro. Xem trước miễn phí: #01–#03.",
+      proNoteTip: "Mẹo văn hóa này có trong gói Pro. Xem trước miễn phí: 3 bộ đầu.",
+      proNoteSurvival: "Sinh tồn: 3 câu đầu mỗi mục miễn phí — 120 câu còn lại thuộc gói Pro.",
+      proNotePatterns: "Mẫu câu cốt lõi: mẫu đầu tiên mỗi mục miễn phí — 90 mẫu còn lại thuộc gói Pro.",
+      proLater: "Để sau"
+    },
+    th: {
+      docTitle: "MalPop Korean — เรียนภาษาเกาหลีจริง ๆ พร้อมภาษาถิ่น",
+      heroTitle: "พูดเกาหลีได้จริง<br>ทีละคำ",
+      heroSub: "100 สำนวนหลัก · 100 ภาษาถิ่น · 150 ประโยคเอาตัวรอด",
+      phonTitle: "คำอ่านง่าย ๆ",
+      phonSample: "“bop moot-nah?” — คำอ่านอักษรอังกฤษ",
+      tabDialects: "ภาษาถิ่น (100)",
+      tabSurvival: "เอาตัวรอด (150)",
+      tabPatterns: "สำนวน (100)",
+      tabCompare: "เทียบถิ่น",
+      metaHintDialect: "แตะ 🔊 เพื่อฟังเสียง",
+      metaHintSurvival: "3 ประโยคแรกของทุกหมวดฟรี",
+      metaHintPatterns: "สำนวนแรกของทุกหมวดฟรี",
+      catFreePatterns: "ฟรี 1 · Pro 9",
+      patternFree: "ฟรี",
+      examplesLabel: "ตัวอย่าง",
+      countPatterns: function (n) { return fmt("{n} สำนวน", { n: n }); },
+      lockPatternRow: "🔒 ปลดล็อกสำนวนนี้ด้วย MalPop Pro",
+      emptyDialect: "ไม่มีประโยคที่ตรงกับตัวกรอง",
+      compareTitle: "ประโยคเดียวกัน ห้าสำเนียง",
+      compareIntro: "แตะประโยคใดก็ได้ เพื่อดูว่า <b>โซล · ปูซาน · ชอลลา · ชุงชอง · เชจู</b> พูดเรื่องเดียวกันอย่างไร",
+      footPrivacy: "นโยบายความเป็นส่วนตัว",
+      all: "ทั้งหมด",
+      tipTag: "เกร็ด",
+      actListen: "▶ 1.0x ฟัง",
+      actSlow: "🐢 0.75x ช้า",
+      actRepeat: "🔁 ฝึกซ้ำ 3×",
+      listen: "ฟัง",
+      streakOne: "🔥 ต่อเนื่อง 1 วัน",
+      streakMany: function (n) { return fmt("🔥 ต่อเนื่อง {n} วัน", { n: n }); },
+      countExpr: function (n) { return fmt("{n} ประโยค", { n: n }); },
+      politeLabel: "🙇 สุภาพ · 존댓말",
+      casualLabel: "😎 สนิท · 반말",
+      lockRow: "🔒 ปลดล็อกประโยคนี้ด้วย MalPop Pro",
+      lockCompareRow: "🔒 ปลดล็อกการเทียบนี้ด้วย Pro",
+      tipProBadge: "✨ PRO",
+      tipLockHint: "ปลดล็อกเกร็ดวัฒนธรรมด้วย Pro",
+      catFree: "ฟรี 3 · Pro 12",
+      toastPhonOn: "เปิดคำอ่านง่าย ๆ แล้ว — อ่านตามเสียงได้เลย",
+      toastPhonOff: "ปิดคำอ่านง่าย ๆ แล้ว",
+      toastNoAudio: "🔇 ที่นี่ไม่มีเสียง — ลองอ่านออกเสียงดูสิ!",
+      toastRepeat: function (n) { return fmt("🎉 ฝึกซ้ำ 3 รอบครบ! รวมทั้งหมด: {n}", { n: n }); },
+      soonToast: "จะใช้ได้หลังวางจำหน่ายบนสโตร์ — ยังไม่มีการเรียกเก็บเงิน",
+      repKicker: "🔁 ฝึกซ้ำ 3 ขั้นตอน",
+      repStep1: "1.0x ฟัง",
+      repStep2: "0.75x ช้า",
+      repStep3: "พูดตาม!",
+      repPlay1: "▶ ฟังที่ความเร็ว 1.0x",
+      repPlay2: "🐢 ฟังช้า ๆ ที่ความเร็ว 0.75x",
+      repHint1: "ก่อนอื่น ฟังที่ความเร็วปกติก่อน",
+      repHint2: "ต่อไปฟังทีละเสียงแบบช้า ๆ",
+      repSkip: "ข้าม ›",
+      repNext: "ถัดไป ›",
+      repTurnTitle: "ตาคุณแล้ว — ลองพูดออกเสียงดัง ๆ!",
+      repMic: "🎤 ลองใช้ไมโครโฟน",
+      repSaid: "พูดแล้ว! ✓",
+      repListening: "🎙️ กำลังฟัง… พูดออกเสียงดัง ๆ!",
+      repHeard: "🎙️ เยี่ยม! สำเนียงดีมาก!",
+      repError: "ไม่ได้ยิน — ไม่เป็นไร พูดออกเสียงดัง ๆ แล้วแตะ “พูดแล้ว! ✓”",
+      repUnsupported: "เบราว์เซอร์นี้ใช้ไมโครโฟนไม่ได้ — พูดออกเสียงดัง ๆ แล้วแตะ “พูดแล้ว! ✓” ได้เลย",
+      repDoneTitle: "เก่งมาก — ครบ 3 รอบ!",
+      repDoneP: function (ko, n) { return fmt("คุณฝึก <b>{ko}</b> · ฝึกซ้ำทั้งหมด: <b>{n}</b>", { ko: ko, n: n }); },
+      repAgain: "↺ ฝึกอีกครั้ง",
+      repDoneBtn: "เสร็จสิ้น",
+      repCount: function (n) { return fmt("ฝึกซ้ำแล้ว {n} รอบ", { n: n }); },
+      repLeft: function (left) { return fmt("รอบซ้ำฟรีที่เหลือวันนี้: {left}", { left: left }); },
+      repAudioNote: "🔇 ที่นี่ไม่มีเสียง — อ่านออกเสียงดัง ๆ แล้วแตะถัดไป",
+      proTitle: "อัปเกรดเป็น <span>Pro</span>",
+      proSub: "ปลดล็อก 100 สำนวนหลัก ประโยคเอาตัวรอดทุกประโยค การเทียบทุกภูมิภาค เกร็ดวัฒนธรรมทุกข้อ และฝึกซ้ำ 3× แบบไม่จำกัด",
+      proF0t: "100 สำนวนหลัก (ปลดล็อก 90)",
+      proF0s: "สำนวนแรกของทั้ง 10 หมวดฟรี · ปลดล็อกอีก 90 สำนวน",
+      proF1t: "150 ประโยคเอาตัวรอดครบชุด",
+      proF1s: "ฟรี 3 ประโยคทุกหมวด · ปลดล็อกอีก 120 ประโยค",
+      proF2t: "การเทียบภูมิภาคครบ 20 ชุด",
+      proF2s: "ชุด #01–#03 ฟรี · ปลดล็อกอีก 17 ชุด",
+      proF3t: "เกร็ดวัฒนธรรมครบทุกข้อ",
+      proF3s: "ฟรี 3 ชุดแรก · ปลดล็อกอีก 85 ข้อ",
+      proF4t: "ฝึกซ้ำ 3× ไม่จำกัด",
+      proF4s: "ฟรีวันละ 3 รอบ · ไม่จำกัดด้วย Pro",
+      priceMonthly: "รายเดือน",
+      perMo: "/เดือน",
+      priceMonthlySub: "ยกเลิกได้ทุกเมื่อ",
+      priceYearly: "รายปี",
+      perYr: "/ปี",
+      saveBadge: "ประหยัด 40%",
+      priceYearlySub: "ทดลองฟรี 7 วัน · $4.17/เดือน",
+      priceLifetime: "รุ่น Lifetime เปิดตัว",
+      once: "จ่ายครั้งเดียว",
+      priceLifetimeSub: "ราคาเปิดตัว · ใช้ได้ตลอดไป",
+      proCtaTrial: "เริ่มทดลองฟรี 7 วัน",
+      proCtaLifetime: "ปลดล็อก Lifetime",
+      proFineMonthly: "ฟรี 7 วัน จากนั้น $6.99/เดือน · ต่ออายุอัตโนมัติ · ยกเลิกได้ทุกเมื่อใน Google Play",
+      proFineYearly: "ฟรี 7 วัน จากนั้น $49.99/ปี · ต่ออายุอัตโนมัติ · ยกเลิกได้ทุกเมื่อใน Google Play",
+      proFineLifetime: "จ่ายครั้งเดียว $24.99 · ใช้ได้ตลอดไป · ชำระผ่าน Google Play",
+      restoreBtn: "กู้คืนการซื้อ",
+      manageBtn: "จัดการการสมัครสมาชิก",
+      proNoteRepeat: "วันนี้คุณใช้รอบซ้ำฟรีครบ 3 รอบแล้ว — Pro ใช้ได้ไม่จำกัด",
+      proNoteCompare: "ชุด #04–#20 รวมอยู่ใน Pro แล้ว ตัวอย่างฟรี: #01–#03",
+      proNoteTip: "เกร็ดวัฒนธรรมนี้รวมอยู่ใน Pro ตัวอย่างฟรี: 3 ชุดแรก",
+      proNoteSurvival: "เอาตัวรอด: 3 ประโยคแรกของทุกหมวดฟรี — อีก 120 ประโยคเป็น Pro",
+      proNotePatterns: "สำนวนหลัก: สำนวนแรกของทุกหมวดฟรี — อีก 90 สำนวนเป็น Pro",
+      proLater: "ไว้ทีหลัง"
+    },
+    pt: {
+      docTitle: "MalPop Korean — Aprenda coreano de verdade e seus dialetos",
+      heroTitle: "Fale coreano de verdade,<br>aos pouquinhos.",
+      heroSub: "100 padrões essenciais · 100 dialetos · 150 de sobrevivência",
+      phonTitle: "Fonética fácil",
+      phonSample: "“bop moot-nah?” — romanização em inglês",
+      tabDialects: "Dialetos (100)",
+      tabSurvival: "Sobrevivência (150)",
+      tabPatterns: "Padrões (100)",
+      tabCompare: "Comparar",
+      metaHintDialect: "Toque em 🔊 para ouvir",
+      metaHintSurvival: "As 3 primeiras de cada categoria são grátis",
+      metaHintPatterns: "O 1º padrão de cada categoria é grátis",
+      catFreePatterns: "1 grátis · 9 Pro",
+      patternFree: "GRÁTIS",
+      examplesLabel: "Exemplos",
+      countPatterns: function (n) { return fmt({one:"{n} padrão",other:"{n} padrões"}, { n: n }); },
+      lockPatternRow: "🔒 Desbloqueie este padrão com o MalPop Pro",
+      emptyDialect: "Nenhuma expressão corresponde a esses filtros.",
+      compareTitle: "A mesma frase, cinco sotaques",
+      compareIntro: "Toque em qualquer frase para ver como <b>Seul · Busan · Jeolla · Chungcheong · Jeju</b> dizem exatamente a mesma coisa.",
+      footPrivacy: "Política de Privacidade",
+      all: "Todos",
+      tipTag: "DICA",
+      actListen: "▶ 1.0x Ouvir",
+      actSlow: "🐢 0.75x Devagar",
+      actRepeat: "🔁 Repetir 3×",
+      listen: "Ouvir",
+      streakOne: "🔥 Sequência de 1 dia",
+      streakMany: function (n) { return fmt("🔥 Sequência de {n} dias", { n: n }); },
+      countExpr: function (n) { return fmt({one:"{n} expressão",other:"{n} expressões"}, { n: n }); },
+      politeLabel: "🙇 Formal · 존댓말",
+      casualLabel: "😎 Informal · 반말",
+      lockRow: "🔒 Desbloqueie esta frase com o MalPop Pro",
+      lockCompareRow: "🔒 Desbloqueie esta comparação com o Pro",
+      tipProBadge: "✨ PRO",
+      tipLockHint: "Desbloqueie a dica cultural com o Pro",
+      catFree: "3 grátis · 12 Pro",
+      toastPhonOn: "Fonética fácil ATIVADA — leia como soa",
+      toastPhonOff: "Fonética fácil DESATIVADA",
+      toastNoAudio: "🔇 Sem áudio disponível aqui — leia em voz alta!",
+      toastRepeat: function (n) { return fmt("🎉 3 repetições completas! Total: {n}", { n: n }); },
+      soonToast: "Disponível após o lançamento na loja — nada foi cobrado.",
+      repKicker: "🔁 Repetição em 3 passos",
+      repStep1: "1.0x Ouvir",
+      repStep2: "0.75x Devagar",
+      repStep3: "Fale!",
+      repPlay1: "▶ Ouvir a 1.0x",
+      repPlay2: "🐢 Ouvir devagar a 0.75x",
+      repHint1: "Primeiro, ouça na velocidade normal.",
+      repHint2: "Agora ouça cada som bem devagar.",
+      repSkip: "Pular ›",
+      repNext: "Próximo ›",
+      repTurnTitle: "Sua vez — fale em voz alta!",
+      repMic: "🎤 Tentar com microfone",
+      repSaid: "Eu falei! ✓",
+      repListening: "🎙️ Ouvindo… fale em voz alta!",
+      repHeard: "🎙️ Muito bem! Ótima pronúncia!",
+      repError: "Não deu para ouvir — sem problema, fale em voz alta e toque em “Eu falei! ✓”.",
+      repUnsupported: "O microfone não está disponível neste navegador — fale em voz alta e toque em “Eu falei! ✓”.",
+      repDoneTitle: "Mandou bem — 3 repetições completas!",
+      repDoneP: function (ko, n) { return fmt("Você praticou <b>{ko}</b> · Total de repetições: <b>{n}</b>", { ko: ko, n: n }); },
+      repAgain: "↺ Praticar de novo",
+      repDoneBtn: "Concluir",
+      repCount: function (n) { return fmt({one:"{n} repetição concluída",other:"{n} repetições concluídas"}, { n: n }); },
+      repLeft: function (left) { return fmt("Repetições grátis restantes hoje: {left}", { left: left }); },
+      repAudioNote: "🔇 Sem áudio aqui — leia em voz alta e toque em Próximo.",
+      proTitle: "Vire <span>Pro</span>",
+      proSub: "Desbloqueie os 100 padrões essenciais, todas as frases de sobrevivência, todas as comparações regionais, todas as dicas culturais — e repetições 3× ilimitadas.",
+      proF0t: "Padrões essenciais 100 (90 desbloqueados)",
+      proF0s: "1º padrão de cada uma das 10 categorias grátis · desbloqueie os outros 90",
+      proF1t: "Todas as 150 frases de sobrevivência",
+      proF1s: "3 grátis em cada categoria · desbloqueie as outras 120",
+      proF2t: "Todas as 20 comparações regionais",
+      proF2s: "Os conjuntos #01–#03 são grátis · desbloqueie os outros 17",
+      proF3t: "Todas as dicas culturais",
+      proF3s: "Grátis nos 3 primeiros conjuntos · desbloqueie as outras 85",
+      proF4t: "Repetições 3× ilimitadas",
+      proF4s: "3 repetições grátis por dia · ilimitadas com o Pro",
+      priceMonthly: "Mensal",
+      perMo: "/mês",
+      priceMonthlySub: "Cancele quando quiser",
+      priceYearly: "Anual",
+      perYr: "/ano",
+      saveBadge: "ECONOMIZE 40%",
+      priceYearlySub: "Teste grátis de 7 dias · US$ 4,17/mês",
+      priceLifetime: "Vitalício de lançamento",
+      once: "pagamento único",
+      priceLifetimeSub: "Preço de lançamento · para sempre",
+      proCtaTrial: "Começar teste grátis de 7 dias",
+      proCtaLifetime: "Desbloquear Vitalício",
+      proFineMonthly: "7 dias grátis, depois US$ 6,99/mês · Renova automaticamente · Cancele quando quiser no Google Play.",
+      proFineYearly: "7 dias grátis, depois US$ 49,99/ano · Renova automaticamente · Cancele quando quiser no Google Play.",
+      proFineLifetime: "Pagamento único de US$ 24,99 · para sempre · Cobrado pelo Google Play.",
+      restoreBtn: "Restaurar compras",
+      manageBtn: "Gerenciar assinatura",
+      proNoteRepeat: "Você já usou as 3 repetições grátis de hoje — com o Pro são ilimitadas.",
+      proNoteCompare: "Os conjuntos #04–#20 estão incluídos no Pro. Prévia grátis: #01–#03.",
+      proNoteTip: "Esta dica cultural está incluída no Pro. Prévia grátis: os 3 primeiros conjuntos.",
+      proNoteSurvival: "Sobrevivência: as 3 primeiras frases de cada categoria são grátis — as outras 120 são Pro.",
+      proNotePatterns: "Padrões essenciais: o 1º padrão de cada categoria é grátis — os outros 90 são Pro.",
+      proLater: "Talvez depois"
+    },
+    fr: {
+      docTitle: "MalPop Korean — Apprenez le vrai coréen et ses dialectes",
+      heroTitle: "Parlez un vrai coréen,<br>petit à petit.",
+      heroSub: "100 schémas clés · 100 dialectes · 150 formules de survie",
+      phonTitle: "Phonétique facile",
+      phonSample: "“bop moot-nah?” — romanisation anglaise",
+      tabDialects: "Dialectes (100)",
+      tabSurvival: "Survie (150)",
+      tabPatterns: "Structures (100)",
+      tabCompare: "Comparer",
+      metaHintDialect: "Touchez 🔊 pour écouter",
+      metaHintSurvival: "Les 3 premières de chaque catégorie sont gratuites",
+      metaHintPatterns: "Le 1er schéma de chaque catégorie est gratuit",
+      catFreePatterns: "1 gratuit · 9 Pro",
+      patternFree: "GRATUIT",
+      examplesLabel: "Exemples",
+      countPatterns: function (n) { return fmt({one:"{n} schéma",other:"{n} schémas"}, { n: n }); },
+      lockPatternRow: "🔒 Débloquez ce schéma avec MalPop Pro",
+      emptyDialect: "Aucune expression ne correspond à ces filtres.",
+      compareTitle: "La même phrase, cinq accents",
+      compareIntro: "Touchez une phrase pour voir comment <b>Séoul · Busan · Jeolla · Chungcheong · Jeju</b> disent exactement la même chose.",
+      footPrivacy: "Politique de confidentialité",
+      all: "Tout",
+      tipTag: "ASTUCE",
+      actListen: "▶ 1.0x Écouter",
+      actSlow: "🐢 0.75x Lent",
+      actRepeat: "🔁 Répéter 3×",
+      listen: "Écouter",
+      streakOne: "🔥 Série de 1 jour",
+      streakMany: function (n) { return fmt("🔥 Série de {n} jours", { n: n }); },
+      countExpr: function (n) { return fmt({one:"{n} expression",other:"{n} expressions"}, { n: n }); },
+      politeLabel: "🙇 Poli · 존댓말",
+      casualLabel: "😎 Familier · 반말",
+      lockRow: "🔒 Débloquez cette phrase avec MalPop Pro",
+      lockCompareRow: "🔒 Débloquez cette comparaison avec Pro",
+      tipProBadge: "✨ PRO",
+      tipLockHint: "Débloquez l’astuce culturelle avec Pro",
+      catFree: "3 gratuites · 12 Pro",
+      toastPhonOn: "Phonétique facile ACTIVÉE — lisez comme ça sonne",
+      toastPhonOff: "Phonétique facile DÉSACTIVÉE",
+      toastNoAudio: "🔇 Pas d’audio ici — lisez-la à voix haute !",
+      toastRepeat: function (n) { return fmt("🎉 3 répétitions terminées ! Total : {n}", { n: n }); },
+      soonToast: "Disponible après la sortie en boutique — rien n’a été débité.",
+      repKicker: "🔁 Boucle en 3 étapes",
+      repStep1: "1.0x Écouter",
+      repStep2: "0.75x Lent",
+      repStep3: "À vous !",
+      repPlay1: "▶ Écouter à 1.0x",
+      repPlay2: "🐢 Écouter lentement à 0.75x",
+      repHint1: "D’abord, écoutez à vitesse normale.",
+      repHint2: "Maintenant, écoutez chaque son bien étiré.",
+      repSkip: "Passer ›",
+      repNext: "Suivant ›",
+      repTurnTitle: "À vous — dites-le à voix haute !",
+      repMic: "🎤 Essayer avec le micro",
+      repSaid: "Je l’ai dit ! ✓",
+      repListening: "🎙️ À l’écoute… dites-le à voix haute !",
+      repHeard: "🎙️ Parfait ! Belle prononciation !",
+      repError: "Je n’ai pas entendu — pas grave, dites-le à voix haute puis touchez « Je l’ai dit ! ✓ ».",
+      repUnsupported: "Le micro n’est pas disponible dans ce navigateur — dites-le à voix haute puis touchez « Je l’ai dit ! ✓ ».",
+      repDoneTitle: "Bravo — 3 répétitions terminées !",
+      repDoneP: function (ko, n) { return fmt("Vous avez pratiqué <b>{ko}</b> · Total des répétitions : <b>{n}</b>", { ko: ko, n: n }); },
+      repAgain: "↺ Recommencer",
+      repDoneBtn: "Terminé",
+      repCount: function (n) { return fmt({one:"{n} répétition terminée",other:"{n} répétitions terminées"}, { n: n }); },
+      repLeft: function (left) { return fmt("Répétitions gratuites restantes aujourd’hui : {left}", { left: left }); },
+      repAudioNote: "🔇 Pas d’audio ici — lisez à voix haute puis touchez Suivant.",
+      proTitle: "Passez <span>Pro</span>",
+      proSub: "Débloquez les 100 schémas clés, toutes les formules de survie, toutes les comparaisons régionales, toutes les astuces culturelles — et des répétitions 3× illimitées.",
+      proF0t: "100 schémas clés (90 débloqués)",
+      proF0s: "1er schéma de chacune des 10 catégories gratuit · débloquez les 90 autres",
+      proF1t: "Les 150 formules de survie",
+      proF1s: "3 gratuites par catégorie · débloquez les 120 autres",
+      proF2t: "Les 20 comparaisons régionales",
+      proF2s: "Les séries #01–#03 sont gratuites · débloquez les 17 autres",
+      proF3t: "Toutes les astuces culturelles",
+      proF3s: "Gratuites sur les 3 premières séries · débloquez les 85 autres",
+      proF4t: "Répétitions 3× illimitées",
+      proF4s: "3 répétitions gratuites par jour · illimitées avec Pro",
+      priceMonthly: "Mensuel",
+      perMo: "/mois",
+      priceMonthlySub: "Résiliez à tout moment",
+      priceYearly: "Annuel",
+      perYr: "/an",
+      saveBadge: "−40 %",
+      priceYearlySub: "Essai gratuit de 7 jours · 4,17 $/mois",
+      priceLifetime: "À vie (lancement)",
+      once: "paiement unique",
+      priceLifetimeSub: "Prix de lancement · à vie",
+      proCtaTrial: "Commencer l’essai gratuit de 7 jours",
+      proCtaLifetime: "Débloquer À vie",
+      proFineMonthly: "7 jours gratuits, puis 6,99 $/mois · Renouvellement automatique · Résiliez à tout moment dans Google Play.",
+      proFineYearly: "7 jours gratuits, puis 49,99 $/an · Renouvellement automatique · Résiliez à tout moment dans Google Play.",
+      proFineLifetime: "Paiement unique de 24,99 $ · à vie · Facturé via Google Play.",
+      restoreBtn: "Restaurer les achats",
+      manageBtn: "Gérer l’abonnement",
+      proNoteRepeat: "Vous avez utilisé vos 3 répétitions gratuites du jour — Pro les rend illimitées.",
+      proNoteCompare: "Les séries #04–#20 sont incluses avec Pro. Aperçu gratuit : #01–#03.",
+      proNoteTip: "Cette astuce culturelle est incluse avec Pro. Aperçu gratuit : les 3 premières séries.",
+      proNoteSurvival: "Survie : les 3 premières formules de chaque catégorie sont gratuites — les 120 autres sont Pro.",
+      proNotePatterns: "Schémas clés : le 1er schéma de chaque catégorie est gratuit — les 90 autres sont Pro.",
+      proLater: "Plus tard"
+    },
+    de: {
+      docTitle: "MalPop Korean — Echtes Koreanisch & Dialekte lernen",
+      heroTitle: "Sprich echtes Koreanisch,<br>Schluck für Schluck.",
+      heroSub: "100 Kernmuster · 100 Dialekte · 150 Survival-Sätze",
+      phonTitle: "Einfache Lautschrift",
+      phonSample: "“bop moot-nah?” — englische Umschrift",
+      tabDialects: "Dialekte (100)",
+      tabSurvival: "Survival (150)",
+      tabPatterns: "Muster (100)",
+      tabCompare: "Vergleichen",
+      metaHintDialect: "Tippe auf 🔊 zum Anhören",
+      metaHintSurvival: "Die ersten 3 jeder Kategorie sind gratis",
+      metaHintPatterns: "Das 1. Muster jeder Kategorie ist gratis",
+      catFreePatterns: "1 gratis · 9 Pro",
+      patternFree: "GRATIS",
+      examplesLabel: "Beispiele",
+      countPatterns: function (n) { return fmt("{n} Muster", { n: n }); },
+      lockPatternRow: "🔒 Schalte dieses Muster mit MalPop Pro frei",
+      emptyDialect: "Keine Ausdrücke passen zu diesen Filtern.",
+      compareTitle: "Derselbe Satz, fünf Klangfarben",
+      compareIntro: "Tippe auf einen Satz, um zu sehen, wie <b>Seoul · Busan · Jeolla · Chungcheong · Jeju</b> genau dasselbe sagen.",
+      footPrivacy: "Datenschutzerklärung",
+      all: "Alle",
+      tipTag: "TIPP",
+      actListen: "▶ 1.0x Hören",
+      actSlow: "🐢 0.75x Langsam",
+      actRepeat: "🔁 3× Wiederholen",
+      listen: "Hören",
+      streakOne: "🔥 1 Tag in Folge",
+      streakMany: function (n) { return fmt("🔥 {n} Tage in Folge", { n: n }); },
+      countExpr: function (n) { return fmt({one:"{n} Ausdruck",other:"{n} Ausdrücke"}, { n: n }); },
+      politeLabel: "🙇 Höflich · 존댓말",
+      casualLabel: "😎 Locker · 반말",
+      lockRow: "🔒 Schalte diesen Satz mit MalPop Pro frei",
+      lockCompareRow: "🔒 Schalte diesen Vergleich mit Pro frei",
+      tipProBadge: "✨ PRO",
+      tipLockHint: "Kultur-Tipp mit Pro freischalten",
+      catFree: "3 gratis · 12 Pro",
+      toastPhonOn: "Einfache Lautschrift AN — lies es, wie es klingt",
+      toastPhonOff: "Einfache Lautschrift AUS",
+      toastNoAudio: "🔇 Hier gibt es kein Audio — lies es laut vor!",
+      toastRepeat: function (n) { return fmt("🎉 3× komplett wiederholt! Gesamt: {n}", { n: n }); },
+      soonToast: "Verfügbar nach dem Store-Release — es wurde nichts berechnet.",
+      repKicker: "🔁 3-Schritt-Wiederholung",
+      repStep1: "1.0x Hören",
+      repStep2: "0.75x Langsam",
+      repStep3: "Sprich nach!",
+      repPlay1: "▶ Bei 1.0x hören",
+      repPlay2: "🐢 Langsam bei 0.75x hören",
+      repHint1: "Höre es zuerst in normalem Tempo.",
+      repHint2: "Jetzt höre jeden Laut gedehnt.",
+      repSkip: "Überspringen ›",
+      repNext: "Weiter ›",
+      repTurnTitle: "Du bist dran — sprich es laut nach!",
+      repMic: "🎤 Mit Mikro testen",
+      repSaid: "Gesagt! ✓",
+      repListening: "🎙️ Ich höre zu… sprich laut!",
+      repHeard: "🎙️ Super! Tolle Aussprache!",
+      repError: "Nichts gehört — kein Problem, sprich laut und tippe auf „Gesagt! ✓“.",
+      repUnsupported: "Mikro ist in diesem Browser nicht verfügbar — sprich laut und tippe auf „Gesagt! ✓“.",
+      repDoneTitle: "Stark — 3× geschafft!",
+      repDoneP: function (ko, n) { return fmt("Du hast <b>{ko}</b> geübt · Wiederholungen gesamt: <b>{n}</b>", { ko: ko, n: n }); },
+      repAgain: "↺ Nochmal üben",
+      repDoneBtn: "Fertig",
+      repCount: function (n) { return fmt({one:"{n} Wiederholung geschafft",other:"{n} Wiederholungen geschafft"}, { n: n }); },
+      repLeft: function (left) { return fmt("Gratis-Wiederholungen heute übrig: {left}", { left: left }); },
+      repAudioNote: "🔇 Hier gibt es kein Audio — lies laut vor und tippe auf Weiter.",
+      proTitle: "Hol dir <span>Pro</span>",
+      proSub: "Schalte alle 100 Kernmuster frei, alle Survival-Sätze, alle Regionsvergleiche, alle Kultur-Tipps — und unbegrenzte 3×-Wiederholungen.",
+      proF0t: "100 Kernmuster (90 freigeschaltet)",
+      proF0s: "1. Muster jeder der 10 Kategorien gratis · die anderen 90 freischalten",
+      proF1t: "Alle 150 Survival-Sätze",
+      proF1s: "3 gratis in jeder Kategorie · die anderen 120 freischalten",
+      proF2t: "Alle 20 Regionsvergleiche",
+      proF2s: "Sets #01–#03 sind gratis · die anderen 17 freischalten",
+      proF3t: "Alle Kultur-Tipps",
+      proF3s: "Gratis in den ersten 3 Sets · die anderen 85 freischalten",
+      proF4t: "Unbegrenzte 3×-Wiederholungen",
+      proF4s: "3 Wiederholungen gratis pro Tag · mit Pro unbegrenzt",
+      priceMonthly: "Monatlich",
+      perMo: "/Mon.",
+      priceMonthlySub: "Jederzeit kündbar",
+      priceYearly: "Jährlich",
+      perYr: "/Jahr",
+      saveBadge: "40 % SPAREN",
+      priceYearlySub: "7 Tage gratis testen · 4,17 $/Monat",
+      priceLifetime: "Launch Lifetime",
+      once: "einmalig",
+      priceLifetimeSub: "Launch-Preis · für immer",
+      proCtaTrial: "7 Tage kostenlos testen",
+      proCtaLifetime: "Lifetime freischalten",
+      proFineMonthly: "7 Tage gratis, dann 6,99 $/Monat · Verlängert sich automatisch · Jederzeit in Google Play kündbar.",
+      proFineYearly: "7 Tage gratis, dann 49,99 $/Jahr · Verlängert sich automatisch · Jederzeit in Google Play kündbar.",
+      proFineLifetime: "Einmalig 24,99 $ · für immer · Abrechnung über Google Play.",
+      restoreBtn: "Käufe wiederherstellen",
+      manageBtn: "Abo verwalten",
+      proNoteRepeat: "Du hast heute deine 3 Gratis-Wiederholungen verbraucht — mit Pro sind sie unbegrenzt.",
+      proNoteCompare: "Die Sets #04–#20 sind mit Pro enthalten. Gratis-Vorschau: #01–#03.",
+      proNoteTip: "Dieser Kultur-Tipp ist mit Pro enthalten. Gratis-Vorschau: die ersten 3 Sets.",
+      proNoteSurvival: "Survival: Die ersten 3 Sätze jeder Kategorie sind gratis — die anderen 120 sind Pro.",
+      proNotePatterns: "Kernmuster: Das 1. Muster jeder Kategorie ist gratis — die anderen 90 sind Pro.",
+      proLater: "Vielleicht später"
+    }
+    /* @langs-new:end */
+  };
+
+
+  /* ───────── Web-exclusive pack tabs (Slang 100 · Cinema 60) — i18n for all 10 learner languages ───────── */
+  var PACK_I18N = {
+    en: {
+      tabSlang: 'Slang (100)', tabCinema: 'Cinema (60)',
+      metaHintSlang: 'Tap ▶ to hear it · 1.0x / 0.75x', metaHintCinema: 'Tap ▶ to hear it · 1.0x / 0.75x',
+      emptySlang: 'No slang matches that filter.', emptyCinema: 'No cinema lines match that mood.',
+      slAll: 'All (100)', slOmg: 'OMG', slFood: 'Food & Fun', slMood: 'Mood', slTrend: 'Trend',
+      cnAll: 'All (60)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Comfort',
+      cinemaNote: 'Original lines — not from any real movie',
+      toastPackFail: 'Audio didn’t play — tap again.'
+    },
+    ja: {
+      tabSlang: 'スラング (100)', tabCinema: 'Kシネマ (60)',
+      metaHintSlang: '▶ をタップして聞く · 1.0x / 0.75x', metaHintCinema: '▶ をタップして聞く · 1.0x / 0.75x',
+      emptySlang: '条件に合うスラングがありません。', emptyCinema: 'その気分に合うセリフがありません。',
+      slAll: 'すべて (100)', slOmg: 'OMG', slFood: 'グルメ・遊び', slMood: '気分', slTrend: 'トレンド',
+      cnAll: 'すべて (60)', cnRomance: 'ロマンス', cnDrama: 'ドラマ', cnComfort: '癒し',
+      cinemaNote: 'オリジナル台詞 — 実際の映画の引用ではありません',
+      toastPackFail: '音声を再生できませんでした — もう一度タップしてね。'
+    },
+    zh: {
+      tabSlang: '流行語 (100)', tabCinema: 'K-Cinema (60)',
+      metaHintSlang: '點 ▶ 聆聽 · 1.0x / 0.75x', metaHintCinema: '點 ▶ 聆聽 · 1.0x / 0.75x',
+      emptySlang: '沒有符合條件的流行語。', emptyCinema: '沒有符合這個心情的台詞。',
+      slAll: '全部 (100)', slOmg: 'OMG', slFood: '美食・玩樂', slMood: '心情', slTrend: '潮流',
+      cnAll: '全部 (60)', cnRomance: '浪漫', cnDrama: '戲劇', cnComfort: '療癒',
+      cinemaNote: '原創台詞 — 不是任何真實電影的台詞',
+      toastPackFail: '語音沒有播放 — 再點一次試試。'
+    },
+    es: {
+      tabSlang: 'Jerga (100)', tabCinema: 'Cine (60)',
+      metaHintSlang: 'Toca ▶ para oírlo · 1.0x / 0.75x', metaHintCinema: 'Toca ▶ para oírlo · 1.0x / 0.75x',
+      emptySlang: 'Ninguna jerga coincide con ese filtro.', emptyCinema: 'Ninguna frase de cine coincide con ese ánimo.',
+      slAll: 'Todos (100)', slOmg: 'OMG', slFood: 'Comida y diversión', slMood: 'Ánimo', slTrend: 'Tendencia',
+      cnAll: 'Todos (60)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Consuelo',
+      cinemaNote: 'Frases originales — no son de ninguna película real',
+      toastPackFail: 'El audio no sonó — toca de nuevo.'
+    },
+    id: {
+      tabSlang: 'Bahasa Gaul (100)', tabCinema: 'Sinema (60)',
+      metaHintSlang: 'Ketuk ▶ untuk mendengar · 1.0x / 0.75x', metaHintCinema: 'Ketuk ▶ untuk mendengar · 1.0x / 0.75x',
+      emptySlang: 'Tidak ada bahasa gaul yang cocok dengan filter itu.', emptyCinema: 'Tidak ada kalimat sinema yang cocok dengan suasana itu.',
+      slAll: 'Semua (100)', slOmg: 'OMG', slFood: 'Kuliner & Seru', slMood: 'Suasana hati', slTrend: 'Tren',
+      cnAll: 'Semua (60)', cnRomance: 'Romansa', cnDrama: 'Drama', cnComfort: 'Kenyamanan',
+      cinemaNote: 'Kalimat orisinal — bukan dari film sungguhan',
+      toastPackFail: 'Audio tidak diputar — ketuk lagi.'
+    },
+    vi: {
+      tabSlang: 'Tiếng lóng (100)', tabCinema: 'Điện ảnh (60)',
+      metaHintSlang: 'Nhấn ▶ để nghe · 1.0x / 0.75x', metaHintCinema: 'Nhấn ▶ để nghe · 1.0x / 0.75x',
+      emptySlang: 'Không có tiếng lóng nào khớp bộ lọc.', emptyCinema: 'Không có câu điện ảnh nào khớp cảm xúc đó.',
+      slAll: 'Tất cả (100)', slOmg: 'OMG', slFood: 'Ăn uống & Giải trí', slMood: 'Cảm xúc', slTrend: 'Xu hướng',
+      cnAll: 'Tất cả (60)', cnRomance: 'Lãng mạn', cnDrama: 'Kịch tính', cnComfort: 'Chữa lành',
+      cinemaNote: 'Lời thoại gốc — không trích từ phim thật nào',
+      toastPackFail: 'Âm thanh không phát — hãy nhấn lại.'
+    },
+    th: {
+      tabSlang: 'สแลง (100)', tabCinema: 'ซีเนม่า (60)',
+      metaHintSlang: 'แตะ ▶ เพื่อฟัง · 1.0x / 0.75x', metaHintCinema: 'แตะ ▶ เพื่อฟัง · 1.0x / 0.75x',
+      emptySlang: 'ไม่มีคำสแลงที่ตรงกับตัวกรอง', emptyCinema: 'ไม่มีบทภาพยนตร์ที่ตรงกับอารมณ์นั้น',
+      slAll: 'ทั้งหมด (100)', slOmg: 'OMG', slFood: 'อาหาร & ความสนุก', slMood: 'อารมณ์', slTrend: 'เทรนด์',
+      cnAll: 'ทั้งหมด (60)', cnRomance: 'โรแมนซ์', cnDrama: 'ดราม่า', cnComfort: 'ปลอบใจ',
+      cinemaNote: 'บทพูดออริจินัล — ไม่ได้มาจากหนังเรื่องจริง',
+      toastPackFail: 'เสียงไม่เล่น — แตะอีกครั้ง'
+    },
+    pt: {
+      tabSlang: 'Gíria (100)', tabCinema: 'Cinema (60)',
+      metaHintSlang: 'Toque ▶ para ouvir · 1.0x / 0.75x', metaHintCinema: 'Toque ▶ para ouvir · 1.0x / 0.75x',
+      emptySlang: 'Nenhuma gíria corresponde a esse filtro.', emptyCinema: 'Nenhuma fala de cinema corresponde a esse clima.',
+      slAll: 'Todas (100)', slOmg: 'OMG', slFood: 'Comida e diversão', slMood: 'Humor', slTrend: 'Tendência',
+      cnAll: 'Todos (60)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Conforto',
+      cinemaNote: 'Falas originais — não são de nenhum filme real',
+      toastPackFail: 'O áudio não tocou — toque de novo.'
+    },
+    fr: {
+      tabSlang: 'Argot (100)', tabCinema: 'Cinéma (60)',
+      metaHintSlang: 'Appuyez sur ▶ pour écouter · 1.0x / 0.75x', metaHintCinema: 'Appuyez sur ▶ pour écouter · 1.0x / 0.75x',
+      emptySlang: 'Aucun argot ne correspond à ce filtre.', emptyCinema: 'Aucune réplique de cinéma ne correspond à cette humeur.',
+      slAll: 'Tout (100)', slOmg: 'OMG', slFood: 'Cuisine & Fun', slMood: 'Humeur', slTrend: 'Tendance',
+      cnAll: 'Tout (60)', cnRomance: 'Romance', cnDrama: 'Drame', cnComfort: 'Réconfort',
+      cinemaNote: 'Répliques originales — tirées d’aucun vrai film',
+      toastPackFail: 'L’audio n’a pas joué — appuyez à nouveau.'
+    },
+    de: {
+      tabSlang: 'Slang (100)', tabCinema: 'Kino (60)',
+      metaHintSlang: 'Tippe ▶ zum Anhören · 1.0x / 0.75x', metaHintCinema: 'Tippe ▶ zum Anhören · 1.0x / 0.75x',
+      emptySlang: 'Kein Slang passt zu diesem Filter.', emptyCinema: 'Keine Filmzeile passt zu dieser Stimmung.',
+      slAll: 'Alle (100)', slOmg: 'OMG', slFood: 'Essen & Spaß', slMood: 'Stimmung', slTrend: 'Trend',
+      cnAll: 'Alle (60)', cnRomance: 'Romanze', cnDrama: 'Drama', cnComfort: 'Trost',
+      cinemaNote: 'Eigene Zeilen — nicht aus einem echten Film',
+      toastPackFail: 'Audio lief nicht — tippe nochmal.'
+    }
+  };
+  Object.keys(PACK_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(PACK_I18N[code]).forEach(function (key) { I18N[code][key] = PACK_I18N[code][key]; });
+  });
+
+  /* Template helper for the generated language entries: "{n} patterns" → "10 patterns".
+     spec is either a string or {one, other} (plural chosen when map.n === 1). */
+  function fmt(spec, map) {
+    var s = (spec && typeof spec === 'object') ? (map.n === 1 ? spec.one : spec.other) : spec;
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
+  }
+
+  /* ───────── helpers ───────── */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+    remove: function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* private mode */ } }
+  };
+
+  /* ───────── lookups ───────── */
+  var regionById = {}, sitById = {}, dialectById = {}, setById = {};
+  D.regions.forEach(function (r) {
+    regionById[r.id] = r;
+    r.items.forEach(function (it) { dialectById[it.id] = it; });
+  });
+  D.situations.forEach(function (s) { sitById[s.id] = s; });
+  D.sets.forEach(function (s) { setById[s.setId] = s; });
+  var catById = {}, survById = {};
+  S.categories.forEach(function (c) { catById[c.id] = c; });
+  S.items.forEach(function (it) { survById[it.id] = it; });
+  var patCatById = {}, patById = {}, patOrder = {};
+  P.categories.forEach(function (c) { patCatById[c.id] = c; patOrder[c.id] = 0; });
+  P.items.forEach(function (it) { patById[it.id] = it; });
+  var REGION_ORDER = D.regions.map(function (r) { return r.id; });
+
+  /* ───────── state ───────── */
+  var lang = 'en';
+  var phonOn = true;
+  var activeTab = 'dialects';
+  var regionFilter = 'all';
+  var sitFilter = 'all';
+  var catFilter = S.categories[0].id;
+  var patCatFilter = P.categories[0].id;
+  var openSet = 1;
+  var selectedPlan = 'yearly';
+  var repeatTotal = 0;
+
+  function t(key) { return I18N[lang][key]; }
+  function tFn(key, a, b) { return I18N[lang][key](a, b); }
+
+  /* ───────── learner languages (10) ─────────
+     EN | 日本語 | 中文 + ES · ID · VI · TH · PT · FR · DE (v1.3).
+     EN is the base; JA/ZH carry their own phonetics (kana / zh_phon); the 7 new
+     languages read the English romanization (easy / easy_phonetic). */
+  var LANGS = ['en', 'ja', 'zh', 'es', 'id', 'vi', 'th', 'pt', 'fr', 'de'];
+  function L(obj, base) {
+    if (lang === 'en') return obj[base + 'en'];
+    var v = obj[base + lang];
+    return (typeof v === 'string' && v) ? v : obj[base + 'en'];
+  }
+  function PH(obj, enField) {
+    if (lang === 'ja') return obj.kana;
+    if (lang === 'zh') return obj.zh_phon;
+    return obj[enField];
+  }
+  /* language-aware field pickers */
+  function rPill(r) { return L(r, 'pill_'); }
+  function rShort(r) { return L(r, 'short_'); }
+  function rVibe(r) { return L(r, 'vibe_short_'); }
+  function sitLabel(s) { return L(s, 'label_'); }
+  function sitShort(s) { return L(s, 'short_'); }
+  function dPhon(it) { return PH(it, 'easy_phonetic'); }
+  function dMeaning(it) { return lang === 'en' ? it.en : ((typeof it['meaning_' + lang] === 'string' && it['meaning_' + lang]) ? it['meaning_' + lang] : it.en); }
+  function dTip(it) { return L(it, 'tip_'); }
+  function catName(c) { return L(c, 'name_'); }
+  function catTagline(c) { return L(c, 'tagline_'); }
+  function sPhon(it) { return PH(it, 'easy_phonetic'); }
+  function sMeaning(it) { return L(it, 'meaning_'); }
+  function sTip(it) { return L(it, 'tip_'); }
+  function setMeaning(s) { return lang === 'en' ? s.en : ((typeof s['meaning_' + lang] === 'string' && s['meaning_' + lang]) ? s['meaning_' + lang] : s.en); }
+  function patMeaning(it) { return L(it, 'meaning_'); }
+  function patPhon(it) { return PH(it, 'easy'); }
+  function patTip(it) { return L(it, 'tip_'); }
+  function patCatName(c) { return L(c, 'name_'); }
+  function patCatTagline(c) { return L(c, 'tagline_'); }
+  function exPhon(ex) { return PH(ex, 'easy'); }
+  function exMeaning(ex) { return L(ex, 'meaning_'); }
+
+  /* ───────── static text (data-i18n) ───────── */
+  function applyStaticI18n() {
+    document.documentElement.lang = lang;
+    document.title = t('docTitle');
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (typeof I18N[lang][k] === 'string') el.textContent = I18N[lang][k];
+    });
+    $$('[data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-html');
+      if (typeof I18N[lang][k] === 'string') el.innerHTML = I18N[lang][k];
+    });
+    var toggle = $('#phonToggle');
+    if (toggle) toggle.setAttribute('aria-label', t('phonTitle'));
+    $$('.lang-btn').forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    /* keep the active chip visible inside the horizontally scrolling 10-language bar */
+    var bar = $('#langSwitch');
+    var activeBtn = bar ? bar.querySelector('.lang-btn.is-active') : null;
+    if (bar && activeBtn) {
+      var br = bar.getBoundingClientRect(), ar = activeBtn.getBoundingClientRect();
+      var delta = (ar.left - br.left) - (bar.clientWidth - ar.width) / 2;
+      if (delta > 1 || delta < -1) bar.scrollLeft = Math.max(0, bar.scrollLeft + delta);
+    }
+  }
+
+  /* ───────── Dialects tab ───────── */
+  function renderRegionPills() {
+    var html = '<button class="pill' + (regionFilter === 'all' ? ' is-active' : '') + '" type="button" data-region="all">' + esc(t('all')) + '</button>';
+    D.regions.forEach(function (r) {
+      html += '<button class="pill reg r-' + r.id + (regionFilter === r.id ? ' is-active' : '') + '" type="button" data-region="' + r.id + '">' + r.flag + ' ' + esc(rPill(r)) + '</button>';
+    });
+    $('#regionPills').innerHTML = html;
+  }
+
+  function renderSitPills() {
+    var html = '<button class="pill' + (sitFilter === 'all' ? ' is-active' : '') + '" type="button" data-sit="all">' + esc(t('all')) + '</button>';
+    D.situations.forEach(function (s) {
+      html += '<button class="pill' + (sitFilter === s.id ? ' is-active' : '') + '" type="button" data-sit="' + s.id + '">' + s.icon + ' ' + esc(sitShort(s)) + '</button>';
+    });
+    $('#sitPills').innerHTML = html;
+  }
+
+  function dialectCardHTML(it) {
+    var r = regionById[it.region];
+    var s = sitById[it.sit];
+    var clip = clipForItem(it);
+    var cAttr = clipAttr(clip);
+    var tipHTML = tipUnlocked(it)
+      ? '<div class="tip-box"><span class="tip-tag">' + esc(t('tipTag')) + '</span><p>' + esc(dTip(it)) + '</p></div>'
+      : '<div class="tip-box is-locked" role="button" tabindex="0" data-pro-open="tip" aria-label="' + esc(t('tipLockHint')) + '"><span class="tip-tag">' + esc(t('tipProBadge')) + '</span><p class="locked-tip" aria-hidden="true">' + esc(dTip(it)) + '</p><span class="tip-lock" aria-hidden="true">🔒</span></div>';
+    return '<article class="card dialect-card r-' + it.region + '" data-id="' + it.id + '">' +
+      '<div class="card-top">' +
+        '<span class="chip region-chip r-' + it.region + '">' + r.flag + ' ' + esc(rPill(r)) + '</span>' +
+        '<span class="chip sit-chip">' + s.icon + ' ' + esc(sitLabel(s)) + '</span>' +
+      '</div>' +
+      '<div class="ko-row">' +
+        '<h3 class="hangul notranslate" translate="no" lang="ko">' + esc(it.ko) + '</h3>' +
+        '<button class="speak-big" type="button" data-speak="' + esc(it.ko) + '"' + cAttr + ' data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
+      '</div>' +
+      '<p class="phonetic notranslate" translate="no">' + esc(dPhon(it)) + '</p>' +
+      '<p class="meaning">' + esc(dMeaning(it)) + '</p>' +
+      '<div class="vibe"><i class="vibe-dot"></i>' + r.flag + ' ' + esc(rVibe(r)) + '</div>' +
+      tipHTML +
+      '<div class="actions">' +
+        '<button class="act act-primary" type="button" data-speak="' + esc(it.ko) + '"' + cAttr + ' data-rate="1">' + esc(t('actListen')) + '</button>' +
+        '<button class="act act-soft" type="button" data-speak="' + esc(it.ko) + '"' + cAttr + ' data-rate="0.75">' + esc(t('actSlow')) + '</button>' +
+        '<button class="act act-ink" type="button" data-repeat="d:' + it.id + '">' + esc(t('actRepeat')) + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function dialectFiltered() {
+    var list = [];
+    D.regions.forEach(function (r) {
+      if (regionFilter !== 'all' && r.id !== regionFilter) return;
+      r.items.forEach(function (it) {
+        if (sitFilter !== 'all' && it.sit !== sitFilter) return;
+        list.push(it);
+      });
+    });
+    return list;
+  }
+
+  function renderDialects() {
+    var list = dialectFiltered();
+    var listEl = $('#dialectList');
+    listEl.innerHTML = list.map(dialectCardHTML).join('');
+    $('#dialectCount').textContent = tFn('countExpr', list.length);
+    $('#dialectEmpty').hidden = list.length > 0;
+  }
+
+  /* ───────── Survival tab ───────── */
+  function renderCatPills() {
+    var html = '';
+    S.categories.forEach(function (c) {
+      html += '<button class="pill' + (catFilter === c.id ? ' is-active' : '') + '" type="button" data-cat="' + c.id + '">' + c.icon + ' ' + esc(catName(c)) + '</button>';
+    });
+    $('#catPills').innerHTML = html;
+  }
+
+  function survCardHTML(it) {
+    var c = catById[it.category];
+    var lvl = it.polite_level === 'polite' ? t('politeLabel') : t('casualLabel');
+    if (it.free || isPro()) {
+      return '<article class="card surv-card" data-id="' + it.id + '">' +
+        '<div class="card-top">' +
+          '<span class="chip level-' + it.polite_level + '">' + esc(lvl) + '</span>' +
+          '<span class="chip sit-chip">' + c.icon + ' ' + esc(catName(c)) + '</span>' +
+        '</div>' +
+        '<div class="ko-row">' +
+          '<h3 class="hangul notranslate" translate="no" lang="ko">' + esc(it.hangul) + '</h3>' +
+          '<button class="speak-big" type="button" data-speak="' + esc(it.hangul) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.hangul) + '">🔊</button>' +
+        '</div>' +
+        '<p class="phonetic notranslate" translate="no">' + esc(sPhon(it)) + '</p>' +
+        '<p class="meaning">' + esc(sMeaning(it)) + '</p>' +
+        '<div class="tip-box"><span class="tip-tag">' + esc(t('tipTag')) + '</span><p>' + esc(sTip(it)) + '</p></div>' +
+        '<div class="actions">' +
+          '<button class="act act-primary" type="button" data-speak="' + esc(it.hangul) + '" data-rate="1">' + esc(t('actListen')) + '</button>' +
+          '<button class="act act-soft" type="button" data-speak="' + esc(it.hangul) + '" data-rate="0.75">' + esc(t('actSlow')) + '</button>' +
+          '<button class="act act-ink" type="button" data-repeat="s:' + it.id + '">' + esc(t('actRepeat')) + '</button>' +
+        '</div>' +
+      '</article>';
+    }
+    return '<article class="card surv-card is-locked" data-id="' + it.id + '" data-pro-open="survival">' +
+      '<div class="card-top">' +
+        '<span class="chip level-' + it.polite_level + '">' + esc(lvl) + '</span>' +
+        '<span class="pro-badge">👑 PRO</span>' +
+      '</div>' +
+      '<div class="ko-row">' +
+        '<h3 class="hangul notranslate" translate="no" lang="ko">' + esc(it.hangul) + '</h3>' +
+        '<span class="lock-ico" aria-hidden="true">🔒</span>' +
+      '</div>' +
+      '<p class="phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(sPhon(it)) + '</p>' +
+      '<p class="meaning">' + esc(sMeaning(it)) + '</p>' +
+      '<button class="lock-row" type="button" data-pro-open="survival"><span>' + esc(t('lockRow')) + '</span><span class="lock-arrow">›</span></button>' +
+    '</article>';
+  }
+
+  function renderSurvival() {
+    var c = catById[catFilter];
+    $('#catBanner').innerHTML =
+      '<div class="cat-ico tint-' + c.tint + '">' + c.icon + '</div>' +
+      '<div class="cat-txt"><b>' + esc(catName(c)) + '</b><small>' + esc(catTagline(c)) + '</small></div>' +
+      '<span class="cat-free">' + esc(t('catFree')) + '</span>';
+    var items = S.items.filter(function (it) { return it.category === c.id; });
+    $('#survivalList').innerHTML = items.map(survCardHTML).join('');
+    $('#survivalCount').textContent = tFn('countExpr', items.length);
+  }
+
+  /* ───────── Compare tab ───────── */
+  function compareCardHTML(s) {
+    var sit = sitById[s.sit];
+    var locked = !isPro() && s.setId > FREE_SET_COUNT;
+    var open = !locked && s.setId === openSet;
+    var seoul = regionById.seoul;
+    var num = '#' + (s.setId < 10 ? '0' : '') + s.setId;
+    if (locked) {
+      return '<article class="cmp-card is-locked" data-set="' + s.setId + '">' +
+        '<button class="cmp-head" type="button" data-cmp-toggle="' + s.setId + '" aria-expanded="false">' +
+          '<div class="cmp-head-main">' +
+            '<div class="cmp-tags"><span class="cmp-num">' + num + '</span>' +
+            '<span class="chip sit-chip">' + sit.icon + ' ' + esc(sitLabel(sit)) + '</span>' +
+            '<span class="pro-badge">👑 PRO</span></div>' +
+            '<div class="cmp-title">' + esc(setMeaning(s)) + '</div>' +
+            '<div class="cmp-preview">' + esc(rShort(seoul)) + ' · <span class="notranslate" translate="no" lang="ko">' + esc(s.standard) + '</span></div>' +
+          '</div>' +
+          '<span class="cmp-chev" aria-hidden="true">🔒</span>' +
+        '</button>' +
+        '<button class="lock-row cmp-lock" type="button" data-pro-open="compare"><span>' + esc(t('lockCompareRow')) + '</span><span class="lock-arrow">›</span></button>' +
+      '</article>';
+    }
+    var rows = REGION_ORDER.map(function (rid) {
+      var r = regionById[rid];
+      var it = dialectById[s.variants[rid]];
+      var cAttr = clipAttr(clipForItem(it));
+      return '<div class="cmp-row r-' + rid + '">' +
+        '<div class="cmp-region"><span class="flag">' + r.flag + '</span><span>' + esc(rShort(r)) + '</span></div>' +
+        '<div class="cmp-phrase"><span class="cmp-ko notranslate" translate="no" lang="ko">' + esc(it.ko) + '</span><span class="phonetic notranslate" translate="no">' + esc(dPhon(it)) + '</span></div>' +
+        '<button class="cmp-listen" type="button" data-speak="' + esc(it.ko) + '"' + cAttr + ' data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
+      '</div>';
+    }).join('');
+    return '<article class="cmp-card' + (open ? ' is-open' : '') + '" data-set="' + s.setId + '">' +
+      '<button class="cmp-head" type="button" data-cmp-toggle="' + s.setId + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<div class="cmp-head-main">' +
+          '<div class="cmp-tags"><span class="cmp-num">' + num + '</span>' +
+          '<span class="chip sit-chip">' + sit.icon + ' ' + esc(sitLabel(sit)) + '</span></div>' +
+          '<div class="cmp-title">' + esc(setMeaning(s)) + '</div>' +
+          '<div class="cmp-preview">' + esc(rShort(seoul)) + ' · <span class="notranslate" translate="no" lang="ko">' + esc(s.standard) + '</span></div>' +
+        '</div>' +
+        '<span class="cmp-chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="cmp-body"' + (open ? '' : ' hidden') + '>' + rows + '</div>' +
+    '</article>';
+  }
+
+  function renderCompare() {
+    var html = D.sets.map(compareCardHTML).join('');
+    $('#compareList').innerHTML = html;
+  }
+
+  function toggleCompare(n) {
+    openSet = (openSet === n) ? null : n;
+    $$('#compareList .cmp-card').forEach(function (card) {
+      var isOpen = Number(card.getAttribute('data-set')) === openSet;
+      card.classList.toggle('is-open', isOpen);
+      var body = card.querySelector('.cmp-body');
+      if (body) body.hidden = !isOpen;
+      var head = card.querySelector('.cmp-head');
+      if (head) head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+
+  /* ───────── Patterns tab (100 core patterns × 2 examples = 200) ─────────
+     Honest free rule: the 1st pattern in each of the 10 categories is free — 10 free, 90 Pro. */
+  function patternUnlocked(it) { return !!it.free || isPro(); }
+
+  function renderPatternPills() {
+    var html = '';
+    P.categories.forEach(function (c) {
+      html += '<button class="pill' + (patCatFilter === c.id ? ' is-active' : '') + '" type="button" data-patcat="' + c.id + '">' + c.icon + ' ' + esc(patCatName(c)) + '</button>';
+    });
+    $('#patternCatPills').innerHTML = html;
+  }
+
+  function exampleHTML(it, ex, idx) {
+    var ko = esc(ex.ko);
+    var key = 'p:' + it.id + ':' + idx;
+    return '<div class="ex-item" data-ex="' + idx + '">' +
+      '<div class="ex-head"><span class="ex-num" aria-hidden="true">' + (idx + 1) + '</span>' +
+        '<p class="ex-ko notranslate" translate="no" lang="ko">' + ko + '</p></div>' +
+      '<p class="ex-phon notranslate" translate="no">' + esc(exPhon(ex)) + '</p>' +
+      '<p class="ex-mean">' + esc(exMeaning(ex)) + '</p>' +
+      '<div class="ex-acts">' +
+        '<button class="ex-btn ex-play" type="button" data-speak="' + ko + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + ko + '">▶ 1.0x</button>' +
+        '<button class="ex-btn ex-slow" type="button" data-speak="' + ko + '" data-rate="0.75">🐢 0.75x</button>' +
+        '<button class="ex-btn ex-rep" type="button" data-repeat="' + key + '">🔁 3×</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function patternCardHTML(it) {
+    var c = patCatById[it.category];
+    patOrder[it.category] = (patOrder[it.category] || 0) + 1;
+    var idx = patOrder[it.category];
+    var num = '#' + (idx < 10 ? '0' : '') + idx;
+    var top = '<div class="card-top">' +
+        '<span class="chip pat-num">' + num + '</span>' +
+        '<span class="chip sit-chip">' + c.icon + ' ' + esc(patCatName(c)) + '</span>' +
+        (it.free ? '<span class="free-badge">' + esc(t('patternFree')) + '</span>' : '<span class="pro-badge">👑 PRO</span>') +
+      '</div>';
+    if (patternUnlocked(it)) {
+      var exs = (it.examples || []).map(function (ex, i) { return exampleHTML(it, ex, i); }).join('');
+      return '<article class="card pattern-card" data-id="' + it.id + '">' + top +
+        '<div class="ko-row">' +
+          '<h3 class="hangul pat-hangul notranslate" translate="no" lang="ko">' + esc(it.pattern) + '</h3>' +
+        '</div>' +
+        '<p class="phonetic notranslate" translate="no">' + esc(patPhon(it)) + '</p>' +
+        '<p class="meaning">' + esc(patMeaning(it)) + '</p>' +
+        '<div class="tip-box"><span class="tip-tag">' + esc(t('tipTag')) + '</span><p>' + esc(patTip(it)) + '</p></div>' +
+        '<div class="ex-list" aria-label="' + esc(t('examplesLabel')) + '">' + exs + '</div>' +
+      '</article>';
+    }
+    return '<article class="card pattern-card is-locked" data-id="' + it.id + '" data-pro-open="patterns">' + top +
+      '<div class="ko-row">' +
+        '<h3 class="hangul pat-hangul notranslate" translate="no" lang="ko">' + esc(it.pattern) + '</h3>' +
+        '<span class="lock-ico" aria-hidden="true">🔒</span>' +
+      '</div>' +
+      '<p class="phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(patPhon(it)) + '</p>' +
+      '<p class="meaning">' + esc(patMeaning(it)) + '</p>' +
+      '<button class="lock-row" type="button" data-pro-open="patterns"><span>' + esc(t('lockPatternRow')) + '</span><span class="lock-arrow">›</span></button>' +
+    '</article>';
+  }
+
+  function renderPatterns() {
+    var c = patCatById[patCatFilter];
+    patOrder[c.id] = 0;
+    $('#patternBanner').innerHTML =
+      '<div class="cat-ico tint-' + c.tint + '">' + c.icon + '</div>' +
+      '<div class="cat-txt"><b>' + esc(patCatName(c)) + '</b><small>' + esc(patCatTagline(c)) + '</small></div>' +
+      '<span class="cat-free">' + esc(t('catFreePatterns')) + '</span>';
+    var items = P.items.filter(function (it) { return it.category === c.id; });
+    $('#patternList').innerHTML = items.map(patternCardHTML).join('');
+    $('#patternCount').textContent = tFn('countPatterns', items.length);
+  }
+
+  /* ───────── WEB PREVIEW packs: Slang (100) & Cinema (60) — catalog-data.js + assets/audio/ ─────────
+     Web-exclusive tabs: the 100 viral slang lines and 60 original K-cinema lines live in the hub's
+     catalog-data.js with meanings/tags in all 11 languages, and their 160 MP3 clips in assets/audio/. */
+  var CAT_SLANG = (CAT && CAT.slang) || [];
+  var CAT_CINEMA = (CAT && CAT.cinema) || [];
+  var PACK_AUDIO_BASE = 'assets/audio/';
+  var slangFilter = 'all';
+  var cinemaFilter = 'all';
+  var packAudio = null;
+  var packBtn = null;
+  var packCard = null;
+  var packToken = 0;
+
+  function packTag(it) { return (it.tag && (it.tag[lang] || it.tag.en)) || ''; }
+  function packMeaning(it) { return (it.meaning && (it.meaning[lang] || it.meaning.en)) || ''; }
+  function packPhon(it) { return lang === 'ja' ? it.kana : lang === 'zh' ? it.zhPhon : it.easy; }
+
+  function packCardHTML(it, kind) {
+    var isCinema = kind === 'cinema';
+    var theme = it.theme || (isCinema ? 's-ink' : 's-coral');
+    return '<article class="card pack-card' + (isCinema ? ' pack-cinema' : '') + ' ' + esc(theme) + '" data-pack="' + kind + '" data-id="' + esc(it.id) + '" data-clip="' + esc(it.clip) + '" data-cat="' + esc(it.cat) + '">' +
+      '<div class="card-top">' +
+        '<span class="chip pack-tag notranslate" translate="no"><span class="pack-emoji" aria-hidden="true">' + esc(it.emoji) + '</span>' + esc(packTag(it)) + '</span>' +
+        '<span class="pack-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
+      '</div>' +
+      '<div class="ko-row">' +
+        '<h3 class="hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+        '<button class="speak-big pack-play" type="button" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
+      '</div>' +
+      '<p class="phonetic notranslate" translate="no">' + esc(packPhon(it)) + '</p>' +
+      '<p class="meaning notranslate" translate="no">' + esc(packMeaning(it)) + '</p>' +
+      '<div class="actions">' +
+        '<button class="act act-primary pack-play" type="button" data-rate="1">' + esc(t('actListen')) + '</button>' +
+        '<button class="act act-soft pack-play" type="button" data-rate="0.75">' + esc(t('actSlow')) + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function packPillsHTML(kind) {
+    var cur = kind === 'slang' ? slangFilter : cinemaFilter;
+    var defs = kind === 'slang'
+      ? [['all', t('slAll')], ['omg', t('slOmg')], ['food', t('slFood')], ['mood', t('slMood')], ['trend', t('slTrend')]]
+      : [['all', t('cnAll')], ['romance', t('cnRomance')], ['drama', t('cnDrama')], ['comfort', t('cnComfort')]];
+    return defs.map(function (d) {
+      var on = cur === d[0];
+      return '<button class="pill' + (on ? ' is-active' : '') + '" type="button" data-pack-cat="' + d[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(d[1]) + '</button>';
+    }).join('');
+  }
+
+  function renderSlang() {
+    var items = CAT_SLANG.filter(function (it) { return slangFilter === 'all' || it.cat === slangFilter; });
+    $('#slangPills').innerHTML = packPillsHTML('slang');
+    $('#slangList').innerHTML = items.map(function (it) { return packCardHTML(it, 'slang'); }).join('');
+    $('#slangCount').textContent = tFn('countExpr', items.length);
+    $('#slangEmpty').hidden = items.length > 0;
+  }
+
+  function renderCinema() {
+    var items = CAT_CINEMA.filter(function (it) { return cinemaFilter === 'all' || it.cat === cinemaFilter; });
+    $('#cinemaPills').innerHTML = packPillsHTML('cinema');
+    $('#cinemaList').innerHTML = items.map(function (it) { return packCardHTML(it, 'cinema'); }).join('');
+    $('#cinemaCount').textContent = tFn('countExpr', items.length);
+    $('#cinemaEmpty').hidden = items.length > 0;
+  }
+
+  /* Pack cards play the real bundled MP3s (assets/audio/*.mp3) at 1.0x or 0.75x. */
+  function clearPackUI() {
+    if (packBtn) packBtn.classList.remove('is-playing');
+    if (packCard) packCard.classList.remove('is-playing');
+    packBtn = null;
+    packCard = null;
+  }
+
+  function stopPackAudio() {
+    packToken++;
+    if (packAudio) {
+      try { packAudio.pause(); } catch (e) { /* ignore */ }
+    }
+    clearPackUI();
+  }
+
+  function getPackAudio() {
+    if (packAudio) return packAudio;
+    if (typeof window.Audio === 'undefined') return null;
+    packAudio = new window.Audio();
+    packAudio.preload = 'auto';
+    packAudio.addEventListener('ended', function () { clearPackUI(); });
+    packAudio.addEventListener('error', function () {
+      if (packBtn) { clearPackUI(); showToast(t('toastPackFail')); }
+    });
+    return packAudio;
+  }
+
+  function playPack(btn) {
+    var card = btn.closest('.pack-card');
+    if (!card) return;
+    var clip = card.getAttribute('data-clip');
+    var rate = parseFloat(btn.getAttribute('data-rate') || '1') || 1;
+    stopAudio();
+    stopPackAudio();
+    var a = getPackAudio();
+    if (!a) { showToast(t('toastPackFail')); return; }
+    var token = ++packToken;
+    try { a.pause(); } catch (e) { /* ignore */ }
+    a.src = PACK_AUDIO_BASE + clip;
+    a.defaultPlaybackRate = rate;
+    a.playbackRate = rate;
+    try {
+      a.preservesPitch = true;
+      a.mozPreservesPitch = true;
+      a.webkitPreservesPitch = true;
+    } catch (e) { /* ignore */ }
+    try { a.currentTime = 0; } catch (e) { /* ignore */ }
+    packBtn = btn;
+    packCard = card;
+    btn.classList.add('is-playing');
+    card.classList.add('is-playing');
+    var p = null;
+    var threw = false;
+    try { p = a.play(); } catch (e) { threw = true; }
+    if (threw) { clearPackUI(); showToast(t('toastPackFail')); return; }
+    if (p && typeof p.then === 'function') {
+      p.catch(function (err) {
+        if (token !== packToken) return;
+        if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) { clearPackUI(); return; }
+        clearPackUI();
+        showToast(t('toastPackFail'));
+      });
+    }
+  }
+
+  /* ───────── Tabs & language ───────── */
+  /* 4 v1.4 tabs + 2 web-exclusive pack tabs */
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'slang', 'cinema'];
+  function setTab(tab) {
+    if (TABS.indexOf(tab) === -1) return;
+    activeTab = tab;
+    stopAudio();
+    $$('.mode-tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    TABS.forEach(function (id) {
+      $('#panel-' + id).hidden = (id !== tab);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function setLang(next) {
+    lang = LANGS.indexOf(next) >= 0 ? next : 'en';
+    store.set(LS_LANG, lang);
+    stopAudio();
+    applyStaticI18n();
+    renderRegionPills();
+    renderSitPills();
+    renderDialects();
+    renderCatPills();
+    renderSurvival();
+    renderPatternPills();
+    renderPatterns();
+    renderCompare();
+    renderSlang();
+    renderCinema();
+    updateStreakBadge();
+    if (!$('#repeatModal').hidden) renderRepeat();
+    if (!$('#proModal').hidden) updateProView();
+  }
+
+  /* ───────── Streak ───────── */
+  function todayStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function getStreak() {
+    var st = null;
+    try { st = JSON.parse(store.get(LS_STREAK) || 'null'); } catch (e) { st = null; }
+    var today = todayStr();
+    if (!st || !st.last) {
+      st = { last: today, count: 1 };
+      store.set(LS_STREAK, JSON.stringify(st));
+      return st;
+    }
+    if (st.last !== today) {
+      var y = new Date(); y.setDate(y.getDate() - 1);
+      st.count = (st.last === todayStr(y)) ? ((Number(st.count) || 1) + 1) : 1;
+      st.last = today;
+      store.set(LS_STREAK, JSON.stringify(st));
+    }
+    return st;
+  }
+  function updateStreakBadge() {
+    var badge = $('#streakBadge');
+    if (!badge) return;
+    var st = getStreak();
+    badge.textContent = st.count <= 1 ? t('streakOne') : tFn('streakMany', st.count);
+  }
+
+  /* ───────── Pro entitlement (gating now; Google Play Billing connects at release) ───────── */
+  function readPro() {
+    try {
+      var p = JSON.parse(store.get(LS_PRO) || 'null');
+      return (p && p.pro) ? p : null;
+    } catch (e) { return null; }
+  }
+  function isPro() { return !!readPro(); }
+  function setProForTest(on) {
+    if (on) store.set(LS_PRO, JSON.stringify({ pro: true, plan: 'test', checkedAt: Date.now() }));
+    else store.remove(LS_PRO);
+    renderDialects();
+    renderSurvival();
+    renderPatterns();
+    renderCompare();
+    if (!$('#repeatModal').hidden) renderRepeat();
+    if (!$('#proModal').hidden) updateProView();
+  }
+
+  /* ───────── Audio: bundled MP3 clips → native TTS → Web Speech → honest fallback ─────────
+     Android WebView has no speechSynthesis and no SpeechRecognition. Native TTS goes through
+     @capacitor-community/text-to-speech (Capacitor.Plugins.TextToSpeech); the browser preview
+     keeps the Web Speech API. 15 human-recorded clips (compare sets #01/#09/#10, word-for-word
+     identical to assets/audio set1–set3) are bundled for reliable 1.0x / 0.75x playback. */
+  var CLIP_SETS = { 1: 'set1', 9: 'set3', 10: 'set2' };
+  var CLIP_REGION = { seoul: 'seoul', gyeongsang: 'busan', jeolla: 'jeolla', chungcheong: 'chungcheong', jeju: 'jeju' };
+  function clipForItem(it) {
+    if (!it || !it.region || !CLIP_SETS[it.setId]) return null;
+    var slug = CLIP_REGION[it.region];
+    return slug ? ('audio/' + CLIP_SETS[it.setId] + '-' + slug + '.mp3') : null;
+  }
+  function clipAttr(clip) { return clip ? ' data-clip="' + esc(clip) + '"' : ''; }
+  function tipUnlocked(it) { return isPro() || (Number(it.setId) >= 1 && Number(it.setId) <= FREE_SET_COUNT); }
+
+  function isNativeApp() {
+    var C = window.Capacitor;
+    return !!(C && typeof C.isNativePlatform === 'function' && C.isNativePlatform());
+  }
+  function ttsPlugin() {
+    var C = window.Capacitor;
+    return (C && C.Plugins && C.Plugins.TextToSpeech) || null;
+  }
+  function hasWebSpeech() {
+    return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+  }
+  function getVoices() {
+    if (!hasWebSpeech()) return [];
+    try { return window.speechSynthesis.getVoices() || []; } catch (e) { return []; }
+  }
+  function engineFor(clip) {
+    if (clip) return 'clip';
+    if (isNativeApp() && ttsPlugin()) return 'native';
+    if (hasWebSpeech() && getVoices().length > 0) return 'web';
+    return null;
+  }
+  if (hasWebSpeech()) {
+    try {
+      window.speechSynthesis.onvoiceschanged = function () {
+        if (!$('#repeatModal').hidden) renderRepeat();
+      };
+      window.speechSynthesis.getVoices();
+    } catch (e) { /* ignore */ }
+  }
+
+  var audioSeq = 0;
+  var playingAudio = null;
+
+  function stopAudio() {
+    audioSeq++;
+    stopPackAudio();
+    if (playingAudio) { try { playingAudio.pause(); } catch (e) {} playingAudio = null; }
+    try { if (hasWebSpeech()) window.speechSynthesis.cancel(); } catch (e) {}
+    var tp = ttsPlugin();
+    if (tp && tp.stop) { try { Promise.resolve(tp.stop()).catch(function () {}); } catch (e) {} }
+  }
+
+  function playClip(url, rate, done) {
+    try {
+      var a = new window.Audio(url);
+      a.preload = 'auto';
+      try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
+      a.defaultPlaybackRate = rate;
+      a.playbackRate = rate;
+      playingAudio = a;
+      var fin = false;
+      function end(ok) {
+        if (fin) return;
+        fin = true;
+        if (playingAudio === a) playingAudio = null;
+        done(ok ? 'done' : 'error');
+      }
+      a.addEventListener('ended', function () { end(true); });
+      a.addEventListener('error', function () { end(false); });
+      a.addEventListener('loadedmetadata', function () { try { a.playbackRate = rate; } catch (e) {} });
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { end(false); });
+      window.setTimeout(function () { end(true); }, 15000);
+    } catch (e) { done('error'); }
+  }
+
+  function playNativeTts(text, rate, done) {
+    var tp = ttsPlugin();
+    if (!tp || !tp.speak) { done('unavailable'); return; }
+    var fin = false;
+    function end(r) { if (fin) return; fin = true; done(r); }
+    try {
+      Promise.resolve(tp.speak({ text: text, lang: 'ko-KR', rate: rate, pitch: 1.0, volume: 1.0, queueStrategy: 0 }))
+        .then(function () { end('done'); })
+        .catch(function (err) { console.warn('[TTS]', err); end('unavailable'); });
+    } catch (e) { end('unavailable'); }
+    window.setTimeout(function () { end('done'); }, 15000);
+  }
+
+  function playWebSpeech(text, rate, done) {
+    if (!hasWebSpeech()) { done('unavailable'); return; }
+    var fin = false;
+    function end(r) { if (fin) return; fin = true; done(r); }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = rate;
+      u.pitch = 1;
+      var voices = getVoices();
+      for (var i = 0; i < voices.length; i++) {
+        if ((voices[i].lang || '').toLowerCase().indexOf('ko') === 0) { u.voice = voices[i]; break; }
+      }
+      u.onend = function () { end('done'); };
+      u.onerror = function (ev) {
+        var code = ev && ev.error;
+        end(code === 'interrupted' || code === 'canceled' ? 'done' : 'unavailable');
+      };
+      window.speechSynthesis.speak(u);
+      window.setTimeout(function () { end('done'); }, Math.max(2500, Math.round(text.length * 190 / rate) + 2500));
+    } catch (e) { end('unavailable'); }
+  }
+
+  /* Speak one phrase. cb gets 'done' once audio finished, or 'unavailable' when no engine could
+     play it — callers must NOT auto-advance on 'unavailable'. */
+  function speakPhrase(opts, cb) {
+    stopPackAudio();
+    stopAudio();
+    var my = audioSeq;
+    function done(result) { if (my !== audioSeq) return; cb && cb(result); }
+    var rate = opts.rate || 1;
+    var engine = engineFor(opts.clip);
+    if (engine === 'clip') {
+      playClip(opts.clip, rate, function (r) {
+        if (r === 'done') return done('done');
+        var fallback = (isNativeApp() && ttsPlugin()) ? 'native' : (hasWebSpeech() && getVoices().length > 0 ? 'web' : null);
+        if (fallback === 'native') return playNativeTts(opts.text, rate, done);
+        if (fallback === 'web') return playWebSpeech(opts.text, rate, done);
+        done('unavailable');
+      });
+      return;
+    }
+    if (engine === 'native') return playNativeTts(opts.text, rate, done);
+    if (engine === 'web') return playWebSpeech(opts.text, rate, done);
+    done('unavailable');
+  }
+
+  var playingBtn = null;
+  function playFromButton(btn) {
+    var text = btn.getAttribute('data-speak');
+    if (!text) return;
+    var rate = parseFloat(btn.getAttribute('data-rate') || '1') || 1;
+    var clip = btn.getAttribute('data-clip') || null;
+    if (playingBtn) playingBtn.classList.remove('is-playing');
+    playingBtn = btn;
+    btn.classList.add('is-playing');
+    speakPhrase({ text: text, rate: rate, clip: clip }, function (result) {
+      if (playingBtn === btn) { btn.classList.remove('is-playing'); playingBtn = null; }
+      if (result !== 'done') showToast(t('toastNoAudio'));
+    });
+  }
+
+  /* ───────── Repeat modal ───────── */
+  var rep = { phrase: null, step: 1, busy: false, complete: false, lastCount: 0, audioFail: false };
+
+  function resolvePhrase(key) {
+    var parts = String(key).split(':');
+    var kind = parts.length > 1 ? parts[0] : 'd';
+    var id = parts.length > 1 ? parts[1] : parts[0];
+    if (kind === 's') {
+      var it = survById[id];
+      var cat = catById[it.category];
+      return {
+        kind: 's', id: id, ko: it.hangul, clip: null, tint: '',
+        phon: function () { return sPhon(it); },
+        meaning: function () { return sMeaning(it); },
+        chips: function () {
+          return '<span class="chip sit-chip">' + cat.icon + ' ' + esc(catName(cat)) + '</span>' +
+            '<span class="chip level-' + it.polite_level + '">' + esc(it.polite_level === 'polite' ? t('politeLabel') : t('casualLabel')) + '</span>';
+        }
+      };
+    }
+    if (kind === 'p') {
+      var pit = patById[id];
+      var pc = patCatById[pit.category];
+      var exIdx = Number(parts[2]) || 0;
+      var pex = pit.examples[exIdx] || pit.examples[0];
+      return {
+        kind: 'p', id: id + ':' + exIdx, ko: pex.ko, clip: null, tint: '',
+        phon: function () { return exPhon(pex); },
+        meaning: function () { return exMeaning(pex); },
+        chips: function () {
+          return '<span class="chip sit-chip">' + pc.icon + ' ' + esc(patCatName(pc)) + '</span>' +
+            '<span class="chip pat-chip notranslate" translate="no" lang="ko">' + esc(pit.pattern) + '</span>';
+        }
+      };
+    }
+    var d = dialectById[id];
+    var r = regionById[d.region];
+    var sit = sitById[d.sit];
+    return {
+      kind: 'd', id: id, ko: d.ko, clip: clipForItem(d), tint: ' r-' + d.region,
+      phon: function () { return dPhon(d); },
+      meaning: function () { return dMeaning(d); },
+      chips: function () {
+        return '<span class="chip region-chip r-' + d.region + '">' + r.flag + ' ' + esc(rPill(r)) + '</span>' +
+          '<span class="chip sit-chip">' + sit.icon + ' ' + esc(sitLabel(sit)) + '</span>';
+      }
+    };
+  }
+
+  function readRepeatTotal() {
+    var n = parseInt(store.get(LS_REPEAT) || '0', 10);
+    return isNaN(n) ? 0 : n;
+  }
+
+  /* Free 3× Repeat Loops per day (resets at local midnight); unlimited with Pro. */
+  function repeatUsedToday() {
+    var d = null;
+    try { d = JSON.parse(store.get(LS_REPEAT_DAY) || 'null'); } catch (e) { d = null; }
+    if (!d || d.date !== todayStr()) return 0;
+    var n = Number(d.count) || 0;
+    return n < 0 ? 0 : n;
+  }
+  function repeatLeftToday() { return Math.max(0, FREE_REPEATS_PER_DAY - repeatUsedToday()); }
+  function bumpRepeatToday() {
+    store.set(LS_REPEAT_DAY, JSON.stringify({ date: todayStr(), count: repeatUsedToday() + 1 }));
+  }
+
+  function openRepeat(key) {
+    if (!isPro() && repeatLeftToday() <= 0) { openPro('repeat'); return; }
+    rep = { phrase: resolvePhrase(key), step: 1, busy: false, complete: false, lastCount: repeatTotal, audioFail: false };
+    stopMic();
+    stopAudio();
+    $('#repeatModal').hidden = false;
+    document.body.classList.add('modal-open');
+    renderRepeat();
+    var c = $('#repeatModal .sheet-close');
+    if (c) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function renderRepeat() {
+    var p = rep.phrase;
+    if (!p) return;
+    $('#repChips').innerHTML = p.chips();
+    $('#repCard').className = 'rep-card' + (p.tint || '');
+    $('#repHangul').textContent = p.ko;
+    $('#repPhon').textContent = p.phon();
+    $('#repMeaning').textContent = p.meaning();
+    $$('#repSteps .rep-step').forEach(function (el) {
+      var n = Number(el.getAttribute('data-step'));
+      el.classList.toggle('is-active', !rep.complete && n === rep.step);
+      el.classList.toggle('is-done', rep.complete || n < rep.step);
+    });
+    var stage = $('#repStage');
+    var audioOk = !!engineFor(p.clip) && !rep.audioFail;
+    if (rep.complete) {
+      stage.innerHTML = '<div class="rep-done">' +
+        '<div class="rep-done-emoji">🎉</div>' +
+        '<h3>' + esc(t('repDoneTitle')) + '</h3>' +
+        '<p>' + tFn('repDoneP', esc(p.ko), rep.lastCount) + '</p>' +
+        '<div class="rep-done-actions">' +
+          '<button class="btn-secondary" type="button" data-rep-again="1">' + esc(t('repAgain')) + '</button>' +
+          '<button class="btn-primary" type="button" data-close="repeatModal">' + esc(t('repDoneBtn')) + '</button>' +
+        '</div>' +
+      '</div>';
+    } else if (rep.step === 1) {
+      stage.innerHTML = audioOk
+        ? '<button class="btn-primary big" type="button" data-rep-play="1">' + esc(t('repPlay1')) + '</button>' +
+          '<p class="rep-hint">' + esc(t('repHint1')) + '</p>' +
+          '<button class="rep-skip" type="button" data-rep-skip="1">' + esc(t('repSkip')) + '</button>'
+        : '<button class="btn-primary big" type="button" data-rep-skip="1">' + esc(t('repNext')) + '</button>';
+    } else if (rep.step === 2) {
+      stage.innerHTML = audioOk
+        ? '<button class="btn-primary big" type="button" data-rep-play="0.75">' + esc(t('repPlay2')) + '</button>' +
+          '<p class="rep-hint">' + esc(t('repHint2')) + '</p>' +
+          '<button class="rep-skip" type="button" data-rep-skip="1">' + esc(t('repSkip')) + '</button>'
+        : '<button class="btn-primary big" type="button" data-rep-skip="1">' + esc(t('repNext')) + '</button>';
+    } else {
+      stage.innerHTML = '<div class="rep-turn">' +
+        '<div class="rep-turn-title">' + esc(t('repTurnTitle')) + '</div>' +
+        '<div class="rep-mic-row">' +
+          '<button class="btn-primary" type="button" data-rep-mic="1">' + esc(t('repMic')) + '</button>' +
+          '<button class="btn-ink" type="button" data-rep-said="1">' + esc(t('repSaid')) + '</button>' +
+        '</div>' +
+        '<p class="rep-mic-note" id="repMicNote"></p>' +
+      '</div>';
+    }
+    var note = $('#repAudioNote');
+    if (note) note.hidden = audioOk;
+    updateRepCount();
+  }
+
+  function updateRepCount() {
+    var el = $('#repCount');
+    if (el) el.textContent = tFn('repCount', repeatTotal);
+    var leftEl = $('#repLeft');
+    if (leftEl) {
+      if (isPro()) { leftEl.hidden = true; }
+      else { leftEl.hidden = false; leftEl.textContent = tFn('repLeft', repeatLeftToday()); }
+    }
+  }
+
+  function repPlay(rate) {
+    if (rep.busy || !rep.phrase || rep.complete) return;
+    rep.busy = true;
+    var btn = $('#repStage [data-rep-play]');
+    if (btn) btn.classList.add('is-playing');
+    speakPhrase({ text: rep.phrase.ko, rate: rate, clip: rep.phrase.clip }, function (result) {
+      rep.busy = false;
+      if ($('#repeatModal').hidden || rep.complete) return;
+      if (result !== 'done') {
+        /* No silent skip: stay on this step, show the honest note and a Next button */
+        rep.audioFail = true;
+        showToast(t('toastNoAudio'));
+        renderRepeat();
+        return;
+      }
+      if (rep.step === 1) { rep.step = 2; renderRepeat(); }
+      else if (rep.step === 2) { rep.step = 3; renderRepeat(); }
+    });
+  }
+
+  function repSkip() {
+    if (rep.complete) return;
+    if (rep.step < 3) { rep.step += 1; renderRepeat(); }
+  }
+
+  function completeRepeat() {
+    if (rep.complete) return;
+    rep.complete = true;
+    rep.step = 3;
+    repeatTotal = readRepeatTotal() + 1;
+    rep.lastCount = repeatTotal;
+    store.set(LS_REPEAT, String(repeatTotal));
+    bumpRepeatToday();
+    stopMic();
+    renderRepeat();
+    launchConfetti();
+    showToast(tFn('toastRepeat', repeatTotal));
+    var badge = $('#streakBadge');
+    if (badge) {
+      badge.classList.remove('is-bump');
+      void badge.offsetWidth;
+      badge.classList.add('is-bump');
+    }
+  }
+
+  /* ───────── Mic (Web Speech Recognition, optional) ───────── */
+  var micRec = null;
+  var micActive = false;
+  function setMicNote(text, kind) {
+    var n = $('#repMicNote');
+    if (!n) return;
+    n.textContent = text;
+    n.className = 'rep-mic-note' + (kind === 'warn' ? ' is-warn' : kind === 'good' ? ' is-good' : '');
+  }
+  function stopMic() {
+    micActive = false;
+    if (micRec) {
+      try { micRec.onresult = null; micRec.onerror = null; micRec.onend = null; micRec.abort(); } catch (e) {}
+      micRec = null;
+    }
+  }
+  function startMic() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { setMicNote(t('repUnsupported'), 'warn'); return; }
+    if (micActive) { stopMic(); setMicNote(t('repError'), 'warn'); return; }
+    var rec;
+    try { rec = new SR(); } catch (e) { setMicNote(t('repUnsupported'), 'warn'); return; }
+    micRec = rec;
+    micActive = true;
+    try {
+      rec.lang = 'ko-KR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.continuous = false;
+      rec.onresult = function () {
+        var wasActive = micActive;
+        stopMic();
+        if (!wasActive) return;
+        setMicNote(t('repHeard'), 'good');
+        window.setTimeout(function () {
+          if (!$('#repeatModal').hidden && !rep.complete && rep.step === 3) completeRepeat();
+        }, 500);
+      };
+      rec.onerror = function () {
+        var wasActive = micActive;
+        stopMic();
+        if (wasActive) setMicNote(t('repError'), 'warn');
+      };
+      rec.onend = function () {
+        if (micActive) {
+          stopMic();
+          var n = $('#repMicNote');
+          if (n && !n.classList.contains('is-good')) setMicNote(t('repError'), 'warn');
+        }
+      };
+      rec.start();
+      setMicNote(t('repListening'), '');
+      window.setTimeout(function () {
+        if (micActive && micRec === rec) {
+          stopMic();
+          var n = $('#repMicNote');
+          if (n && !n.classList.contains('is-good')) setMicNote(t('repError'), 'warn');
+        }
+      }, 6000);
+    } catch (e) {
+      stopMic();
+      setMicNote(t('repUnsupported'), 'warn');
+    }
+  }
+
+  /* ───────── Pro modal ───────── */
+  var proReason = null;
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns' };
+  function openPro(reason) {
+    proReason = reason || null;
+    $('#proModal').hidden = false;
+    document.body.classList.add('modal-open');
+    updateProView();
+    selectPlan(selectedPlan);
+    var c = $('#proModal .sheet-close');
+    if (c) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function updateProView() {
+    var note = $('#proNote');
+    if (note) {
+      var k = proReason && REASON_KEY[proReason];
+      if (k) { note.textContent = t(k); note.hidden = false; }
+      else { note.hidden = true; note.textContent = ''; }
+    }
+    updateProCta();
+  }
+  function updateProCta() {
+    var btn = $('#proCtaBtn');
+    var fine = $('#proFine');
+    if (btn) btn.textContent = t(selectedPlan === 'lifetime' ? 'proCtaLifetime' : 'proCtaTrial');
+    if (fine) fine.textContent = t(selectedPlan === 'yearly' ? 'proFineYearly' : selectedPlan === 'monthly' ? 'proFineMonthly' : 'proFineLifetime');
+  }
+  function selectPlan(plan) {
+    selectedPlan = (plan === 'monthly' || plan === 'yearly' || plan === 'lifetime') ? plan : 'yearly';
+    $$('#proModal .price-card').forEach(function (c) {
+      var on = c.getAttribute('data-plan') === selectedPlan;
+      c.classList.toggle('is-selected', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updateProCta();
+  }
+  function closeModal(id) {
+    var m = document.getElementById(id);
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    if (id === 'repeatModal') { stopMic(); stopAudio(); rep.busy = false; }
+    if ($('#repeatModal').hidden && $('#proModal').hidden) document.body.classList.remove('modal-open');
+  }
+
+  /* ───────── Toast ───────── */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { el.classList.remove('show'); }, 2500);
+  }
+
+  /* ───────── Confetti ───────── */
+  var confettiRaf = null;
+  function launchConfetti() {
+    var cvs = $('#confetti');
+    if (!cvs || !cvs.getContext) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ctx = cvs.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth, H = window.innerHeight;
+    cvs.width = Math.round(W * dpr);
+    cvs.height = Math.round(H * dpr);
+    cvs.style.display = 'block';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var colors = ['#FF6B57', '#FFB199', '#4C8DD9', '#2EAF86', '#E5A13A', '#15243F'];
+    var parts = [];
+    for (var i = 0; i < 110; i++) {
+      parts.push({
+        x: W * (0.15 + Math.random() * 0.7),
+        y: -20 - Math.random() * H * 0.35,
+        vx: (Math.random() - 0.5) * 3.2,
+        vy: 2.4 + Math.random() * 3.6,
+        size: 5 + Math.random() * 5,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.28,
+        color: colors[i % colors.length],
+        round: Math.random() < 0.4
+      });
+    }
+    var start = null;
+    if (confettiRaf) window.cancelAnimationFrame(confettiRaf);
+    function frame(ts) {
+      if (start === null) start = ts;
+      var elapsed = ts - start;
+      ctx.clearRect(0, 0, W, H);
+      for (var j = 0; j < parts.length; j++) {
+        var p = parts[j];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.995;
+        p.rot += p.vr;
+        if (p.y > H + 24) continue;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.round) {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+        }
+        ctx.restore();
+      }
+      if (elapsed < 2400) {
+        confettiRaf = window.requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, W, H);
+        cvs.style.display = 'none';
+        confettiRaf = null;
+      }
+    }
+    confettiRaf = window.requestAnimationFrame(frame);
+  }
+
+  /* ───────── Phonetic toggle ───────── */
+  function onPhonChange() {
+    var toggle = $('#phonToggle');
+    phonOn = !!toggle.checked;
+    store.set(LS_PHON, phonOn ? '1' : '0');
+    document.body.classList.toggle('phon-off', !phonOn);
+    showToast(phonOn ? t('toastPhonOn') : t('toastPhonOff'));
+  }
+
+  /* ───────── Global click handling ───────── */
+  document.addEventListener('click', function (ev) {
+    var tgt = ev.target instanceof Element ? ev.target : null;
+    if (!tgt) return;
+
+    var langBtn = tgt.closest('[data-lang]');
+    if (langBtn) { setLang(langBtn.getAttribute('data-lang')); return; }
+
+    var closeEl = tgt.closest('[data-close]');
+    if (closeEl) { closeModal(closeEl.getAttribute('data-close')); return; }
+
+    var tabBtn = tgt.closest('.mode-tab');
+    if (tabBtn) { setTab(tabBtn.getAttribute('data-tab')); return; }
+
+    var regPill = tgt.closest('#regionPills .pill');
+    if (regPill) { regionFilter = regPill.getAttribute('data-region'); renderRegionPills(); renderDialects(); return; }
+
+    var sitPill = tgt.closest('#sitPills .pill');
+    if (sitPill) { sitFilter = sitPill.getAttribute('data-sit'); renderSitPills(); renderDialects(); return; }
+
+    var catPill = tgt.closest('#catPills .pill');
+    if (catPill) { catFilter = catPill.getAttribute('data-cat'); renderCatPills(); renderSurvival(); return; }
+
+    var patPill = tgt.closest('#patternCatPills .pill');
+    if (patPill) { patCatFilter = patPill.getAttribute('data-patcat'); renderPatternPills(); renderPatterns(); return; }
+
+    var packCatPill = tgt.closest('#slangPills .pill, #cinemaPills .pill');
+    if (packCatPill) {
+      var packCat = packCatPill.getAttribute('data-pack-cat') || 'all';
+      stopPackAudio();
+      if (tgt.closest('#slangPills')) { slangFilter = packCat; renderSlang(); }
+      else { cinemaFilter = packCat; renderCinema(); }
+      return;
+    }
+
+    var packPlayBtn = tgt.closest('.pack-play');
+    if (packPlayBtn) { playPack(packPlayBtn); return; }
+
+    var cmpToggle = tgt.closest('[data-cmp-toggle]');
+    if (cmpToggle) {
+      var cmpCard = cmpToggle.closest('.cmp-card');
+      if (cmpCard && cmpCard.classList.contains('is-locked')) { openPro('compare'); return; }
+      toggleCompare(Number(cmpToggle.getAttribute('data-cmp-toggle')));
+      return;
+    }
+
+    var repAgain = tgt.closest('[data-rep-again]');
+    if (repAgain) { rep.complete = false; rep.step = 1; renderRepeat(); return; }
+
+    var repPlayBtn = tgt.closest('[data-rep-play]');
+    if (repPlayBtn) { repPlay(parseFloat(repPlayBtn.getAttribute('data-rep-play'))); return; }
+
+    var repSkipBtn = tgt.closest('[data-rep-skip]');
+    if (repSkipBtn) { repSkip(); return; }
+
+    var repMicBtn = tgt.closest('[data-rep-mic]');
+    if (repMicBtn) { startMic(); return; }
+
+    var repSaidBtn = tgt.closest('[data-rep-said]');
+    if (repSaidBtn) { completeRepeat(); return; }
+
+    var repBtn = tgt.closest('[data-repeat]');
+    if (repBtn) { ev.preventDefault(); openRepeat(repBtn.getAttribute('data-repeat')); return; }
+
+    if (tgt.closest('#proTopBtn')) { openPro(); return; }
+    var proOpen = tgt.closest('[data-pro-open]');
+    if (proOpen) { openPro(proOpen.getAttribute('data-pro-open') || null); return; }
+
+    var priceCard = tgt.closest('.price-card');
+    if (priceCard) { selectPlan(priceCard.getAttribute('data-plan')); return; }
+
+    if (tgt.closest('#proCtaBtn') || tgt.closest('#restoreBtn') || tgt.closest('#manageBtn')) { showToast(t('soonToast')); return; }
+
+    var spk = tgt.closest('[data-speak]');
+    if (spk) { playFromButton(spk); return; }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') {
+      if (!$('#repeatModal').hidden) closeModal('repeatModal');
+      else if (!$('#proModal').hidden) closeModal('proModal');
+      return;
+    }
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      var tgt = ev.target instanceof Element ? ev.target : null;
+      var tipLock = tgt && tgt.closest('.tip-box.is-locked');
+      if (tipLock) { ev.preventDefault(); openPro('tip'); }
+    }
+  });
+
+  /* ───────── Android hardware back button (@capacitor/app) ─────────
+     back → close the open sheet → back to the Real Dialects tab → exit from the home tab. */
+  function initBackButton() {
+    var C = window.Capacitor;
+    if (!isNativeApp() || !C.Plugins || !C.Plugins.App || !C.Plugins.App.addListener) return;
+    try {
+      C.Plugins.App.addListener('backButton', function () {
+        if (!$('#proModal').hidden) { closeModal('proModal'); return; }
+        if (!$('#repeatModal').hidden) { closeModal('repeatModal'); return; }
+        if (activeTab !== 'dialects') { setTab('dialects'); return; }
+        try {
+          if (C.Plugins.App.exitApp) C.Plugins.App.exitApp();
+          else if (C.Plugins.App.minimizeApp) C.Plugins.App.minimizeApp();
+        } catch (e) {}
+      });
+    } catch (e) { console.warn('[App] backButton listener failed', e); }
+  }
+
+  /* ───────── init ───────── */
+  function init() {
+    var savedLang = store.get(LS_LANG);
+    lang = LANGS.indexOf(savedLang) >= 0 ? savedLang : 'en';
+    phonOn = store.get(LS_PHON) !== '0';
+    var toggle = $('#phonToggle');
+    toggle.checked = phonOn;
+    document.body.classList.toggle('phon-off', !phonOn);
+    toggle.addEventListener('change', onPhonChange);
+
+    repeatTotal = readRepeatTotal();
+    applyStaticI18n();
+    renderRegionPills();
+    renderSitPills();
+    renderDialects();
+    renderCatPills();
+    renderSurvival();
+    renderPatternPills();
+    renderPatterns();
+    renderCompare();
+    renderSlang();
+    renderCinema();
+    updateStreakBadge();
+    updateRepCount();
+    initBackButton();
+  }
+
+  /* ══════════════ AdMob banner (native app only) ══════════════ */
+  // MalPop Korean (kr.onvia.malpopkorean) dedicated banner unit — created in AdMob 2026-12-25.
+  // App ID ca-app-pub-9415453869852267~2531125995 goes into AndroidManifest via the build input admob_app_id.
+  var ADMOB_BANNER_ID = 'ca-app-pub-9415453869852267/9986944187';
+  var ADMOB_TESTING = false;
+  var admobTried = false;
+  function initAdMob() {
+    if (admobTried) return;
+    var C = window.Capacitor;
+    if (!isNativeApp() || !C.Plugins || !C.Plugins.AdMob) return;
+    if (isPro()) return; /* Pro removes ads */
+    if (!/^ca-app-pub-\d{16}\/\d{10}$/.test(ADMOB_BANNER_ID)) return;
+    admobTried = true;
+    try {
+      var AdMob = C.Plugins.AdMob;
+      Promise.resolve(AdMob.initialize({})).then(function () {
+        return AdMob.showBanner({
+          adId: ADMOB_BANNER_ID,
+          adSize: 'BANNER',
+          position: 'BOTTOM_CENTER',
+          margin: 0,
+          isTesting: ADMOB_TESTING
+        });
+      }).then(function () {
+        document.body.classList.add('admob-on');
+      }).catch(function (err) { console.warn('[AdMob]', err); });
+    } catch (e) { console.warn('[AdMob] init skipped', e); }
+  }
+
+  init();
+  window.__malpopKr = {
+    getLang: function () { return lang; },
+    _langs: LANGS,
+    _i18n: I18N,
+    setLang: setLang,
+    setTab: setTab,
+    openRepeat: openRepeat,
+    openPro: openPro,
+    closeModal: closeModal,
+    getPack: function () {
+      return {
+        slang: CAT_SLANG.length,
+        cinema: CAT_CINEMA.length,
+        slangFilter: slangFilter,
+        cinemaFilter: cinemaFilter,
+        src: packAudio ? packAudio.src : '',
+        rate: packAudio ? packAudio.playbackRate : null,
+        paused: packAudio ? packAudio.paused : true,
+        playing: !!packBtn
+      };
+    },
+    isPro: isPro,
+    repeatLeftToday: repeatLeftToday,
+    _setPro: setProForTest,
+    ADMOB_BANNER_ID: ADMOB_BANNER_ID,
+    initAdMob: initAdMob
+  };
+  initAdMob();
+})();
