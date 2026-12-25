@@ -1282,7 +1282,7 @@
   var quizReturnTab = 'dialects'; /* tab to return to when leaving the 🎮 Quiz panel (v1.7) */
 
   function t(key) { return I18N[lang][key]; }
-  function tFn(key, a, b) { return I18N[lang][key](a, b); }
+  function tFn(key) { var f = I18N[lang][key]; return f.apply(null, Array.prototype.slice.call(arguments, 1)); }
 
   /* ───────── learner languages (10) ─────────
      EN | 日本語 | 中文 + ES · ID · VI · TH · PT · FR · DE (v1.3).
