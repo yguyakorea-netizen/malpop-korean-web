@@ -401,3 +401,34 @@ html[lang="th"] .webpreview-bar .wp-lang-th,
 html[lang="pt"] .webpreview-bar .wp-lang-pt,
 html[lang="fr"] .webpreview-bar .wp-lang-fr,
 html[lang="de"] .webpreview-bar .wp-lang-de { display: inline; }
+
+/* ───────── PC widescreen (≥ 900px) — mobile (≤ 899px) stays unchanged ───────── */
+@media (min-width: 900px) {
+  .app { max-width: 1080px; }
+  .webpreview-bar { padding: 10px 32px; font-size: 12.5px; }
+  .top { padding: 16px 32px 8px; }
+  .lang-bar-wrap { padding: 0 32px 2px; }
+  .hero { margin: 4px 32px 0; padding: 18px 20px 15px; }
+  .hero-main { gap: 16px; }
+  .mascot { width: 88px; height: 88px; border-radius: 26px; }
+  .hero h1 { font-size: 24px; }
+  .hero-sub { font-size: 13px; }
+  .phon-row { margin-top: 13px; padding: 9px 12px 9px 14px; }
+  .phon-title { font-size: 13.5px; }
+  .phon-sample { font-size: 11.5px; }
+  .tabs-wrap { padding: 12px 32px 10px; }
+  .mode-tab { font-size: 12.5px; padding: 9px 6px; min-height: 42px; }
+  .mode-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mode-tab, .mode-tab.pack-tab { grid-column: span 1; }
+  main { padding: 0 32px 56px; }
+  .pills { padding: 4px 32px 4px; margin: 0 -32px; }
+  .list-meta { padding: 12px 3px 10px; font-size: 12px; }
+  .card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .cat-banner { padding: 12px 14px; }
+  .compare-intro { padding: 6px 4px 12px; }
+  .compare-intro h2 { font-size: 19px; }
+  .compare-intro p { font-size: 13px; }
+  .pack-note { font-size: 12px; }
+  .foot { padding-top: 24px; font-size: 11.5px; }
+  .adbar-in { max-width: 720px; }
+}
