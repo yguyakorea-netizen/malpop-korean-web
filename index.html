@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 300 core Korean patterns with 600 examples, 100 regional dialects, 150 survival phrases across 10 travel categories, 100 viral slang, 150 original K-cinema lines, 5 regions compared — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
+<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. Free 3-minute Hangul reading cheat sheet, 300 core Korean patterns with 600 examples, 100 regional dialects, 150 survival phrases across 10 travel categories, 50 regional comparisons across 5 regions, 100 viral slang, 150 original K-cinema lines — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
 <title>MalPop Korean — Learn Real Korean &amp; Regional Dialects</title>
 <link rel="canonical" href="https://korean.malpop.com/">
 <link rel="icon" type="image/png" href="assets/malpop-logo-v2.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="quiz.css">
 </head>
 <body>
 <div class="app">
@@ -62,7 +63,7 @@
       <div class="hero-txt">
         <span class="streak" id="streakBadge">🔥 Day 1 streak</span>
         <h1 id="heroTitle" data-i18n-html="heroTitle">Speak real Korean,<br>one pop at a time.</h1>
-        <p class="hero-sub" id="heroSub" data-i18n="heroSub">300 core patterns · 100 dialects · 150 survival</p>
+        <p class="hero-sub" id="heroSub" data-i18n="heroSub">300 core patterns · 100 dialects · 150 survival · 3-min Hangul</p>
       </div>
     </div>
     <div class="phon-row">
@@ -77,12 +78,25 @@
     </div>
   </section>
 
+  <!-- 🎮 Today's 1-Min Quiz — 1-tap entry (v1.7 · 120 Qs × 10 languages) -->
+  <div class="quiz-entry">
+    <button class="quiz-banner" id="quizBanner" type="button" aria-label="Today's 1-Min Quiz">
+      <span class="qb-ico" aria-hidden="true">🎮</span>
+      <span class="qb-txt">
+        <b><span class="qb-title" data-i18n="quizBannerTitle">Today's 1-Min Quiz</span> <span class="qb-badge" data-i18n="quizBannerBadge">Daily 5</span></b>
+        <small id="quizBannerSub" data-i18n="quizBannerSub">5 new questions every day · 120 slang &amp; dialect Qs · 1 minute</small>
+      </span>
+      <span class="qb-go" aria-hidden="true">›</span>
+    </button>
+  </div>
+
   <div class="tabs-wrap">
     <nav class="mode-tabs" role="tablist" aria-label="Modes">
       <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-tab="dialects" id="tab-dialects" data-i18n="tabDialects">Dialects (100)</button>
       <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="survival" id="tab-survival" data-i18n="tabSurvival">Survival (150)</button>
       <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="patterns" id="tab-patterns" data-i18n="tabPatterns">Patterns (300)</button>
-      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="compare" id="tab-compare" data-i18n="tabCompare">Compare</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="compare" id="tab-compare" data-i18n="tabCompare">Compare (50)</button>
+      <button class="mode-tab" type="button" role="tab" aria-selected="false" data-tab="hangul" id="tab-hangul">🔤 Hangul</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="slang" id="tab-slang" data-i18n="tabSlang">Slang (100)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="cinema" id="tab-cinema" data-i18n="tabCinema">Cinema (150)</button>
     </nav>
@@ -120,6 +134,85 @@
       <div class="card-list" id="patternList"></div>
     </section>
 
+    <section class="panel" id="panel-hangul" role="tabpanel" aria-labelledby="tab-hangul" hidden></section>
+
+    <!-- 🎮 Today's 1-Min Quiz (v1.7) — quiz module embedded (data-single-mode="global" = foreigner Korean slang & dialect) -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-label="Today's 1-Min Quiz" hidden>
+      <div class="mpq-app" id="malpopQuiz" data-demo="0" data-single-mode="global" data-src="quiz-data.json">
+        <header class="mpq-top">
+          <button class="mpq-back" id="quizBackBtn" type="button" aria-label="Back">←</button>
+          <div class="mpq-brand">
+            <img class="mpq-logo" src="assets/malpop-logo-v2.png" alt="MalPop" width="32" height="32">
+            <span class="mpq-brand-name">Mal<span class="pop">Pop</span></span>
+            <span class="mpq-brand-sub">🎮 Quiz</span>
+          </div>
+          <button class="mpq-pro-pill" id="mpqProPill" type="button" aria-pressed="false" title="Pro"><span aria-hidden="true">👑</span> Pro</button>
+        </header>
+
+        <div class="mpq-lang-row" id="mpqLangRow" role="tablist" aria-label="Quiz language" hidden></div>
+
+        <div class="mpq-board" id="mpqBoard">
+          <section class="mpq-hero" id="mpqHero" aria-label="Today's quiz">
+            <div class="mpq-hero-date">
+              <span class="mpq-date-chip" id="mpqDateChip"></span>
+              <span class="mpq-streak-chip" id="mpqStreakChip"></span>
+            </div>
+            <h1 class="mpq-hero-title" id="mpqHeroTitle">🎮 Quiz</h1>
+            <p class="mpq-hero-sub" id="mpqHeroSub"></p>
+            <div class="mpq-progress-head">
+              <div class="mpq-dots" id="mpqDots" aria-hidden="true"></div>
+              <span class="mpq-count" id="mpqQCount">1 / 5</span>
+            </div>
+            <div class="mpq-bar"><i id="mpqBarFill"></i></div>
+          </section>
+
+          <section class="mpq-qcard" id="mpqQcard" aria-live="polite">
+            <div class="mpq-q-top">
+              <span class="mpq-chip-tag" id="mpqQChip"></span>
+              <span class="mpq-q-kind" id="mpqQKind"></span>
+            </div>
+            <p class="mpq-q-prompt" id="mpqQPrompt"></p>
+            <div class="mpq-phrase-box">
+              <p class="mpq-phrase" id="mpqQPhrase" lang="ko" translate="no"></p>
+              <p class="mpq-phonetic" id="mpqQPhon" translate="no"></p>
+              <div class="mpq-listen-row">
+                <button class="mpq-listen-btn" id="mpqListenBtn" type="button" aria-label="Listen"><span aria-hidden="true">🔊</span> Listen</button>
+                <span class="mpq-listen-hint" id="mpqListenHint">ko-KR · 1.0x</span>
+              </div>
+            </div>
+            <div class="mpq-options" id="mpqOptions" role="group" aria-label="Options"></div>
+            <div class="mpq-feedback" id="mpqFeedback" hidden>
+              <div class="mpq-fb-head"><span id="mpqFbIcon" aria-hidden="true">✅</span><b id="mpqFbHead"></b></div>
+              <p class="mpq-fb-answer" id="mpqFbAnswer"></p>
+              <p class="mpq-fb-tip" id="mpqFbTip"></p>
+              <button class="mpq-next-btn" id="mpqNextBtn" type="button"></button>
+            </div>
+          </section>
+
+          <section class="mpq-badge-card" id="mpqBadgeCard" hidden aria-live="polite">
+            <div class="mpq-badge-ribbon" id="mpqBadgeRibbon"></div>
+            <img class="mpq-badge-mascot" src="assets/malpop-mascot.png" alt="" width="62" height="62">
+            <div class="mpq-badge-stamp" id="mpqBadgeStamp" aria-hidden="true">🏆</div>
+            <h2 class="mpq-badge-title" id="mpqBadgeTitle"></h2>
+            <p class="mpq-badge-sub" id="mpqBadgeSub"></p>
+            <div class="mpq-badge-score"><b id="mpqBadgeScore">0</b><span>/5</span></div>
+            <div class="mpq-badge-answers" id="mpqBadgeAnswers" aria-hidden="true"></div>
+            <div class="mpq-badge-meta">
+              <span class="mpq-badge-streak" id="mpqBadgeStreak"></span>
+              <span class="mpq-badge-date" id="mpqBadgeDate"></span>
+            </div>
+            <div class="mpq-badge-actions">
+              <button class="mpq-retry-btn" id="mpqRetryBtn" type="button"><span aria-hidden="true">👑</span> <span class="mpq-pro-mini">Pro</span></button>
+              <p class="mpq-retry-note" id="mpqRetryNote"></p>
+              <p class="mpq-badge-note" id="mpqBadgeNote"></p>
+            </div>
+          </section>
+        </div>
+
+        <div class="mpq-toast" id="mpqToast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
       <div class="compare-intro">
         <h2 data-i18n="compareTitle">Same phrase, five flavors</h2>
@@ -127,7 +220,6 @@
       </div>
       <div class="card-list" id="compareList"></div>
     </section>
-
     <section class="panel" id="panel-slang" role="tabpanel" aria-labelledby="tab-slang" hidden>
       <div class="pills" id="slangPills" aria-label="Slang category filter"></div>
       <div class="list-meta">
@@ -148,6 +240,7 @@
       <div class="card-list" id="cinemaList"></div>
       <div class="empty" id="cinemaEmpty" hidden data-i18n="emptyCinema">No cinema lines match that mood.</div>
     </section>
+
 
     <p class="foot"><span>MalPop Korean</span> · <a href="privacy.html" target="_blank" rel="noopener" data-i18n="footPrivacy">Privacy Policy</a> · <a href="mailto:onviatrading365@gmail.com">onviatrading365@gmail.com</a> · <a href="https://malpop.com/" translate="no">malpop.com</a></p>
   </main>
@@ -198,9 +291,10 @@
     <ul class="pro-features">
       <li><span>🧩</span><div><b data-i18n="proF0t">Core Patterns 300 (290 unlocked)</b><small data-i18n="proF0s">1st pattern in each of the 10 categories free · unlock the other 290</small></div></li>
       <li><span>🔓</span><div><b data-i18n="proF1t">All 150 Survival Korean phrases</b><small data-i18n="proF1s">3 free in every category · unlock the other 120</small></div></li>
-      <li><span>🗺️</span><div><b data-i18n="proF2t">All 20 region comparisons</b><small data-i18n="proF2s">Sets #01–#03 are free · unlock the other 17</small></div></li>
-      <li><span>✨</span><div><b data-i18n="proF3t">Every cultural tip</b><small data-i18n="proF3s">Free on the first 3 sets · unlock the other 85</small></div></li>
+      <li><span>🗺️</span><div><b data-i18n="proF2t">All 50 region comparisons</b><small data-i18n="proF2s">Sets #01–#03 are free · unlock the other 47</small></div></li>
+      <li><span>✨</span><div><b data-i18n="proF3t">Every cultural tip</b><small data-i18n="proF3s">Free on the first 3 sets · unlock the other 235</small></div></li>
       <li><span>🔁</span><div><b data-i18n="proF4t">Unlimited 3× Repeat Loops</b><small data-i18n="proF4s">3 free loops a day · unlimited with Pro</small></div></li>
+      <li><span>🎮</span><div><b data-i18n="proF5t">Unlimited 1-Min Quiz retries</b><small data-i18n="proF5s">Daily 5-question quiz is always free · Pro adds unlimited fresh practice rounds</small></div></li>
     </ul>
     <div class="price-grid">
       <button class="price-card" type="button" data-plan="monthly" aria-pressed="false">
@@ -230,11 +324,6 @@
   </div>
 </div>
 
-<!-- ───────── AdMob banner slot (shown only inside the native app; hidden on the web preview) ───────── -->
-<div class="adbar" id="adbar" aria-hidden="true" style="display: none;">
-  <div class="adbar-in"><b>AD</b> <span>AdMob banner slot · Remove ads with Pro</span></div>
-</div>
-
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -246,6 +335,23 @@ document.documentElement.className += ' js';
 <script src="data-dialects.js"></script>
 <script src="data-survival.js"></script>
 <script src="data-patterns.js"></script>
+<script src="data-hangul.js"></script>
 <script src="app.js"></script>
+<script>
+/* 🎮 오늘의 1분 퀴즈 (v1.7) — quiz-engine.js 보다 먼저 옵션 선언.
+   · 외국인용(global) 모드 고정 = data-single-mode="global"
+   · 앱 언어(10개)와 동기화 · Pro 상태는 앱의 isPro() · 다시 도전 → 앱 Pro 모달 */
+(function () {
+  function kr() { return window.__malpopKr || null; }
+  window.MALPOP_QUIZ_OPTIONS = {
+    dataUrl: 'quiz-data.json',
+    lang: (kr() && kr().getLang()) || 'en',
+    isPro: function () { return !!(kr() && kr().isPro()); },
+    onNeedPro: function (ctx) { if (kr()) kr().openPro('quiz'); },
+    onProRetry: function (ctx) {}
+  };
+})();
+</script>
+<script src="quiz-engine.js"></script>
 </body>
 </html>

@@ -1,10 +1,11 @@
 /* MalPop Korean — app logic (EN | 日本語 | 中文 | ES | ID | VI | TH | PT | FR | DE — 10 learner languages)
-   Data: data-dialects.js (100 expressions, 5 regions, 20 compare sets)
+   Data: data-dialects.js (100 expressions, 5 regions, 50 compare sets = 250 regional sentences)
          data-survival.js (150 survival expressions, 10 categories, 3 free + 12 pro each)
          data-patterns.js (300 core patterns × 2 examples = 600, 10 categories, 1 free + 29 pro each)
+         data-hangul.js (3-min Hangul reading cheat sheet, v1.6, 100% free)
          catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 100 viral slang + 150 original
          K-cinema lines with 250 bundled MP3s in assets/audio/ (11-language meanings) — adds the
-         Slang (100) & Cinema (150) tabs on top of the shared v1.5 app.
+         Slang (100) & Cinema (150) tabs on top of the shared v1.8 app.
 */
 (function () {
   'use strict';
@@ -12,6 +13,7 @@
   var D = window.MALPOP_KR_DIALECTS;
   var S = window.MALPOP_KR_SURVIVAL;
   var P = window.MALPOP_KR_PATTERNS;
+  var H = window.MALPOP_KR_HANGUL || null; /* 🔤 3-Minute Hangul cheat sheet (v1.6, 100% free) */
   var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 100 · Cinema 150) */
   if (!D || !S || !P) { console.error('MalPop Korean: data files failed to load'); return; }
 
@@ -29,13 +31,13 @@
     en: {
       docTitle: 'MalPop Korean — Learn Real Korean & Regional Dialects',
       heroTitle: 'Speak real Korean,<br>one pop at a time.',
-      heroSub: '300 core patterns · 100 dialects · 150 survival',
+      heroSub: '300 core patterns · 100 dialects · 150 survival · 3-min Hangul',
       phonTitle: 'Easy Phonetic',
       phonSample: '“bop moot-nah?” style',
       tabDialects: 'Dialects (100)',
       tabSurvival: 'Survival (150)',
       tabPatterns: 'Patterns (300)',
-      tabCompare: 'Compare',
+      tabCompare: 'Compare (50)',
       metaHintDialect: 'Tap 🔊 to hear it',
       metaHintSurvival: 'First 3 free in every category',
       metaHintPatterns: '1st pattern in every category is free',
@@ -99,10 +101,10 @@
       proF0s: '1st pattern in each of the 10 categories free · unlock the other 290',
       proF1t: 'All 150 Survival Korean phrases',
       proF1s: '3 free in every category · unlock the other 120',
-      proF2t: 'All 20 region comparisons',
-      proF2s: 'Sets #01–#03 are free · unlock the other 17',
+      proF2t: 'All 50 region comparisons',
+      proF2s: 'Sets #01–#03 are free · unlock the other 47',
       proF3t: 'Every cultural tip',
-      proF3s: 'Free on the first 3 sets · unlock the other 85',
+      proF3s: 'Free on the first 3 sets · unlock the other 235',
       proF4t: 'Unlimited 3× Repeat Loops',
       proF4s: '3 free loops a day · unlimited with Pro',
       priceMonthly: 'Monthly',
@@ -123,22 +125,29 @@
       restoreBtn: 'Restore purchases',
       manageBtn: 'Manage subscription',
       proNoteRepeat: 'You’ve used today’s 3 free repeat loops — Pro makes them unlimited.',
-      proNoteCompare: 'Sets #04–#20 are included with Pro. Free preview: #01–#03.',
+      proNoteCompare: 'Sets #04–#50 are included with Pro. Free preview: #01–#03.',
       proNoteTip: 'This cultural tip is included with Pro. Free tip preview: the first 3 sets.',
       proNoteSurvival: 'Survival Korean: the first 3 phrases in each category are free — the other 120 are Pro.',
       proNotePatterns: 'Core Patterns: the 1st pattern in every category is free — the other 290 are Pro.',
+      quizBannerTitle: "Today's 1-Min Quiz",
+      quizBannerBadge: 'Daily 5',
+      quizBannerSub: '5 new questions every day · 120 slang & dialect Qs · 1 minute',
+      quizBannerDone: function (score, total, streak) { return '✓ Today: ' + score + '/' + total + ' · 🔥 ' + streak + '-day streak'; },
+      proNoteQuiz: 'Quiz retry: replay fresh 5-question practice rounds as often as you like with Pro.',
+      proF5t: 'Unlimited 1-Min Quiz retries',
+      proF5s: 'Daily 5-question quiz is always free · Pro adds unlimited fresh practice rounds',
       proLater: 'Maybe later'
     },
     ja: {
       docTitle: 'MalPop Korean — 本物の韓国語と方言をひとくちずつ',
       heroTitle: '本物の韓国語を、<br>ひとくちずつ。',
-      heroSub: '核心パターン 300 · 方言 100 · サバイバル 150',
+      heroSub: '核心パターン 300 · 方言 100 · サバイバル 150 · 3分ハングル',
       phonTitle: 'かんたん発音',
       phonSample: '「パプ ムンナ？」みたいに',
       tabDialects: '方言 (100)',
       tabSurvival: 'サバイバル (150)',
       tabPatterns: 'パターン (300)',
-      tabCompare: '地域くらべ',
+      tabCompare: '地域くらべ (50)',
       metaHintDialect: '🔊 をタップして聞く',
       metaHintSurvival: '各カテゴリ最初の3つは無料',
       metaHintPatterns: '各カテゴリの1つ目は無料',
@@ -202,10 +211,10 @@
       proF0s: '10カテゴリ各1つ目は無料 · 残り290個を解放',
       proF1t: 'サバイバル韓国語 150フレーズすべて',
       proF1s: '各カテゴリ3つは無料 · 残り120フレーズを解放',
-      proF2t: '地域くらべ 20セットすべて',
-      proF2s: 'セット#01〜#03は無料 · 残り17セットを解放',
-      proF3t: '文化メモ100個すべて',
-      proF3s: '最初の3セットは無料 · 残り85個を解放',
+      proF2t: '地域くらべ 50セットすべて',
+      proF2s: 'セット#01〜#03は無料 · 残り47セットを解放',
+      proF3t: '文化メモ250個すべて',
+      proF3s: '最初の3セットは無料 · 残り235個を解放',
       proF4t: '3回リピートが無制限',
       proF4s: '1日3回までは無料 · Proで無制限',
       priceMonthly: '月額',
@@ -226,22 +235,29 @@
       restoreBtn: '購入を復元',
       manageBtn: 'サブスクリプション管理',
       proNoteRepeat: '今日の無料リピート3回を使い切りました — Proなら無制限。',
-      proNoteCompare: 'セット#04〜#20はProに含まれます。無料お試しは #01〜#03。',
+      proNoteCompare: 'セット#04〜#50はProに含まれます。無料お試しは #01〜#03。',
       proNoteTip: 'この文化メモはProに含まれます。お試しは最初の3セット。',
       proNoteSurvival: 'サバイバル韓国語は各カテゴリ最初の3つが無料、残り120フレーズがPro。',
       proNotePatterns: '核心パターンは各カテゴリの1つ目が無料、残り290個がProです。',
+      quizBannerTitle: '今日の1分韓国語クイズ',
+      quizBannerBadge: '毎日5問',
+      quizBannerSub: '毎日新しい5問 · スラング・方言120問 · 1分で完了',
+      quizBannerDone: function (score, total, streak) { return '✓ 今日: ' + score + '/' + total + ' · 🔥 ' + streak + '日連続'; },
+      proNoteQuiz: 'クイズの再挑戦：Proなら新しい5問の練習ラウンドを何度でも。',
+      proF5t: '1分クイズの再挑戦が無制限',
+      proF5s: '毎日の5問は常に無料 · Proで新しい練習ラウンドが無制限',
       proLater: 'あとで'
     },
     zh: {
       docTitle: 'MalPop Korean — 學會真正的韓語與方言',
       heroTitle: '說出真正的韓語，<br>一口一口學會。',
-      heroSub: '300 個核心句型 · 100 句方言 · 150 句生存韓語',
+      heroSub: '300 個核心句型 · 100 句方言 · 150 句生存韓語 · 3 分鐘韓文字',
       phonTitle: '注音發音',
       phonSample: '像「帕普 莫勾搜喲？」這樣',
       tabDialects: '方言 (100)',
       tabSurvival: '生存 (150)',
       tabPatterns: '句型 (300)',
-      tabCompare: '地區對比',
+      tabCompare: '地區對比 (50)',
       metaHintDialect: '點 🔊 聆聽發音',
       metaHintSurvival: '每類前 3 句免費',
       metaHintPatterns: '每類第 1 個句型免費',
@@ -305,10 +321,10 @@
       proF0s: '10 個類別各第 1 個免費 · 解鎖其餘 290 個',
       proF1t: '全部 150 句生存韓語',
       proF1s: '每類 3 句免費 · 解鎖其餘 120 句',
-      proF2t: '全部 20 組地區對比',
-      proF2s: '#01–#03 免費 · 解鎖其餘 17 組',
-      proF3t: '全部 100 則文化小知識',
-      proF3s: '前 3 組免費 · 解鎖其餘 85 則',
+      proF2t: '全部 50 組地區對比',
+      proF2s: '#01–#03 免費 · 解鎖其餘 47 組',
+      proF3t: '全部 250 則文化小知識',
+      proF3s: '前 3 組免費 · 解鎖其餘 235 則',
       proF4t: '無限次 3 次重複練習',
       proF4s: '每天 3 次免費 · Pro 無限使用',
       priceMonthly: '月付',
@@ -329,23 +345,30 @@
       restoreBtn: '恢復購買',
       manageBtn: '管理訂閱',
       proNoteRepeat: '今天的 3 次免費重複已用完 — 升級 Pro 即可無限使用。',
-      proNoteCompare: '#04–#20 組對比包含在 Pro 內。免費體驗：#01–#03。',
+      proNoteCompare: '#04–#50 組對比包含在 Pro 內。免費體驗：#01–#03。',
       proNoteTip: '這則文化小知識包含在 Pro 內。免費體驗：前 3 組。',
       proNoteSurvival: '生存韓語每類前 3 句免費，其餘 120 句為 Pro。',
       proNotePatterns: '核心句型每類第 1 個免費，其餘 290 個為 Pro。',
+      quizBannerTitle: '今日 1 分鐘韓語小測驗',
+      quizBannerBadge: '每日 5 題',
+      quizBannerSub: '每天 5 道新題 · 120 道流行語與方言 · 1 分鐘完成',
+      quizBannerDone: function (score, total, streak) { return '✓ 今日：' + score + '/' + total + ' · 🔥 連續 ' + streak + ' 天'; },
+      proNoteQuiz: '重新挑戰：升級 Pro 後可無限次練習新的 5 題回合。',
+      proF5t: '1 分鐘測驗無限重新挑戰',
+      proF5s: '每日 5 題永遠免費 · Pro 可無限練習全新回合',
       proLater: '再看看'
     },
     /* @langs-new:start */
     es: {
       docTitle: "MalPop Korean — Aprende coreano real y sus dialectos",
       heroTitle: "Habla coreano de verdad,<br>poquito a poco.",
-      heroSub: "300 patrones clave · 100 dialectos · 150 de supervivencia",
+      heroSub: "300 patrones clave · 100 dialectos · 150 de supervivencia · Hangul en 3 min",
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanización en inglés",
       tabDialects: "Dialectos (100)",
       tabSurvival: "Supervivencia (150)",
       tabPatterns: "Patrones (300)",
-      tabCompare: "Comparar",
+      tabCompare: "Comparar (50)",
       metaHintDialect: "Toca 🔊 para escucharlo",
       metaHintSurvival: "Las 3 primeras de cada categoría son gratis",
       metaHintPatterns: "El 1.er patrón de cada categoría es gratis",
@@ -409,10 +432,10 @@
       proF0s: "1.er patrón de cada una de las 10 categorías gratis · desbloquea los otros 290",
       proF1t: "Las 150 frases de coreano de supervivencia",
       proF1s: "3 gratis en cada categoría · desbloquea las otras 120",
-      proF2t: "Las 20 comparaciones regionales",
-      proF2s: "Los sets #01–#03 son gratis · desbloquea los otros 17",
+      proF2t: "Las 50 comparaciones regionales",
+      proF2s: "Los sets #01–#03 son gratis · desbloquea los otros 47",
       proF3t: "Todos los consejos culturales",
-      proF3s: "Gratis en los 3 primeros sets · desbloquea los otros 85",
+      proF3s: "Gratis en los 3 primeros sets · desbloquea los otros 235",
       proF4t: "Repeticiones 3× ilimitadas",
       proF4s: "3 repeticiones gratis al día · ilimitadas con Pro",
       priceMonthly: "Mensual",
@@ -433,22 +456,29 @@
       restoreBtn: "Restaurar compras",
       manageBtn: "Gestionar suscripción",
       proNoteRepeat: "Ya usaste tus 3 repeticiones gratis de hoy — con Pro son ilimitadas.",
-      proNoteCompare: "Los sets #04–#20 están incluidos con Pro. Vista previa gratis: #01–#03.",
+      proNoteCompare: "Los sets #04–#50 están incluidos con Pro. Vista previa gratis: #01–#03.",
       proNoteTip: "Este consejo cultural está incluido con Pro. Vista previa gratis: los 3 primeros sets.",
       proNoteSurvival: "Supervivencia: las 3 primeras frases de cada categoría son gratis — las otras 120 son Pro.",
       proNotePatterns: "Patrones clave: el 1.er patrón de cada categoría es gratis — los otros 290 son Pro.",
+      quizBannerTitle: "Quiz de 1 minuto de hoy",
+      quizBannerBadge: "5 al día",
+      quizBannerSub: "5 preguntas nuevas cada día · 120 de jerga y dialecto · 1 minuto",
+      quizBannerDone: function (score, total, streak) { return fmt("✓ Hoy: {score}/{total} · 🔥 racha de {streak} días", { score: score, total: total, streak: streak }); },
+      proNoteQuiz: "Reintento del quiz: con Pro, repite rondas de práctica de 5 preguntas nuevas sin límite.",
+      proF5t: "Reintentos ilimitados del quiz de 1 minuto",
+      proF5s: "El quiz diario de 5 preguntas siempre es gratis · Pro añade rondas de práctica ilimitadas",
       proLater: "Quizás más tarde"
     },
     id: {
       docTitle: "MalPop Korean — Belajar Bahasa Korea Asli & Dialeknya",
       heroTitle: "Bicara bahasa Korea asli,<br>sedikit demi sedikit.",
-      heroSub: "300 pola inti · 100 dialek · 150 ungkapan darurat",
+      heroSub: "300 pola inti · 100 dialek · 150 ungkapan darurat · Hangul 3 menit",
       phonTitle: "Ejaan mudah",
       phonSample: "“bop moot-nah?” — cara baca bahasa Inggris",
       tabDialects: "Dialek (100)",
       tabSurvival: "Darurat (150)",
       tabPatterns: "Pola (300)",
-      tabCompare: "Bandingkan",
+      tabCompare: "Bandingkan (50)",
       metaHintDialect: "Ketuk 🔊 untuk mendengar",
       metaHintSurvival: "3 pertama di tiap kategori gratis",
       metaHintPatterns: "Pola ke-1 di tiap kategori gratis",
@@ -512,10 +542,10 @@
       proF0s: "Pola ke-1 di tiap 10 kategori gratis · buka 290 lainnya",
       proF1t: "Semua 150 ungkapan Darurat",
       proF1s: "3 gratis di tiap kategori · buka 120 lainnya",
-      proF2t: "Semua 20 perbandingan daerah",
-      proF2s: "Set #01–#03 gratis · buka 17 lainnya",
+      proF2t: "Semua 50 perbandingan daerah",
+      proF2s: "Set #01–#03 gratis · buka 47 lainnya",
       proF3t: "Semua tips budaya",
-      proF3s: "Gratis di 3 set pertama · buka 85 lainnya",
+      proF3s: "Gratis di 3 set pertama · buka 235 lainnya",
       proF4t: "Ulangan 3× tanpa batas",
       proF4s: "3 ulangan gratis sehari · tanpa batas dengan Pro",
       priceMonthly: "Bulanan",
@@ -536,22 +566,29 @@
       restoreBtn: "Pulihkan pembelian",
       manageBtn: "Kelola langganan",
       proNoteRepeat: "Kamu sudah memakai 3 ulangan gratis hari ini — dengan Pro jadi tanpa batas.",
-      proNoteCompare: "Set #04–#20 termasuk dalam Pro. Pratinjau gratis: #01–#03.",
+      proNoteCompare: "Set #04–#50 termasuk dalam Pro. Pratinjau gratis: #01–#03.",
       proNoteTip: "Tips budaya ini termasuk dalam Pro. Pratinjau gratis: 3 set pertama.",
       proNoteSurvival: "Darurat: 3 ungkapan pertama di tiap kategori gratis — 120 lainnya Pro.",
       proNotePatterns: "Pola Inti: pola ke-1 di tiap kategori gratis — 290 lainnya Pro.",
+      quizBannerTitle: "Kuis 1 Menit Hari Ini",
+      quizBannerBadge: "5 per hari",
+      quizBannerSub: "5 soal baru setiap hari · 120 soal slang & dialek · 1 menit",
+      quizBannerDone: function (score, total, streak) { return fmt("✓ Hari ini: {score}/{total} · 🔥 {streak} hari beruntun", { score: score, total: total, streak: streak }); },
+      proNoteQuiz: "Ulang kuis: dengan Pro, mainkan ulang ronde latihan 5 soal baru sesering yang kamu mau.",
+      proF5t: "Ulang kuis 1 menit tanpa batas",
+      proF5s: "Kuis harian 5 soal selalu gratis · Pro menambah ronde latihan tanpa batas",
       proLater: "Nanti saja"
     },
     vi: {
       docTitle: "MalPop Korean — Học tiếng Hàn thực tế & phương ngữ",
       heroTitle: "Nói tiếng Hàn thật,<br>từng chút một.",
-      heroSub: "300 mẫu câu cốt lõi · 100 phương ngữ · 150 câu sinh tồn",
+      heroSub: "300 mẫu câu cốt lõi · 100 phương ngữ · 150 câu sinh tồn · Hangul 3 phút",
       phonTitle: "Phiên âm dễ",
       phonSample: "“bop moot-nah?” — phiên âm tiếng Anh",
       tabDialects: "Phương ngữ (100)",
       tabSurvival: "Sinh tồn (150)",
       tabPatterns: "Mẫu câu (300)",
-      tabCompare: "So sánh",
+      tabCompare: "So sánh (50)",
       metaHintDialect: "Nhấn 🔊 để nghe",
       metaHintSurvival: "3 câu đầu mỗi mục miễn phí",
       metaHintPatterns: "Mẫu câu đầu mỗi mục miễn phí",
@@ -615,10 +652,10 @@
       proF0s: "Mẫu câu đầu tiên mỗi mục trong 10 mục miễn phí · mở 290 mẫu còn lại",
       proF1t: "Toàn bộ 150 câu tiếng Hàn sinh tồn",
       proF1s: "3 câu miễn phí mỗi mục · mở 120 câu còn lại",
-      proF2t: "Toàn bộ 20 bộ so sánh vùng miền",
-      proF2s: "Bộ #01–#03 miễn phí · mở 17 bộ còn lại",
+      proF2t: "Toàn bộ 50 bộ so sánh vùng miền",
+      proF2s: "Bộ #01–#03 miễn phí · mở 47 bộ còn lại",
       proF3t: "Mọi mẹo văn hóa",
-      proF3s: "Miễn phí ở 3 bộ đầu · mở 85 mẹo còn lại",
+      proF3s: "Miễn phí ở 3 bộ đầu · mở 235 mẹo còn lại",
       proF4t: "Lặp 3× không giới hạn",
       proF4s: "3 lượt miễn phí mỗi ngày · không giới hạn với Pro",
       priceMonthly: "Theo tháng",
@@ -639,22 +676,29 @@
       restoreBtn: "Khôi phục giao dịch mua",
       manageBtn: "Quản lý gói đăng ký",
       proNoteRepeat: "Bạn đã dùng hết 3 lượt lặp miễn phí hôm nay — có Pro thì không giới hạn.",
-      proNoteCompare: "Các bộ #04–#20 có trong gói Pro. Xem trước miễn phí: #01–#03.",
+      proNoteCompare: "Các bộ #04–#50 có trong gói Pro. Xem trước miễn phí: #01–#03.",
       proNoteTip: "Mẹo văn hóa này có trong gói Pro. Xem trước miễn phí: 3 bộ đầu.",
       proNoteSurvival: "Sinh tồn: 3 câu đầu mỗi mục miễn phí — 120 câu còn lại thuộc gói Pro.",
       proNotePatterns: "Mẫu câu cốt lõi: mẫu đầu tiên mỗi mục miễn phí — 290 mẫu còn lại thuộc gói Pro.",
+      quizBannerTitle: "Quiz 1 phút hôm nay",
+      quizBannerBadge: "5 câu/ngày",
+      quizBannerSub: "5 câu mới mỗi ngày · 120 câu tiếng lóng & phương ngữ · 1 phút",
+      quizBannerDone: function (score, total, streak) { return fmt("✓ Hôm nay: {score}/{total} · 🔥 chuỗi {streak} ngày", { score: score, total: total, streak: streak }); },
+      proNoteQuiz: "Làm lại quiz: với Pro, luyện lại các vòng 5 câu mới không giới hạn.",
+      proF5t: "Làm lại quiz 1 phút không giới hạn",
+      proF5s: "Quiz 5 câu hằng ngày luôn miễn phí · Pro mở thêm vòng luyện không giới hạn",
       proLater: "Để sau"
     },
     th: {
       docTitle: "MalPop Korean — เรียนภาษาเกาหลีจริง ๆ พร้อมภาษาถิ่น",
       heroTitle: "พูดเกาหลีได้จริง<br>ทีละคำ",
-      heroSub: "300 สำนวนหลัก · 100 ภาษาถิ่น · 150 ประโยคเอาตัวรอด",
+      heroSub: "300 สำนวนหลัก · 100 ภาษาถิ่น · 150 ประโยคเอาตัวรอด · ฮันกึล 3 นาที",
       phonTitle: "คำอ่านง่าย ๆ",
       phonSample: "“bop moot-nah?” — คำอ่านอักษรอังกฤษ",
       tabDialects: "ภาษาถิ่น (100)",
       tabSurvival: "เอาตัวรอด (150)",
       tabPatterns: "สำนวน (300)",
-      tabCompare: "เทียบถิ่น",
+      tabCompare: "เทียบถิ่น (50)",
       metaHintDialect: "แตะ 🔊 เพื่อฟังเสียง",
       metaHintSurvival: "3 ประโยคแรกของทุกหมวดฟรี",
       metaHintPatterns: "สำนวนแรกของทุกหมวดฟรี",
@@ -718,10 +762,10 @@
       proF0s: "สำนวนแรกของทั้ง 10 หมวดฟรี · ปลดล็อกอีก 290 สำนวน",
       proF1t: "150 ประโยคเอาตัวรอดครบชุด",
       proF1s: "ฟรี 3 ประโยคทุกหมวด · ปลดล็อกอีก 120 ประโยค",
-      proF2t: "การเทียบภูมิภาคครบ 20 ชุด",
-      proF2s: "ชุด #01–#03 ฟรี · ปลดล็อกอีก 17 ชุด",
+      proF2t: "การเทียบภูมิภาคครบ 50 ชุด",
+      proF2s: "ชุด #01–#03 ฟรี · ปลดล็อกอีก 47 ชุด",
       proF3t: "เกร็ดวัฒนธรรมครบทุกข้อ",
-      proF3s: "ฟรี 3 ชุดแรก · ปลดล็อกอีก 85 ข้อ",
+      proF3s: "ฟรี 3 ชุดแรก · ปลดล็อกอีก 235 ข้อ",
       proF4t: "ฝึกซ้ำ 3× ไม่จำกัด",
       proF4s: "ฟรีวันละ 3 รอบ · ไม่จำกัดด้วย Pro",
       priceMonthly: "รายเดือน",
@@ -742,22 +786,29 @@
       restoreBtn: "กู้คืนการซื้อ",
       manageBtn: "จัดการการสมัครสมาชิก",
       proNoteRepeat: "วันนี้คุณใช้รอบซ้ำฟรีครบ 3 รอบแล้ว — Pro ใช้ได้ไม่จำกัด",
-      proNoteCompare: "ชุด #04–#20 รวมอยู่ใน Pro แล้ว ตัวอย่างฟรี: #01–#03",
+      proNoteCompare: "ชุด #04–#50 รวมอยู่ใน Pro แล้ว ตัวอย่างฟรี: #01–#03",
       proNoteTip: "เกร็ดวัฒนธรรมนี้รวมอยู่ใน Pro ตัวอย่างฟรี: 3 ชุดแรก",
       proNoteSurvival: "เอาตัวรอด: 3 ประโยคแรกของทุกหมวดฟรี — อีก 120 ประโยคเป็น Pro",
       proNotePatterns: "สำนวนหลัก: สำนวนแรกของทุกหมวดฟรี — อีก 290 สำนวนเป็น Pro",
+      quizBannerTitle: "ควิซ 1 นาทีวันนี้",
+      quizBannerBadge: "วันละ 5 ข้อ",
+      quizBannerSub: "ข้อใหม่ 5 ข้อทุกวัน · 120 ข้อสแลงและภาษาถิ่น · 1 นาที",
+      quizBannerDone: function (score, total, streak) { return fmt("✓ วันนี้: {score}/{total} · 🔥 ต่อเนื่อง {streak} วัน", { score: score, total: total, streak: streak }); },
+      proNoteQuiz: "เล่นควิซซ้ำ: Pro เล่นรอบฝึก 5 ข้อใหม่ได้ไม่จำกัด",
+      proF5t: "เล่นควิซ 1 นาทีซ้ำได้ไม่จำกัด",
+      proF5s: "ควิซวันละ 5 ข้อฟรีเสมอ · Pro เพิ่มรอบฝึกใหม่ไม่จำกัด",
       proLater: "ไว้ทีหลัง"
     },
     pt: {
       docTitle: "MalPop Korean — Aprenda coreano de verdade e seus dialetos",
       heroTitle: "Fale coreano de verdade,<br>aos pouquinhos.",
-      heroSub: "300 padrões essenciais · 100 dialetos · 150 de sobrevivência",
+      heroSub: "300 padrões essenciais · 100 dialetos · 150 de sobrevivência · Hangul em 3 min",
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanização em inglês",
       tabDialects: "Dialetos (100)",
       tabSurvival: "Sobrevivência (150)",
       tabPatterns: "Padrões (300)",
-      tabCompare: "Comparar",
+      tabCompare: "Comparar (50)",
       metaHintDialect: "Toque em 🔊 para ouvir",
       metaHintSurvival: "As 3 primeiras de cada categoria são grátis",
       metaHintPatterns: "O 1º padrão de cada categoria é grátis",
@@ -821,10 +872,10 @@
       proF0s: "1º padrão de cada uma das 10 categorias grátis · desbloqueie os outros 290",
       proF1t: "Todas as 150 frases de sobrevivência",
       proF1s: "3 grátis em cada categoria · desbloqueie as outras 120",
-      proF2t: "Todas as 20 comparações regionais",
-      proF2s: "Os conjuntos #01–#03 são grátis · desbloqueie os outros 17",
+      proF2t: "Todas as 50 comparações regionais",
+      proF2s: "Os conjuntos #01–#03 são grátis · desbloqueie os outros 47",
       proF3t: "Todas as dicas culturais",
-      proF3s: "Grátis nos 3 primeiros conjuntos · desbloqueie as outras 85",
+      proF3s: "Grátis nos 3 primeiros conjuntos · desbloqueie as outras 235",
       proF4t: "Repetições 3× ilimitadas",
       proF4s: "3 repetições grátis por dia · ilimitadas com o Pro",
       priceMonthly: "Mensal",
@@ -845,22 +896,29 @@
       restoreBtn: "Restaurar compras",
       manageBtn: "Gerenciar assinatura",
       proNoteRepeat: "Você já usou as 3 repetições grátis de hoje — com o Pro são ilimitadas.",
-      proNoteCompare: "Os conjuntos #04–#20 estão incluídos no Pro. Prévia grátis: #01–#03.",
+      proNoteCompare: "Os conjuntos #04–#50 estão incluídos no Pro. Prévia grátis: #01–#03.",
       proNoteTip: "Esta dica cultural está incluída no Pro. Prévia grátis: os 3 primeiros conjuntos.",
       proNoteSurvival: "Sobrevivência: as 3 primeiras frases de cada categoria são grátis — as outras 120 são Pro.",
       proNotePatterns: "Padrões essenciais: o 1º padrão de cada categoria é grátis — os outros 290 são Pro.",
+      quizBannerTitle: "Quiz de 1 minuto de hoje",
+      quizBannerBadge: "5 por dia",
+      quizBannerSub: "5 perguntas novas por dia · 120 de gíria e dialeto · 1 minuto",
+      quizBannerDone: function (score, total, streak) { return fmt("✓ Hoje: {score}/{total} · 🔥 sequência de {streak} dias", { score: score, total: total, streak: streak }); },
+      proNoteQuiz: "Refazer o quiz: com o Pro, jogue rodadas de prática com 5 perguntas novas quantas vezes quiser.",
+      proF5t: "Refazer o quiz de 1 minuto sem limite",
+      proF5s: "O quiz diário de 5 perguntas é sempre grátis · Pro adiciona rodadas de prática ilimitadas",
       proLater: "Talvez depois"
     },
     fr: {
       docTitle: "MalPop Korean — Apprenez le vrai coréen et ses dialectes",
       heroTitle: "Parlez un vrai coréen,<br>petit à petit.",
-      heroSub: "300 schémas clés · 100 dialectes · 150 formules de survie",
+      heroSub: "300 schémas clés · 100 dialectes · 150 formules de survie · Hangul en 3 min",
       phonTitle: "Phonétique facile",
       phonSample: "“bop moot-nah?” — romanisation anglaise",
       tabDialects: "Dialectes (100)",
       tabSurvival: "Survie (150)",
       tabPatterns: "Structures (300)",
-      tabCompare: "Comparer",
+      tabCompare: "Comparer (50)",
       metaHintDialect: "Touchez 🔊 pour écouter",
       metaHintSurvival: "Les 3 premières de chaque catégorie sont gratuites",
       metaHintPatterns: "Le 1er schéma de chaque catégorie est gratuit",
@@ -924,10 +982,10 @@
       proF0s: "1er schéma de chacune des 10 catégories gratuit · débloquez les 290 autres",
       proF1t: "Les 150 formules de survie",
       proF1s: "3 gratuites par catégorie · débloquez les 120 autres",
-      proF2t: "Les 20 comparaisons régionales",
-      proF2s: "Les séries #01–#03 sont gratuites · débloquez les 17 autres",
+      proF2t: "Les 50 comparaisons régionales",
+      proF2s: "Les séries #01–#03 sont gratuites · débloquez les 47 autres",
       proF3t: "Toutes les astuces culturelles",
-      proF3s: "Gratuites sur les 3 premières séries · débloquez les 85 autres",
+      proF3s: "Gratuites sur les 3 premières séries · débloquez les 235 autres",
       proF4t: "Répétitions 3× illimitées",
       proF4s: "3 répétitions gratuites par jour · illimitées avec Pro",
       priceMonthly: "Mensuel",
@@ -948,22 +1006,29 @@
       restoreBtn: "Restaurer les achats",
       manageBtn: "Gérer l’abonnement",
       proNoteRepeat: "Vous avez utilisé vos 3 répétitions gratuites du jour — Pro les rend illimitées.",
-      proNoteCompare: "Les séries #04–#20 sont incluses avec Pro. Aperçu gratuit : #01–#03.",
+      proNoteCompare: "Les séries #04–#50 sont incluses avec Pro. Aperçu gratuit : #01–#03.",
       proNoteTip: "Cette astuce culturelle est incluse avec Pro. Aperçu gratuit : les 3 premières séries.",
       proNoteSurvival: "Survie : les 3 premières formules de chaque catégorie sont gratuites — les 120 autres sont Pro.",
       proNotePatterns: "Schémas clés : le 1er schéma de chaque catégorie est gratuit — les 290 autres sont Pro.",
+      quizBannerTitle: "Quiz d'1 minute du jour",
+      quizBannerBadge: "5 par jour",
+      quizBannerSub: "5 nouvelles questions par jour · 120 d'argot et de dialecte · 1 minute",
+      quizBannerDone: function (score, total, streak) { return fmt("✓ Aujourd’hui : {score}/{total} · 🔥 {streak} jours d’affilée", { score: score, total: total, streak: streak }); },
+      proNoteQuiz: "Rejouer le quiz : avec Pro, enchaînez les manches d’entraînement de 5 nouvelles questions sans limite.",
+      proF5t: "Rejouer le quiz d'1 minute sans limite",
+      proF5s: "Le quiz quotidien de 5 questions est toujours gratuit · Pro ajoute des manches illimitées",
       proLater: "Plus tard"
     },
     de: {
       docTitle: "MalPop Korean — Echtes Koreanisch & Dialekte lernen",
       heroTitle: "Sprich echtes Koreanisch,<br>Schluck für Schluck.",
-      heroSub: "300 Kernmuster · 100 Dialekte · 150 Survival-Sätze",
+      heroSub: "300 Kernmuster · 100 Dialekte · 150 Survival-Sätze · Hangeul in 3 Min.",
       phonTitle: "Einfache Lautschrift",
       phonSample: "“bop moot-nah?” — englische Umschrift",
       tabDialects: "Dialekte (100)",
       tabSurvival: "Survival (150)",
       tabPatterns: "Muster (300)",
-      tabCompare: "Vergleichen",
+      tabCompare: "Vergleichen (50)",
       metaHintDialect: "Tippe auf 🔊 zum Anhören",
       metaHintSurvival: "Die ersten 3 jeder Kategorie sind gratis",
       metaHintPatterns: "Das 1. Muster jeder Kategorie ist gratis",
@@ -1027,10 +1092,10 @@
       proF0s: "1. Muster jeder der 10 Kategorien gratis · die anderen 290 freischalten",
       proF1t: "Alle 150 Survival-Sätze",
       proF1s: "3 gratis in jeder Kategorie · die anderen 120 freischalten",
-      proF2t: "Alle 20 Regionsvergleiche",
-      proF2s: "Sets #01–#03 sind gratis · die anderen 17 freischalten",
+      proF2t: "Alle 50 Regionsvergleiche",
+      proF2s: "Sets #01–#03 sind gratis · die anderen 47 freischalten",
       proF3t: "Alle Kultur-Tipps",
-      proF3s: "Gratis in den ersten 3 Sets · die anderen 85 freischalten",
+      proF3s: "Gratis in den ersten 3 Sets · die anderen 235 freischalten",
       proF4t: "Unbegrenzte 3×-Wiederholungen",
       proF4s: "3 Wiederholungen gratis pro Tag · mit Pro unbegrenzt",
       priceMonthly: "Monatlich",
@@ -1051,15 +1116,21 @@
       restoreBtn: "Käufe wiederherstellen",
       manageBtn: "Abo verwalten",
       proNoteRepeat: "Du hast heute deine 3 Gratis-Wiederholungen verbraucht — mit Pro sind sie unbegrenzt.",
-      proNoteCompare: "Die Sets #04–#20 sind mit Pro enthalten. Gratis-Vorschau: #01–#03.",
+      proNoteCompare: "Die Sets #04–#50 sind mit Pro enthalten. Gratis-Vorschau: #01–#03.",
       proNoteTip: "Dieser Kultur-Tipp ist mit Pro enthalten. Gratis-Vorschau: die ersten 3 Sets.",
       proNoteSurvival: "Survival: Die ersten 3 Sätze jeder Kategorie sind gratis — die anderen 120 sind Pro.",
       proNotePatterns: "Kernmuster: Das 1. Muster jeder Kategorie ist gratis — die anderen 290 sind Pro.",
+      quizBannerTitle: "Das 1-Minuten-Quiz von heute",
+      quizBannerBadge: "Täglich 5",
+      quizBannerSub: "Jeden Tag 5 neue Fragen · 120 Slang- & Dialektfragen · 1 Minute",
+      quizBannerDone: function (score, total, streak) { return fmt("✓ Heute: {score}/{total} · 🔥 {streak} Tage in Folge", { score: score, total: total, streak: streak }); },
+      proNoteQuiz: "Quiz wiederholen: Mit Pro spielst du so oft du willst neue 5-Fragen-Übungsrunden.",
+      proF5t: "Unbegrenzt 1-Minuten-Quiz wiederholen",
+      proF5s: "Das tägliche 5-Fragen-Quiz ist immer gratis · Pro schaltet unbegrenzte Übungsrunden frei",
       proLater: "Vielleicht später"
     }
     /* @langs-new:end */
   };
-
 
   /* ───────── Web-exclusive pack tabs (Slang 100 · Cinema 150) — i18n for all 10 learner languages ───────── */
   var PACK_I18N = {
@@ -1186,6 +1257,7 @@
     regionById[r.id] = r;
     r.items.forEach(function (it) { dialectById[it.id] = it; });
   });
+  (D.compareItems || []).forEach(function (it) { dialectById[it.id] = it; });
   D.situations.forEach(function (s) { sitById[s.id] = s; });
   D.sets.forEach(function (s) { setById[s.setId] = s; });
   var catById = {}, survById = {};
@@ -1207,6 +1279,7 @@
   var openSet = 1;
   var selectedPlan = 'yearly';
   var repeatTotal = 0;
+  var quizReturnTab = 'dialects'; /* tab to return to when leaving the 🎮 Quiz panel (v1.7) */
 
   function t(key) { return I18N[lang][key]; }
   function tFn(key, a, b) { return I18N[lang][key](a, b); }
@@ -1268,6 +1341,8 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    var hgTab = $('#tab-hangul');
+    if (hgTab && H) hgTab.textContent = hgUI('tab');
     /* keep the active chip visible inside the horizontally scrolling 10-language bar */
     var bar = $('#langSwitch');
     var activeBtn = bar ? bar.querySelector('.lang-btn.is-active') : null;
@@ -1538,6 +1613,264 @@
     $('#patternCount').textContent = tFn('countPatterns', items.length);
   }
 
+  /* ───────── 🔤 3-Minute Hangul reading cheat sheet (v1.6 · 100% free · 10 learner languages) ─────────
+     Step 1 how Hangul works (block formulas + interactive consonant × vowel combiner),
+     Step 2 14 basic consonants + 10 basic vowels, Step 3 5 double consonants + batchim,
+     Step 4 mini reading quiz (5 words). Every Hangul/phonetic glyph carries translate="no". */
+  var HG_CHO = { 'ㄱ': 0, 'ㄲ': 1, 'ㄴ': 2, 'ㄷ': 3, 'ㄸ': 4, 'ㄹ': 5, 'ㅁ': 6, 'ㅂ': 7, 'ㅃ': 8, 'ㅅ': 9, 'ㅆ': 10, 'ㅇ': 11, 'ㅈ': 12, 'ㅉ': 13, 'ㅊ': 14, 'ㅋ': 15, 'ㅌ': 16, 'ㅍ': 17, 'ㅎ': 18 };
+  var HG_JUNG = { 'ㅏ': 0, 'ㅐ': 1, 'ㅑ': 2, 'ㅒ': 3, 'ㅓ': 4, 'ㅔ': 5, 'ㅕ': 6, 'ㅖ': 7, 'ㅗ': 8, 'ㅘ': 9, 'ㅙ': 10, 'ㅚ': 11, 'ㅛ': 12, 'ㅜ': 13, 'ㅝ': 14, 'ㅞ': 15, 'ㅟ': 16, 'ㅠ': 17, 'ㅡ': 18, 'ㅢ': 19, 'ㅣ': 20 };
+  var HG_VOW_IDX = { 'ㅏ': 0, 'ㅓ': 1, 'ㅗ': 2, 'ㅜ': 3, 'ㅡ': 4, 'ㅣ': 5 };
+  var HG_FORMULAS = [
+    { blocks: [{ h: 'ㄱ', s: 'g' }, { h: 'ㅏ', s: 'a' }], res: { h: '가', s: 'ga', speak: '가' }, cap: 'f1cap' },
+    { blocks: [{ h: 'ㅎ', s: 'h' }, { h: 'ㅏ', s: 'a' }, { h: 'ㄴ', s: 'n' }], res: { h: '한', s: 'han', speak: '한' }, cap: 'f2cap' }
+  ];
+  var hgCon = 'ㄱ', hgVow = 'ㅏ';
+  var hgQuiz = { idx: 0, score: 0, answered: false, picked: -1, wrongPick: -1, done: false };
+
+  function hgUI(key) {
+    if (!H || !H.ui) return '';
+    var u = H.ui[lang] || H.ui.en;
+    var v = u && u[key];
+    if (typeof v !== 'string' || !v) v = H.ui.en[key];
+    return typeof v === 'string' ? v : '';
+  }
+  function hgConObj(c) { for (var i = 0; i < H.consonants.length; i++) if (H.consonants[i].c === c) return H.consonants[i]; return H.consonants[0]; }
+  function hgVowObj(c) { for (var i = 0; i < H.vowels.length; i++) if (H.vowels[i].c === c) return H.vowels[i]; return H.vowels[0]; }
+  function hgSyllable(con, vow) { return String.fromCharCode(0xAC00 + ((HG_CHO[con] * 21) + HG_JUNG[vow]) * 28); }
+  function hgSyllInfo(con, vow) {
+    var co = hgConObj(con), vo = hgVowObj(vow);
+    var vi = HG_VOW_IDX[vow];
+    var cRom = (con === 'ㅇ') ? '' : (con === 'ㄹ' ? 'r' : co.rom);
+    var rom = cRom + vo.rom;
+    var row = H.syll[con];
+    var local = (lang === 'ja') ? row.ja[vi] : (lang === 'zh' ? row.zh[vi] : null);
+    return { syl: hgSyllable(con, vow), rom: rom, local: local };
+  }
+  function hgGlyph(ch, cls) {
+    return '<span class="' + (cls || 'hg-glyph') + ' notranslate" translate="no" lang="ko">' + esc(ch) + '</span>';
+  }
+  function hgPhon(s) {
+    return '<span class="notranslate" translate="no">' + esc(s) + '</span>';
+  }
+  function hgTileSound(t) {
+    if (lang === 'ja' && t.ja) return t.ja;
+    if (lang === 'zh' && t.zh) return t.zh;
+    return t.rom;
+  }
+  function hgTileHTML(t) {
+    return '<button class="hg-tile" type="button" data-speak="' + esc(t.speak) + '" aria-label="' + esc((t.c || '') + ' ' + (t.rom || '')) + '">' +
+      hgGlyph(t.c) +
+      '<span class="hg-snd notranslate" translate="no">' + esc(hgTileSound(t)) + '</span>' +
+      '<span class="hg-hint">' + esc(t.hint[lang] || t.hint.en) + '</span>' +
+    '</button>';
+  }
+  function hgFormulaHTML(f) {
+    var parts = [];
+    f.blocks.forEach(function (b, i) {
+      if (i) parts.push('<span class="hg-op" aria-hidden="true">+</span>');
+      parts.push('<div class="hg-blk">' + hgGlyph(b.h) + '<span class="hg-blk-s notranslate" translate="no">' + esc(b.s) + '</span></div>');
+    });
+    parts.push('<span class="hg-op" aria-hidden="true">=</span>');
+    parts.push('<button class="hg-blk hg-blk-res" type="button" data-speak="' + esc(f.res.speak) + '" aria-label="' + esc(t('listen')) + ': ' + esc(f.res.speak) + '">' +
+      hgGlyph(f.res.h) + '<span class="hg-blk-s notranslate" translate="no">' + esc(f.res.s) + '</span></button>');
+    return '<div class="hg-formula"><div class="hg-formula-row">' + parts.join('') + '</div>' +
+      '<div class="hg-formula-cap">' + esc(hgUI(f.cap)) + '</div></div>';
+  }
+  function hgCombinerHTML() {
+    var info = hgSyllInfo(hgCon, hgVow);
+    var conBtns = H.combiner.consonants.map(function (c) {
+      return '<button class="hg-comb-btn' + (c === hgCon ? ' is-on' : '') + '" type="button" data-hg-con="' + esc(c) + '" aria-pressed="' + (c === hgCon ? 'true' : 'false') + '">' +
+        hgGlyph(c) + '<span class="hg-blk-s notranslate" translate="no">' + esc(hgConObj(c).rom) + '</span></button>';
+    }).join('');
+    var vowBtns = H.combiner.vowels.map(function (v) {
+      return '<button class="hg-comb-btn' + (v === hgVow ? ' is-on' : '') + '" type="button" data-hg-vow="' + esc(v) + '" aria-pressed="' + (v === hgVow ? 'true' : 'false') + '">' +
+        hgGlyph(v) + '<span class="hg-blk-s notranslate" translate="no">' + esc(hgVowObj(v).rom) + '</span></button>';
+    }).join('');
+    var mainSound = info.local || info.rom;
+    var romExtra = info.local ? '<span class="hg-res-rom notranslate" translate="no">' + esc(info.rom) + '</span>' : '';
+    return '<div class="hg-comb">' +
+      '<p class="hg-comb-title">' + esc(hgUI('combTitle')) + '</p>' +
+      '<p class="hg-comb-label">' + esc(hgUI('combCon')) + '</p>' +
+      '<div class="hg-comb-grid con">' + conBtns + '</div>' +
+      '<p class="hg-comb-label">' + esc(hgUI('combVow')) + '</p>' +
+      '<div class="hg-comb-grid vow">' + vowBtns + '</div>' +
+      '<div class="hg-comb-res" id="hgCombRes">' +
+        '<div class="hg-comb-res-main">' + hgGlyph(info.syl, 'hg-glyph hg-res-syl') +
+          '<span class="hg-res-snd notranslate" translate="no">' + esc(mainSound) + '</span>' + romExtra + '</div>' +
+        '<button class="speak-big" type="button" id="hgResSpeak" data-speak="' + esc(info.syl) + '" aria-label="' + esc(t('listen')) + ': ' + esc(info.syl) + '">🔊</button>' +
+      '</div>' +
+      '<p class="hg-comb-hint">' + esc(hgUI('combHint')) + '</p>' +
+    '</div>';
+  }
+  function hgBatchimHTML() {
+    return H.batchim.map(function (b) {
+      var letters = b.chars.map(function (c) {
+        return '<span class="hg-bm-c notranslate" translate="no" lang="ko">' + esc(c) + '</span>';
+      }).join('');
+      var mean = b.meaning[lang] || b.meaning.en;
+      return '<button class="hg-bm-row" type="button" data-speak="' + esc(b.ex) + '" aria-label="' + esc(t('listen')) + ': ' + esc(b.ex) + '">' +
+        '<span class="hg-bm-letters">' + letters + '</span>' +
+        '<span class="hg-bm-main"><span class="hg-bm-snd notranslate" translate="no">' + esc(b.sound) + '</span>' +
+          '<span class="hg-bm-ex">' + hgGlyph(b.ex, 'hg-glyph hg-bm-ko') + ' <span class="notranslate" translate="no">' + esc(b.exRom) + '</span> · ' + esc(mean) + '</span></span>' +
+        '<span class="hg-bm-spk" aria-hidden="true">🔊</span>' +
+      '</button>';
+    }).join('');
+  }
+  function hgQuizHTML() {
+    var total = H.quiz.length;
+    if (hgQuiz.done) {
+      return '<div class="hg-quiz" id="hgQuiz"><div class="hg-done">' +
+        '<div class="hg-done-emoji">🎉</div>' +
+        '<h3>' + esc(hgUI('quizDoneTitle')) + '</h3>' +
+        '<p>' + esc(hgUI('quizDoneSub')) + '</p>' +
+        '<div class="hg-done-actions"><button class="btn-primary" type="button" data-hg-again="1">' + esc(hgUI('quizAgain')) + '</button></div>' +
+      '</div></div>';
+    }
+    var q = H.quiz[hgQuiz.idx];
+    var qMean = q.meaning[lang] || q.meaning.en;
+    var dots = '';
+    for (var i = 0; i < total; i++) dots += (i < hgQuiz.idx || (i === hgQuiz.idx && hgQuiz.answered)) ? '●' : '○';
+    var opts = q.opts.map(function (wi, pos) {
+      var w = H.quiz[wi];
+      var wm = w.meaning[lang] || w.meaning.en;
+      var cls = 'hg-opt';
+      if (hgQuiz.answered && pos === hgQuiz.picked) cls += ' is-correct';
+      else if (pos === hgQuiz.wrongPick) cls += ' is-wrong';
+      return '<button class="' + cls + '" type="button" data-hg-opt="' + pos + '"' + (hgQuiz.answered ? ' disabled' : '') + '>' +
+        '<b>' + esc(wm) + '</b><span class="hg-opt-rom notranslate" translate="no">' + esc(w.rom) + '</span></button>';
+    }).join('');
+    var fb;
+    if (hgQuiz.answered) {
+      fb = '<p class="hg-quiz-fb is-good" id="hgQuizFb" aria-live="polite">' + esc(hgUI('quizCorrect')) + ' ' +
+        hgGlyph(q.ko, 'hg-glyph hg-ko') + ' = ' + hgPhon(q.rom) + ' · ' + esc(qMean) + '</p>';
+    } else if (hgQuiz.wrongPick >= 0) {
+      fb = '<p class="hg-quiz-fb is-bad" id="hgQuizFb" aria-live="polite">' + esc(hgUI('quizWrong')) + '</p>';
+    } else {
+      fb = '<p class="hg-quiz-fb" id="hgQuizFb" aria-live="polite"></p>';
+    }
+    var next = hgQuiz.answered
+      ? '<button class="btn-primary hg-quiz-next" type="button" id="hgQuizNext" data-hg-next="1">' + esc(hgUI('quizNext')) + '</button>'
+      : '';
+    return '<div class="hg-quiz" id="hgQuiz">' +
+      '<div class="hg-quiz-top"><span id="hgQuizNum">Q ' + (hgQuiz.idx + 1) + ' / ' + total + '</span>' +
+        '<span class="hg-quiz-dots" aria-hidden="true">' + dots + '</span>' +
+        '<span class="hg-quiz-score" id="hgQuizScore">' + esc(hgUI('quizScore')) + ' ' + hgQuiz.score + ' / ' + total + '</span></div>' +
+      '<div class="hg-quiz-word">' + hgGlyph(q.ko, 'hg-glyph hg-quiz-ko') +
+        '<button class="speak-big" type="button" data-speak="' + esc(q.ko) + '" aria-label="' + esc(hgUI('quizListen')) + '">🔊</button></div>' +
+      '<p class="hg-quiz-ask">' + esc(hgUI('quizAsk')) + '</p>' +
+      '<div class="hg-quiz-opts">' + opts + '</div>' + fb + next +
+    '</div>';
+  }
+  function hgStepHead(n, titleKey, subKey, timeKey) {
+    return '<div class="hg-step-head"><span class="hg-num" aria-hidden="true">' + n + '</span>' +
+      '<div><h3>' + esc(hgUI(titleKey)) + '</h3><p>' + esc(hgUI(subKey)) + '</p></div>' +
+      (timeKey ? '<span class="hg-time">' + esc(hgUI(timeKey)) + '</span>' : '') + '</div>';
+  }
+  function renderHangul() {
+    if (!H) return;
+    var panel = $('#panel-hangul');
+    if (!panel) return;
+    var html = '<div class="hg-head"><div class="hg-head-top"><span class="hg-kick">' + esc(hgUI('kick')) + '</span>' +
+      '<span class="hg-free" id="hgFree">' + esc(hgUI('free')) + '</span></div>' +
+      '<h2 class="hg-h1" id="hgTitle">' + esc(hgUI('h1')) + '</h2>' +
+      '<p class="hg-sub" id="hgSub">' + esc(hgUI('sub')) + '</p></div>';
+
+    html += '<section class="hg-step" id="hgStep1">' + hgStepHead(1, 's1title', 's1sub', 's1time') +
+      '<div class="hg-formulas" id="hgFormulas">' + HG_FORMULAS.map(hgFormulaHTML).join('') + '</div>' +
+      hgCombinerHTML() + '</section>';
+
+    html += '<section class="hg-step" id="hgStep2">' + hgStepHead(2, 'step2title', 'step2sub', '') +
+      '<div class="hg-sec"><div class="hg-sec-label">' + esc(hgUI('conLabel')) + '</div>' +
+        '<div class="hg-grid con" id="hgConGrid">' + H.consonants.map(hgTileHTML).join('') + '</div></div>' +
+      '<div class="hg-sec"><div class="hg-sec-label">' + esc(hgUI('vowLabel')) + '</div>' +
+        '<div class="hg-grid vow" id="hgVowGrid">' + H.vowels.map(hgTileHTML).join('') + '</div></div>' +
+      '</section>';
+
+    var dblTiles = H.doubles.map(function (d) {
+      return '<button class="hg-tile" type="button" data-speak="' + esc(d.speak) + '" aria-label="' + esc(d.c + ' ' + d.rom) + '">' +
+        hgGlyph(d.c) + '<span class="hg-snd notranslate" translate="no">' + esc(d.rom) + '</span></button>';
+    }).join('');
+    html += '<section class="hg-step" id="hgStep3">' + hgStepHead(3, 'step3title', 'step3sub', '') +
+      '<div class="hg-sec"><div class="hg-sec-label">' + esc(hgUI('doubleLabel')) + '</div>' +
+        '<div class="hg-grid dbl" id="hgDblGrid">' + dblTiles + '</div>' +
+        '<p class="hg-double-note">' + esc(hgUI('doubleNote')) + '</p></div>' +
+      '<div class="hg-sec"><div class="hg-sec-label">' + esc(hgUI('batchimLabel')) + '</div>' +
+        '<div class="hg-batchim" id="hgBatchim">' + hgBatchimHTML() + '</div>' +
+        '<p class="hg-double-note">' + esc(hgUI('batchimNote')) + '</p></div>' +
+      '</section>';
+
+    html += '<section class="hg-step" id="hgStep4">' + hgStepHead(4, 'step4title', 'step4sub', '') + hgQuizHTML() + '</section>';
+    panel.innerHTML = html;
+  }
+  function hgPlaySyllable() {
+    var btn = $('#hgResSpeak');
+    if (btn) playFromButton(btn);
+  }
+  function hgAnswer(pos) {
+    if (hgQuiz.done || hgQuiz.answered) return;
+    var q = H.quiz[hgQuiz.idx];
+    hgQuiz.wrongPick = -1;
+    if (q.opts[pos] === hgQuiz.idx) {
+      hgQuiz.answered = true;
+      hgQuiz.picked = pos;
+      hgQuiz.score += 1;
+      renderHangul();
+      launchConfetti();
+    } else {
+      hgQuiz.wrongPick = pos;
+      renderHangul();
+    }
+  }
+  function hgNext() {
+    if (hgQuiz.done || !hgQuiz.answered) return;
+    if (hgQuiz.idx + 1 >= H.quiz.length) {
+      hgQuiz.done = true;
+      renderHangul();
+      launchConfetti();
+      return;
+    }
+    hgQuiz.idx += 1;
+    hgQuiz.answered = false;
+    hgQuiz.picked = -1;
+    hgQuiz.wrongPick = -1;
+    renderHangul();
+  }
+  function hgResetQuiz() {
+    hgQuiz = { idx: 0, score: 0, answered: false, picked: -1, wrongPick: -1, done: false };
+    renderHangul();
+  }
+
+  /* ───────── 🎮 Today's 1-Min Quiz banner & language sync (v1.7) ───────── */
+  var QUIZ_PROGRESS_KEY = 'malpop_quiz_v1:progress:global';
+  function readQuizProgress() {
+    try {
+      var p = JSON.parse(store.get(QUIZ_PROGRESS_KEY) || 'null');
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function renderQuizBanner() {
+    var btn = $('#quizBanner');
+    var sub = $('#quizBannerSub');
+    if (!btn || !sub) return;
+    btn.setAttribute('aria-label', t('quizBannerTitle'));
+    var p = readQuizProgress();
+    var d = p && p.days && p.days[todayStr()];
+    if (d && typeof d.score === 'number') {
+      sub.textContent = tFn('quizBannerDone', d.score, d.total || 5, p.streak || 0);
+    } else {
+      sub.textContent = t('quizBannerSub');
+    }
+  }
+  function syncQuizLang() {
+    var rootEl = document.getElementById('malpopQuiz');
+    var api = rootEl && rootEl.__mpq;
+    if (!api || typeof api.setLang !== 'function') return;
+    try {
+      var st = api.getState();
+      if (st && st.mode === 'global' && st.lang !== lang) api.setLang(lang);
+    } catch (e) {}
+  }
+
   /* ───────── WEB PREVIEW packs: Slang (100) & Cinema (150) — catalog-data.js + assets/audio/ ─────────
      Web-exclusive tabs: the 100 viral slang lines and 150 original K-cinema lines live in the hub's
      catalog-data.js with meanings/tags in all 11 languages, and their 250 MP3 clips in assets/audio/. */
@@ -1670,12 +2003,15 @@
   }
 
   /* ───────── Tabs & language ───────── */
-  /* 4 v1.4 tabs + 2 web-exclusive pack tabs */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'slang', 'cinema'];
+  /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 100 · Cinema 150) */
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1) return;
-    activeTab = tab;
+    if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
     stopAudio();
+    stopPackAudio();
+    activeTab = tab;
+    document.body.classList.toggle('quiz-open', tab === 'quiz');
     $$('.mode-tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === tab;
       b.classList.toggle('is-active', on);
@@ -1691,6 +2027,7 @@
     lang = LANGS.indexOf(next) >= 0 ? next : 'en';
     store.set(LS_LANG, lang);
     stopAudio();
+    stopPackAudio();
     applyStaticI18n();
     renderRegionPills();
     renderSitPills();
@@ -1700,9 +2037,12 @@
     renderPatternPills();
     renderPatterns();
     renderCompare();
+    renderHangul();
     renderSlang();
     renderCinema();
     updateStreakBadge();
+    renderQuizBanner();
+    syncQuizLang();
     if (!$('#repeatModal').hidden) renderRepeat();
     if (!$('#proModal').hidden) updateProView();
   }
@@ -1759,7 +2099,7 @@
      Android WebView has no speechSynthesis and no SpeechRecognition. Native TTS goes through
      @capacitor-community/text-to-speech (Capacitor.Plugins.TextToSpeech); the browser preview
      keeps the Web Speech API. 15 human-recorded clips (compare sets #01/#09/#10, word-for-word
-     identical to assets/audio set1–set3) are bundled for reliable 1.0x / 0.75x playback. */
+     identical to malpop.com/assets/audio set1–set3) are bundled for reliable 1.0x / 0.75x playback. */
   var CLIP_SETS = { 1: 'set1', 9: 'set3', 10: 'set2' };
   var CLIP_REGION = { seoul: 'seoul', gyeongsang: 'busan', jeolla: 'jeolla', chungcheong: 'chungcheong', jeju: 'jeju' };
   function clipForItem(it) {
@@ -1911,6 +2251,22 @@
       if (result !== 'done') showToast(t('toastNoAudio'));
     });
   }
+
+  /* Bridge for add-on modules (🎮 Today's 1-Min Quiz): window.MalPopTTS.speak({text, lang, rate}) → Promise.
+     Routes through the app's own TTS chain (bundled clips → native @capacitor-community/text-to-speech → Web Speech). */
+  window.MalPopTTS = {
+    speak: function (o) {
+      o = o || {};
+      return new Promise(function (resolve) {
+        try {
+          speakPhrase({ text: String(o.text || ''), rate: Number(o.rate) || 1, clip: null }, function (result) {
+            if (result !== 'done') { try { showToast(t('toastNoAudio')); } catch (e) {} }
+            resolve(result);
+          });
+        } catch (e) { resolve('unavailable'); }
+      });
+    }
+  };
 
   /* ───────── Repeat modal ───────── */
   var rep = { phrase: null, step: 1, busy: false, complete: false, lastCount: 0, audioFail: false };
@@ -2165,7 +2521,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -2298,7 +2654,7 @@
     var tgt = ev.target instanceof Element ? ev.target : null;
     if (!tgt) return;
 
-    var langBtn = tgt.closest('[data-lang]');
+    var langBtn = tgt.closest('.lang-btn[data-lang]');
     if (langBtn) { setLang(langBtn.getAttribute('data-lang')); return; }
 
     var closeEl = tgt.closest('[data-close]');
@@ -2306,6 +2662,9 @@
 
     var tabBtn = tgt.closest('.mode-tab');
     if (tabBtn) { setTab(tabBtn.getAttribute('data-tab')); return; }
+
+    if (tgt.closest('#quizBanner')) { setTab('quiz'); return; }
+    if (tgt.closest('#quizBackBtn')) { setTab(quizReturnTab || 'dialects'); return; }
 
     var regPill = tgt.closest('#regionPills .pill');
     if (regPill) { regionFilter = regPill.getAttribute('data-region'); renderRegionPills(); renderDialects(); return; }
@@ -2330,6 +2689,21 @@
 
     var packPlayBtn = tgt.closest('.pack-play');
     if (packPlayBtn) { playPack(packPlayBtn); return; }
+
+    var hgConBtn = tgt.closest('[data-hg-con]');
+    if (hgConBtn) { hgCon = hgConBtn.getAttribute('data-hg-con'); renderHangul(); hgPlaySyllable(); return; }
+
+    var hgVowBtn = tgt.closest('[data-hg-vow]');
+    if (hgVowBtn) { hgVow = hgVowBtn.getAttribute('data-hg-vow'); renderHangul(); hgPlaySyllable(); return; }
+
+    var hgOptBtn = tgt.closest('[data-hg-opt]');
+    if (hgOptBtn) { hgAnswer(Number(hgOptBtn.getAttribute('data-hg-opt'))); return; }
+
+    var hgNextBtn = tgt.closest('[data-hg-next]');
+    if (hgNextBtn) { hgNext(); return; }
+
+    var hgAgainBtn = tgt.closest('[data-hg-again]');
+    if (hgAgainBtn) { hgResetQuiz(); return; }
 
     var cmpToggle = tgt.closest('[data-cmp-toggle]');
     if (cmpToggle) {
@@ -2392,6 +2766,7 @@
       C.Plugins.App.addListener('backButton', function () {
         if (!$('#proModal').hidden) { closeModal('proModal'); return; }
         if (!$('#repeatModal').hidden) { closeModal('repeatModal'); return; }
+        if (activeTab === 'quiz') { setTab(quizReturnTab || 'dialects'); return; }
         if (activeTab !== 'dialects') { setTab('dialects'); return; }
         try {
           if (C.Plugins.App.exitApp) C.Plugins.App.exitApp();
@@ -2421,10 +2796,15 @@
     renderPatternPills();
     renderPatterns();
     renderCompare();
+    renderHangul();
     renderSlang();
     renderCinema();
     updateStreakBadge();
+    renderQuizBanner();
     updateRepCount();
+    document.addEventListener('malpop:quiz-ready', function () { syncQuizLang(); renderQuizBanner(); });
+    document.addEventListener('malpop:quiz-complete', function () { renderQuizBanner(); });
+    document.addEventListener('malpop:quiz-practice-complete', function () { renderQuizBanner(); });
     initBackButton();
   }
 
@@ -2480,8 +2860,15 @@
       };
     },
     isPro: isPro,
+    speak: speakPhrase,
+    toast: showToast,
+    t: t,
+    tFn: tFn,
+    syncQuizLang: syncQuizLang,
     repeatLeftToday: repeatLeftToday,
     _setPro: setProForTest,
+    _hangul: function () { return { hasData: !!H, con: hgCon, vow: hgVow, quiz: { idx: hgQuiz.idx, score: hgQuiz.score, answered: hgQuiz.answered, picked: hgQuiz.picked, wrongPick: hgQuiz.wrongPick, done: hgQuiz.done } }; },
+    _hangulReset: function () { hgCon = 'ㄱ'; hgVow = 'ㅏ'; hgResetQuiz(); },
     ADMOB_BANNER_ID: ADMOB_BANNER_ID,
     initAdMob: initAdMob
   };
