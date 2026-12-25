@@ -1141,6 +1141,7 @@
       slAll: 'All (200)', slOmg: 'OMG', slFood: 'Food & Fun', slMood: 'Mood', slTrend: 'Trend',
       cnAll: 'All (150)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Comfort',
       cinemaNote: 'Original lines — not from any real movie',
+      showMore: 'Show more ({n} left)',
       toastPackFail: 'Audio didn’t play — tap again.'
     },
     ja: {
@@ -1150,6 +1151,7 @@
       slAll: 'すべて (200)', slOmg: 'OMG', slFood: 'グルメ・遊び', slMood: '気分', slTrend: 'トレンド',
       cnAll: 'すべて (150)', cnRomance: 'ロマンス', cnDrama: 'ドラマ', cnComfort: '癒し',
       cinemaNote: 'オリジナル台詞 — 実際の映画の引用ではありません',
+      showMore: 'もっと見る（残り {n}）',
       toastPackFail: '音声を再生できませんでした — もう一度タップしてね。'
     },
     zh: {
@@ -1159,6 +1161,7 @@
       slAll: '全部 (200)', slOmg: 'OMG', slFood: '美食・玩樂', slMood: '心情', slTrend: '潮流',
       cnAll: '全部 (150)', cnRomance: '浪漫', cnDrama: '戲劇', cnComfort: '療癒',
       cinemaNote: '原創台詞 — 不是任何真實電影的台詞',
+      showMore: '顯示更多（剩 {n} 句）',
       toastPackFail: '語音沒有播放 — 再點一次試試。'
     },
     es: {
@@ -1168,6 +1171,7 @@
       slAll: 'Todos (200)', slOmg: 'OMG', slFood: 'Comida y diversión', slMood: 'Ánimo', slTrend: 'Tendencia',
       cnAll: 'Todos (150)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Consuelo',
       cinemaNote: 'Frases originales — no son de ninguna película real',
+      showMore: 'Ver más (quedan {n})',
       toastPackFail: 'El audio no sonó — toca de nuevo.'
     },
     id: {
@@ -1177,6 +1181,7 @@
       slAll: 'Semua (200)', slOmg: 'OMG', slFood: 'Kuliner & Seru', slMood: 'Suasana hati', slTrend: 'Tren',
       cnAll: 'Semua (150)', cnRomance: 'Romansa', cnDrama: 'Drama', cnComfort: 'Kenyamanan',
       cinemaNote: 'Kalimat orisinal — bukan dari film sungguhan',
+      showMore: 'Tampilkan lebih banyak (sisa {n})',
       toastPackFail: 'Audio tidak diputar — ketuk lagi.'
     },
     vi: {
@@ -1186,6 +1191,7 @@
       slAll: 'Tất cả (200)', slOmg: 'OMG', slFood: 'Ăn uống & Giải trí', slMood: 'Cảm xúc', slTrend: 'Xu hướng',
       cnAll: 'Tất cả (150)', cnRomance: 'Lãng mạn', cnDrama: 'Kịch tính', cnComfort: 'Chữa lành',
       cinemaNote: 'Lời thoại gốc — không trích từ phim thật nào',
+      showMore: 'Xem thêm (còn {n})',
       toastPackFail: 'Âm thanh không phát — hãy nhấn lại.'
     },
     th: {
@@ -1195,6 +1201,7 @@
       slAll: 'ทั้งหมด (200)', slOmg: 'OMG', slFood: 'อาหาร & ความสนุก', slMood: 'อารมณ์', slTrend: 'เทรนด์',
       cnAll: 'ทั้งหมด (150)', cnRomance: 'โรแมนซ์', cnDrama: 'ดราม่า', cnComfort: 'ปลอบใจ',
       cinemaNote: 'บทพูดออริจินัล — ไม่ได้มาจากหนังเรื่องจริง',
+      showMore: 'แสดงเพิ่มเติม (เหลือ {n})',
       toastPackFail: 'เสียงไม่เล่น — แตะอีกครั้ง'
     },
     pt: {
@@ -1204,6 +1211,7 @@
       slAll: 'Todas (200)', slOmg: 'OMG', slFood: 'Comida e diversão', slMood: 'Humor', slTrend: 'Tendência',
       cnAll: 'Todos (150)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Conforto',
       cinemaNote: 'Falas originais — não são de nenhum filme real',
+      showMore: 'Ver mais (faltam {n})',
       toastPackFail: 'O áudio não tocou — toque de novo.'
     },
     fr: {
@@ -1213,6 +1221,7 @@
       slAll: 'Tout (200)', slOmg: 'OMG', slFood: 'Cuisine & Fun', slMood: 'Humeur', slTrend: 'Tendance',
       cnAll: 'Tout (150)', cnRomance: 'Romance', cnDrama: 'Drame', cnComfort: 'Réconfort',
       cinemaNote: 'Répliques originales — tirées d’aucun vrai film',
+      showMore: 'Afficher plus ({n} restants)',
       toastPackFail: 'L’audio n’a pas joué — appuyez à nouveau.'
     },
     de: {
@@ -1222,6 +1231,7 @@
       slAll: 'Alle (200)', slOmg: 'OMG', slFood: 'Essen & Spaß', slMood: 'Stimmung', slTrend: 'Trend',
       cnAll: 'Alle (150)', cnRomance: 'Romanze', cnDrama: 'Drama', cnComfort: 'Trost',
       cinemaNote: 'Eigene Zeilen — nicht aus einem echten Film',
+      showMore: 'Mehr anzeigen (noch {n})',
       toastPackFail: 'Audio lief nicht — tippe nochmal.'
     }
   };
@@ -1280,6 +1290,30 @@
   var selectedPlan = 'yearly';
   var repeatTotal = 0;
   var quizReturnTab = 'dialects'; /* tab to return to when leaving the 🎮 Quiz panel (v1.7) */
+
+  /* ───────── Pagination — render 24 cards first, "Show more (N left)" reveals the next 24 ───────── */
+  var PAGE_SIZE = 24;
+  var shownCount = { dialects: PAGE_SIZE, survival: PAGE_SIZE, patterns: PAGE_SIZE, compare: PAGE_SIZE, slang: PAGE_SIZE, cinema: PAGE_SIZE };
+  function resetShown(key) { shownCount[key] = PAGE_SIZE; }
+  function moreText(key, total) {
+    var left = Math.max(0, total - shownCount[key]);
+    return String(t('showMore') || 'Show more ({n} left)').replace('{n}', left);
+  }
+  /* Update the "Show more" button under a card list (hidden when everything is shown). */
+  var MORE_BTN_IDS = { dialects: 'dialectMore', patterns: 'patternMore' };
+  function updateMore(key, total) {
+    var btn = document.getElementById(MORE_BTN_IDS[key] || (key + 'More'));
+    if (!btn) return;
+    var left = total - shownCount[key];
+    btn.hidden = left <= 0;
+    if (left > 0) {
+      btn.textContent = moreText(key, total);
+      btn.setAttribute('aria-label', moreText(key, total));
+    }
+  }
+  function slicePage(key, list) {
+    return list.slice(0, shownCount[key]);
+  }
 
   function t(key) { return I18N[lang][key]; }
   function tFn(key) { var f = I18N[lang][key]; return f.apply(null, Array.prototype.slice.call(arguments, 1)); }
@@ -1414,9 +1448,10 @@
   function renderDialects() {
     var list = dialectFiltered();
     var listEl = $('#dialectList');
-    listEl.innerHTML = list.map(dialectCardHTML).join('');
+    listEl.innerHTML = slicePage('dialects', list).map(dialectCardHTML).join('');
     $('#dialectCount').textContent = tFn('countExpr', list.length);
     $('#dialectEmpty').hidden = list.length > 0;
+    updateMore('dialects', list.length);
   }
 
   /* ───────── Survival tab ───────── */
@@ -1473,8 +1508,9 @@
       '<div class="cat-txt"><b>' + esc(catName(c)) + '</b><small>' + esc(catTagline(c)) + '</small></div>' +
       '<span class="cat-free">' + esc(t('catFree')) + '</span>';
     var items = S.items.filter(function (it) { return it.category === c.id; });
-    $('#survivalList').innerHTML = items.map(survCardHTML).join('');
+    $('#survivalList').innerHTML = slicePage('survival', items).map(survCardHTML).join('');
     $('#survivalCount').textContent = tFn('countExpr', items.length);
+    updateMore('survival', items.length);
   }
 
   /* ───────── Compare tab ───────── */
@@ -1524,8 +1560,9 @@
   }
 
   function renderCompare() {
-    var html = D.sets.map(compareCardHTML).join('');
+    var html = slicePage('compare', D.sets).map(compareCardHTML).join('');
     $('#compareList').innerHTML = html;
+    updateMore('compare', D.sets.length);
   }
 
   function toggleCompare(n) {
@@ -1609,8 +1646,9 @@
       '<div class="cat-txt"><b>' + esc(patCatName(c)) + '</b><small>' + esc(patCatTagline(c)) + '</small></div>' +
       '<span class="cat-free">' + esc(t('catFreePatterns')) + '</span>';
     var items = P.items.filter(function (it) { return it.category === c.id; });
-    $('#patternList').innerHTML = items.map(patternCardHTML).join('');
+    $('#patternList').innerHTML = slicePage('patterns', items).map(patternCardHTML).join('');
     $('#patternCount').textContent = tFn('countPatterns', items.length);
+    updateMore('patterns', items.length);
   }
 
   /* ───────── 🔤 3-Minute Hangul reading cheat sheet (v1.6 · 100% free · 10 learner languages) ─────────
@@ -1923,17 +1961,19 @@
   function renderSlang() {
     var items = CAT_SLANG.filter(function (it) { return slangFilter === 'all' || it.cat === slangFilter; });
     $('#slangPills').innerHTML = packPillsHTML('slang');
-    $('#slangList').innerHTML = items.map(function (it) { return packCardHTML(it, 'slang'); }).join('');
+    $('#slangList').innerHTML = slicePage('slang', items).map(function (it) { return packCardHTML(it, 'slang'); }).join('');
     $('#slangCount').textContent = tFn('countExpr', items.length);
     $('#slangEmpty').hidden = items.length > 0;
+    updateMore('slang', items.length);
   }
 
   function renderCinema() {
     var items = CAT_CINEMA.filter(function (it) { return cinemaFilter === 'all' || it.cat === cinemaFilter; });
     $('#cinemaPills').innerHTML = packPillsHTML('cinema');
-    $('#cinemaList').innerHTML = items.map(function (it) { return packCardHTML(it, 'cinema'); }).join('');
+    $('#cinemaList').innerHTML = slicePage('cinema', items).map(function (it) { return packCardHTML(it, 'cinema'); }).join('');
     $('#cinemaCount').textContent = tFn('countExpr', items.length);
     $('#cinemaEmpty').hidden = items.length > 0;
+    updateMore('cinema', items.length);
   }
 
   /* Pack cards play the real bundled MP3s (assets/audio/*.mp3) at 1.0x or 0.75x. */
@@ -2667,23 +2707,38 @@
     if (tgt.closest('#quizBackBtn')) { setTab(quizReturnTab || 'dialects'); return; }
 
     var regPill = tgt.closest('#regionPills .pill');
-    if (regPill) { regionFilter = regPill.getAttribute('data-region'); renderRegionPills(); renderDialects(); return; }
+    if (regPill) { regionFilter = regPill.getAttribute('data-region'); resetShown('dialects'); renderRegionPills(); renderDialects(); return; }
 
     var sitPill = tgt.closest('#sitPills .pill');
-    if (sitPill) { sitFilter = sitPill.getAttribute('data-sit'); renderSitPills(); renderDialects(); return; }
+    if (sitPill) { sitFilter = sitPill.getAttribute('data-sit'); resetShown('dialects'); renderSitPills(); renderDialects(); return; }
 
     var catPill = tgt.closest('#catPills .pill');
-    if (catPill) { catFilter = catPill.getAttribute('data-cat'); renderCatPills(); renderSurvival(); return; }
+    if (catPill) { catFilter = catPill.getAttribute('data-cat'); resetShown('survival'); renderCatPills(); renderSurvival(); return; }
 
     var patPill = tgt.closest('#patternCatPills .pill');
-    if (patPill) { patCatFilter = patPill.getAttribute('data-patcat'); renderPatternPills(); renderPatterns(); return; }
+    if (patPill) { patCatFilter = patPill.getAttribute('data-patcat'); resetShown('patterns'); renderPatternPills(); renderPatterns(); return; }
 
     var packCatPill = tgt.closest('#slangPills .pill, #cinemaPills .pill');
     if (packCatPill) {
       var packCat = packCatPill.getAttribute('data-pack-cat') || 'all';
       stopPackAudio();
-      if (tgt.closest('#slangPills')) { slangFilter = packCat; renderSlang(); }
-      else { cinemaFilter = packCat; renderCinema(); }
+      if (tgt.closest('#slangPills')) { slangFilter = packCat; resetShown('slang'); renderSlang(); }
+      else { cinemaFilter = packCat; resetShown('cinema'); renderCinema(); }
+      return;
+    }
+
+    var moreBtn = tgt.closest('.more-btn[data-more]');
+    if (moreBtn) {
+      var moreKey = moreBtn.getAttribute('data-more');
+      if (moreKey && shownCount[moreKey] !== undefined) {
+        shownCount[moreKey] += PAGE_SIZE;
+        if (moreKey === 'dialects') renderDialects();
+        else if (moreKey === 'survival') renderSurvival();
+        else if (moreKey === 'patterns') renderPatterns();
+        else if (moreKey === 'compare') renderCompare();
+        else if (moreKey === 'slang') renderSlang();
+        else if (moreKey === 'cinema') renderCinema();
+      }
       return;
     }
 
@@ -2853,6 +2908,7 @@
         cinema: CAT_CINEMA.length,
         slangFilter: slangFilter,
         cinemaFilter: cinemaFilter,
+        shown: { dialects: shownCount.dialects, survival: shownCount.survival, patterns: shownCount.patterns, compare: shownCount.compare, slang: shownCount.slang, cinema: shownCount.cinema },
         src: packAudio ? packAudio.src : '',
         rate: packAudio ? packAudio.playbackRate : null,
         paused: packAudio ? packAudio.paused : true,
