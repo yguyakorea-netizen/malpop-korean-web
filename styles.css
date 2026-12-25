@@ -480,10 +480,10 @@ body.quiz-open .hero, body.quiz-open .quiz-entry, body.quiz-open .tabs-wrap { di
 
 /* ═════════ Web preview additions (malpop.com/korean/) ═════════ */
 
-/* 7 tabs: Dialects · Survival · Patterns · Compare (row 1) + Hangul · Slang · Cinema (row 2) — 12-column grid */
+/* 8 tabs: Dialects · Survival · Patterns · Compare (row 1) + Hangul · Slang · Cinema · K-Pop (row 2) — 12-column grid */
 .mode-tabs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
 .mode-tab { grid-column: span 3; }
-.mode-tab[data-tab="hangul"], .mode-tab.pack-tab { grid-column: span 4; }
+.mode-tab[data-tab="hangul"], .mode-tab.pack-tab { grid-column: span 3; }
 
 /* ───────── Slang (100) & Cinema (150) packs — ../catalog-data.js + ../assets/audio/ ───────── */
 .pack-note { display: flex; align-items: center; gap: 6px; margin-top: 6px; background: #FFF9EC; border: 1px dashed var(--sand-line); border-radius: 14px; padding: 9px 11px; font-size: 12px; font-weight: 700; color: var(--sand-ink); line-height: 1.35; }
@@ -545,7 +545,7 @@ html[lang="de"] .webpreview-bar .wp-lang-de { display: inline; }
   .phon-sample { font-size: 11.5px; }
   .tabs-wrap { padding: 12px 32px 10px; }
   .mode-tab { font-size: 13px; padding: 9px 6px; min-height: 44px; }
-  .mode-tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .mode-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .mode-tab, .mode-tab[data-tab="hangul"], .mode-tab.pack-tab { grid-column: span 1; }
   main { padding: 0 32px 56px; }
   .pills { padding: 4px 32px 4px; margin: 0 -32px; }
@@ -558,3 +558,47 @@ html[lang="de"] .webpreview-bar .wp-lang-de { display: inline; }
   .pack-note { font-size: 12px; }
   .foot { padding-top: 24px; font-size: 11.5px; }
 }
+
+
+/* ───────── v1.9 — Patterns (1,000): batched rendering ("Show more" loads 20 more cards at a time) ───────── */
+.pat-more-wrap { display: flex; justify-content: center; padding: 12px 0 4px; }
+.pat-more { width: auto; min-width: 190px; max-width: 100%; padding: 12px 20px; }
+@media (min-width: 900px) { .pat-more-wrap { grid-column: 1 / -1; } }
+
+/* ───────── 🎤 K-Pop (100) · 4-track sing-along mini-player ───────── */
+.song-card { position: relative; margin: 2px 0 12px; padding: 14px 14px 12px; border-radius: 24px; border: 1px solid #F6D3E4; background: linear-gradient(135deg, #FFF7FB 0%, #FFE9F3 100%); box-shadow: var(--shadow); }
+.song-head { display: flex; flex-direction: column; gap: 3px; }
+.song-kicker { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; letter-spacing: .05em; color: #A11F5C; background: #fff; padding: 4px 9px; border-radius: 999px; line-height: 1.1; }
+.song-title { font-size: 18px; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; color: var(--ink); }
+.song-sub { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; }
+.song-player { display: flex; align-items: center; gap: 10px; margin-top: 11px; }
+.song-play { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 16px; border-radius: 999px; background: #B2266A; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -.01em; box-shadow: 0 8px 16px -10px rgba(178,38,106,.9); transition: transform .12s, background .15s; }
+.song-play:active { transform: scale(.97); }
+.song-play.is-playing { background: var(--ink); }
+.song-play .song-play-ico { font-size: 11px; line-height: 1; }
+.song-now { flex: 1; min-width: 0; }
+.song-now-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.song-now-title { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.25; min-width: 0; }
+.song-time { flex: none; font-size: 12px; font-weight: 800; color: #7A1A48; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.song-bar { margin-top: 6px; height: 8px; border-radius: 999px; background: #F3D5E4; overflow: hidden; }
+.song-bar-fill { display: block; height: 100%; width: 0%; border-radius: 999px; background: #B2266A; transition: width .2s linear; }
+.song-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.song-track { display: flex; align-items: center; gap: 7px; min-height: 48px; padding: 8px 9px; border-radius: 16px; background: #fff; border: 1.5px solid #F3D5E4; text-align: left; transition: border-color .15s, box-shadow .15s; }
+.song-track .st-num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #FBE1EE; color: #8A1B4E; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; line-height: 1; }
+.song-track .st-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.song-track .st-txt b { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
+.song-track .st-txt small { font-size: 11px; font-weight: 700; color: var(--ink-2); line-height: 1.3; overflow-wrap: anywhere; }
+.song-track .st-dur { flex: none; font-size: 11.5px; font-weight: 800; color: var(--ink-3); }
+.song-track.is-active { border-color: #B2266A; box-shadow: 0 8px 18px -14px rgba(178,38,106,.9); }
+.song-track.is-active .st-num { background: #B2266A; color: #fff; }
+.song-lyrics-box { margin-top: 10px; border-radius: 16px; background: #fff; border: 1.5px solid #F3D5E4; }
+.song-lyrics-box summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 10px 12px; font-size: 12.5px; font-weight: 800; color: #8A1B4E; }
+.song-lyrics-box summary::-webkit-details-marker { display: none; }
+.song-lyrics-box summary::after { content: '▾'; font-size: 12px; color: #8A1B4E; transition: transform .2s; }
+.song-lyrics-box[open] summary::after { transform: rotate(180deg); }
+.song-lyrics { padding: 2px 12px 12px; }
+.song-ly-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.song-ly-list li { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border-radius: 10px; background: #FFF5FA; }
+.ly-ko { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.ly-ro { font-size: 12px; font-weight: 700; color: #8A1B4E; line-height: 1.35; }
+.song-note { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink-3); line-height: 1.4; }

@@ -1,21 +1,23 @@
 /* MalPop Korean — app logic (EN | 日本語 | 中文 | ES | ID | VI | TH | PT | FR | DE — 10 learner languages)
    Data: data-dialects.js (100 expressions, 5 regions, 50 compare sets = 250 regional sentences)
          data-survival.js (150 survival expressions, 10 categories, 3 free + 12 pro each)
-         data-patterns.js (300 core patterns × 2 examples = 600, 10 categories, 1 free + 29 pro each)
+         data-patterns.js (1,000 core patterns × 2 examples = 2,000, 10 categories, 1 free + 99 pro each)
+         — loaded lazily on first open of the Patterns tab (v1.9) so startup stays instant
          data-hangul.js (3-min Hangul reading cheat sheet, v1.6, 100% free)
          catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 200 viral slang + 150 original
-         K-cinema lines with 370 bundled MP3s in assets/audio/ (11-language meanings) — adds the
-         Slang (200) & Cinema (150) tabs on top of the shared v1.8 app.
+         K-cinema lines + 100 K-Pop fan & concert lines with 470 bundled MP3s in assets/audio/
+         (11-language meanings) — adds the Slang (200), Cinema (150) & K-Pop (100) tabs on top of
+         the shared v1.9 app, plus a 4-track K-Pop sing-along mini-player.
 */
 (function () {
   'use strict';
 
   var D = window.MALPOP_KR_DIALECTS;
   var S = window.MALPOP_KR_SURVIVAL;
-  var P = window.MALPOP_KR_PATTERNS;
+  var P = null; /* 1,000 core patterns — lazily loaded from data-patterns.js (v1.9) */
   var H = window.MALPOP_KR_HANGUL || null; /* 🔤 3-Minute Hangul cheat sheet (v1.6, 100% free) */
-  var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 200 · Cinema 150) */
-  if (!D || !S || !P) { console.error('MalPop Korean: data files failed to load'); return; }
+  var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 200 · Cinema 150 · K-Pop 100) */
+  if (!D || !S) { console.error('MalPop Korean: data files failed to load'); return; }
 
   var LS_PHON = 'malpop_kr_phon_v1';
   var LS_LANG = 'malpop_kr_lang_v1';
@@ -31,20 +33,21 @@
     en: {
       docTitle: 'MalPop Korean — Learn Real Korean & Regional Dialects',
       heroTitle: 'Speak real Korean,<br>one pop at a time.',
-      heroSub: '300 core patterns · 100 dialects · 150 survival · 3-min Hangul',
+      heroSub: '1,000 core patterns · 100 dialects · 150 survival · 3-min Hangul',
       phonTitle: 'Easy Phonetic',
       phonSample: '“bop moot-nah?” style',
       tabDialects: 'Dialects (100)',
       tabSurvival: 'Survival (150)',
-      tabPatterns: 'Patterns (300)',
+      tabPatterns: 'Patterns (1,000)',
       tabCompare: 'Compare (50)',
       metaHintDialect: 'Tap 🔊 to hear it',
       metaHintSurvival: 'First 3 free in every category',
       metaHintPatterns: '1st pattern in every category is free',
-      catFreePatterns: '1 free · 29 pro',
+      catFreePatterns: '1 free · 99 pro',
       patternFree: 'FREE',
       examplesLabel: 'Examples',
       countPatterns: function (n) { return n + (n === 1 ? ' pattern' : ' patterns'); },
+      showMorePatterns: 'Show more',
       lockPatternRow: '🔒 Unlock this pattern with MalPop Pro',
       emptyDialect: 'No expressions match those filters.',
       compareTitle: 'Same phrase, five flavors',
@@ -96,9 +99,9 @@
       repLeft: function (left) { return 'Free repeats left today: ' + left; },
       repAudioNote: '🔇 Audio isn’t available here — read it out loud, then tap Next.',
       proTitle: 'Go <span>Pro</span>',
-      proSub: 'Unlock Core Patterns 300, every Survival phrase, every region comparison, every cultural tip — and unlimited 3× repeats.',
-      proF0t: 'Core Patterns 300 (290 unlocked)',
-      proF0s: '1st pattern in each of the 10 categories free · unlock the other 290',
+      proSub: 'Unlock Core Patterns 1,000, every Survival phrase, every region comparison, every cultural tip — and unlimited 3× repeats.',
+      proF0t: 'Core Patterns 1,000 (990 unlocked)',
+      proF0s: '1st pattern in each of the 10 categories free · unlock the other 990',
       proF1t: 'All 150 Survival Korean phrases',
       proF1s: '3 free in every category · unlock the other 120',
       proF2t: 'All 50 region comparisons',
@@ -128,7 +131,7 @@
       proNoteCompare: 'Sets #04–#50 are included with Pro. Free preview: #01–#03.',
       proNoteTip: 'This cultural tip is included with Pro. Free tip preview: the first 3 sets.',
       proNoteSurvival: 'Survival Korean: the first 3 phrases in each category are free — the other 120 are Pro.',
-      proNotePatterns: 'Core Patterns: the 1st pattern in every category is free — the other 290 are Pro.',
+      proNotePatterns: 'Core Patterns: the 1st pattern in every category is free — the other 990 are Pro.',
       quizBannerTitle: "Today's 1-Min Quiz",
       quizBannerBadge: 'Daily 5',
       quizBannerSub: '5 new questions every day · 120 slang & dialect Qs · 1 minute',
@@ -141,20 +144,21 @@
     ja: {
       docTitle: 'MalPop Korean — 本物の韓国語と方言をひとくちずつ',
       heroTitle: '本物の韓国語を、<br>ひとくちずつ。',
-      heroSub: '核心パターン 300 · 方言 100 · サバイバル 150 · 3分ハングル',
+      heroSub: '核心パターン 1,000 · 方言 100 · サバイバル 150 · 3分ハングル',
       phonTitle: 'かんたん発音',
       phonSample: '「パプ ムンナ？」みたいに',
       tabDialects: '方言 (100)',
       tabSurvival: 'サバイバル (150)',
-      tabPatterns: 'パターン (300)',
+      tabPatterns: 'パターン (1,000)',
       tabCompare: '地域くらべ (50)',
       metaHintDialect: '🔊 をタップして聞く',
       metaHintSurvival: '各カテゴリ最初の3つは無料',
       metaHintPatterns: '各カテゴリの1つ目は無料',
-      catFreePatterns: '1つ無料 · 29個Pro',
+      catFreePatterns: '1つ無料 · 99個Pro',
       patternFree: '無料',
       examplesLabel: '例文',
       countPatterns: function (n) { return n + 'パターン'; },
+      showMorePatterns: 'もっと見る',
       lockPatternRow: '🔒 MalPop Pro でこのパターンを解放',
       emptyDialect: '条件に合うフレーズがありません。',
       compareTitle: '同じ意味、5つの味',
@@ -206,9 +210,9 @@
       repLeft: function (left) { return '今日の無料リピート残り ' + left + '回'; },
       repAudioNote: '🔇 この環境では音声を再生できません — 声に出して読んでから「次へ」を押してね！',
       proTitle: '<span>Pro</span> にアップグレード',
-      proSub: '核心パターン300・サバイバル韓国語・地域くらべ・文化メモのすべてと、3回リピート無制限を解放。',
-      proF0t: '核心パターン 300（290個を解放）',
-      proF0s: '10カテゴリ各1つ目は無料 · 残り290個を解放',
+      proSub: '核心パターン1,000・サバイバル韓国語・地域くらべ・文化メモのすべてと、3回リピート無制限を解放。',
+      proF0t: '核心パターン 1,000（990個を解放）',
+      proF0s: '10カテゴリ各1つ目は無料 · 残り990個を解放',
       proF1t: 'サバイバル韓国語 150フレーズすべて',
       proF1s: '各カテゴリ3つは無料 · 残り120フレーズを解放',
       proF2t: '地域くらべ 50セットすべて',
@@ -238,7 +242,7 @@
       proNoteCompare: 'セット#04〜#50はProに含まれます。無料お試しは #01〜#03。',
       proNoteTip: 'この文化メモはProに含まれます。お試しは最初の3セット。',
       proNoteSurvival: 'サバイバル韓国語は各カテゴリ最初の3つが無料、残り120フレーズがPro。',
-      proNotePatterns: '核心パターンは各カテゴリの1つ目が無料、残り290個がProです。',
+      proNotePatterns: '核心パターンは各カテゴリの1つ目が無料、残り990個がProです。',
       quizBannerTitle: '今日の1分韓国語クイズ',
       quizBannerBadge: '毎日5問',
       quizBannerSub: '毎日新しい5問 · スラング・方言120問 · 1分で完了',
@@ -251,20 +255,21 @@
     zh: {
       docTitle: 'MalPop Korean — 學會真正的韓語與方言',
       heroTitle: '說出真正的韓語，<br>一口一口學會。',
-      heroSub: '300 個核心句型 · 100 句方言 · 150 句生存韓語 · 3 分鐘韓文字',
+      heroSub: '1,000 個核心句型 · 100 句方言 · 150 句生存韓語 · 3 分鐘韓文字',
       phonTitle: '注音發音',
       phonSample: '像「帕普 莫勾搜喲？」這樣',
       tabDialects: '方言 (100)',
       tabSurvival: '生存 (150)',
-      tabPatterns: '句型 (300)',
+      tabPatterns: '句型 (1,000)',
       tabCompare: '地區對比 (50)',
       metaHintDialect: '點 🔊 聆聽發音',
       metaHintSurvival: '每類前 3 句免費',
       metaHintPatterns: '每類第 1 個句型免費',
-      catFreePatterns: '1 個免費 · 29 個 Pro',
+      catFreePatterns: '1 個免費 · 99 個 Pro',
       patternFree: '免費',
       examplesLabel: '例句',
       countPatterns: function (n) { return n + ' 個句型'; },
+      showMorePatterns: '載入更多',
       lockPatternRow: '🔒 用 MalPop Pro 解鎖這個句型',
       emptyDialect: '沒有符合條件的句子。',
       compareTitle: '同一句話，五種味道',
@@ -316,9 +321,9 @@
       repLeft: function (left) { return '今日免費重複次數剩 ' + left + ' 次'; },
       repAudioNote: '🔇 此環境無法播放語音 — 大聲唸出來再按「下一步」！',
       proTitle: '升級 <span>Pro</span>',
-      proSub: '解鎖核心句型 300、全部生存韓語、所有地區對比、所有文化小知識，以及無限次 3 次重複練習。',
-      proF0t: '核心句型 300（解鎖 290 個）',
-      proF0s: '10 個類別各第 1 個免費 · 解鎖其餘 290 個',
+      proSub: '解鎖核心句型 1,000、全部生存韓語、所有地區對比、所有文化小知識，以及無限次 3 次重複練習。',
+      proF0t: '核心句型 1,000（解鎖 990 個）',
+      proF0s: '10 個類別各第 1 個免費 · 解鎖其餘 990 個',
       proF1t: '全部 150 句生存韓語',
       proF1s: '每類 3 句免費 · 解鎖其餘 120 句',
       proF2t: '全部 50 組地區對比',
@@ -348,7 +353,7 @@
       proNoteCompare: '#04–#50 組對比包含在 Pro 內。免費體驗：#01–#03。',
       proNoteTip: '這則文化小知識包含在 Pro 內。免費體驗：前 3 組。',
       proNoteSurvival: '生存韓語每類前 3 句免費，其餘 120 句為 Pro。',
-      proNotePatterns: '核心句型每類第 1 個免費，其餘 290 個為 Pro。',
+      proNotePatterns: '核心句型每類第 1 個免費，其餘 990 個為 Pro。',
       quizBannerTitle: '今日 1 分鐘韓語小測驗',
       quizBannerBadge: '每日 5 題',
       quizBannerSub: '每天 5 道新題 · 120 道流行語與方言 · 1 分鐘完成',
@@ -362,20 +367,21 @@
     es: {
       docTitle: "MalPop Korean — Aprende coreano real y sus dialectos",
       heroTitle: "Habla coreano de verdad,<br>poquito a poco.",
-      heroSub: "300 patrones clave · 100 dialectos · 150 de supervivencia · Hangul en 3 min",
+      heroSub: "1.000 patrones clave · 100 dialectos · 150 de supervivencia · Hangul en 3 min",
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanización en inglés",
       tabDialects: "Dialectos (100)",
       tabSurvival: "Supervivencia (150)",
-      tabPatterns: "Patrones (300)",
+      tabPatterns: "Patrones (1.000)",
       tabCompare: "Comparar (50)",
       metaHintDialect: "Toca 🔊 para escucharlo",
       metaHintSurvival: "Las 3 primeras de cada categoría son gratis",
       metaHintPatterns: "El 1.er patrón de cada categoría es gratis",
-      catFreePatterns: "1 gratis · 29 Pro",
+      catFreePatterns: "1 gratis · 99 Pro",
       patternFree: "GRATIS",
       examplesLabel: "Ejemplos",
       countPatterns: function (n) { return fmt({one:"{n} patrón",other:"{n} patrones"}, { n: n }); },
+      showMorePatterns: "Mostrar más",
       lockPatternRow: "🔒 Desbloquea este patrón con MalPop Pro",
       emptyDialect: "No hay expresiones que coincidan con esos filtros.",
       compareTitle: "La misma frase, cinco acentos",
@@ -427,9 +433,9 @@
       repLeft: function (left) { return fmt("Repeticiones gratis que quedan hoy: {left}", { left: left }); },
       repAudioNote: "🔇 Aquí no hay audio — léelo en voz alta y toca Siguiente.",
       proTitle: "Hazte <span>Pro</span>",
-      proSub: "Desbloquea los 300 patrones clave, todas las frases de supervivencia, todas las comparaciones regionales, todos los consejos culturales y repeticiones 3× ilimitadas.",
-      proF0t: "Patrones clave 300 (290 desbloqueados)",
-      proF0s: "1.er patrón de cada una de las 10 categorías gratis · desbloquea los otros 290",
+      proSub: "Desbloquea los 1.000 patrones clave, todas las frases de supervivencia, todas las comparaciones regionales, todos los consejos culturales y repeticiones 3× ilimitadas.",
+      proF0t: "Patrones clave 1.000 (990 desbloqueados)",
+      proF0s: "1.er patrón de cada una de las 10 categorías gratis · desbloquea los otros 990",
       proF1t: "Las 150 frases de coreano de supervivencia",
       proF1s: "3 gratis en cada categoría · desbloquea las otras 120",
       proF2t: "Las 50 comparaciones regionales",
@@ -459,7 +465,7 @@
       proNoteCompare: "Los sets #04–#50 están incluidos con Pro. Vista previa gratis: #01–#03.",
       proNoteTip: "Este consejo cultural está incluido con Pro. Vista previa gratis: los 3 primeros sets.",
       proNoteSurvival: "Supervivencia: las 3 primeras frases de cada categoría son gratis — las otras 120 son Pro.",
-      proNotePatterns: "Patrones clave: el 1.er patrón de cada categoría es gratis — los otros 290 son Pro.",
+      proNotePatterns: "Patrones clave: el 1.er patrón de cada categoría es gratis — los otros 990 son Pro.",
       quizBannerTitle: "Quiz de 1 minuto de hoy",
       quizBannerBadge: "5 al día",
       quizBannerSub: "5 preguntas nuevas cada día · 120 de jerga y dialecto · 1 minuto",
@@ -472,20 +478,21 @@
     id: {
       docTitle: "MalPop Korean — Belajar Bahasa Korea Asli & Dialeknya",
       heroTitle: "Bicara bahasa Korea asli,<br>sedikit demi sedikit.",
-      heroSub: "300 pola inti · 100 dialek · 150 ungkapan darurat · Hangul 3 menit",
+      heroSub: "1.000 pola inti · 100 dialek · 150 ungkapan darurat · Hangul 3 menit",
       phonTitle: "Ejaan mudah",
       phonSample: "“bop moot-nah?” — cara baca bahasa Inggris",
       tabDialects: "Dialek (100)",
       tabSurvival: "Darurat (150)",
-      tabPatterns: "Pola (300)",
+      tabPatterns: "Pola (1.000)",
       tabCompare: "Bandingkan (50)",
       metaHintDialect: "Ketuk 🔊 untuk mendengar",
       metaHintSurvival: "3 pertama di tiap kategori gratis",
       metaHintPatterns: "Pola ke-1 di tiap kategori gratis",
-      catFreePatterns: "1 gratis · 29 Pro",
+      catFreePatterns: "1 gratis · 99 Pro",
       patternFree: "GRATIS",
       examplesLabel: "Contoh",
       countPatterns: function (n) { return fmt("{n} pola", { n: n }); },
+      showMorePatterns: "Tampilkan lagi",
       lockPatternRow: "🔒 Buka pola ini dengan MalPop Pro",
       emptyDialect: "Tidak ada ungkapan yang cocok dengan filter itu.",
       compareTitle: "Kalimat sama, lima cita rasa",
@@ -537,9 +544,9 @@
       repLeft: function (left) { return fmt("Sisa ulangan gratis hari ini: {left}", { left: left }); },
       repAudioNote: "🔇 Audio tidak tersedia di sini — baca dengan suara keras lalu ketuk Lanjut.",
       proTitle: "Jadi <span>Pro</span>",
-      proSub: "Buka 300 Pola Inti, semua ungkapan Darurat, semua perbandingan daerah, semua tips budaya — dan ulangan 3× tanpa batas.",
-      proF0t: "300 Pola Inti (290 terbuka)",
-      proF0s: "Pola ke-1 di tiap 10 kategori gratis · buka 290 lainnya",
+      proSub: "Buka 1.000 Pola Inti, semua ungkapan Darurat, semua perbandingan daerah, semua tips budaya — dan ulangan 3× tanpa batas.",
+      proF0t: "1.000 Pola Inti (990 terbuka)",
+      proF0s: "Pola ke-1 di tiap 10 kategori gratis · buka 990 lainnya",
       proF1t: "Semua 150 ungkapan Darurat",
       proF1s: "3 gratis di tiap kategori · buka 120 lainnya",
       proF2t: "Semua 50 perbandingan daerah",
@@ -569,7 +576,7 @@
       proNoteCompare: "Set #04–#50 termasuk dalam Pro. Pratinjau gratis: #01–#03.",
       proNoteTip: "Tips budaya ini termasuk dalam Pro. Pratinjau gratis: 3 set pertama.",
       proNoteSurvival: "Darurat: 3 ungkapan pertama di tiap kategori gratis — 120 lainnya Pro.",
-      proNotePatterns: "Pola Inti: pola ke-1 di tiap kategori gratis — 290 lainnya Pro.",
+      proNotePatterns: "Pola Inti: pola ke-1 di tiap kategori gratis — 990 lainnya Pro.",
       quizBannerTitle: "Kuis 1 Menit Hari Ini",
       quizBannerBadge: "5 per hari",
       quizBannerSub: "5 soal baru setiap hari · 120 soal slang & dialek · 1 menit",
@@ -582,20 +589,21 @@
     vi: {
       docTitle: "MalPop Korean — Học tiếng Hàn thực tế & phương ngữ",
       heroTitle: "Nói tiếng Hàn thật,<br>từng chút một.",
-      heroSub: "300 mẫu câu cốt lõi · 100 phương ngữ · 150 câu sinh tồn · Hangul 3 phút",
+      heroSub: "1.000 mẫu câu cốt lõi · 100 phương ngữ · 150 câu sinh tồn · Hangul 3 phút",
       phonTitle: "Phiên âm dễ",
       phonSample: "“bop moot-nah?” — phiên âm tiếng Anh",
       tabDialects: "Phương ngữ (100)",
       tabSurvival: "Sinh tồn (150)",
-      tabPatterns: "Mẫu câu (300)",
+      tabPatterns: "Mẫu câu (1.000)",
       tabCompare: "So sánh (50)",
       metaHintDialect: "Nhấn 🔊 để nghe",
       metaHintSurvival: "3 câu đầu mỗi mục miễn phí",
       metaHintPatterns: "Mẫu câu đầu mỗi mục miễn phí",
-      catFreePatterns: "1 miễn phí · 29 Pro",
+      catFreePatterns: "1 miễn phí · 99 Pro",
       patternFree: "MIỄN PHÍ",
       examplesLabel: "Ví dụ",
       countPatterns: function (n) { return fmt("{n} mẫu câu", { n: n }); },
+      showMorePatterns: "Xem thêm",
       lockPatternRow: "🔒 Mở khóa mẫu câu này với MalPop Pro",
       emptyDialect: "Không có câu nào khớp với bộ lọc.",
       compareTitle: "Cùng một câu, năm sắc thái",
@@ -647,9 +655,9 @@
       repLeft: function (left) { return fmt("Lượt lặp miễn phí còn lại hôm nay: {left}", { left: left }); },
       repAudioNote: "🔇 Ở đây không có âm thanh — hãy đọc to rồi nhấn Tiếp.",
       proTitle: "Nâng cấp <span>Pro</span>",
-      proSub: "Mở khóa 300 mẫu câu cốt lõi, toàn bộ câu sinh tồn, mọi so sánh vùng miền, mọi mẹo văn hóa và lặp 3× không giới hạn.",
-      proF0t: "300 mẫu câu cốt lõi (mở 290)",
-      proF0s: "Mẫu câu đầu tiên mỗi mục trong 10 mục miễn phí · mở 290 mẫu còn lại",
+      proSub: "Mở khóa 1.000 mẫu câu cốt lõi, toàn bộ câu sinh tồn, mọi so sánh vùng miền, mọi mẹo văn hóa và lặp 3× không giới hạn.",
+      proF0t: "1.000 mẫu câu cốt lõi (mở 990)",
+      proF0s: "Mẫu câu đầu tiên mỗi mục trong 10 mục miễn phí · mở 990 mẫu còn lại",
       proF1t: "Toàn bộ 150 câu tiếng Hàn sinh tồn",
       proF1s: "3 câu miễn phí mỗi mục · mở 120 câu còn lại",
       proF2t: "Toàn bộ 50 bộ so sánh vùng miền",
@@ -679,7 +687,7 @@
       proNoteCompare: "Các bộ #04–#50 có trong gói Pro. Xem trước miễn phí: #01–#03.",
       proNoteTip: "Mẹo văn hóa này có trong gói Pro. Xem trước miễn phí: 3 bộ đầu.",
       proNoteSurvival: "Sinh tồn: 3 câu đầu mỗi mục miễn phí — 120 câu còn lại thuộc gói Pro.",
-      proNotePatterns: "Mẫu câu cốt lõi: mẫu đầu tiên mỗi mục miễn phí — 290 mẫu còn lại thuộc gói Pro.",
+      proNotePatterns: "Mẫu câu cốt lõi: mẫu đầu tiên mỗi mục miễn phí — 990 mẫu còn lại thuộc gói Pro.",
       quizBannerTitle: "Quiz 1 phút hôm nay",
       quizBannerBadge: "5 câu/ngày",
       quizBannerSub: "5 câu mới mỗi ngày · 120 câu tiếng lóng & phương ngữ · 1 phút",
@@ -692,20 +700,21 @@
     th: {
       docTitle: "MalPop Korean — เรียนภาษาเกาหลีจริง ๆ พร้อมภาษาถิ่น",
       heroTitle: "พูดเกาหลีได้จริง<br>ทีละคำ",
-      heroSub: "300 สำนวนหลัก · 100 ภาษาถิ่น · 150 ประโยคเอาตัวรอด · ฮันกึล 3 นาที",
+      heroSub: "1,000 สำนวนหลัก · 100 ภาษาถิ่น · 150 ประโยคเอาตัวรอด · ฮันกึล 3 นาที",
       phonTitle: "คำอ่านง่าย ๆ",
       phonSample: "“bop moot-nah?” — คำอ่านอักษรอังกฤษ",
       tabDialects: "ภาษาถิ่น (100)",
       tabSurvival: "เอาตัวรอด (150)",
-      tabPatterns: "สำนวน (300)",
+      tabPatterns: "สำนวน (1,000)",
       tabCompare: "เทียบถิ่น (50)",
       metaHintDialect: "แตะ 🔊 เพื่อฟังเสียง",
       metaHintSurvival: "3 ประโยคแรกของทุกหมวดฟรี",
       metaHintPatterns: "สำนวนแรกของทุกหมวดฟรี",
-      catFreePatterns: "ฟรี 1 · Pro 29",
+      catFreePatterns: "ฟรี 1 · Pro 99",
       patternFree: "ฟรี",
       examplesLabel: "ตัวอย่าง",
       countPatterns: function (n) { return fmt("{n} สำนวน", { n: n }); },
+      showMorePatterns: "ดูเพิ่มเติม",
       lockPatternRow: "🔒 ปลดล็อกสำนวนนี้ด้วย MalPop Pro",
       emptyDialect: "ไม่มีประโยคที่ตรงกับตัวกรอง",
       compareTitle: "ประโยคเดียวกัน ห้าสำเนียง",
@@ -757,9 +766,9 @@
       repLeft: function (left) { return fmt("รอบซ้ำฟรีที่เหลือวันนี้: {left}", { left: left }); },
       repAudioNote: "🔇 ที่นี่ไม่มีเสียง — อ่านออกเสียงดัง ๆ แล้วแตะถัดไป",
       proTitle: "อัปเกรดเป็น <span>Pro</span>",
-      proSub: "ปลดล็อก 300 สำนวนหลัก ประโยคเอาตัวรอดทุกประโยค การเทียบทุกภูมิภาค เกร็ดวัฒนธรรมทุกข้อ และฝึกซ้ำ 3× แบบไม่จำกัด",
-      proF0t: "300 สำนวนหลัก (ปลดล็อก 290)",
-      proF0s: "สำนวนแรกของทั้ง 10 หมวดฟรี · ปลดล็อกอีก 290 สำนวน",
+      proSub: "ปลดล็อก 1,000 สำนวนหลัก ประโยคเอาตัวรอดทุกประโยค การเทียบทุกภูมิภาค เกร็ดวัฒนธรรมทุกข้อ และฝึกซ้ำ 3× แบบไม่จำกัด",
+      proF0t: "1,000 สำนวนหลัก (ปลดล็อก 990)",
+      proF0s: "สำนวนแรกของทั้ง 10 หมวดฟรี · ปลดล็อกอีก 990 สำนวน",
       proF1t: "150 ประโยคเอาตัวรอดครบชุด",
       proF1s: "ฟรี 3 ประโยคทุกหมวด · ปลดล็อกอีก 120 ประโยค",
       proF2t: "การเทียบภูมิภาคครบ 50 ชุด",
@@ -789,7 +798,7 @@
       proNoteCompare: "ชุด #04–#50 รวมอยู่ใน Pro แล้ว ตัวอย่างฟรี: #01–#03",
       proNoteTip: "เกร็ดวัฒนธรรมนี้รวมอยู่ใน Pro ตัวอย่างฟรี: 3 ชุดแรก",
       proNoteSurvival: "เอาตัวรอด: 3 ประโยคแรกของทุกหมวดฟรี — อีก 120 ประโยคเป็น Pro",
-      proNotePatterns: "สำนวนหลัก: สำนวนแรกของทุกหมวดฟรี — อีก 290 สำนวนเป็น Pro",
+      proNotePatterns: "สำนวนหลัก: สำนวนแรกของทุกหมวดฟรี — อีก 990 สำนวนเป็น Pro",
       quizBannerTitle: "ควิซ 1 นาทีวันนี้",
       quizBannerBadge: "วันละ 5 ข้อ",
       quizBannerSub: "ข้อใหม่ 5 ข้อทุกวัน · 120 ข้อสแลงและภาษาถิ่น · 1 นาที",
@@ -802,20 +811,21 @@
     pt: {
       docTitle: "MalPop Korean — Aprenda coreano de verdade e seus dialetos",
       heroTitle: "Fale coreano de verdade,<br>aos pouquinhos.",
-      heroSub: "300 padrões essenciais · 100 dialetos · 150 de sobrevivência · Hangul em 3 min",
+      heroSub: "1.000 padrões essenciais · 100 dialetos · 150 de sobrevivência · Hangul em 3 min",
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanização em inglês",
       tabDialects: "Dialetos (100)",
       tabSurvival: "Sobrevivência (150)",
-      tabPatterns: "Padrões (300)",
+      tabPatterns: "Padrões (1.000)",
       tabCompare: "Comparar (50)",
       metaHintDialect: "Toque em 🔊 para ouvir",
       metaHintSurvival: "As 3 primeiras de cada categoria são grátis",
       metaHintPatterns: "O 1º padrão de cada categoria é grátis",
-      catFreePatterns: "1 grátis · 29 Pro",
+      catFreePatterns: "1 grátis · 99 Pro",
       patternFree: "GRÁTIS",
       examplesLabel: "Exemplos",
       countPatterns: function (n) { return fmt({one:"{n} padrão",other:"{n} padrões"}, { n: n }); },
+      showMorePatterns: "Mostrar mais",
       lockPatternRow: "🔒 Desbloqueie este padrão com o MalPop Pro",
       emptyDialect: "Nenhuma expressão corresponde a esses filtros.",
       compareTitle: "A mesma frase, cinco sotaques",
@@ -867,9 +877,9 @@
       repLeft: function (left) { return fmt("Repetições grátis restantes hoje: {left}", { left: left }); },
       repAudioNote: "🔇 Sem áudio aqui — leia em voz alta e toque em Próximo.",
       proTitle: "Vire <span>Pro</span>",
-      proSub: "Desbloqueie os 300 padrões essenciais, todas as frases de sobrevivência, todas as comparações regionais, todas as dicas culturais — e repetições 3× ilimitadas.",
-      proF0t: "Padrões essenciais 300 (290 desbloqueados)",
-      proF0s: "1º padrão de cada uma das 10 categorias grátis · desbloqueie os outros 290",
+      proSub: "Desbloqueie os 1.000 padrões essenciais, todas as frases de sobrevivência, todas as comparações regionais, todas as dicas culturais — e repetições 3× ilimitadas.",
+      proF0t: "Padrões essenciais 1.000 (990 desbloqueados)",
+      proF0s: "1º padrão de cada uma das 10 categorias grátis · desbloqueie os outros 990",
       proF1t: "Todas as 150 frases de sobrevivência",
       proF1s: "3 grátis em cada categoria · desbloqueie as outras 120",
       proF2t: "Todas as 50 comparações regionais",
@@ -899,7 +909,7 @@
       proNoteCompare: "Os conjuntos #04–#50 estão incluídos no Pro. Prévia grátis: #01–#03.",
       proNoteTip: "Esta dica cultural está incluída no Pro. Prévia grátis: os 3 primeiros conjuntos.",
       proNoteSurvival: "Sobrevivência: as 3 primeiras frases de cada categoria são grátis — as outras 120 são Pro.",
-      proNotePatterns: "Padrões essenciais: o 1º padrão de cada categoria é grátis — os outros 290 são Pro.",
+      proNotePatterns: "Padrões essenciais: o 1º padrão de cada categoria é grátis — os outros 990 são Pro.",
       quizBannerTitle: "Quiz de 1 minuto de hoje",
       quizBannerBadge: "5 por dia",
       quizBannerSub: "5 perguntas novas por dia · 120 de gíria e dialeto · 1 minuto",
@@ -912,20 +922,21 @@
     fr: {
       docTitle: "MalPop Korean — Apprenez le vrai coréen et ses dialectes",
       heroTitle: "Parlez un vrai coréen,<br>petit à petit.",
-      heroSub: "300 schémas clés · 100 dialectes · 150 formules de survie · Hangul en 3 min",
+      heroSub: "1 000 schémas clés · 100 dialectes · 150 formules de survie · Hangul en 3 min",
       phonTitle: "Phonétique facile",
       phonSample: "“bop moot-nah?” — romanisation anglaise",
       tabDialects: "Dialectes (100)",
       tabSurvival: "Survie (150)",
-      tabPatterns: "Structures (300)",
+      tabPatterns: "Structures (1 000)",
       tabCompare: "Comparer (50)",
       metaHintDialect: "Touchez 🔊 pour écouter",
       metaHintSurvival: "Les 3 premières de chaque catégorie sont gratuites",
       metaHintPatterns: "Le 1er schéma de chaque catégorie est gratuit",
-      catFreePatterns: "1 gratuit · 29 Pro",
+      catFreePatterns: "1 gratuit · 99 Pro",
       patternFree: "GRATUIT",
       examplesLabel: "Exemples",
       countPatterns: function (n) { return fmt({one:"{n} schéma",other:"{n} schémas"}, { n: n }); },
+      showMorePatterns: "Afficher plus",
       lockPatternRow: "🔒 Débloquez ce schéma avec MalPop Pro",
       emptyDialect: "Aucune expression ne correspond à ces filtres.",
       compareTitle: "La même phrase, cinq accents",
@@ -977,9 +988,9 @@
       repLeft: function (left) { return fmt("Répétitions gratuites restantes aujourd’hui : {left}", { left: left }); },
       repAudioNote: "🔇 Pas d’audio ici — lisez à voix haute puis touchez Suivant.",
       proTitle: "Passez <span>Pro</span>",
-      proSub: "Débloquez les 300 schémas clés, toutes les formules de survie, toutes les comparaisons régionales, toutes les astuces culturelles — et des répétitions 3× illimitées.",
-      proF0t: "300 schémas clés (290 débloqués)",
-      proF0s: "1er schéma de chacune des 10 catégories gratuit · débloquez les 290 autres",
+      proSub: "Débloquez les 1 000 schémas clés, toutes les formules de survie, toutes les comparaisons régionales, toutes les astuces culturelles — et des répétitions 3× illimitées.",
+      proF0t: "1 000 schémas clés (990 débloqués)",
+      proF0s: "1er schéma de chacune des 10 catégories gratuit · débloquez les 990 autres",
       proF1t: "Les 150 formules de survie",
       proF1s: "3 gratuites par catégorie · débloquez les 120 autres",
       proF2t: "Les 50 comparaisons régionales",
@@ -1009,7 +1020,7 @@
       proNoteCompare: "Les séries #04–#50 sont incluses avec Pro. Aperçu gratuit : #01–#03.",
       proNoteTip: "Cette astuce culturelle est incluse avec Pro. Aperçu gratuit : les 3 premières séries.",
       proNoteSurvival: "Survie : les 3 premières formules de chaque catégorie sont gratuites — les 120 autres sont Pro.",
-      proNotePatterns: "Schémas clés : le 1er schéma de chaque catégorie est gratuit — les 290 autres sont Pro.",
+      proNotePatterns: "Schémas clés : le 1er schéma de chaque catégorie est gratuit — les 990 autres sont Pro.",
       quizBannerTitle: "Quiz d'1 minute du jour",
       quizBannerBadge: "5 par jour",
       quizBannerSub: "5 nouvelles questions par jour · 120 d'argot et de dialecte · 1 minute",
@@ -1022,20 +1033,21 @@
     de: {
       docTitle: "MalPop Korean — Echtes Koreanisch & Dialekte lernen",
       heroTitle: "Sprich echtes Koreanisch,<br>Schluck für Schluck.",
-      heroSub: "300 Kernmuster · 100 Dialekte · 150 Survival-Sätze · Hangeul in 3 Min.",
+      heroSub: "1.000 Kernmuster · 100 Dialekte · 150 Survival-Sätze · Hangeul in 3 Min.",
       phonTitle: "Einfache Lautschrift",
       phonSample: "“bop moot-nah?” — englische Umschrift",
       tabDialects: "Dialekte (100)",
       tabSurvival: "Survival (150)",
-      tabPatterns: "Muster (300)",
+      tabPatterns: "Muster (1.000)",
       tabCompare: "Vergleichen (50)",
       metaHintDialect: "Tippe auf 🔊 zum Anhören",
       metaHintSurvival: "Die ersten 3 jeder Kategorie sind gratis",
       metaHintPatterns: "Das 1. Muster jeder Kategorie ist gratis",
-      catFreePatterns: "1 gratis · 29 Pro",
+      catFreePatterns: "1 gratis · 99 Pro",
       patternFree: "GRATIS",
       examplesLabel: "Beispiele",
       countPatterns: function (n) { return fmt("{n} Muster", { n: n }); },
+      showMorePatterns: "Mehr anzeigen",
       lockPatternRow: "🔒 Schalte dieses Muster mit MalPop Pro frei",
       emptyDialect: "Keine Ausdrücke passen zu diesen Filtern.",
       compareTitle: "Derselbe Satz, fünf Klangfarben",
@@ -1087,9 +1099,9 @@
       repLeft: function (left) { return fmt("Gratis-Wiederholungen heute übrig: {left}", { left: left }); },
       repAudioNote: "🔇 Hier gibt es kein Audio — lies laut vor und tippe auf Weiter.",
       proTitle: "Hol dir <span>Pro</span>",
-      proSub: "Schalte alle 300 Kernmuster frei, alle Survival-Sätze, alle Regionsvergleiche, alle Kultur-Tipps — und unbegrenzte 3×-Wiederholungen.",
-      proF0t: "300 Kernmuster (290 freigeschaltet)",
-      proF0s: "1. Muster jeder der 10 Kategorien gratis · die anderen 290 freischalten",
+      proSub: "Schalte alle 1.000 Kernmuster frei, alle Survival-Sätze, alle Regionsvergleiche, alle Kultur-Tipps — und unbegrenzte 3×-Wiederholungen.",
+      proF0t: "1.000 Kernmuster (990 freigeschaltet)",
+      proF0s: "1. Muster jeder der 10 Kategorien gratis · die anderen 990 freischalten",
       proF1t: "Alle 150 Survival-Sätze",
       proF1s: "3 gratis in jeder Kategorie · die anderen 120 freischalten",
       proF2t: "Alle 50 Regionsvergleiche",
@@ -1119,7 +1131,7 @@
       proNoteCompare: "Die Sets #04–#50 sind mit Pro enthalten. Gratis-Vorschau: #01–#03.",
       proNoteTip: "Dieser Kultur-Tipp ist mit Pro enthalten. Gratis-Vorschau: die ersten 3 Sets.",
       proNoteSurvival: "Survival: Die ersten 3 Sätze jeder Kategorie sind gratis — die anderen 120 sind Pro.",
-      proNotePatterns: "Kernmuster: Das 1. Muster jeder Kategorie ist gratis — die anderen 290 sind Pro.",
+      proNotePatterns: "Kernmuster: Das 1. Muster jeder Kategorie ist gratis — die anderen 990 sind Pro.",
       quizBannerTitle: "Das 1-Minuten-Quiz von heute",
       quizBannerBadge: "Täglich 5",
       quizBannerSub: "Jeden Tag 5 neue Fragen · 120 Slang- & Dialektfragen · 1 Minute",
@@ -1240,6 +1252,284 @@
     Object.keys(PACK_I18N[code]).forEach(function (key) { I18N[code][key] = PACK_I18N[code][key]; });
   });
 
+  /* ───────── 🎤 K-Pop Fan & Concert Korean (100) + 4-track sing-along — i18n (10 learner languages) ───────── */
+  var KPOP_I18N = {
+    "en": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "Tap ▶ to hear it · 1.0x / 0.75x",
+      "emptyKpop": "No K-Pop lines match that filter.",
+      "kpAll": "All (100)",
+      "kpBias": "Bias & Stan",
+      "kpConcert": "Concert",
+      "kpStage": "Stage & Fancam",
+      "kpTalk": "Fan Talk",
+      "kpopNote": "Original fan lines — no artist names or song lyrics",
+      "songKicker": "🎤 SING-ALONG · FREE",
+      "songTitle": "K-Pop Korean Sing-Along",
+      "songSub": "Four short original, copyright-free songs — pick a track and sing along!",
+      "songPlay": "Play",
+      "songPause": "Pause",
+      "songLyrics": "Sing-along lyrics",
+      "songNote": "Original songs made for MalPop — 100% copyright-free",
+      "songTrackLabel": "Track",
+      "songT1": "Say Hi & React!",
+      "songT1s": "Greetings · reactions",
+      "songT2": "Cafe & Shopping!",
+      "songT2s": "Ordering · paying",
+      "songT3": "Concert & Love!",
+      "songT3s": "Cheering · love",
+      "songT4": "5-Region Dialect Rap!",
+      "songT4s": "Seoul · Busan · Jeolla · Chungcheong · Jeju"
+    },
+    "ja": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "▶ をタップして聞く · 1.0x / 0.75x",
+      "emptyKpop": "条件に合うK-POPフレーズがありません。",
+      "kpAll": "すべて (100)",
+      "kpBias": "推し・ファン生活",
+      "kpConcert": "コンサート",
+      "kpStage": "ステージ・直カム",
+      "kpTalk": "ファンからひとこと",
+      "kpopNote": "オリジナルのファン表現 — アーティスト名・歌詞の引用はありません",
+      "songKicker": "🎤 一緒に歌おう · 無料",
+      "songTitle": "K-POP韓国語 歌って覚えるミニプレイリスト",
+      "songSub": "著作権フリーのオリジナル曲が4曲。トラックを選んで一緒に歌おう！",
+      "songPlay": "再生",
+      "songPause": "一時停止",
+      "songLyrics": "歌詞（一緒に歌おう）",
+      "songNote": "MalPopのためのオリジナル曲 — 著作権フリー",
+      "songTrackLabel": "トラック",
+      "songT1": "あいさつ＆リアクション！",
+      "songT1s": "あいさつ・リアクション",
+      "songT2": "カフェ＆ショッピング！",
+      "songT2s": "注文・支払い",
+      "songT3": "コンサート＆ラブ！",
+      "songT3s": "応援・愛",
+      "songT4": "5地域方言ラップ！",
+      "songT4s": "ソウル・釜山・全羅・忠清・済州"
+    },
+    "zh": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "點 ▶ 聆聽 · 1.0x / 0.75x",
+      "emptyKpop": "沒有符合條件的 K-POP 句子。",
+      "kpAll": "全部 (100)",
+      "kpBias": "本命・追星",
+      "kpConcert": "演唱會",
+      "kpStage": "舞台・直拍",
+      "kpTalk": "粉絲的話",
+      "kpopNote": "原創粉絲表達 — 不含藝人名與歌詞",
+      "songKicker": "🎤 跟唱 · 免費",
+      "songTitle": "K-POP 韓語跟唱小歌單",
+      "songSub": "4 首原創、無版權問題的短歌 — 選一首一起唱！",
+      "songPlay": "播放",
+      "songPause": "暫停",
+      "songLyrics": "跟唱歌詞",
+      "songNote": "MalPop 原創歌曲 — 100% 無版權",
+      "songTrackLabel": "曲目",
+      "songT1": "打招呼＆反應！",
+      "songT1s": "問候・反應",
+      "songT2": "咖啡廳＆購物！",
+      "songT2s": "點餐・付款",
+      "songT3": "演唱會＆愛！",
+      "songT3s": "應援・愛",
+      "songT4": "五地區方言饒舌！",
+      "songT4s": "首爾・釜山・全羅・忠清・濟州"
+    },
+    "es": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "Toca ▶ para oírlo · 1.0x / 0.75x",
+      "emptyKpop": "Ninguna frase K-Pop coincide con ese filtro.",
+      "kpAll": "Todos (100)",
+      "kpBias": "Bias y fan",
+      "kpConcert": "Concierto",
+      "kpStage": "Escenario y fancam",
+      "kpTalk": "Palabras de fan",
+      "kpopNote": "Frases originales de fan — sin nombres de artistas ni letras de canciones",
+      "songKicker": "🎤 CANTA CON NOSOTROS · GRATIS",
+      "songTitle": "K-Pop Coreano: canta y aprende",
+      "songSub": "Cuatro canciones originales cortas y libres de derechos — ¡elige una y canta!",
+      "songPlay": "Reproducir",
+      "songPause": "Pausa",
+      "songLyrics": "Letra para cantar",
+      "songNote": "Canciones originales creadas para MalPop — 100 % libres de derechos",
+      "songTrackLabel": "Pista",
+      "songT1": "¡Saluda y reacciona!",
+      "songT1s": "Saludos · reacciones",
+      "songT2": "¡Café y compras!",
+      "songT2s": "Pedir · pagar",
+      "songT3": "¡Concierto y amor!",
+      "songT3s": "Ánimo · amor",
+      "songT4": "¡Rap de dialectos de 5 regiones!",
+      "songT4s": "Seúl · Busan · Jeolla · Chungcheong · Jeju"
+    },
+    "id": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "Ketuk ▶ untuk mendengar · 1.0x / 0.75x",
+      "emptyKpop": "Tidak ada frasa K-Pop yang cocok dengan filter itu.",
+      "kpAll": "Semua (100)",
+      "kpBias": "Bias & Stan",
+      "kpConcert": "Konser",
+      "kpStage": "Panggung & Fancam",
+      "kpTalk": "Kata Fan",
+      "kpopNote": "Ungkapan fan orisinal — tanpa nama artis atau lirik lagu",
+      "songKicker": "🎤 NYANYI BARENG · GRATIS",
+      "songTitle": "Nyanyi Bareng K-Pop Korea",
+      "songSub": "Empat lagu orisinal pendek bebas hak cipta — pilih trek dan nyanyi bareng!",
+      "songPlay": "Putar",
+      "songPause": "Jeda",
+      "songLyrics": "Lirik untuk bernyanyi",
+      "songNote": "Lagu orisinal untuk MalPop — 100% bebas hak cipta",
+      "songTrackLabel": "Trek",
+      "songT1": "Sapa & Reaksi!",
+      "songT1s": "Sapaan · reaksi",
+      "songT2": "Kafe & Belanja!",
+      "songT2s": "Pesan · bayar",
+      "songT3": "Konser & Cinta!",
+      "songT3s": "Sorak · cinta",
+      "songT4": "Rap Dialek 5 Daerah!",
+      "songT4s": "Seoul · Busan · Jeolla · Chungcheong · Jeju"
+    },
+    "vi": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "Nhấn ▶ để nghe · 1.0x / 0.75x",
+      "emptyKpop": "Không có câu K-Pop nào khớp bộ lọc.",
+      "kpAll": "Tất cả (100)",
+      "kpBias": "Bias & Fan",
+      "kpConcert": "Buổi concert",
+      "kpStage": "Sân khấu & Fancam",
+      "kpTalk": "Lời fan nói",
+      "kpopNote": "Lời fan nguyên bản — không có tên nghệ sĩ hay lời bài hát",
+      "songKicker": "🎤 HÁT CÙNG · MIỄN PHÍ",
+      "songTitle": "Hát cùng K-Pop tiếng Hàn",
+      "songSub": "Bốn bài hát ngắn nguyên bản, không bản quyền — chọn bài và hát cùng nhé!",
+      "songPlay": "Phát",
+      "songPause": "Tạm dừng",
+      "songLyrics": "Lời hát cùng",
+      "songNote": "Bài hát nguyên bản làm cho MalPop — 100% không bản quyền",
+      "songTrackLabel": "Bài hát",
+      "songT1": "Chào & Phản ứng!",
+      "songT1s": "Chào hỏi · phản ứng",
+      "songT2": "Cà phê & Mua sắm!",
+      "songT2s": "Gọi món · thanh toán",
+      "songT3": "Concert & Tình yêu!",
+      "songT3s": "Cổ vũ · yêu thương",
+      "songT4": "Rap phương ngữ 5 vùng!",
+      "songT4s": "Seoul · Busan · Jeolla · Chungcheong · Jeju"
+    },
+    "th": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "แตะ ▶ เพื่อฟัง · 1.0x / 0.75x",
+      "emptyKpop": "ไม่มีประโยค K-Pop ที่ตรงกับตัวกรอง",
+      "kpAll": "ทั้งหมด (100)",
+      "kpBias": "ไบแอส & แฟนคลับ",
+      "kpConcert": "คอนเสิร์ต",
+      "kpStage": "เวที & แฟนแคม",
+      "kpTalk": "คำจากแฟน",
+      "kpopNote": "คำสแลงแฟนคลับออริจินัล — ไม่มีชื่อศิลปินหรือเนื้อเพลง",
+      "songKicker": "🎤 ร้องตาม · ฟรี",
+      "songTitle": "ร้องเพลงเกาหลีสไตล์ K-Pop",
+      "songSub": "เพลงสั้นออริจินัล 4 เพลง ไม่มีลิขสิทธิ์ — เลือกแทร็กแล้วร้องตามได้เลย!",
+      "songPlay": "เล่น",
+      "songPause": "หยุด",
+      "songLyrics": "เนื้อเพลงร้องตาม",
+      "songNote": "เพลงออริจินัลสำหรับ MalPop — ไม่มีลิขสิทธิ์ 100%",
+      "songTrackLabel": "แทร็ก",
+      "songT1": "ทักทาย & รีแอ็ก!",
+      "songT1s": "ทักทาย · รีแอ็ก",
+      "songT2": "คาเฟ่ & ช้อปปิง!",
+      "songT2s": "สั่ง · จ่ายเงิน",
+      "songT3": "คอนเสิร์ต & ความรัก!",
+      "songT3s": "เชียร์ · ความรัก",
+      "songT4": "แร็ปภาษาถิ่น 5 ภาค!",
+      "songT4s": "โซล · ปูซาน · ชอลลา · ชุงชอง · เชจู"
+    },
+    "pt": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "Toque ▶ para ouvir · 1.0x / 0.75x",
+      "emptyKpop": "Nenhuma frase K-Pop corresponde a esse filtro.",
+      "kpAll": "Todos (100)",
+      "kpBias": "Bias & Fã",
+      "kpConcert": "Show",
+      "kpStage": "Palco & Fancam",
+      "kpTalk": "Recado de fã",
+      "kpopNote": "Frases originais de fã — sem nomes de artistas nem letras de músicas",
+      "songKicker": "🎤 CANTO JUNTOS · GRÁTIS",
+      "songTitle": "K-Pop Coreano para Cantar",
+      "songSub": "Quatro músicas originais curtas e livres de direitos — escolha uma e cante junto!",
+      "songPlay": "Tocar",
+      "songPause": "Pausar",
+      "songLyrics": "Letra para cantar junto",
+      "songNote": "Músicas originais feitas para o MalPop — 100% livres de direitos",
+      "songTrackLabel": "Faixa",
+      "songT1": "Oi & Reaja!",
+      "songT1s": "Saudações · reações",
+      "songT2": "Café & Compras!",
+      "songT2s": "Pedir · pagar",
+      "songT3": "Show & Amor!",
+      "songT3s": "Torcida · amor",
+      "songT4": "Rap de dialetos das 5 regiões!",
+      "songT4s": "Seul · Busan · Jeolla · Chungcheong · Jeju"
+    },
+    "fr": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "Appuyez sur ▶ pour écouter · 1.0x / 0.75x",
+      "emptyKpop": "Aucune phrase K-Pop ne correspond à ce filtre.",
+      "kpAll": "Tout (100)",
+      "kpBias": "Bias & Fan",
+      "kpConcert": "Concert",
+      "kpStage": "Scène & Fancam",
+      "kpTalk": "Paroles de fan",
+      "kpopNote": "Expressions de fan originales — sans noms d'artistes ni paroles de chansons",
+      "songKicker": "🎤 CHANTONS ENSEMBLE · GRATUIT",
+      "songTitle": "K-Pop coréen à chanter",
+      "songSub": "Quatre chansons originales courtes et libres de droits — choisissez une piste et chantez !",
+      "songPlay": "Lire",
+      "songPause": "Pause",
+      "songLyrics": "Paroles à chanter",
+      "songNote": "Chansons originales créées pour MalPop — 100 % libres de droits",
+      "songTrackLabel": "Piste",
+      "songT1": "Salut & Réaction !",
+      "songT1s": "Salutations · réactions",
+      "songT2": "Café & Shopping !",
+      "songT2s": "Commander · payer",
+      "songT3": "Concert & Amour !",
+      "songT3s": "Encouragement · amour",
+      "songT4": "Rap des 5 dialectes régionaux !",
+      "songT4s": "Séoul · Busan · Jeolla · Chungcheong · Jeju"
+    },
+    "de": {
+      "tabKpop": "K-Pop (100)",
+      "metaHintKpop": "Tippe ▶ zum Anhören · 1.0x / 0.75x",
+      "emptyKpop": "Keine K-Pop-Zeile passt zu diesem Filter.",
+      "kpAll": "Alle (100)",
+      "kpBias": "Bias & Fan",
+      "kpConcert": "Konzert",
+      "kpStage": "Bühne & Fancam",
+      "kpTalk": "Fan-Worte",
+      "kpopNote": "Eigene Fan-Zeilen – keine Künstlernamen oder Songtexte",
+      "songKicker": "🎤 MITSINGEN · GRATIS",
+      "songTitle": "K-Pop-Koreanisch zum Mitsingen",
+      "songSub": "Vier kurze eigene, rechtefreie Lieder – wähle einen Track und sing mit!",
+      "songPlay": "Abspielen",
+      "songPause": "Pause",
+      "songLyrics": "Mitsing-Text",
+      "songNote": "Eigene Lieder für MalPop – 100 % rechtefrei",
+      "songTrackLabel": "Track",
+      "songT1": "Hallo & Reaktion!",
+      "songT1s": "Begrüßung · Reaktion",
+      "songT2": "Café & Shopping!",
+      "songT2s": "Bestellen · zahlen",
+      "songT3": "Konzert & Liebe!",
+      "songT3s": "Anfeuern · Liebe",
+      "songT4": "Dialekt-Rap aus 5 Regionen!",
+      "songT4s": "Seoul · Busan · Jeolla · Chungcheong · Jeju"
+    }
+  };
+  Object.keys(KPOP_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(KPOP_I18N[code]).forEach(function (key) { I18N[code][key] = KPOP_I18N[code][key]; });
+  });
+
   /* Template helper for the generated language entries: "{n} patterns" → "10 patterns".
      spec is either a string or {one, other} (plural chosen when map.n === 1). */
   function fmt(spec, map) {
@@ -1274,8 +1564,36 @@
   S.categories.forEach(function (c) { catById[c.id] = c; });
   S.items.forEach(function (it) { survById[it.id] = it; });
   var patCatById = {}, patById = {}, patOrder = {};
-  P.categories.forEach(function (c) { patCatById[c.id] = c; patOrder[c.id] = 0; });
-  P.items.forEach(function (it) { patById[it.id] = it; });
+  var patReady = false, patLoading = false, patWaiters = [];
+
+  /* v1.9 — data-patterns.js (1,000 patterns / 2,000 examples / 10 languages, ~3 MB) is loaded on demand
+     the first time the Patterns tab opens, so app start stays light. */
+  function initPatternData() {
+    if (patReady || !P) return;
+    patReady = true;
+    P.categories.forEach(function (c) { patCatById[c.id] = c; patOrder[c.id] = 0; });
+    P.items.forEach(function (it) { patById[it.id] = it; });
+    patCatFilter = P.categories[0].id;
+  }
+  function ensurePatterns(cb) {
+    if (patReady) { if (cb) cb(); return; }
+    if (cb) patWaiters.push(cb);
+    if (patLoading) return;
+    patLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-patterns.js';
+    sc.async = true;
+    sc.onload = function () {
+      patLoading = false;
+      P = window.MALPOP_KR_PATTERNS;
+      initPatternData();
+      var ws = patWaiters; patWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[patterns]', e); } });
+      document.dispatchEvent(new Event('malpop:patterns-ready'));
+    };
+    sc.onerror = function () { patLoading = false; console.error('MalPop Korean: data-patterns.js failed to load'); };
+    document.head.appendChild(sc);
+  }
   var REGION_ORDER = D.regions.map(function (r) { return r.id; });
 
   /* ───────── state ───────── */
@@ -1285,7 +1603,9 @@
   var regionFilter = 'all';
   var sitFilter = 'all';
   var catFilter = S.categories[0].id;
-  var patCatFilter = P.categories[0].id;
+  var patCatFilter = 'greet';
+  var PAT_PAGE = 20; /* v1.9 — first batch + each 'Show more' step (100 cards per category) */
+  var patLimit = PAT_PAGE;
   var openSet = 1;
   var selectedPlan = 'yearly';
   var repeatTotal = 0;
@@ -1293,7 +1613,7 @@
 
   /* ───────── Pagination — render 24 cards first, "Show more (N left)" reveals the next 24 ───────── */
   var PAGE_SIZE = 24;
-  var shownCount = { dialects: PAGE_SIZE, survival: PAGE_SIZE, patterns: PAGE_SIZE, compare: PAGE_SIZE, slang: PAGE_SIZE, cinema: PAGE_SIZE };
+  var shownCount = { dialects: PAGE_SIZE, survival: PAGE_SIZE, patterns: PAGE_SIZE, compare: PAGE_SIZE, slang: PAGE_SIZE, cinema: PAGE_SIZE, kpop: PAGE_SIZE };
   function resetShown(key) { shownCount[key] = PAGE_SIZE; }
   function moreText(key, total) {
     var left = Math.max(0, total - shownCount[key]);
@@ -1639,6 +1959,7 @@
   }
 
   function renderPatterns() {
+    if (!patReady) return;
     var c = patCatById[patCatFilter];
     patOrder[c.id] = 0;
     $('#patternBanner').innerHTML =
@@ -1646,9 +1967,14 @@
       '<div class="cat-txt"><b>' + esc(patCatName(c)) + '</b><small>' + esc(patCatTagline(c)) + '</small></div>' +
       '<span class="cat-free">' + esc(t('catFreePatterns')) + '</span>';
     var items = P.items.filter(function (it) { return it.category === c.id; });
-    $('#patternList').innerHTML = slicePage('patterns', items).map(patternCardHTML).join('');
+    var shown = items.slice(0, patLimit);
+    var html = shown.map(patternCardHTML).join('');
+    if (items.length > shown.length) {
+      html += '<div class="pat-more-wrap"><button class="btn-secondary pat-more" type="button" data-pat-more>' +
+        esc(t('showMorePatterns')) + ' (+' + (items.length - shown.length) + ')</button></div>';
+    }
+    $('#patternList').innerHTML = html;
     $('#patternCount').textContent = tFn('countPatterns', items.length);
-    updateMore('patterns', items.length);
   }
 
   /* ───────── 🔤 3-Minute Hangul reading cheat sheet (v1.6 · 100% free · 10 learner languages) ─────────
@@ -1914,9 +2240,11 @@
      catalog-data.js with meanings/tags in all 11 languages, and their 370 MP3 clips in assets/audio/. */
   var CAT_SLANG = (CAT && CAT.slang) || [];
   var CAT_CINEMA = (CAT && CAT.cinema) || [];
+  var CAT_KPOP = (CAT && CAT.kpop) || [];
   var PACK_AUDIO_BASE = 'assets/audio/';
   var slangFilter = 'all';
   var cinemaFilter = 'all';
+  var kpopFilter = 'all';
   var packAudio = null;
   var packBtn = null;
   var packCard = null;
@@ -1948,10 +2276,12 @@
   }
 
   function packPillsHTML(kind) {
-    var cur = kind === 'slang' ? slangFilter : cinemaFilter;
+    var cur = kind === 'slang' ? slangFilter : kind === 'cinema' ? cinemaFilter : kpopFilter;
     var defs = kind === 'slang'
       ? [['all', t('slAll')], ['omg', t('slOmg')], ['food', t('slFood')], ['mood', t('slMood')], ['trend', t('slTrend')]]
-      : [['all', t('cnAll')], ['romance', t('cnRomance')], ['drama', t('cnDrama')], ['comfort', t('cnComfort')]];
+      : kind === 'cinema'
+        ? [['all', t('cnAll')], ['romance', t('cnRomance')], ['drama', t('cnDrama')], ['comfort', t('cnComfort')]]
+        : [['all', t('kpAll')], ['bias', t('kpBias')], ['concert', t('kpConcert')], ['stage', t('kpStage')], ['talk', t('kpTalk')]];
     return defs.map(function (d) {
       var on = cur === d[0];
       return '<button class="pill' + (on ? ' is-active' : '') + '" type="button" data-pack-cat="' + d[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(d[1]) + '</button>';
@@ -1974,6 +2304,128 @@
     $('#cinemaCount').textContent = tFn('countExpr', items.length);
     $('#cinemaEmpty').hidden = items.length > 0;
     updateMore('cinema', items.length);
+  }
+
+  function renderKpop() {
+    var pills = $('#kpopPills');
+    if (!pills) return;
+    var items = CAT_KPOP.filter(function (it) { return kpopFilter === 'all' || it.cat === kpopFilter; });
+    pills.innerHTML = packPillsHTML('kpop');
+    $('#kpopList').innerHTML = slicePage('kpop', items).map(function (it) { return packCardHTML(it, 'kpop'); }).join('');
+    $('#kpopCount').textContent = tFn('countExpr', items.length);
+    $('#kpopEmpty').hidden = items.length > 0;
+    updateMore('kpop', items.length);
+  }
+
+  /* ───────── 🎤 4-track K-Pop sing-along mini-player (assets/audio/kpop-song-01..04-dialects.mp3) ─────────
+     Plays/Pauses the selected track, shows a thin progress bar + time (0:28 / 0:49 / 0:29 / 0:33),
+     and swaps the compact sing-along lyrics (Hangul + easy romanization, translate="no"). */
+  var SONG_TRACKS = [
+    { clip: 'kpop-song-01.mp3', dur: 28 },
+    { clip: 'kpop-song-02.mp3', dur: 49 },
+    { clip: 'kpop-song-03.mp3', dur: 29 },
+    { clip: 'kpop-song-04-dialects.mp3', dur: 33 }
+  ];
+  var songAudio = null;
+  var songTrack = 0;
+  var songBound = false;
+
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(Number(sec) || 0));
+    return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  }
+  function songDuration() {
+    if (songAudio && isFinite(songAudio.duration) && songAudio.duration > 0) return songAudio.duration;
+    return SONG_TRACKS[songTrack].dur;
+  }
+  function paintSongProgress() {
+    var cur = songAudio ? songAudio.currentTime : 0;
+    var dur = songDuration();
+    var pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+    var fill = $('#songProgFill');
+    if (fill) fill.style.width = pct + '%';
+    var bar = $('#songProg');
+    if (bar) {
+      bar.setAttribute('aria-valuemax', String(Math.round(dur)));
+      bar.setAttribute('aria-valuenow', String(Math.round(cur)));
+      bar.setAttribute('aria-valuetext', fmtTime(cur) + ' / ' + fmtTime(dur));
+    }
+    var tm = $('#songTime');
+    if (tm) tm.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+  }
+  function paintSongButton() {
+    var btn = $('#songPlay');
+    if (!btn) return;
+    var playing = !!(songAudio && !songAudio.paused && !songAudio.ended);
+    btn.classList.toggle('is-playing', playing);
+    var ico = btn.querySelector('.song-play-ico');
+    if (ico) ico.textContent = playing ? '❚❚' : '▶';
+    var lbl = btn.querySelector('.song-play-lbl');
+    if (lbl) lbl.textContent = playing ? t('songPause') : t('songPlay');
+    btn.setAttribute('aria-label', (playing ? t('songPause') : t('songPlay')) + ': ' + t('songT' + (songTrack + 1)));
+  }
+  function paintSongTrack() {
+    $$('.song-track').forEach(function (b) {
+      var on = Number(b.getAttribute('data-song-track')) === songTrack;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('[data-song-lyrics]').forEach(function (el) {
+      el.hidden = Number(el.getAttribute('data-song-lyrics')) !== songTrack;
+    });
+    var now = $('#songNowTitle');
+    if (now) { now.setAttribute('data-i18n', 'songT' + (songTrack + 1)); now.textContent = t('songT' + (songTrack + 1)); }
+    var tr = $('#songTracks');
+    if (tr) tr.setAttribute('aria-label', t('songTrackLabel'));
+  }
+  function initSongPlayer() {
+    songAudio = $('#songAudio');
+    if (!songAudio || songBound) return;
+    songBound = true;
+    songAudio.addEventListener('timeupdate', paintSongProgress);
+    songAudio.addEventListener('loadedmetadata', paintSongProgress);
+    songAudio.addEventListener('play', paintSongButton);
+    songAudio.addEventListener('pause', paintSongButton);
+    songAudio.addEventListener('ended', function () { paintSongButton(); paintSongProgress(); });
+    songAudio.addEventListener('error', function () { paintSongButton(); });
+    paintSongTrack();
+    paintSongProgress();
+    paintSongButton();
+  }
+  function stopSong() {
+    if (songAudio && !songAudio.paused) { try { songAudio.pause(); } catch (e) { /* ignore */ } }
+    paintSongButton();
+  }
+  function toggleSong() {
+    if (!songAudio) songAudio = $('#songAudio');
+    if (!songAudio) return;
+    if (!songAudio.paused && !songAudio.ended) { try { songAudio.pause(); } catch (e) { /* ignore */ } paintSongButton(); return; }
+    stopAudio();
+    stopPackAudio();
+    try { songAudio.currentTime = 0; } catch (e) { /* ignore */ }
+    var p = null;
+    try { p = songAudio.play(); } catch (e) { return; }
+    if (p && typeof p.then === 'function') p.catch(function () { paintSongButton(); });
+  }
+  function selectSongTrack(idx) {
+    if (!songAudio) songAudio = $('#songAudio');
+    if (!songAudio) return;
+    idx = Math.max(0, Math.min(SONG_TRACKS.length - 1, idx || 0));
+    var wasPlaying = !songAudio.paused && !songAudio.ended;
+    songTrack = idx;
+    songAudio.src = PACK_AUDIO_BASE + SONG_TRACKS[idx].clip;
+    try { songAudio.load(); } catch (e) { /* ignore */ }
+    paintSongTrack();
+    paintSongProgress();
+    if (wasPlaying) {
+      stopAudio();
+      stopPackAudio();
+      var p = null;
+      try { p = songAudio.play(); } catch (e) { /* ignore */ }
+      if (p && typeof p.then === 'function') p.catch(function () { paintSongButton(); });
+    } else {
+      paintSongButton();
+    }
   }
 
   /* Pack cards play the real bundled MP3s (assets/audio/*.mp3) at 1.0x or 0.75x. */
@@ -2011,6 +2463,7 @@
     var rate = parseFloat(btn.getAttribute('data-rate') || '1') || 1;
     stopAudio();
     stopPackAudio();
+    stopSong();
     var a = getPackAudio();
     if (!a) { showToast(t('toastPackFail')); return; }
     var token = ++packToken;
@@ -2044,12 +2497,13 @@
 
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 200 · Cinema 150) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1) return;
     if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
     stopAudio();
     stopPackAudio();
+    stopSong();
     activeTab = tab;
     document.body.classList.toggle('quiz-open', tab === 'quiz');
     $$('.mode-tab').forEach(function (b) {
@@ -2061,6 +2515,7 @@
       $('#panel-' + id).hidden = (id !== tab);
     });
     window.scrollTo(0, 0);
+    if (tab === 'patterns') ensurePatterns(function () { renderPatternPills(); renderPatterns(); });
   }
 
   function setLang(next) {
@@ -2074,12 +2529,13 @@
     renderDialects();
     renderCatPills();
     renderSurvival();
-    renderPatternPills();
-    renderPatterns();
+    if (patReady) { patLimit = PAT_PAGE; renderPatternPills(); renderPatterns(); }
     renderCompare();
     renderHangul();
     renderSlang();
     renderCinema();
+    renderKpop();
+    if (songAudio) { paintSongTrack(); paintSongButton(); }
     updateStreakBadge();
     renderQuizBanner();
     syncQuizLang();
@@ -2129,7 +2585,7 @@
     else store.remove(LS_PRO);
     renderDialects();
     renderSurvival();
-    renderPatterns();
+    if (patReady) renderPatterns();
     renderCompare();
     if (!$('#repeatModal').hidden) renderRepeat();
     if (!$('#proModal').hidden) updateProView();
@@ -2715,15 +3171,19 @@
     var catPill = tgt.closest('#catPills .pill');
     if (catPill) { catFilter = catPill.getAttribute('data-cat'); resetShown('survival'); renderCatPills(); renderSurvival(); return; }
 
-    var patPill = tgt.closest('#patternCatPills .pill');
-    if (patPill) { patCatFilter = patPill.getAttribute('data-patcat'); resetShown('patterns'); renderPatternPills(); renderPatterns(); return; }
+    var patMoreBtn = tgt.closest('[data-pat-more]');
+    if (patMoreBtn) { patLimit += PAT_PAGE; renderPatterns(); return; }
 
-    var packCatPill = tgt.closest('#slangPills .pill, #cinemaPills .pill');
+    var patPill = tgt.closest('#patternCatPills .pill');
+    if (patPill) { patCatFilter = patPill.getAttribute('data-patcat'); patLimit = PAT_PAGE; renderPatternPills(); renderPatterns(); return; }
+
+    var packCatPill = tgt.closest('#slangPills .pill, #cinemaPills .pill, #kpopPills .pill');
     if (packCatPill) {
       var packCat = packCatPill.getAttribute('data-pack-cat') || 'all';
       stopPackAudio();
       if (tgt.closest('#slangPills')) { slangFilter = packCat; resetShown('slang'); renderSlang(); }
-      else { cinemaFilter = packCat; resetShown('cinema'); renderCinema(); }
+      else if (tgt.closest('#cinemaPills')) { cinemaFilter = packCat; resetShown('cinema'); renderCinema(); }
+      else { kpopFilter = packCat; resetShown('kpop'); renderKpop(); }
       return;
     }
 
@@ -2738,9 +3198,16 @@
         else if (moreKey === 'compare') renderCompare();
         else if (moreKey === 'slang') renderSlang();
         else if (moreKey === 'cinema') renderCinema();
+        else if (moreKey === 'kpop') renderKpop();
       }
       return;
     }
+
+    var songPlayBtn = tgt.closest('#songPlay');
+    if (songPlayBtn) { toggleSong(); return; }
+
+    var songTrackBtn = tgt.closest('.song-track');
+    if (songTrackBtn) { selectSongTrack(Number(songTrackBtn.getAttribute('data-song-track')) || 0); return; }
 
     var packPlayBtn = tgt.closest('.pack-play');
     if (packPlayBtn) { playPack(packPlayBtn); return; }
@@ -2848,12 +3315,12 @@
     renderDialects();
     renderCatPills();
     renderSurvival();
-    renderPatternPills();
-    renderPatterns();
     renderCompare();
     renderHangul();
     renderSlang();
     renderCinema();
+    renderKpop();
+    initSongPlayer();
     updateStreakBadge();
     renderQuizBanner();
     updateRepCount();
@@ -2895,6 +3362,8 @@
   init();
   window.__malpopKr = {
     getLang: function () { return lang; },
+    _patternsReady: function () { return patReady; },
+    _ensurePatterns: ensurePatterns,
     _langs: LANGS,
     _i18n: I18N,
     setLang: setLang,
@@ -2906,9 +3375,12 @@
       return {
         slang: CAT_SLANG.length,
         cinema: CAT_CINEMA.length,
+        kpop: CAT_KPOP.length,
         slangFilter: slangFilter,
         cinemaFilter: cinemaFilter,
-        shown: { dialects: shownCount.dialects, survival: shownCount.survival, patterns: shownCount.patterns, compare: shownCount.compare, slang: shownCount.slang, cinema: shownCount.cinema },
+        kpopFilter: kpopFilter,
+        shown: { dialects: shownCount.dialects, survival: shownCount.survival, patterns: patLimit, compare: shownCount.compare, slang: shownCount.slang, cinema: shownCount.cinema, kpop: shownCount.kpop },
+        song: { track: songTrack, playing: !!(songAudio && !songAudio.paused && !songAudio.ended), src: songAudio ? songAudio.src : '', time: songAudio ? songAudio.currentTime : 0 },
         src: packAudio ? packAudio.src : '',
         rate: packAudio ? packAudio.playbackRate : null,
         paused: packAudio ? packAudio.paused : true,
