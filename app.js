@@ -3,9 +3,9 @@
          data-survival.js (150 survival expressions, 10 categories, 3 free + 12 pro each)
          data-patterns.js (300 core patterns × 2 examples = 600, 10 categories, 1 free + 29 pro each)
          data-hangul.js (3-min Hangul reading cheat sheet, v1.6, 100% free)
-         catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 100 viral slang + 150 original
-         K-cinema lines with 250 bundled MP3s in assets/audio/ (11-language meanings) — adds the
-         Slang (100) & Cinema (150) tabs on top of the shared v1.8 app.
+         catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 200 viral slang + 150 original
+         K-cinema lines with 370 bundled MP3s in assets/audio/ (11-language meanings) — adds the
+         Slang (200) & Cinema (150) tabs on top of the shared v1.8 app.
 */
 (function () {
   'use strict';
@@ -14,7 +14,7 @@
   var S = window.MALPOP_KR_SURVIVAL;
   var P = window.MALPOP_KR_PATTERNS;
   var H = window.MALPOP_KR_HANGUL || null; /* 🔤 3-Minute Hangul cheat sheet (v1.6, 100% free) */
-  var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 100 · Cinema 150) */
+  var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 200 · Cinema 150) */
   if (!D || !S || !P) { console.error('MalPop Korean: data files failed to load'); return; }
 
   var LS_PHON = 'malpop_kr_phon_v1';
@@ -1132,94 +1132,94 @@
     /* @langs-new:end */
   };
 
-  /* ───────── Web-exclusive pack tabs (Slang 100 · Cinema 150) — i18n for all 10 learner languages ───────── */
+  /* ───────── Web-exclusive pack tabs (Slang 200 · Cinema 150) — i18n for all 10 learner languages ───────── */
   var PACK_I18N = {
     en: {
-      tabSlang: 'Slang (100)', tabCinema: 'Cinema (150)',
+      tabSlang: 'Slang (200)', tabCinema: 'Cinema (150)',
       metaHintSlang: 'Tap ▶ to hear it · 1.0x / 0.75x', metaHintCinema: 'Tap ▶ to hear it · 1.0x / 0.75x',
       emptySlang: 'No slang matches that filter.', emptyCinema: 'No cinema lines match that mood.',
-      slAll: 'All (100)', slOmg: 'OMG', slFood: 'Food & Fun', slMood: 'Mood', slTrend: 'Trend',
+      slAll: 'All (200)', slOmg: 'OMG', slFood: 'Food & Fun', slMood: 'Mood', slTrend: 'Trend',
       cnAll: 'All (150)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Comfort',
       cinemaNote: 'Original lines — not from any real movie',
       toastPackFail: 'Audio didn’t play — tap again.'
     },
     ja: {
-      tabSlang: 'スラング (100)', tabCinema: 'Kシネマ (150)',
+      tabSlang: 'スラング (200)', tabCinema: 'Kシネマ (150)',
       metaHintSlang: '▶ をタップして聞く · 1.0x / 0.75x', metaHintCinema: '▶ をタップして聞く · 1.0x / 0.75x',
       emptySlang: '条件に合うスラングがありません。', emptyCinema: 'その気分に合うセリフがありません。',
-      slAll: 'すべて (100)', slOmg: 'OMG', slFood: 'グルメ・遊び', slMood: '気分', slTrend: 'トレンド',
+      slAll: 'すべて (200)', slOmg: 'OMG', slFood: 'グルメ・遊び', slMood: '気分', slTrend: 'トレンド',
       cnAll: 'すべて (150)', cnRomance: 'ロマンス', cnDrama: 'ドラマ', cnComfort: '癒し',
       cinemaNote: 'オリジナル台詞 — 実際の映画の引用ではありません',
       toastPackFail: '音声を再生できませんでした — もう一度タップしてね。'
     },
     zh: {
-      tabSlang: '流行語 (100)', tabCinema: 'K-Cinema (150)',
+      tabSlang: '流行語 (200)', tabCinema: 'K-Cinema (150)',
       metaHintSlang: '點 ▶ 聆聽 · 1.0x / 0.75x', metaHintCinema: '點 ▶ 聆聽 · 1.0x / 0.75x',
       emptySlang: '沒有符合條件的流行語。', emptyCinema: '沒有符合這個心情的台詞。',
-      slAll: '全部 (100)', slOmg: 'OMG', slFood: '美食・玩樂', slMood: '心情', slTrend: '潮流',
+      slAll: '全部 (200)', slOmg: 'OMG', slFood: '美食・玩樂', slMood: '心情', slTrend: '潮流',
       cnAll: '全部 (150)', cnRomance: '浪漫', cnDrama: '戲劇', cnComfort: '療癒',
       cinemaNote: '原創台詞 — 不是任何真實電影的台詞',
       toastPackFail: '語音沒有播放 — 再點一次試試。'
     },
     es: {
-      tabSlang: 'Jerga (100)', tabCinema: 'Cine (150)',
+      tabSlang: 'Jerga (200)', tabCinema: 'Cine (150)',
       metaHintSlang: 'Toca ▶ para oírlo · 1.0x / 0.75x', metaHintCinema: 'Toca ▶ para oírlo · 1.0x / 0.75x',
       emptySlang: 'Ninguna jerga coincide con ese filtro.', emptyCinema: 'Ninguna frase de cine coincide con ese ánimo.',
-      slAll: 'Todos (100)', slOmg: 'OMG', slFood: 'Comida y diversión', slMood: 'Ánimo', slTrend: 'Tendencia',
+      slAll: 'Todos (200)', slOmg: 'OMG', slFood: 'Comida y diversión', slMood: 'Ánimo', slTrend: 'Tendencia',
       cnAll: 'Todos (150)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Consuelo',
       cinemaNote: 'Frases originales — no son de ninguna película real',
       toastPackFail: 'El audio no sonó — toca de nuevo.'
     },
     id: {
-      tabSlang: 'Bahasa Gaul (100)', tabCinema: 'Sinema (150)',
+      tabSlang: 'Bahasa Gaul (200)', tabCinema: 'Sinema (150)',
       metaHintSlang: 'Ketuk ▶ untuk mendengar · 1.0x / 0.75x', metaHintCinema: 'Ketuk ▶ untuk mendengar · 1.0x / 0.75x',
       emptySlang: 'Tidak ada bahasa gaul yang cocok dengan filter itu.', emptyCinema: 'Tidak ada kalimat sinema yang cocok dengan suasana itu.',
-      slAll: 'Semua (100)', slOmg: 'OMG', slFood: 'Kuliner & Seru', slMood: 'Suasana hati', slTrend: 'Tren',
+      slAll: 'Semua (200)', slOmg: 'OMG', slFood: 'Kuliner & Seru', slMood: 'Suasana hati', slTrend: 'Tren',
       cnAll: 'Semua (150)', cnRomance: 'Romansa', cnDrama: 'Drama', cnComfort: 'Kenyamanan',
       cinemaNote: 'Kalimat orisinal — bukan dari film sungguhan',
       toastPackFail: 'Audio tidak diputar — ketuk lagi.'
     },
     vi: {
-      tabSlang: 'Tiếng lóng (100)', tabCinema: 'Điện ảnh (150)',
+      tabSlang: 'Tiếng lóng (200)', tabCinema: 'Điện ảnh (150)',
       metaHintSlang: 'Nhấn ▶ để nghe · 1.0x / 0.75x', metaHintCinema: 'Nhấn ▶ để nghe · 1.0x / 0.75x',
       emptySlang: 'Không có tiếng lóng nào khớp bộ lọc.', emptyCinema: 'Không có câu điện ảnh nào khớp cảm xúc đó.',
-      slAll: 'Tất cả (100)', slOmg: 'OMG', slFood: 'Ăn uống & Giải trí', slMood: 'Cảm xúc', slTrend: 'Xu hướng',
+      slAll: 'Tất cả (200)', slOmg: 'OMG', slFood: 'Ăn uống & Giải trí', slMood: 'Cảm xúc', slTrend: 'Xu hướng',
       cnAll: 'Tất cả (150)', cnRomance: 'Lãng mạn', cnDrama: 'Kịch tính', cnComfort: 'Chữa lành',
       cinemaNote: 'Lời thoại gốc — không trích từ phim thật nào',
       toastPackFail: 'Âm thanh không phát — hãy nhấn lại.'
     },
     th: {
-      tabSlang: 'สแลง (100)', tabCinema: 'ซีเนม่า (150)',
+      tabSlang: 'สแลง (200)', tabCinema: 'ซีเนม่า (150)',
       metaHintSlang: 'แตะ ▶ เพื่อฟัง · 1.0x / 0.75x', metaHintCinema: 'แตะ ▶ เพื่อฟัง · 1.0x / 0.75x',
       emptySlang: 'ไม่มีคำสแลงที่ตรงกับตัวกรอง', emptyCinema: 'ไม่มีบทภาพยนตร์ที่ตรงกับอารมณ์นั้น',
-      slAll: 'ทั้งหมด (100)', slOmg: 'OMG', slFood: 'อาหาร & ความสนุก', slMood: 'อารมณ์', slTrend: 'เทรนด์',
+      slAll: 'ทั้งหมด (200)', slOmg: 'OMG', slFood: 'อาหาร & ความสนุก', slMood: 'อารมณ์', slTrend: 'เทรนด์',
       cnAll: 'ทั้งหมด (150)', cnRomance: 'โรแมนซ์', cnDrama: 'ดราม่า', cnComfort: 'ปลอบใจ',
       cinemaNote: 'บทพูดออริจินัล — ไม่ได้มาจากหนังเรื่องจริง',
       toastPackFail: 'เสียงไม่เล่น — แตะอีกครั้ง'
     },
     pt: {
-      tabSlang: 'Gíria (100)', tabCinema: 'Cinema (150)',
+      tabSlang: 'Gíria (200)', tabCinema: 'Cinema (150)',
       metaHintSlang: 'Toque ▶ para ouvir · 1.0x / 0.75x', metaHintCinema: 'Toque ▶ para ouvir · 1.0x / 0.75x',
       emptySlang: 'Nenhuma gíria corresponde a esse filtro.', emptyCinema: 'Nenhuma fala de cinema corresponde a esse clima.',
-      slAll: 'Todas (100)', slOmg: 'OMG', slFood: 'Comida e diversão', slMood: 'Humor', slTrend: 'Tendência',
+      slAll: 'Todas (200)', slOmg: 'OMG', slFood: 'Comida e diversão', slMood: 'Humor', slTrend: 'Tendência',
       cnAll: 'Todos (150)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Conforto',
       cinemaNote: 'Falas originais — não são de nenhum filme real',
       toastPackFail: 'O áudio não tocou — toque de novo.'
     },
     fr: {
-      tabSlang: 'Argot (100)', tabCinema: 'Cinéma (150)',
+      tabSlang: 'Argot (200)', tabCinema: 'Cinéma (150)',
       metaHintSlang: 'Appuyez sur ▶ pour écouter · 1.0x / 0.75x', metaHintCinema: 'Appuyez sur ▶ pour écouter · 1.0x / 0.75x',
       emptySlang: 'Aucun argot ne correspond à ce filtre.', emptyCinema: 'Aucune réplique de cinéma ne correspond à cette humeur.',
-      slAll: 'Tout (100)', slOmg: 'OMG', slFood: 'Cuisine & Fun', slMood: 'Humeur', slTrend: 'Tendance',
+      slAll: 'Tout (200)', slOmg: 'OMG', slFood: 'Cuisine & Fun', slMood: 'Humeur', slTrend: 'Tendance',
       cnAll: 'Tout (150)', cnRomance: 'Romance', cnDrama: 'Drame', cnComfort: 'Réconfort',
       cinemaNote: 'Répliques originales — tirées d’aucun vrai film',
       toastPackFail: 'L’audio n’a pas joué — appuyez à nouveau.'
     },
     de: {
-      tabSlang: 'Slang (100)', tabCinema: 'Kino (150)',
+      tabSlang: 'Slang (200)', tabCinema: 'Kino (150)',
       metaHintSlang: 'Tippe ▶ zum Anhören · 1.0x / 0.75x', metaHintCinema: 'Tippe ▶ zum Anhören · 1.0x / 0.75x',
       emptySlang: 'Kein Slang passt zu diesem Filter.', emptyCinema: 'Keine Filmzeile passt zu dieser Stimmung.',
-      slAll: 'Alle (100)', slOmg: 'OMG', slFood: 'Essen & Spaß', slMood: 'Stimmung', slTrend: 'Trend',
+      slAll: 'Alle (200)', slOmg: 'OMG', slFood: 'Essen & Spaß', slMood: 'Stimmung', slTrend: 'Trend',
       cnAll: 'Alle (150)', cnRomance: 'Romanze', cnDrama: 'Drama', cnComfort: 'Trost',
       cinemaNote: 'Eigene Zeilen — nicht aus einem echten Film',
       toastPackFail: 'Audio lief nicht — tippe nochmal.'
@@ -1871,9 +1871,9 @@
     } catch (e) {}
   }
 
-  /* ───────── WEB PREVIEW packs: Slang (100) & Cinema (150) — catalog-data.js + assets/audio/ ─────────
-     Web-exclusive tabs: the 100 viral slang lines and 150 original K-cinema lines live in the hub's
-     catalog-data.js with meanings/tags in all 11 languages, and their 250 MP3 clips in assets/audio/. */
+  /* ───────── WEB PREVIEW packs: Slang (200) & Cinema (150) — catalog-data.js + assets/audio/ ─────────
+     Web-exclusive tabs: the 200 viral slang lines and 150 original K-cinema lines live in the hub's
+     catalog-data.js with meanings/tags in all 11 languages, and their 370 MP3 clips in assets/audio/. */
   var CAT_SLANG = (CAT && CAT.slang) || [];
   var CAT_CINEMA = (CAT && CAT.cinema) || [];
   var PACK_AUDIO_BASE = 'assets/audio/';
@@ -2003,7 +2003,7 @@
   }
 
   /* ───────── Tabs & language ───────── */
-  /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 100 · Cinema 150) */
+  /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 200 · Cinema 150) */
   var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1) return;
