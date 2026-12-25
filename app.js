@@ -1897,8 +1897,9 @@
     });
   }
 
-  /* ───────── Patterns tab (300 core patterns × 2 examples = 600) ─────────
-     Honest free rule: the 1st pattern in each of the 10 categories is free — 10 free, 290 Pro. */
+  /* ───────── Patterns tab (1,000 core patterns × 2 examples = 2,000 · v1.9) ─────────
+     Honest free rule: the 1st pattern in each of the 10 categories is free — 10 free, 990 Pro.
+     Data lazy-loads via ensurePatterns(); cards render 20 at a time (patLimit) with a Show more button. */
   function patternUnlocked(it) { return !!it.free || isPro(); }
 
   function renderPatternPills() {
