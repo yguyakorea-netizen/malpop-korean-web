@@ -172,6 +172,37 @@
           <small id="vocabIntro" data-i18n="vocabIntro">10 topics × 100 everyday words · 50 free · 950 Pro</small>
         </div>
 
+        <!-- 🎵 10-track Vocabulary Song playlist (audio/vocab-songs/vocab-01..10.mp3 · ~30s each · 100% original) -->
+        <section class="song-card vcs-card" id="vocabSong" aria-labelledby="vsTitle">
+          <div class="song-head">
+            <span class="song-kicker" data-i18n="vsKicker">🎵 VOCAB SONGS · 10 TRACKS</span>
+            <h3 class="song-title" id="vsTitle" data-i18n="vsTitle">Vocab Song Playlist</h3>
+            <p class="song-sub" data-i18n="vsSub">10 short original songs — one for each vocab topic. Sing along while you browse!</p>
+          </div>
+          <div class="vcs-now-row">
+            <b class="song-now-title" id="vsNowTitle">01 · 👋 Greetings &amp; Pronouns</b>
+            <span class="song-time" id="vsTime">0:00 / 0:30</span>
+          </div>
+          <div class="song-player vcs-player">
+            <button class="song-play" id="vsPlay" type="button" aria-label="Play">
+              <span class="song-play-ico" aria-hidden="true">▶</span>
+              <span class="song-play-lbl" data-i18n="songPlay">Play</span>
+            </button>
+            <div class="song-bar" id="vsProg" role="progressbar" aria-label="Song progress" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><span class="song-bar-fill" id="vsProgFill"></span></div>
+            <div class="vcs-skips">
+              <button class="vcs-skip" id="vsPrev" type="button" aria-label="Previous song"><span aria-hidden="true">⏮</span></button>
+              <button class="vcs-skip" id="vsNext" type="button" aria-label="Next song"><span aria-hidden="true">⏭</span></button>
+            </div>
+          </div>
+          <div class="vcs-chips" id="vsChips" role="group" aria-label="Track switcher (01–10)"></div>
+          <details class="song-lyrics-box" id="vsLyricsBox">
+            <summary data-i18n="songLyrics">Sing-along lyrics</summary>
+            <div class="song-lyrics" id="vsLyrics"></div>
+          </details>
+          <p class="song-note" data-i18n="vsNote">10 songs · 100% original · made for MalPop</p>
+          <audio id="vsAudio" preload="metadata"></audio>
+        </section>
+
         <div class="vc-mode-row" role="group" aria-label="View mode">
           <button class="vc-mode is-active" type="button" data-vocab-mode="list" aria-pressed="true" data-i18n="vocabModeList">📇 Card list</button>
           <button class="vc-mode" type="button" data-vocab-mode="flash" aria-pressed="false" data-i18n="vocabModeFlash">🃏 Flashcard</button>

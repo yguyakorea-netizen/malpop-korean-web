@@ -1842,6 +1842,124 @@
     Object.keys(KPOP_I18N[code]).forEach(function (key) { I18N[code][key] = KPOP_I18N[code][key]; });
   });
 
+  /* ───────── 🎵 Vocabulary 1,000 · 10-track vocab song playlist — i18n (10 learner languages) ───────── */
+  var VOCSONG_I18N = {
+    "en": {
+      "vsKicker": "🎵 VOCAB SONGS · 10 TRACKS",
+      "vsTitle": "Vocab Song Playlist",
+      "vsSub": "10 short original songs — one for each vocab topic. Sing along while you browse!",
+      "vsNote": "10 songs · 100% original · made for MalPop",
+      "vsPrev": "Previous song",
+      "vsNext": "Next song",
+      "vsTrackLabel": "Track switcher (01–10)",
+      "vsVerse": "Verse",
+      "vsChorus": "Chorus"
+    },
+    "ja": {
+      "vsKicker": "🎵 単語ソング · 10曲",
+      "vsTitle": "単語ソング プレイリスト",
+      "vsSub": "各テーマの単語で作ったオリジナル短曲10曲。カードを見ながら一緒に歌おう！",
+      "vsNote": "10曲 · 100%オリジナル · MalPopのために制作",
+      "vsPrev": "前の曲",
+      "vsNext": "次の曲",
+      "vsTrackLabel": "曲の切り替え (01–10)",
+      "vsVerse": "バース",
+      "vsChorus": "サビ"
+    },
+    "zh": {
+      "vsKicker": "🎵 單字歌 · 10 首",
+      "vsTitle": "單字歌播放清單",
+      "vsSub": "10 首原創短歌，每個單字主題一首。邊看卡片邊唱吧！",
+      "vsNote": "10 首歌 · 100% 原創 · 為 MalPop 製作",
+      "vsPrev": "上一首",
+      "vsNext": "下一首",
+      "vsTrackLabel": "切換曲目 (01–10)",
+      "vsVerse": "主歌",
+      "vsChorus": "副歌"
+    },
+    "es": {
+      "vsKicker": "🎵 CANCIONES DE VOCABULARIO · 10 PISTAS",
+      "vsTitle": "Lista de canciones de vocabulario",
+      "vsSub": "10 canciones originales cortas, una por cada tema. ¡Canta mientras estudias!",
+      "vsNote": "10 canciones · 100 % originales · hechas para MalPop",
+      "vsPrev": "Canción anterior",
+      "vsNext": "Canción siguiente",
+      "vsTrackLabel": "Selector de pista (01–10)",
+      "vsVerse": "Verso",
+      "vsChorus": "Estribillo"
+    },
+    "id": {
+      "vsKicker": "🎵 LAGU KOSAKATA · 10 LAGU",
+      "vsTitle": "Playlist Lagu Kosakata",
+      "vsSub": "10 lagu orisinal pendek — satu untuk setiap topik kosakata. Nyanyi sambil belajar!",
+      "vsNote": "10 lagu · 100% orisinal · dibuat untuk MalPop",
+      "vsPrev": "Lagu sebelumnya",
+      "vsNext": "Lagu berikutnya",
+      "vsTrackLabel": "Pilih lagu (01–10)",
+      "vsVerse": "Bait",
+      "vsChorus": "Reff"
+    },
+    "vi": {
+      "vsKicker": "🎵 BÀI HÁT TỪ VỰNG · 10 BÀI",
+      "vsTitle": "Danh sách bài hát từ vựng",
+      "vsSub": "10 bài hát ngắn nguyên bản — mỗi chủ đề một bài. Vừa học vừa hát nhé!",
+      "vsNote": "10 bài hát · 100% nguyên bản · làm cho MalPop",
+      "vsPrev": "Bài trước",
+      "vsNext": "Bài sau",
+      "vsTrackLabel": "Chọn bài (01–10)",
+      "vsVerse": "Verse",
+      "vsChorus": "Điệp khúc"
+    },
+    "th": {
+      "vsKicker": "🎵 เพลงคำศัพท์ · 10 เพลง",
+      "vsTitle": "เพลย์ลิสต์เพลงคำศัพท์",
+      "vsSub": "เพลงสั้นออริจินัล 10 เพลง หนึ่งเพลงต่อหนึ่งหัวข้อ ร้องตามได้ระหว่างท่อง!",
+      "vsNote": "10 เพลง · ออริจินัล 100% · ทำเพื่อ MalPop",
+      "vsPrev": "เพลงก่อนหน้า",
+      "vsNext": "เพลงถัดไป",
+      "vsTrackLabel": "เลือกเพลง (01–10)",
+      "vsVerse": "ท่อนแรก",
+      "vsChorus": "ท่อนฮุก"
+    },
+    "pt": {
+      "vsKicker": "🎵 MÚSICAS DE VOCABULÁRIO · 10 FAIXAS",
+      "vsTitle": "Playlist de músicas de vocabulário",
+      "vsSub": "10 músicas originais e curtas — uma para cada tópico. Cante enquanto estuda!",
+      "vsNote": "10 músicas · 100% originais · feitas para o MalPop",
+      "vsPrev": "Música anterior",
+      "vsNext": "Próxima música",
+      "vsTrackLabel": "Seletor de faixa (01–10)",
+      "vsVerse": "Verso",
+      "vsChorus": "Refrão"
+    },
+    "fr": {
+      "vsKicker": "🎵 CHANSONS DE VOCABULAIRE · 10 PISTES",
+      "vsTitle": "Playlist des chansons de vocabulaire",
+      "vsSub": "10 courtes chansons originales — une par thème de vocabulaire. Chantez en révisant !",
+      "vsNote": "10 chansons · 100 % originales · créées pour MalPop",
+      "vsPrev": "Chanson précédente",
+      "vsNext": "Chanson suivante",
+      "vsTrackLabel": "Sélecteur de piste (01–10)",
+      "vsVerse": "Couplet",
+      "vsChorus": "Refrain"
+    },
+    "de": {
+      "vsKicker": "🎵 VOKABEL-SONGS · 10 TRACKS",
+      "vsTitle": "Vokabel-Song-Playlist",
+      "vsSub": "10 kurze Originalsongs — einer pro Vokabelthema. Singe mit, während du lernst!",
+      "vsNote": "10 Songs · 100 % originell · für MalPop gemacht",
+      "vsPrev": "Vorheriger Song",
+      "vsNext": "Nächster Song",
+      "vsTrackLabel": "Titelauswahl (01–10)",
+      "vsVerse": "Strophe",
+      "vsChorus": "Refrain"
+    }
+  };
+  Object.keys(VOCSONG_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(VOCSONG_I18N[code]).forEach(function (key) { I18N[code][key] = VOCSONG_I18N[code][key]; });
+  });
+
   /* Template helper for the generated language entries: "{n} patterns" → "10 patterns".
      spec is either a string or {one, other} (plural chosen when map.n === 1). */
   function fmt(spec, map) {
@@ -2382,6 +2500,7 @@
     $('#vocabTopicPills').innerHTML = html;
     var pill = $('#vocabProPill');
     if (pill) pill.setAttribute('aria-pressed', isPro() ? 'true' : 'false');
+    if (vsBound) { paintVsTrack(); paintVsButton(); }
   }
   function vocabCardHTML(it, ss) {
     var tp = vocCatById[it.cat];
@@ -2973,6 +3092,250 @@
     }
   }
 
+  /* ───────── 🎵 10-track Vocabulary Song playlist (audio/vocab-songs/vocab-01..10.mp3 · ~30s each · 100% original)
+     Lives at the top of #panel-vocab. Play/pause, prev/next, 01–10 topic chips, progress bar + time,
+     collapsible lyrics (Hangul + easy romanization + English hint). Filtering topics or flipping flashcards
+     never pauses it — only starting another audio (TTS / K-Pop song / pack clip) or leaving the tab does. */
+  var VS_BASE = 'audio/vocab-songs/';
+  var VS_SONGS = [
+    { file: 'vocab-01.mp3', dur: 30, topic: 'greet', icon: '👋', en: 'Greetings & Pronouns', lines: [
+      ["안녕 안녕하세요, 반가워요!", "An-nyeong an-nyeong-ha-se-yo, ban-ga-wo-yo!", "Hi, hello, nice to meet you!"],
+      ["감사합니다, 고마워요!", "Gam-sa-ham-ni-da, go-ma-wo-yo!", "Thank you, thanks!"],
+      ["죄송합니다, 괜찮아요!", "Joe-song-ham-ni-da, gwaen-chan-a-yo!", "I'm sorry, it's okay!"],
+      ["네 네 아니요, 좋아요!", "Ne ne a-ni-yo, jo-a-yo!", "Yes, yes, no, good!"],
+      ["하나 둘 셋, 말팝 따라 해!", "Ha-na dul set, Mal-pop tta-ra hae!", "One, two, three — repeat after MalPop!"],
+      ["사랑해요, 화이팅, 기억해!", "Sa-rang-hae-yo, hwa-i-ting, gi-eok-hae!", "I love you, fighting, remember!"],
+      ["안녕 감사 좋아요, OK!", "An-nyeong gam-sa jo-a-yo, OK!", "Hi, thanks, good — OK!"],
+      ["오늘도 한국어, 말팝으로 예!", "O-neul-do han-guk-eo, Mal-pop-eu-ro ye!", "Today too, Korean with MalPop — yeah!"]
+    ] },
+    { file: 'vocab-02.mp3', dur: 30, topic: 'numbers', icon: '🔢', en: 'Numbers, Time & Days', lines: [
+      ["하나 둘 셋 넷 다섯, 손가락을 펴", "Ha-na dul set net da-seot, son-ga-rak-eul pyeo", "One, two, three, four, five — hold up your fingers"],
+      ["아침 점심 저녁, 하루가 가", "A-chim jeom-sim jeo-nyeok, ha-ru-ga ga", "Morning, lunch, evening — the day goes by"],
+      ["월요일 화요일 수요일, 목요일 금요일", "Wo-ryo-il hwa-yo-il su-yo-il, mo-gyo-il geum-yo-il", "Mon, Tue, Wed, Thu, Fri"],
+      ["토요일 일요일, 주말이 최고", "To-yo-il il-yo-il, ju-mal-i choe-go", "Saturday, Sunday — weekends are the best"],
+      ["지금 몇 시예요? 세 시 삼십 분!", "Ji-geum myeot si-ye-yo? Se si sam-sip bun!", "What time is it now? 3:30!"],
+      ["오늘 어제 내일, 시간은 빨라", "O-neul eo-je nae-il, si-gan-eun pal-la", "Today, yesterday, tomorrow — time flies"],
+      ["일 이 삼 사 오, 십 백 천 만", "Il i sam sa o, sip baek cheon man", "1 2 3 4 5 — 10, 100, 1,000, 10,000"],
+      ["하나 둘 셋, 다 같이 세어 봐!", "Ha-na dul set, da ga-chi se-eo bwa!", "One, two, three — let's count together!"]
+    ] },
+    { file: 'vocab-03.mp3', dur: 30, topic: 'food', icon: '🍚', en: 'Food, Drinks & Cafe', lines: [
+      ["커피 한 잔, 우유 한 잔, 아침이 상쾌해", "Keo-pi han jan, u-yu han jan, a-chim-i sang-kwae-hae", "A cup of coffee, a glass of milk — a fresh morning"],
+      ["김치 불고기 비빔밥, 냄새가 솔솔", "Gim-chi bul-go-gi bi-bim-bap, naem-sae-ga sol-sol", "Kimchi, bulgogi, bibimbap — smells so good"],
+      ["떡볶이 삼겹살 치킨, 참을 수 없어", "Tteok-bok-i sam-gyeop-sal chi-kin, cham-eul su eop-seo", "Tteokbokki, pork belly, fried chicken — can't resist"],
+      ["라면 김밥 과일 빵, 메뉴가 너무 많아", "Ra-myeon gim-bap gwa-il ppang, me-nyu-ga neo-mu ma-na", "Ramen, gimbap, fruit, bread — too many menu items"],
+      ["와! 비빔밥 맛있어, 떡볶이 매워요", "Wa! Bi-bim-bap ma-sit-eo, tteok-bok-i mae-wo-yo", "Wow! Bibimbap is delicious, tteokbokki is spicy"],
+      ["물 한 잔 주세요, 아이스크림 주세요", "Mul han jan ju-se-yo, a-i-seu-keu-rim ju-se-yo", "A glass of water, please — ice cream, please"],
+      ["카페에 식당에, 주문해 볼까요?", "Ka-pe-e sik-dang-e, ju-mun-hae bol-kka-yo?", "At the cafe, at the restaurant — shall we order?"],
+      ["한국 음식 최고야, 한 입 더 먹어!", "Han-guk eum-sik choe-go-ya, han ip deo meo-geo!", "Korean food is the best — one more bite!"]
+    ] },
+    { file: 'vocab-04.mp3', dur: 31, topic: 'shop', icon: '🛍️', en: 'Shopping & Money', lines: [
+      ["시장에 백화점, 편의점 마트까지", "Si-jang-e baek-hwa-jeom, pyeon-ui-jeom ma-teu-kka-ji", "Market, department store, convenience store, even the mart"],
+      ["신발 가방 화장품, 이 옷 얼마예요?", "Sin-bal ga-bang hwa-jang-pum, i ot eol-ma-ye-yo?", "Shoes, bag, cosmetics — how much are these clothes?"],
+      ["가격이 비싸요, 할인 세일 주세요", "Ga-gyeok-i bi-ssa-yo, hal-in se-il ju-se-yo", "The price is expensive — discount / sale, please"],
+      ["카드 아니면 현금, 영수증 주세요", "Ka-deu a-ni-myeon hyeon-geum, yeong-su-jeung ju-se-yo", "Card or cash — receipt, please"],
+      ["돈 돈 돈, 원 원 원", "Don don don, won won won", "Money, money, money — won, won, won"],
+      ["비싸요? 싸요? 계산해 봐요", "Bi-ssa-yo? Ssa-yo? Gye-san-hae bwa-yo", "Expensive? Cheap? Let's pay"],
+      ["사고 팔고, 교환 환불", "Sa-go pal-go, gyo-hwan hwan-bul", "Buy and sell — exchange and refund"],
+      ["거스름돈 받아요, 쇼핑 즐거워!", "Geo-seu-reum-don ba-da-yo, syo-ping jeul-geo-wo!", "Get your change — shopping is fun!"]
+    ] },
+    { file: 'vocab-05.mp3', dur: 31, topic: 'travel', icon: '🚇', en: 'Travel, Transit & Places', lines: [
+      ["지하철 버스 기차, 어디로 갈까요?", "Ji-ha-cheol beo-seu gi-cha, eo-di-ro gal-kka-yo?", "Subway, bus, train — where shall we go?"],
+      ["공항역 정류장, 표 한 장 주세요", "Gong-hang-yeok jeong-ryu-jang, pyo han jang ju-se-yo", "Airport, station, bus stop — one ticket, please"],
+      ["호텔에서 여행, 지도 펴 놓고", "Ho-tel-e-seo yeo-haeng, ji-do pyeo no-ko", "Travel from the hotel — unfold the map"],
+      ["박물관 공원, 화장실 어디예요?", "Bak-mul-gwan gong-won, hwa-jang-sil eo-di-ye-yo?", "Museum, park — where is the restroom?"],
+      ["서울에서 부산까지, 택시 비행기", "Seo-ul-e-seo Bu-san-kka-ji, taek-ssi bi-haeng-gi", "From Seoul to Busan — taxi, airplane"],
+      ["왼쪽 오른쪽, 직진하세요", "Oen-jjok o-reun-jjok, jik-jin-ha-se-yo", "Left, right — go straight"],
+      ["여권 짐 챙기고, 출발 도착", "Yeo-gwon jim chaeng-gi-go, chul-bal do-chak", "Grab your passport and luggage — departure, arrival"],
+      ["여행은 설레요, 길을 잃어도 OK!", "Yeo-haeng-eun seol-le-yo, gil-eul il-eo-do OK!", "Travel is exciting — lost? OK!"]
+    ] },
+    { file: 'vocab-06.mp3', dur: 30, topic: 'verbs', icon: '🏃', en: 'Daily Actions · Verbs', lines: [
+      ["일어나 씻어요, 밥 먹고 마셔요", "I-reo-na ssi-seo-yo, bap meok-go ma-syeo-yo", "Wake up, wash up — eat and drink"],
+      ["공부하고 연습하고, 같이 배워요", "Gong-bu-ha-go yeon-seup-ha-go, ga-chi bae-wo-yo", "Study and practice — learn together"],
+      ["친구를 만나서, 이야기해요", "Chin-gu-reul man-na-seo, i-ya-gi-hae-yo", "Meet a friend and talk"],
+      ["웃고 울고, 말하고 들어요", "Ut-go ul-go, mal-ha-go deu-reo-yo", "Laugh and cry — speak and listen"],
+      ["먹어 봐, 마셔 봐, 따라 해 봐요", "Meo-geo bwa, ma-syeo bwa, tta-ra hae bwa-yo", "Try eating, try drinking, try repeating"],
+      ["보고 듣고 읽고, 쓰고 말해요", "Bo-go deut-go il-go, sseu-go mal-hae-yo", "See, hear, read, write and speak"],
+      ["일어나 앉아서, 서서 기다려", "I-reo-na an-ja-seo, seo-seo gi-da-ryeo", "Get up, sit down — stand and wait"],
+      ["오늘도 하나씩, 해내 봐요!", "O-neul-do ha-na-ssik, hae-nae bwa-yo!", "Today again — one step at a time!"]
+    ] },
+    { file: 'vocab-07.mp3', dur: 31, topic: 'adjs', icon: '✨', en: 'Adjectives & Descriptions', lines: [
+      ["이 사과 맛있어, 아주 시원해", "I sa-gwa ma-sit-eo, a-ju si-won-hae", "This apple is delicious — so refreshing"],
+      ["저 카페 조용해, 아주 깨끗해", "Jeo ka-pe jo-yong-hae, a-ju kkae-kkeut-hae", "That cafe is quiet — so clean"],
+      ["한국어 어려워? 아니야, 쉬워!", "Han-guk-eo eo-ryeo-wo? A-ni-ya, swi-wo!", "Korean is hard? No — it's easy!"],
+      ["날씨 따뜻해, 공기도 좋아", "Nal-ssi tta-tteut-hae, gong-gi-do jo-a", "The weather is warm — the air is good too"],
+      ["크다 작다 길다 짧다, 빠르다 느리다", "Keu-da jak-da gil-da jjal-da, ppa-reu-da neu-ri-da", "Big, small, long, short — fast, slow"],
+      ["예쁘다 귀엽다 멋있다, 정말 아름다워", "Ye-ppeu-da gwi-yeop-da meo-sit-da, jeong-mal a-reum-da-wo", "Pretty, cute, cool — really beautiful"],
+      ["좋아요 나빠요? 맛있으면 OK!", "Jo-a-yo na-ppa-yo? Ma-sit-eu-myeon OK!", "Good or bad? If it's tasty — OK!"],
+      ["오늘은 기분 좋은, 좋은 날이야", "O-neul-eun gi-bun jo-eun, jo-eun nal-i-ya", "Today is a good, good day"]
+    ] },
+    { file: 'vocab-08.mp3', dur: 31, topic: 'feelings', icon: '💛', en: 'Emotions & Personality', lines: [
+      ["오늘은 기쁘고, 정말 행복해", "O-neul-eun gi-ppeu-go, jeong-mal haeng-bok-hae", "Today I'm glad — truly happy"],
+      ["네가 보고 싶고, 가슴이 설레", "Ne-ga bo-go sip-go, ga-seum-i seol-le", "I miss you — my heart flutters"],
+      ["화나고 슬퍼도, 괜찮아져", "Hwa-na-go seul-peo-do, gwaen-chan-a-jyeo", "Angry or sad — it all gets okay"],
+      ["친절하고 착한, 네가 참 좋아", "Chin-jeol-ha-go cha-kan, ne-ga cham jo-a", "Kind and sweet — I really like you"],
+      ["행복해 신나! 사랑해 고마워!", "Haeng-bok-hae sin-na! Sa-rang-hae go-ma-wo!", "Happy and excited! Love you, thank you!"],
+      ["외롭고 슬펐던 밤, 이제 안녕", "Oe-rop-go seul-peot-deon bam, i-je an-nyeong", "Lonely, sad nights — goodbye now"],
+      ["용기와 자신감, 배려와 정직", "Yong-gi-wa ja-sin-gam, bae-ryeo-wa jeong-jik", "Courage and confidence — care and honesty"],
+      ["나는 활발해, 나는 밝아!", "Na-neun hwal-bal-hae, na-neun bal-ga!", "I'm lively — I'm bright!"]
+    ] },
+    { file: 'vocab-09.mp3', dur: 30, topic: 'body', icon: '🩺', en: 'Body, Health & Weather', lines: [
+      ["머리부터 발끝까지, 건강이 최고야", "Meo-ri-bu-teo bal-kkeut-kka-ji, geon-gang-i choe-go-ya", "From head to toe — health is best"],
+      ["눈 코 입 귀, 손과 발", "Nun ko ip gwi, son-gwa bal", "Eyes, nose, mouth, ears — hands and feet"],
+      ["감기 두통 열, 약 먹고 쉬어요", "Gam-gi du-tong yeol, yak meok-go swi-eo-yo", "Cold, headache, fever — take medicine and rest"],
+      ["병원에 가서, 의사 선생님", "Byeong-won-e ga-seo, ui-sa seon-saeng-nim", "Go to the hospital — the doctor"],
+      ["날씨가 어때요? 비가 와요", "Nal-ssi-ga eo-ttae-yo? Bi-ga wa-yo", "How's the weather? It's raining"],
+      ["우산 챙겨, 기침 조심!", "U-san chaeng-gyeo, gi-chim jo-sim!", "Grab an umbrella — watch out for coughs!"],
+      ["운동하고 휴식, 잠 잘 자요", "Un-dong-ha-go hyu-sik, jam jal ja-yo", "Exercise and rest — sleep well"],
+      ["몸이 좋아야, 기분도 좋아!", "Mom-i jo-a-ya, gi-bun-do jo-a!", "When your body is good, your mood is good too!"]
+    ] },
+    { file: 'vocab-10.mp3', dur: 30, topic: 'klife', icon: '🇰🇷', en: 'K-Life, Study & Work', lines: [
+      ["안녕, 한국! 한글부터 배워요", "An-nyeong, Han-guk! Han-geul-bu-teo bae-wo-yo", "Hello, Korea! Learn Hangul first"],
+      ["단어 문장 발음, 문법도 재밌어", "Dan-eo mun-jang bal-eum, mun-beop-do jae-mi-sseo", "Words, sentences, pronunciation — grammar is fun too"],
+      ["도서관 교실에서, 숙제하고 시험 봐", "Do-seo-gwan gyo-sil-e-seo, suk-je-ha-go si-heom bwa", "At the library and classroom — homework and exams"],
+      ["친구 선배 후배, 선생님 감사해요", "Chin-gu seon-bae hu-bae, seon-saeng-nim gam-sa-hae-yo", "Friends, seniors, juniors — thank you, teacher"],
+      ["회사 직장 출근, 퇴근 야근", "Hoe-sa jik-jang chul-geun, toe-geun ya-geun", "Company, workplace, going to work — leaving work, overtime"],
+      ["회의 보고서, 이메일 전화", "Hoe-ui bo-go-seo, i-me-il jeon-hwa", "Meetings, reports — email, phone"],
+      ["월급 받는 날, 휴일 방학", "Wol-geup bat-neun nal, hyu-il bang-hak", "Payday — holidays, school vacation"],
+      ["한국어로 살아요, 말팝과 함께!", "Han-guk-eo-ro sal-a-yo, Mal-pop-gwa ham-kke!", "Living in Korean — with MalPop!"]
+    ] }
+  ];
+  var vsAudio = null;
+  var vsTrack = 0;
+  var vsBound = false;
+
+  function vsTrackName(i) {
+    var s = VS_SONGS[i];
+    if (V && vocCatById[s.topic]) return vocCatName(vocCatById[s.topic]);
+    return s.en;
+  }
+  function vsTrackTitle(i) {
+    return String(i + 1).padStart(2, '0') + ' · ' + VS_SONGS[i].icon + ' ' + vsTrackName(i);
+  }
+  function vsDuration() {
+    if (vsAudio && isFinite(vsAudio.duration) && vsAudio.duration > 0) return vsAudio.duration;
+    return VS_SONGS[vsTrack].dur;
+  }
+  function paintVsProgress() {
+    var cur = vsAudio ? vsAudio.currentTime : 0;
+    var dur = vsDuration();
+    var pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+    var fill = $('#vsProgFill');
+    if (fill) fill.style.width = pct + '%';
+    var bar = $('#vsProg');
+    if (bar) {
+      bar.setAttribute('aria-valuemax', String(Math.round(dur)));
+      bar.setAttribute('aria-valuenow', String(Math.round(cur)));
+      bar.setAttribute('aria-valuetext', fmtTime(cur) + ' / ' + fmtTime(dur));
+    }
+    var tm = $('#vsTime');
+    if (tm) tm.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+  }
+  function paintVsButton() {
+    var btn = $('#vsPlay');
+    if (!btn) return;
+    var playing = !!(vsAudio && !vsAudio.paused && !vsAudio.ended);
+    btn.classList.toggle('is-playing', playing);
+    var ico = btn.querySelector('.song-play-ico');
+    if (ico) ico.textContent = playing ? '❚❚' : '▶';
+    var lbl = btn.querySelector('.song-play-lbl');
+    if (lbl) { lbl.textContent = playing ? t('songPause') : t('songPlay'); lbl.setAttribute('data-i18n', playing ? 'songPause' : 'songPlay'); }
+    btn.setAttribute('aria-label', (playing ? t('songPause') : t('songPlay')) + ': ' + vsTrackTitle(vsTrack));
+  }
+  function paintVsTrack() {
+    var chips = $('#vsChips');
+    if (chips) {
+      chips.innerHTML = VS_SONGS.map(function (s, i) {
+        var on = i === vsTrack;
+        var nm = vsTrackName(i);
+        var label = String(i + 1).padStart(2, '0') + ' · ' + nm;
+        return '<button class="vcs-chip' + (on ? ' is-active' : '') + '" type="button" data-vs-track="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+          '<span class="vcs-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<span class="vcs-ico" aria-hidden="true">' + s.icon + '</span>' +
+          '<span class="vcs-name">' + esc(nm) + '</span></button>';
+      }).join('');
+      chips.setAttribute('aria-label', t('vsTrackLabel'));
+    }
+    var now = $('#vsNowTitle');
+    if (now) now.textContent = vsTrackTitle(vsTrack);
+    var ly = $('#vsLyrics');
+    if (ly) {
+      var lines = VS_SONGS[vsTrack].lines;
+      ly.innerHTML = '<ol class="song-ly-list">' + lines.map(function (ln, k) {
+        var tag = k === 0 ? '<span class="ly-tag">' + esc(t('vsVerse')) + '</span>' : (k === 4 ? '<span class="ly-tag">' + esc(t('vsChorus')) + '</span>' : '');
+        return '<li>' + tag +
+          '<span class="ly-ko notranslate" lang="ko" translate="no">' + esc(ln[0]) + '</span>' +
+          '<span class="ly-ro notranslate" translate="no">' + esc(ln[1]) + '</span>' +
+          '<span class="ly-en" lang="en" translate="no">' + esc(ln[2]) + '</span></li>';
+      }).join('') + '</ol>';
+    }
+    var prev = $('#vsPrev'), next = $('#vsNext');
+    if (prev) prev.setAttribute('aria-label', t('vsPrev'));
+    if (next) next.setAttribute('aria-label', t('vsNext'));
+  }
+  function initVocabSongPlayer() {
+    vsAudio = $('#vsAudio');
+    if (!vsAudio || vsBound) return;
+    vsBound = true;
+    vsAudio.addEventListener('timeupdate', paintVsProgress);
+    vsAudio.addEventListener('loadedmetadata', paintVsProgress);
+    vsAudio.addEventListener('durationchange', paintVsProgress);
+    vsAudio.addEventListener('play', paintVsButton);
+    vsAudio.addEventListener('pause', paintVsButton);
+    vsAudio.addEventListener('ended', function () {
+      /* playlist: roll on to the next song automatically */
+      selectVocabSong((vsTrack + 1) % VS_SONGS.length, true);
+    });
+    vsAudio.addEventListener('error', function () { paintVsButton(); });
+    paintVsTrack();
+    paintVsProgress();
+    paintVsButton();
+  }
+  function stopVocabSong() {
+    if (vsAudio && !vsAudio.paused) { try { vsAudio.pause(); } catch (e) { /* ignore */ } }
+    paintVsButton();
+  }
+  function toggleVocabSong() {
+    if (!vsAudio) vsAudio = $('#vsAudio');
+    if (!vsAudio) return;
+    if (!vsAudio.paused && !vsAudio.ended) { try { vsAudio.pause(); } catch (e) { /* ignore */ } paintVsButton(); return; }
+    var srcAttr = vsAudio.getAttribute('src');
+    if (!srcAttr) {
+      vsAudio.src = VS_BASE + VS_SONGS[vsTrack].file;
+      try { vsAudio.load(); } catch (e) { /* ignore */ }
+    }
+    stopSong();
+    stopAudio();
+    try { if (vsAudio.ended) vsAudio.currentTime = 0; } catch (e) { /* ignore */ }
+    var p = null;
+    try { p = vsAudio.play(); } catch (e) { return; }
+    if (p && typeof p.then === 'function') p.catch(function () { paintVsButton(); });
+  }
+  function selectVocabSong(idx, autoplay) {
+    if (!vsAudio) vsAudio = $('#vsAudio');
+    idx = ((idx % VS_SONGS.length) + VS_SONGS.length) % VS_SONGS.length;
+    var wasPlaying = !!(vsAudio && !vsAudio.paused && !vsAudio.ended);
+    vsTrack = idx;
+    if (vsAudio) {
+      vsAudio.src = VS_BASE + VS_SONGS[vsTrack].file;
+      try { vsAudio.load(); } catch (e) { /* ignore */ }
+    }
+    paintVsTrack();
+    paintVsProgress();
+    if (autoplay || wasPlaying) {
+      stopSong();
+      stopAudio();
+      var p = null;
+      try { p = vsAudio.play(); } catch (e) { /* ignore */ }
+      if (p && typeof p.then === 'function') p.catch(function () { paintVsButton(); });
+    } else {
+      paintVsButton();
+    }
+  }
+  function stepVocabSong(delta) {
+    var wasPlaying = !!(vsAudio && !vsAudio.paused && !vsAudio.ended);
+    selectVocabSong(vsTrack + delta, wasPlaying);
+  }
+
   /* Pack cards play the real bundled MP3s (assets/audio/*.mp3) at 1.0x or 0.75x. */
   function clearPackUI() {
     if (packBtn) packBtn.classList.remove('is-playing');
@@ -3085,6 +3448,7 @@
     renderCinema();
     renderKpop();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
+    if (vsBound) { paintVsTrack(); paintVsButton(); }
     updateStreakBadge();
     renderQuizBanner();
     syncQuizLang();
@@ -3191,6 +3555,7 @@
   function stopAudio() {
     audioSeq++;
     stopPackAudio();
+    stopVocabSong();
     if (playingAudio) { try { playingAudio.pause(); } catch (e) {} playingAudio = null; }
     try { if (hasWebSpeech()) window.speechSynthesis.cancel(); } catch (e) {}
     var tp = ttsPlugin();
@@ -3771,6 +4136,14 @@
     var songTrackBtn = tgt.closest('.song-track');
     if (songTrackBtn) { selectSongTrack(Number(songTrackBtn.getAttribute('data-song-track')) || 0); return; }
 
+    /* 🎵 10-track Vocabulary Song playlist (top of #panel-vocab) */
+    var vsPlayBtn = tgt.closest('#vsPlay');
+    if (vsPlayBtn) { toggleVocabSong(); return; }
+    var vsStepBtn = tgt.closest('#vsPrev, #vsNext');
+    if (vsStepBtn) { stepVocabSong(vsStepBtn.id === 'vsNext' ? 1 : -1); return; }
+    var vsChip = tgt.closest('.vcs-chip[data-vs-track]');
+    if (vsChip) { selectVocabSong(Number(vsChip.getAttribute('data-vs-track')) || 0, true); return; }
+
     var packPlayBtn = tgt.closest('.pack-play');
     if (packPlayBtn) { playPack(packPlayBtn); return; }
 
@@ -3891,6 +4264,7 @@
     renderCinema();
     renderKpop();
     initSongPlayer();
+    initVocabSongPlayer();
     updateStreakBadge();
     renderQuizBanner();
     updateRepCount();
@@ -3956,6 +4330,7 @@
         kpopFilter: kpopFilter,
         shown: { dialects: shownCount.dialects, survival: shownCount.survival, patterns: patLimit, compare: shownCount.compare, slang: shownCount.slang, cinema: shownCount.cinema, kpop: shownCount.kpop },
         song: { track: songTrack, playing: !!(songAudio && !songAudio.paused && !songAudio.ended), src: songAudio ? songAudio.src : '', time: songAudio ? songAudio.currentTime : 0 },
+        vocabSong: { track: vsTrack, total: VS_SONGS.length, playing: !!(vsAudio && !vsAudio.paused && !vsAudio.ended), ended: !!(vsAudio && vsAudio.ended), src: vsAudio ? vsAudio.src : '', time: vsAudio ? vsAudio.currentTime : 0, dur: vsDuration() },
         src: packAudio ? packAudio.src : '',
         rate: packAudio ? packAudio.playbackRate : null,
         paused: packAudio ? packAudio.paused : true,
