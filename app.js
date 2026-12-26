@@ -10,8 +10,9 @@
          K-cinema lines + 100 K-Pop fan & concert lines with 470 bundled MP3s in assets/audio/
          (11-language meanings) — adds the Slang (200), Cinema (150) & K-Pop (100) tabs on top of
          the shared v1.9 app, plus a 4-track K-Pop sing-along mini-player.
-         data-kpop-album-30.js — 🎧 K-POP MINI-ALBUM · 30 original songs (#05–#34, audio/kpop-album/),
-         lazy-loaded the first time the K-Pop tab opens (ensureKpopAlbum) — never on initial load.
+         data-kpop-album-60.js — 🎧 K-POP MINI-ALBUM · 60 original songs (#05–#64 in two volumes:
+         Vol. 1 #05–#34 + Vol. 2 #35–#64, audio/kpop-album/), lazy-loaded the first time the K-Pop
+         tab opens (ensureKpopAlbum) — never on initial load.
 */
 (function () {
   'use strict';
@@ -1962,167 +1963,207 @@
     Object.keys(VOCSONG_I18N[code]).forEach(function (key) { I18N[code][key] = VOCSONG_I18N[code][key]; });
   });
 
-  /* ───────── 🎧 K-Pop Mini-Album · 30 songs (#05–#34) player — i18n (10 learner languages) ───────── */
+  /* ───────── 🎧 K-Pop Mini-Album · 60 songs (Vol. 1 #05–#34 + Vol. 2 #35–#64) player — i18n (10 learner languages) ───────── */
   var KPALBUM_I18N = {
     "en": {
       "kpaKicker": "🎧 K-POP MINI-ALBUM · FREE",
-      "kpaTitle": "K-Pop Mini-Album · 30 Songs",
-      "kpaSub": "30 short original songs (#05–#34) — everyday Korean from the subway to a Seoul night. Pick a track and sing along!",
-      "kpaPlaylist": "Tracklist · 30 songs (#05–#34)",
+      "kpaTitle": "K-Pop Mini-Album · 60 Songs",
+      "kpaSub": "60 short original songs (#05–#64) in two volumes — everyday Korean from the subway to a Seoul night. Pick a track and sing along!",
+      "kpaPlaylist": "Tracklist · 60 songs (#05–#64)",
       "kpaLyrics": "Lyrics · KO / Romanization / EN",
       "kpaKo": "한국어",
       "kpaRom": "Romanization",
       "kpaEn": "English",
-      "kpaNote": "30 original songs · 100% copyright-free · made for MalPop",
+      "kpaNote": "60 original songs · 100% copyright-free · made for MalPop",
       "kpaPrev": "Previous song",
       "kpaNext": "Next song",
       "kpaAuto": "Auto-play",
-      "kpaTrackLabel": "Track switcher (#05–#34)",
-      "kpaPhrasesLabel": "Key phrases"
+      "kpaTrackLabel": "Track switcher (#05–#64)",
+      "kpaPhrasesLabel": "Key phrases",
+      "kpaVolAll": "All (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "Album volume filter"
     },
     "ja": {
       "kpaKicker": "🎧 K-POP ミニアルバム · 無料",
-      "kpaTitle": "K-POP ミニアルバム · 30曲",
-      "kpaSub": "オリジナル短曲30曲（#05〜#34）— 地下鉄からソウルの夜まで、毎日の韓国語。曲を選んで一緒に歌おう！",
-      "kpaPlaylist": "曲リスト · 30曲 (#05–#34)",
+      "kpaTitle": "K-POP ミニアルバム · 60曲",
+      "kpaSub": "オリジナル短曲60曲（#05〜#64）を2つのボリュームで — 地下鉄からソウルの夜まで、毎日の韓国語。曲を選んで一緒に歌おう！",
+      "kpaPlaylist": "曲リスト · 60曲 (#05–#64)",
       "kpaLyrics": "歌詞 · 韓国語 / ローマ字 / 英語",
       "kpaKo": "한국어",
       "kpaRom": "ローマ字",
       "kpaEn": "英語",
-      "kpaNote": "30曲 · 100%オリジナル · MalPopのために制作",
+      "kpaNote": "60曲 · 100%オリジナル · MalPopのために制作",
       "kpaPrev": "前の曲",
       "kpaNext": "次の曲",
       "kpaAuto": "自動再生",
-      "kpaTrackLabel": "曲の切り替え (#05–#34)",
-      "kpaPhrasesLabel": "キーフレーズ"
+      "kpaTrackLabel": "曲の切り替え (#05–#64)",
+      "kpaPhrasesLabel": "キーフレーズ",
+      "kpaVolAll": "すべて (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "アルバムのボリューム切り替え"
     },
     "zh": {
       "kpaKicker": "🎧 K-POP 迷你專輯 · 免費",
-      "kpaTitle": "K-POP 迷你專輯 · 30 首",
-      "kpaSub": "30 首原創短歌（#05–#34）— 從地鐵到首爾之夜的生活韓語。選一首一起唱吧！",
-      "kpaPlaylist": "曲目 · 30 首 (#05–#34)",
+      "kpaTitle": "K-POP 迷你專輯 · 60 首",
+      "kpaSub": "60 首原創短歌（#05–#64）分為兩輯 — 從地鐵到首爾之夜的生活韓語。選一首一起唱吧！",
+      "kpaPlaylist": "曲目 · 60 首 (#05–#64)",
       "kpaLyrics": "歌詞 · 韓語 / 羅馬拼音 / 英語",
       "kpaKo": "한국어",
       "kpaRom": "羅馬拼音",
       "kpaEn": "英語",
-      "kpaNote": "30 首歌 · 100% 原創 · 為 MalPop 製作",
+      "kpaNote": "60 首歌 · 100% 原創 · 為 MalPop 製作",
       "kpaPrev": "上一首",
       "kpaNext": "下一首",
       "kpaAuto": "自動播放",
-      "kpaTrackLabel": "切換曲目 (#05–#34)",
-      "kpaPhrasesLabel": "重點短語"
+      "kpaTrackLabel": "切換曲目 (#05–#64)",
+      "kpaPhrasesLabel": "重點短語",
+      "kpaVolAll": "全部 (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "專輯分輯篩選"
     },
     "es": {
       "kpaKicker": "🎧 MINIÁLBUM K-POP · GRATIS",
-      "kpaTitle": "Miniálbum K-Pop · 30 canciones",
-      "kpaSub": "30 canciones originales cortas (#05–#34): coreano cotidiano del metro a una noche en Seúl. ¡Elige una pista y canta!",
-      "kpaPlaylist": "Lista · 30 canciones (#05–#34)",
+      "kpaTitle": "Miniálbum K-Pop · 60 canciones",
+      "kpaSub": "60 canciones originales cortas (#05–#64) en dos volúmenes: coreano cotidiano del metro a una noche en Seúl. ¡Elige una pista y canta!",
+      "kpaPlaylist": "Lista · 60 canciones (#05–#64)",
       "kpaLyrics": "Letra · KO / Romanización / EN",
       "kpaKo": "한국어",
       "kpaRom": "Romanización",
       "kpaEn": "Inglés",
-      "kpaNote": "30 canciones · 100 % originales · hechas para MalPop",
+      "kpaNote": "60 canciones · 100 % originales · hechas para MalPop",
       "kpaPrev": "Canción anterior",
       "kpaNext": "Canción siguiente",
       "kpaAuto": "Auto",
-      "kpaTrackLabel": "Selector de pista (#05–#34)",
-      "kpaPhrasesLabel": "Frases clave"
+      "kpaTrackLabel": "Selector de pista (#05–#64)",
+      "kpaPhrasesLabel": "Frases clave",
+      "kpaVolAll": "Todas (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "Filtro de volumen del álbum"
     },
     "id": {
       "kpaKicker": "🎧 MINI ALBUM K-POP · GRATIS",
-      "kpaTitle": "Mini Album K-Pop · 30 Lagu",
-      "kpaSub": "30 lagu orisinal pendek (#05–#34) — bahasa Korea sehari-hari dari kereta bawah tanah sampai malam di Seoul. Pilih lagu dan nyanyi bersama!",
-      "kpaPlaylist": "Daftar lagu · 30 lagu (#05–#34)",
+      "kpaTitle": "Mini Album K-Pop · 60 Lagu",
+      "kpaSub": "60 lagu orisinal pendek (#05–#64) dalam dua volume — bahasa Korea sehari-hari dari kereta bawah tanah sampai malam di Seoul. Pilih lagu dan nyanyi bersama!",
+      "kpaPlaylist": "Daftar lagu · 60 lagu (#05–#64)",
       "kpaLyrics": "Lirik · KO / Romanisasi / EN",
       "kpaKo": "한국어",
       "kpaRom": "Romanisasi",
       "kpaEn": "Inggris",
-      "kpaNote": "30 lagu · 100% orisinal · dibuat untuk MalPop",
+      "kpaNote": "60 lagu · 100% orisinal · dibuat untuk MalPop",
       "kpaPrev": "Lagu sebelumnya",
       "kpaNext": "Lagu berikutnya",
       "kpaAuto": "Otomatis",
-      "kpaTrackLabel": "Pilih lagu (#05–#34)",
-      "kpaPhrasesLabel": "Frasa kunci"
+      "kpaTrackLabel": "Pilih lagu (#05–#64)",
+      "kpaPhrasesLabel": "Frasa kunci",
+      "kpaVolAll": "Semua (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "Filter volume album"
     },
     "vi": {
       "kpaKicker": "🎧 MINI ALBUM K-POP · MIỄN PHÍ",
-      "kpaTitle": "Mini Album K-Pop · 30 Bài",
-      "kpaSub": "30 bài hát ngắn nguyên bản (#05–#34) — tiếng Hàn hằng ngày từ tàu điện ngầm đến đêm Seoul. Chọn bài và hát cùng nhé!",
-      "kpaPlaylist": "Danh sách bài · 30 bài (#05–#34)",
+      "kpaTitle": "Mini Album K-Pop · 60 Bài",
+      "kpaSub": "60 bài hát ngắn nguyên bản (#05–#64) trong hai tập — tiếng Hàn hằng ngày từ tàu điện ngầm đến đêm Seoul. Chọn bài và hát cùng nhé!",
+      "kpaPlaylist": "Danh sách bài · 60 bài (#05–#64)",
       "kpaLyrics": "Lời hát · KO / Phiên âm / EN",
       "kpaKo": "한국어",
       "kpaRom": "Phiên âm",
       "kpaEn": "Tiếng Anh",
-      "kpaNote": "30 bài hát · 100% nguyên bản · làm cho MalPop",
+      "kpaNote": "60 bài hát · 100% nguyên bản · làm cho MalPop",
       "kpaPrev": "Bài trước",
       "kpaNext": "Bài sau",
       "kpaAuto": "Tự động",
-      "kpaTrackLabel": "Chọn bài (#05–#34)",
-      "kpaPhrasesLabel": "Cụm từ chính"
+      "kpaTrackLabel": "Chọn bài (#05–#64)",
+      "kpaPhrasesLabel": "Cụm từ chính",
+      "kpaVolAll": "Tất cả (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "Lọc tập của album"
     },
     "th": {
       "kpaKicker": "🎧 มินิอัลบั้ม K-POP · ฟรี",
-      "kpaTitle": "มินิอัลบั้ม K-Pop · 30 เพลง",
-      "kpaSub": "เพลงสั้นออริจินัล 30 เพลง (#05–#34) — เกาหลีในชีวิตประจำวันตั้งแต่รถไฟใต้ดินถึงค่ำคืนในโซล เลือกเพลงแล้วร้องตามได้เลย!",
-      "kpaPlaylist": "รายการเพลง · 30 เพลง (#05–#34)",
+      "kpaTitle": "มินิอัลบั้ม K-Pop · 60 เพลง",
+      "kpaSub": "เพลงสั้นออริจินัล 60 เพลง (#05–#64) ในสองเล่ม — เกาหลีในชีวิตประจำวันตั้งแต่รถไฟใต้ดินถึงค่ำคืนในโซล เลือกเพลงแล้วร้องตามได้เลย!",
+      "kpaPlaylist": "รายการเพลง · 60 เพลง (#05–#64)",
       "kpaLyrics": "เนื้อเพลง · เกาหลี / คำอ่าน / อังกฤษ",
       "kpaKo": "한국어",
       "kpaRom": "คำอ่าน",
       "kpaEn": "อังกฤษ",
-      "kpaNote": "30 เพลง · ออริจินัล 100% · ทำเพื่อ MalPop",
+      "kpaNote": "60 เพลง · ออริจินัล 100% · ทำเพื่อ MalPop",
       "kpaPrev": "เพลงก่อนหน้า",
       "kpaNext": "เพลงถัดไป",
       "kpaAuto": "เล่นต่อ",
-      "kpaTrackLabel": "เลือกเพลง (#05–#34)",
-      "kpaPhrasesLabel": "วลีสำคัญ"
+      "kpaTrackLabel": "เลือกเพลง (#05–#64)",
+      "kpaPhrasesLabel": "วลีสำคัญ",
+      "kpaVolAll": "ทั้งหมด (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "ตัวกรองเล่มอัลบั้ม"
     },
     "pt": {
       "kpaKicker": "🎧 MINIÁLBUM K-POP · GRÁTIS",
-      "kpaTitle": "Miniálbum K-Pop · 30 Músicas",
-      "kpaSub": "30 músicas originais e curtas (#05–#34) — coreano do dia a dia do metrô a uma noite em Seul. Escolha uma faixa e cante junto!",
-      "kpaPlaylist": "Lista · 30 músicas (#05–#34)",
+      "kpaTitle": "Miniálbum K-Pop · 60 Músicas",
+      "kpaSub": "60 músicas originais e curtas (#05–#64) em dois volumes — coreano do dia a dia do metrô a uma noite em Seul. Escolha uma faixa e cante junto!",
+      "kpaPlaylist": "Lista · 60 músicas (#05–#64)",
       "kpaLyrics": "Letra · KO / Romanização / EN",
       "kpaKo": "한국어",
       "kpaRom": "Romanização",
       "kpaEn": "Inglês",
-      "kpaNote": "30 músicas · 100% originais · feitas para o MalPop",
+      "kpaNote": "60 músicas · 100% originais · feitas para o MalPop",
       "kpaPrev": "Música anterior",
       "kpaNext": "Próxima música",
       "kpaAuto": "Auto",
-      "kpaTrackLabel": "Seletor de faixa (#05–#34)",
-      "kpaPhrasesLabel": "Frases-chave"
+      "kpaTrackLabel": "Seletor de faixa (#05–#64)",
+      "kpaPhrasesLabel": "Frases-chave",
+      "kpaVolAll": "Todas (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "Filtro de volume do álbum"
     },
     "fr": {
       "kpaKicker": "🎧 MINI-ALBUM K-POP · GRATUIT",
-      "kpaTitle": "Mini-album K-Pop · 30 chansons",
-      "kpaSub": "30 courtes chansons originales (#05–#34) — le coréen du quotidien, du métro à une nuit à Séoul. Choisissez une piste et chantez !",
-      "kpaPlaylist": "Liste des pistes · 30 chansons (#05–#34)",
+      "kpaTitle": "Mini-album K-Pop · 60 chansons",
+      "kpaSub": "60 courtes chansons originales (#05–#64) en deux volumes — le coréen du quotidien, du métro à une nuit à Séoul. Choisissez une piste et chantez !",
+      "kpaPlaylist": "Liste des pistes · 60 chansons (#05–#64)",
       "kpaLyrics": "Paroles · KO / Romanisation / EN",
       "kpaKo": "한국어",
       "kpaRom": "Romanisation",
       "kpaEn": "Anglais",
-      "kpaNote": "30 chansons · 100 % originales · créées pour MalPop",
+      "kpaNote": "60 chansons · 100 % originales · créées pour MalPop",
       "kpaPrev": "Chanson précédente",
       "kpaNext": "Chanson suivante",
       "kpaAuto": "Auto",
-      "kpaTrackLabel": "Sélecteur de piste (#05–#34)",
-      "kpaPhrasesLabel": "Phrases clés"
+      "kpaTrackLabel": "Sélecteur de piste (#05–#64)",
+      "kpaPhrasesLabel": "Phrases clés",
+      "kpaVolAll": "Toutes (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "Filtre de volume de l'album"
     },
     "de": {
       "kpaKicker": "🎧 K-POP-MINIALBUM · GRATIS",
-      "kpaTitle": "K-Pop-Minialbum · 30 Songs",
-      "kpaSub": "30 kurze Originalsongs (#05–#34) — Alltagskoreanisch von der U-Bahn bis zur Nacht in Seoul. Wähle einen Track und sing mit!",
-      "kpaPlaylist": "Titelliste · 30 Songs (#05–#34)",
+      "kpaTitle": "K-Pop-Minialbum · 60 Songs",
+      "kpaSub": "60 kurze Originalsongs (#05–#64) in zwei Volumes — Alltagskoreanisch von der U-Bahn bis zur Nacht in Seoul. Wähle einen Track und sing mit!",
+      "kpaPlaylist": "Titelliste · 60 Songs (#05–#64)",
       "kpaLyrics": "Songtext · KO / Romanisierung / EN",
       "kpaKo": "한국어",
       "kpaRom": "Romanisierung",
       "kpaEn": "Englisch",
-      "kpaNote": "30 Songs · 100 % originell · für MalPop gemacht",
+      "kpaNote": "60 Songs · 100 % originell · für MalPop gemacht",
       "kpaPrev": "Vorheriger Song",
       "kpaNext": "Nächster Song",
       "kpaAuto": "Auto",
-      "kpaTrackLabel": "Titelauswahl (#05–#34)",
-      "kpaPhrasesLabel": "Schlüsselphrasen"
+      "kpaTrackLabel": "Titelauswahl (#05–#64)",
+      "kpaPhrasesLabel": "Schlüsselphrasen",
+      "kpaVolAll": "Alle (60)",
+      "kpaVol1": "Vol. 1 (30)",
+      "kpaVol2": "Vol. 2 (30)",
+      "kpaVolLabel": "Album-Volume-Filter"
     }
   };
   Object.keys(KPALBUM_I18N).forEach(function (code) {
@@ -3539,11 +3580,12 @@
     selectVocabSong(vsTrack + delta, wasPlaying);
   }
 
-  /* ───────── 🎧 30-track K-Pop Mini-Album player (#05–#34 · audio/kpop-album/*.mp3 · data-kpop-album-30.js)
-     Lives in #panel-kpop right below the 4-song sing-along card. The catalog (~49 KB) is lazy-loaded
+  /* ───────── 🎧 60-track K-Pop Mini-Album player (Vol. 1 #05–#34 + Vol. 2 #35–#64 · audio/kpop-album/*.mp3 · data-kpop-album-60.js)
+     Lives in #panel-kpop right below the 4-song sing-along card. The catalog (~100 KB) is lazy-loaded
      the first time the K-Pop tab opens (ensureKpopAlbum), and #kpaAudio stays preload="none" until
-     Play: no MP3 is fetched on initial page load. Play/pause, prev/next, auto-play roll-on, 30 track
-     pills (#05–#34), key-phrase chips, and collapsible KO / Romanization / EN lyrics. */
+     Play: no MP3 is fetched on initial page load. Play/pause, prev/next, auto-play roll-on, All (60) /
+     Vol. 1 (30) / Vol. 2 (30) volume filter pills, track pills (#05–#64), key-phrase chips, and
+     collapsible KO / Romanization / EN lyrics. */
   var KPA_BASE = 'audio/kpop-album/';
   var KPA = null; /* window.MALPOP_KR_KPOP_ALBUM once loaded */
   var kpaReady = false, kpaLoading = false, kpaWaiters = [];
@@ -3552,6 +3594,7 @@
   var kpaAuto = true;
   var kpaBound = false;
   var kpaShow = { ko: true, rom: true, en: true };
+  var kpaVol = 'all'; /* 'all' | '1' | '2' — album volume filter for the tracklist pills */
 
   function ensureKpopAlbum(cb) {
     if (kpaReady) { if (cb) cb(); return; }
@@ -3559,20 +3602,41 @@
     if (kpaLoading) return;
     kpaLoading = true;
     var sc = document.createElement('script');
-    sc.src = 'data-kpop-album-30.js';
+    sc.src = 'data-kpop-album-60.js';
     sc.async = true;
     sc.onload = function () {
       kpaLoading = false;
       KPA = window.MALPOP_KR_KPOP_ALBUM || null;
-      if (!KPA || !KPA.tracks || !KPA.tracks.length) { console.error('MalPop Korean: data-kpop-album-30.js invalid'); return; }
+      if (!KPA || !KPA.tracks || !KPA.tracks.length) { console.error('MalPop Korean: data-kpop-album-60.js invalid'); return; }
       kpaReady = true;
       initKpopAlbumPlayer();
       var ws = kpaWaiters; kpaWaiters = [];
       ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[kpop-album]', e); } });
       document.dispatchEvent(new Event('malpop:kpop-album-ready'));
     };
-    sc.onerror = function () { kpaLoading = false; console.error('MalPop Korean: data-kpop-album-30.js failed to load'); };
+    sc.onerror = function () { kpaLoading = false; console.error('MalPop Korean: data-kpop-album-60.js failed to load'); };
     document.head.appendChild(sc);
+  }
+
+  function kpaVisibleIndices() {
+    var out = [];
+    if (!KPA || !KPA.tracks) return out;
+    for (var i = 0; i < KPA.tracks.length; i++) {
+      if (kpaVol === 'all' || String(KPA.tracks[i].vol || 1) === String(kpaVol)) out.push(i);
+    }
+    return out;
+  }
+  function kpaNextIndex(delta) {
+    var vis = kpaVisibleIndices();
+    if (!vis.length) return kpaTrack;
+    var pos = vis.indexOf(kpaTrack);
+    if (pos < 0) pos = delta > 0 ? -1 : 0;
+    return vis[((pos + delta) % vis.length + vis.length) % vis.length];
+  }
+  function setKpaVol(vol) {
+    kpaVol = (String(vol) === '1' || String(vol) === '2') ? String(vol) : 'all';
+    renderKpaPills();
+    paintKpaTrack();
   }
 
   function kpaNo(i) { return '#' + String(KPA.tracks[i].track_no).padStart(2, '0'); }
@@ -3645,7 +3709,9 @@
   function renderKpaPills() {
     var wrap = $('#kpaTrackPills');
     if (!wrap || !KPA) return;
-    wrap.innerHTML = KPA.tracks.map(function (tr, i) {
+    var vis = kpaVisibleIndices();
+    wrap.innerHTML = vis.map(function (i) {
+      var tr = KPA.tracks[i];
       var no = '#' + String(tr.track_no).padStart(2, '0');
       var label = no + ' · ' + tr.title_en + ' · ' + tr.theme_en;
       return '<button class="kpa-pill" type="button" data-kpa-track="' + i + '" aria-pressed="false" title="' + esc(label) + '" aria-label="' + esc(no + ' · ' + tr.title_en) + '">' +
@@ -3654,7 +3720,14 @@
     }).join('');
     wrap.setAttribute('aria-label', t('kpaTrackLabel'));
     var cnt = $('#kpaTrackCount');
-    if (cnt) cnt.textContent = String(KPA.tracks.length);
+    if (cnt) cnt.textContent = String(vis.length);
+    $$('.kpa-vol').forEach(function (b) {
+      var on = (b.getAttribute('data-kpa-vol') || 'all') === kpaVol;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var volWrap = $('#kpaVolPills');
+    if (volWrap) volWrap.setAttribute('aria-label', t('kpaVolLabel'));
   }
   function paintKpaTrack() {
     if (!KPA) return;
@@ -3679,6 +3752,8 @@
     });
     var pills = $('#kpaTrackPills');
     if (pills) pills.setAttribute('aria-label', t('kpaTrackLabel'));
+    var volPills = $('#kpaVolPills');
+    if (volPills) volPills.setAttribute('aria-label', t('kpaVolLabel'));
     var prev = $('#kpaPrev'), next = $('#kpaNext');
     if (prev) prev.setAttribute('aria-label', t('kpaPrev'));
     if (next) next.setAttribute('aria-label', t('kpaNext'));
@@ -3702,7 +3777,7 @@
     kpaAudio.addEventListener('pause', paintKpaButton);
     kpaAudio.addEventListener('ended', function () {
       if (kpaAuto && KPA && KPA.tracks.length) {
-        selectKpopAlbum((kpaTrack + 1) % KPA.tracks.length, true);
+        selectKpopAlbum(kpaNextIndex(1), true);
       } else {
         paintKpaButton();
         paintKpaProgress();
@@ -3756,7 +3831,7 @@
   }
   function stepKpopAlbum(delta) {
     var wasPlaying = !!(kpaAudio && !kpaAudio.paused && !kpaAudio.ended);
-    selectKpopAlbum(kpaTrack + delta, wasPlaying);
+    selectKpopAlbum(kpaNextIndex(delta), wasPlaying);
   }
   function toggleKpaAuto() {
     kpaAuto = !kpaAuto;
@@ -4584,10 +4659,12 @@
     var vsChip = tgt.closest('.vcs-chip[data-vs-track]');
     if (vsChip) { selectVocabSong(Number(vsChip.getAttribute('data-vs-track')) || 0, true); return; }
 
-    /* 🎧 30-track K-Pop Mini-Album player (inside #panel-kpop) */
+    /* 🎧 60-track K-Pop Mini-Album player (inside #panel-kpop) */
     if (tgt.closest('#kpaPlay')) { toggleKpopAlbum(); return; }
     var kpaStepBtn = tgt.closest('#kpaPrev, #kpaNext');
     if (kpaStepBtn) { stepKpopAlbum(kpaStepBtn.id === 'kpaNext' ? 1 : -1); return; }
+    var kpaVolBtn = tgt.closest('.kpa-vol[data-kpa-vol]');
+    if (kpaVolBtn) { setKpaVol(kpaVolBtn.getAttribute('data-kpa-vol')); return; }
     var kpaPill = tgt.closest('.kpa-pill[data-kpa-track]');
     if (kpaPill) { selectKpopAlbum(Number(kpaPill.getAttribute('data-kpa-track')) || 0, true); return; }
     if (tgt.closest('#kpaAuto')) { toggleKpaAuto(); return; }
@@ -4781,7 +4858,7 @@
         shown: { dialects: shownCount.dialects, survival: shownCount.survival, patterns: patLimit, compare: shownCount.compare, slang: shownCount.slang, cinema: shownCount.cinema, kpop: shownCount.kpop },
         song: { track: songTrack, playing: !!(songAudio && !songAudio.paused && !songAudio.ended), src: songAudio ? songAudio.src : '', time: songAudio ? songAudio.currentTime : 0 },
         vocabSong: { track: vsTrack, total: VS_SONGS.length, playing: !!(vsAudio && !vsAudio.paused && !vsAudio.ended), ended: !!(vsAudio && vsAudio.ended), src: vsAudio ? vsAudio.src : '', time: vsAudio ? vsAudio.currentTime : 0, dur: vsDuration() },
-        kpopAlbum: { ready: kpaReady, track: kpaTrack, total: (KPA && KPA.tracks) ? KPA.tracks.length : 0, playing: !!(kpaAudio && !kpaAudio.paused && !kpaAudio.ended), ended: !!(kpaAudio && kpaAudio.ended), src: kpaAudio ? kpaAudio.src : '', time: kpaAudio ? kpaAudio.currentTime : 0, dur: kpaDuration(), auto: kpaAuto, lang: { ko: kpaShow.ko, rom: kpaShow.rom, en: kpaShow.en } },
+        kpopAlbum: { ready: kpaReady, track: kpaTrack, total: (KPA && KPA.tracks) ? KPA.tracks.length : 0, vol: kpaVol, visible: kpaVisibleIndices().length, playing: !!(kpaAudio && !kpaAudio.paused && !kpaAudio.ended), ended: !!(kpaAudio && kpaAudio.ended), src: kpaAudio ? kpaAudio.src : '', time: kpaAudio ? kpaAudio.currentTime : 0, dur: kpaDuration(), auto: kpaAuto, lang: { ko: kpaShow.ko, rom: kpaShow.rom, en: kpaShow.en } },
         src: packAudio ? packAudio.src : '',
         rate: packAudio ? packAudio.playbackRate : null,
         paused: packAudio ? packAudio.paused : true,
