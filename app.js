@@ -3643,7 +3643,7 @@
     var now = $('#kpaNowTitle');
     if (now) now.textContent = kpaTitleText(kpaTrack);
     var meta = $('#kpaMeta');
-    if (meta) meta.textContent = tr.theme_ko + ' · ' + tr.genre;
+    if (meta) meta.textContent = (tr.theme_en || tr.theme_ko) + ' · ' + tr.genre;
     var ph = $('#kpaPhrases');
     if (ph) {
       ph.innerHTML = tr.key_phrases.map(function (p) {
