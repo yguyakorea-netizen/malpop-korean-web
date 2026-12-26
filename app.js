@@ -2190,6 +2190,478 @@
     Object.keys(WORKBOOK_I18N[code]).forEach(function (key) { I18N[code][key] = WORKBOOK_I18N[code][key]; });
   });
 
+  /* ───────── 👑 Korea Survival Kit — Pro Bonus: 12 must-have apps + emergency numbers (10 learner languages) ─────────
+     The teaser (hook, app count, categories, emergency numbers) is always visible; download links + setup tips open with MalPop Pro.
+     All store / website links are official Google Play, App Store or brand sites — no affiliate parameters. */
+  var KIT_I18N = {
+    en: {
+      kitBannerTitle: 'Korea Survival Kit', kitBannerBadge: 'Pro Bonus',
+      kitBannerSub: '12 must-have apps · 1330 · 119 · 112 · Why Google Maps breaks in Korea',
+      kitBrandSub: 'Survival Kit', kitKicker: '👑 PRO BONUS · MUST-HAVE APPS', kitTitle: 'Korea Survival Kit',
+      kitSub: '12 must-have apps, 4 categories and the 3 emergency numbers that actually work in Korea.',
+      kitHookT: 'Why Google Maps breaks in Korea',
+      kitHookS: 'Google Maps can’t give walking or driving directions here — Korean map data isn’t exported. These apps fill the gap.',
+      kitStats: '12 apps · 4 categories · 3 emergency numbers',
+      kitCatCount: function (n) { return n + (n === 1 ? ' app' : ' apps'); },
+      kitGroupMaps: 'Maps & Transit', kitGroupMapsSub: 'Google Maps stops working for directions here — these three actually get you there.',
+      kitGroupTaxi: 'Taxi & Ride', kitGroupTaxiSub: 'Hail a taxi without speaking Korean and pay by card.',
+      kitGroupFood: 'Translation & Food', kitGroupFoodSub: 'Translate signs, book tables and order food — no Korean number needed.',
+      kitGroupMoney: 'Shopping, Money & Travel', kitGroupMoneySub: 'Card, cash, trains and tickets sorted before you land.',
+      kitEmgTitle: 'Emergency numbers · always on your screen',
+      kitEmg1330: 'Korea Travel Hotline · 24h EN/JP/ZH', kitEmg119: 'Fire & Ambulance', kitEmg112: 'Police',
+      kitEmgTip: 'Dial 1330 from any phone in Korea — 24/7 in English, Japanese and Chinese, no extra charge. They can connect you to 119 or the tourist police.',
+      kitUnlock: 'Unlock all 12 app guides with MalPop Pro',
+      kitUnlockSub: 'Free preview: emergency numbers and what each app does. Pro opens every download link and setup tip.',
+      kitLockRow: '🔒 Unlock this app with MalPop Pro',
+      kitProUnlocked: '✓ Pro unlocked — every download link and setup tip is open',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Website', kitTmoneyGuide: 'T-money guide',
+      kitFoot: 'Official app links only — no affiliate links. Apps, prices and details can change by provider.',
+      proNoteKit: 'Korea Survival Kit: all 12 app guides, download links and setup tips are included with MalPop Pro.',
+      proF7t: 'Korea Survival Kit (Pro Bonus)',
+      proF7s: '12 must-have Korea apps with download links + setup tips · emergency numbers always visible'
+    },
+    ja: {
+      kitBannerTitle: '韓国サバイバルキット', kitBannerBadge: 'Pro 特典',
+      kitBannerSub: '厳選アプリ12本 · 1330 · 119 · 112 · なぜGoogleマップは韓国で使えない？',
+      kitBrandSub: 'サバイバルキット', kitKicker: '👑 PRO 特典 · 必須アプリ集', kitTitle: '韓国サバイバルキット',
+      kitSub: '韓国で本当に使える必須アプリ12本・4カテゴリー・緊急番号3つをまとめました。',
+      kitHookT: 'なぜGoogleマップは韓国で使えない？',
+      kitHookS: '韓国では地図データの輸出規制で、Googleマップの徒歩・車ルート案内が使えません。その隙間を埋めるのがこれらのアプリです。',
+      kitStats: 'アプリ12本 · 4カテゴリー · 緊急番号3つ',
+      kitCatCount: function (n) { return n + '本'; },
+      kitGroupMaps: '地図・交通', kitGroupMapsSub: '韓国ではGoogleマップのルート案内が使えません — この3本で移動は安心。',
+      kitGroupTaxi: 'タクシー・ライド', kitGroupTaxiSub: '韓国語が話せなくてもタクシーを呼べて、カードで支払えます。',
+      kitGroupFood: '翻訳・グルメ', kitGroupFoodSub: '看板の翻訳、席の予約、フード注文まで — 韓国の電話番号なしでOK。',
+      kitGroupMoney: 'ショッピング・お金・移動', kitGroupMoneySub: 'カード、現金、列車、チケットを出発前に準備。',
+      kitEmgTitle: '緊急電話番号 · いつでも画面に表示',
+      kitEmg1330: '韓国観光ホットライン · 24時間 英/日/中', kitEmg119: '消防・救急', kitEmg112: '警察',
+      kitEmgTip: '韓国国内のどの電話からも1330へ — 英語・日本語・中国語で24時間対応、追加料金なし。119や観光警察にもつないでもらえます。',
+      kitUnlock: 'MalPop Pro で12本のアプリガイドをすべて解放',
+      kitUnlockSub: '無料プレビュー：緊急番号と各アプリの役割。Pro でダウンロードリンクと設定のコツがすべて開きます。',
+      kitLockRow: '🔒 MalPop Pro でこのアプリを解放',
+      kitProUnlocked: '✓ Pro 解放済み — すべてのリンクと設定のコツが見られます',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: '公式サイト', kitTmoneyGuide: 'T-money ガイド',
+      kitFoot: '公式アプリのリンクのみ（アフィリエイトなし）。アプリの内容・料金は各提供元により変わります。',
+      proNoteKit: '韓国サバイバルキット：アプリ12本のガイド、ダウンロードリンク、設定のコツは MalPop Pro に含まれます。',
+      proF7t: '韓国サバイバルキット（Pro 特典）',
+      proF7s: '韓国の必須アプリ12本のリンク＋設定のコツ · 緊急番号はいつでも表示'
+    },
+    zh: {
+      kitBannerTitle: '韓國求生包', kitBannerBadge: 'Pro 獎勵',
+      kitBannerSub: '12 個必備 App · 1330 · 119 · 112 · 為什麼 Google 地圖在韓國不能用？',
+      kitBrandSub: '求生包', kitKicker: '👑 PRO 獎勵 · 必備 App 精選', kitTitle: '韓國求生包',
+      kitSub: '在韓國真正派得上用場的 12 個必備 App、4 大類別，以及 3 個緊急電話。',
+      kitHookT: '為什麼 Google 地圖在韓國不能用？',
+      kitHookS: '韓國限制地圖資料外流，Google 地圖在這裡無法提供步行或開車路線。這幾款 App 正好補上這個缺口。',
+      kitStats: '12 個 App · 4 大類別 · 3 個緊急電話',
+      kitCatCount: function (n) { return n + ' 個 App'; },
+      kitGroupMaps: '地圖與交通', kitGroupMapsSub: 'Google 地圖在這裡無法規劃路線——這三款才真的帶你到目的地。',
+      kitGroupTaxi: '計程車與叫車', kitGroupTaxiSub: '不會說韓語也能叫車，還能用卡片付款。',
+      kitGroupFood: '翻譯與美食', kitGroupFoodSub: '翻譯招牌、訂位、點外送——不需要韓國手機號碼。',
+      kitGroupMoney: '購物、金錢與旅行', kitGroupMoneySub: '卡片、現金、火車票、景點票，出發前一次搞定。',
+      kitEmgTitle: '緊急電話 · 永遠顯示在畫面上',
+      kitEmg1330: '韓國旅遊熱線 · 24h 英/日/中', kitEmg119: '消防與救護車', kitEmg112: '警察',
+      kitEmgTip: '在韓國任何電話直撥 1330——英文、日文、中文 24 小時服務，不另收費，還能幫你轉接 119 或觀光警察。',
+      kitUnlock: '用 MalPop Pro 解鎖全部 12 個 App 指南',
+      kitUnlockSub: '免費預覽：緊急電話和各 App 的用途。Pro 開啟所有下載連結與設定訣竅。',
+      kitLockRow: '🔒 用 MalPop Pro 解鎖這個 App',
+      kitProUnlocked: '✓ 已解鎖 Pro——所有下載連結與設定訣竅都已開放',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: '官方網站', kitTmoneyGuide: 'T-money 指南',
+      kitFoot: '僅收錄官方 App 連結，沒有聯盟連結。App 內容與價格依各提供者為準。',
+      proNoteKit: '韓國求生包：12 個 App 指南、下載連結與設定訣竅都包含在 MalPop Pro 中。',
+      proF7t: '韓國求生包（Pro 獎勵）',
+      proF7s: '12 個韓國必備 App 的下載連結＋設定訣竅 · 緊急電話永遠顯示'
+    },
+    es: {
+      kitBannerTitle: 'Kit de Supervivencia de Corea', kitBannerBadge: 'Bonus Pro',
+      kitBannerSub: '12 apps imprescindibles · 1330 · 119 · 112 · ¿Por qué Google Maps falla en Corea?',
+      kitBrandSub: 'Supervivencia', kitKicker: '👑 BONUS PRO · APPS IMPRESCINDIBLES', kitTitle: 'Kit de Supervivencia de Corea',
+      kitSub: '12 apps imprescindibles, 4 categorías y los 3 números de emergencia que de verdad funcionan en Corea.',
+      kitHookT: '¿Por qué Google Maps falla en Corea?',
+      kitHookS: 'Google Maps no da indicaciones a pie ni en coche aquí: Corea no exporta sus datos de mapas. Estas apps cubren ese hueco.',
+      kitStats: '12 apps · 4 categorías · 3 números de emergencia',
+      kitCatCount: function (n) { return n + (n === 1 ? ' app' : ' apps'); },
+      kitGroupMaps: 'Mapas y transporte', kitGroupMapsSub: 'Google Maps no sirve para indicaciones aquí: estas tres sí te llevan.',
+      kitGroupTaxi: 'Taxi y traslados', kitGroupTaxiSub: 'Pide un taxi sin hablar coreano y paga con tarjeta.',
+      kitGroupFood: 'Traducción y comida', kitGroupFoodSub: 'Traduce letreros, reserva mesa y pide comida sin número coreano.',
+      kitGroupMoney: 'Compras, dinero y viajes', kitGroupMoneySub: 'Tarjeta, efectivo, trenes y entradas resueltos antes de aterrizar.',
+      kitEmgTitle: 'Números de emergencia · siempre visibles',
+      kitEmg1330: 'Línea turística de Corea · 24 h EN/JP/ZH', kitEmg119: 'Bomberos y ambulancia', kitEmg112: 'Policía',
+      kitEmgTip: 'Marca 1330 desde cualquier teléfono en Corea: 24/7 en inglés, japonés y chino, sin cargo extra. Te conectan con 119 o la policía turística.',
+      kitUnlock: 'Desbloquea las 12 guías de apps con MalPop Pro',
+      kitUnlockSub: 'Vista gratis: números de emergencia y para qué sirve cada app. Pro abre todos los enlaces de descarga y consejos.',
+      kitLockRow: '🔒 Desbloquea esta app con MalPop Pro',
+      kitProUnlocked: '✓ Pro desbloqueado: todos los enlaces y consejos están abiertos',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Sitio web', kitTmoneyGuide: 'Guía de T-money',
+      kitFoot: 'Solo enlaces oficiales de apps, sin enlaces de afiliados. El contenido y los precios dependen de cada proveedor.',
+      proNoteKit: 'Kit de Supervivencia de Corea: las 12 guías de apps, enlaces de descarga y consejos están incluidos en MalPop Pro.',
+      proF7t: 'Kit de Supervivencia de Corea (bonus Pro)',
+      proF7s: '12 apps imprescindibles de Corea con enlaces y consejos · números de emergencia siempre visibles'
+    },
+    id: {
+      kitBannerTitle: 'Kit Bertahan Hidup Korea', kitBannerBadge: 'Bonus Pro',
+      kitBannerSub: '12 aplikasi wajib · 1330 · 119 · 112 · Kenapa Google Maps tidak jalan di Korea?',
+      kitBrandSub: 'Bertahan Hidup', kitKicker: '👑 BONUS PRO · APLIKASI WAJIB', kitTitle: 'Kit Bertahan Hidup Korea',
+      kitSub: '12 aplikasi wajib, 4 kategori, dan 3 nomor darurat yang benar-benar berfungsi di Korea.',
+      kitHookT: 'Kenapa Google Maps tidak jalan di Korea?',
+      kitHookS: 'Google Maps tidak bisa memberi rute jalan kaki atau mobil di sini — Korea tidak mengekspor data petanya. Aplikasi ini mengisi kekurangan itu.',
+      kitStats: '12 aplikasi · 4 kategori · 3 nomor darurat',
+      kitCatCount: function (n) { return n + ' aplikasi'; },
+      kitGroupMaps: 'Peta & Transportasi', kitGroupMapsSub: 'Google Maps tidak memberi rute di sini — tiga aplikasi ini benar-benar mengantarmu.',
+      kitGroupTaxi: 'Taksi & Transportasi Online', kitGroupTaxiSub: 'Pesan taksi tanpa bahasa Korea dan bayar dengan kartu.',
+      kitGroupFood: 'Terjemahan & Kuliner', kitGroupFoodSub: 'Terjemahkan papan nama, pesan meja, dan pesan makanan — tanpa nomor Korea.',
+      kitGroupMoney: 'Belanja, Uang & Perjalanan', kitGroupMoneySub: 'Kartu, uang tunai, kereta, dan tiket beres sebelum mendarat.',
+      kitEmgTitle: 'Nomor darurat · selalu tampil di layar',
+      kitEmg1330: 'Hotline Wisata Korea · 24 jam EN/JP/ZH', kitEmg119: 'Pemadam Kebakaran & Ambulans', kitEmg112: 'Polisi',
+      kitEmgTip: 'Telepon 1330 dari ponsel apa pun di Korea — 24/7 dalam bahasa Inggris, Jepang, dan Mandarin, tanpa biaya tambahan. Mereka bisa menyambungkanmu ke 119 atau polisi wisata.',
+      kitUnlock: 'Buka 12 panduan aplikasi dengan MalPop Pro',
+      kitUnlockSub: 'Pratinjau gratis: nomor darurat dan fungsi tiap aplikasi. Pro membuka semua tautan unduhan dan tips penyiapan.',
+      kitLockRow: '🔒 Buka aplikasi ini dengan MalPop Pro',
+      kitProUnlocked: '✓ Pro terbuka — semua tautan unduhan dan tips sudah aktif',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Situs web', kitTmoneyGuide: 'Panduan T-money',
+      kitFoot: 'Hanya tautan aplikasi resmi — tanpa tautan afiliasi. Isi dan harga tiap aplikasi bisa berubah sesuai penyedianya.',
+      proNoteKit: 'Kit Bertahan Hidup Korea: seluruh 12 panduan aplikasi, tautan unduhan, dan tips penyiapan termasuk dalam MalPop Pro.',
+      proF7t: 'Kit Bertahan Hidup Korea (Bonus Pro)',
+      proF7s: '12 aplikasi wajib Korea dengan tautan + tips · nomor darurat selalu tampil'
+    },
+    vi: {
+      kitBannerTitle: 'Bộ sinh tồn Hàn Quốc', kitBannerBadge: 'Quà Pro',
+      kitBannerSub: '12 ứng dụng cần thiết · 1330 · 119 · 112 · Vì sao Google Maps không dùng được ở Hàn Quốc?',
+      kitBrandSub: 'Sinh tồn', kitKicker: '👑 QUÀ PRO · ỨNG DỤNG CẦN THIẾT', kitTitle: 'Bộ sinh tồn Hàn Quốc',
+      kitSub: '12 ứng dụng cần thiết, 4 nhóm và 3 số khẩn cấp thực sự hoạt động tại Hàn Quốc.',
+      kitHookT: 'Vì sao Google Maps không dùng được ở Hàn Quốc?',
+      kitHookS: 'Google Maps không chỉ đường đi bộ hay lái xe tại đây — Hàn Quốc không xuất dữ liệu bản đồ. Những ứng dụng này lấp đầy khoảng trống đó.',
+      kitStats: '12 ứng dụng · 4 nhóm · 3 số khẩn cấp',
+      kitCatCount: function (n) { return n + ' ứng dụng'; },
+      kitGroupMaps: 'Bản đồ & Di chuyển', kitGroupMapsSub: 'Google Maps không chỉ đường được ở đây — ba ứng dụng này mới đưa bạn tới nơi.',
+      kitGroupTaxi: 'Taxi & Đặt xe', kitGroupTaxiSub: 'Gọi taxi không cần tiếng Hàn và thanh toán bằng thẻ.',
+      kitGroupFood: 'Dịch thuật & Ăn uống', kitGroupFoodSub: 'Dịch biển hiệu, đặt bàn và gọi món — không cần số điện thoại Hàn Quốc.',
+      kitGroupMoney: 'Mua sắm, Tiền & Du lịch', kitGroupMoneySub: 'Thẻ, tiền mặt, tàu và vé xong trước khi hạ cánh.',
+      kitEmgTitle: 'Số khẩn cấp · luôn hiển thị trên màn hình',
+      kitEmg1330: 'Đường dây du lịch Hàn Quốc · 24h EN/JP/ZH', kitEmg119: 'Cứu hỏa & Cấp cứu', kitEmg112: 'Cảnh sát',
+      kitEmgTip: 'Gọi 1330 từ bất kỳ điện thoại nào ở Hàn Quốc — hoạt động 24/7 bằng tiếng Anh, Nhật, Trung, không phụ phí. Họ có thể kết nối bạn với 119 hoặc cảnh sát du lịch.',
+      kitUnlock: 'Mở khóa cả 12 hướng dẫn ứng dụng với MalPop Pro',
+      kitUnlockSub: 'Xem trước miễn phí: số khẩn cấp và công dụng từng ứng dụng. Pro mở mọi liên kết tải về và mẹo thiết lập.',
+      kitLockRow: '🔒 Mở khóa ứng dụng này với MalPop Pro',
+      kitProUnlocked: '✓ Đã mở khóa Pro — mọi liên kết tải về và mẹo đều mở',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Trang web', kitTmoneyGuide: 'Hướng dẫn T-money',
+      kitFoot: 'Chỉ liên kết chính thức của ứng dụng — không có liên kết tiếp thị. Nội dung và giá do từng nhà cung cấp quy định.',
+      proNoteKit: 'Bộ sinh tồn Hàn Quốc: toàn bộ 12 hướng dẫn ứng dụng, liên kết tải về và mẹo thiết lập nằm trong MalPop Pro.',
+      proF7t: 'Bộ sinh tồn Hàn Quốc (Quà Pro)',
+      proF7s: '12 ứng dụng cần thiết cho Hàn Quốc kèm liên kết + mẹo · số khẩn cấp luôn hiển thị'
+    },
+    th: {
+      kitBannerTitle: 'ชุดเอาตัวรอดเกาหลี', kitBannerBadge: 'โบนัส Pro',
+      kitBannerSub: '12 แอปจำเป็น · 1330 · 119 · 112 · ทำไม Google Maps ใช้ไม่ได้ในเกาหลี?',
+      kitBrandSub: 'เอาตัวรอด', kitKicker: '👑 โบนัส PRO · แอปจำเป็น', kitTitle: 'ชุดเอาตัวรอดเกาหลี',
+      kitSub: '12 แอปจำเป็น 4 หมวด และ 3 เบอร์ฉุกเฉินที่ใช้ได้จริงในเกาหลี',
+      kitHookT: 'ทำไม Google Maps ใช้ไม่ได้ในเกาหลี?',
+      kitHookS: 'Google Maps ให้เส้นทางเดินหรือขับรถในเกาหลีไม่ได้ เพราะเกาหลีไม่ส่งออกข้อมูลแผนที่ แอปเหล่านี้จึงมาเติมช่องว่างนั้น',
+      kitStats: '12 แอป · 4 หมวด · 3 เบอร์ฉุกเฉิน',
+      kitCatCount: function (n) { return n + ' แอป'; },
+      kitGroupMaps: 'แผนที่ & เดินทาง', kitGroupMapsSub: 'Google Maps หาเส้นทางไม่ได้ที่นี่ — สามแอปนี้พาไปถึงจริง',
+      kitGroupTaxi: 'แท็กซี่ & เรียกรถ', kitGroupTaxiSub: 'เรียกแท็กซี่ได้โดยไม่ต้องพูดเกาหลี และจ่ายด้วยบัตร',
+      kitGroupFood: 'แปลภาษา & อาหาร', kitGroupFoodSub: 'แปลป้าย จองโต๊ะ สั่งอาหาร — ไม่ต้องใช้เบอร์เกาหลี',
+      kitGroupMoney: 'ช้อปปิ้ง เงิน & ท่องเที่ยว', kitGroupMoneySub: 'บัตร เงินสด รถไฟ ตั๋ว จัดการเสร็จก่อนลงเครื่อง',
+      kitEmgTitle: 'เบอร์ฉุกเฉิน · แสดงบนหน้าจอเสมอ',
+      kitEmg1330: 'สายด่วนท่องเที่ยวเกาหลี · 24 ชม. EN/JP/ZH', kitEmg119: 'ดับเพลิง & รถพยาบาล', kitEmg112: 'ตำรวจ',
+      kitEmgTip: 'โทร 1330 จากโทรศัพท์ใดก็ได้ในเกาหลี — 24 ชม. ภาษาอังกฤษ ญี่ปุ่น จีน ไม่มีค่าใช้จ่ายเพิ่ม และต่อสายถึง 119 หรือตำรวจท่องเที่ยวให้ได้',
+      kitUnlock: 'ปลดล็อกคู่มือแอปทั้ง 12 กับ MalPop Pro',
+      kitUnlockSub: 'ดูฟรี: เบอร์ฉุกเฉินและประโยชน์ของแต่ละแอป Pro เปิดลิงก์ดาวน์โหลดและเคล็ดลับทั้งหมด',
+      kitLockRow: '🔒 ปลดล็อกแอปนี้กับ MalPop Pro',
+      kitProUnlocked: '✓ ปลดล็อก Pro แล้ว — ลิงก์และเคล็ดลับทั้งหมดเปิด',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'เว็บไซต์', kitTmoneyGuide: 'คู่มือ T-money',
+      kitFoot: 'เฉพาะลิงก์แอปทางการเท่านั้น ไม่มีลิงก์ affiliate รายละเอียดและราคาขึ้นกับผู้ให้บริการแต่ละราย',
+      proNoteKit: 'ชุดเอาตัวรอดเกาหลี: คู่มือแอปทั้ง 12 ลิงก์ดาวน์โหลด และเคล็ดลับรวมอยู่ใน MalPop Pro',
+      proF7t: 'ชุดเอาตัวรอดเกาหลี (โบนัส Pro)',
+      proF7s: '12 แอปจำเป็นสำหรับเกาหลีพร้อมลิงก์ + เคล็ดลับ · เบอร์ฉุกเฉินแสดงเสมอ'
+    },
+    pt: {
+      kitBannerTitle: 'Kit de Sobrevivência na Coreia', kitBannerBadge: 'Bônus Pro',
+      kitBannerSub: '12 apps essenciais · 1330 · 119 · 112 · Por que o Google Maps falha na Coreia?',
+      kitBrandSub: 'Sobrevivência', kitKicker: '👑 BÔNUS PRO · APPS ESSENCIAIS', kitTitle: 'Kit de Sobrevivência na Coreia',
+      kitSub: '12 apps essenciais, 4 categorias e os 3 números de emergência que realmente funcionam na Coreia.',
+      kitHookT: 'Por que o Google Maps falha na Coreia?',
+      kitHookS: 'O Google Maps não dá rotas a pé ou de carro aqui — a Coreia não exporta os dados dos mapas. Estes apps preenchem essa lacuna.',
+      kitStats: '12 apps · 4 categorias · 3 números de emergência',
+      kitCatCount: function (n) { return n + (n === 1 ? ' app' : ' apps'); },
+      kitGroupMaps: 'Mapas e transporte', kitGroupMapsSub: 'O Google Maps não calcula rotas aqui — estes três realmente levam você.',
+      kitGroupTaxi: 'Táxi e corridas', kitGroupTaxiSub: 'Chame um táxi sem falar coreano e pague com cartão.',
+      kitGroupFood: 'Tradução e comida', kitGroupFoodSub: 'Traduza placas, reserve mesas e peça comida — sem número coreano.',
+      kitGroupMoney: 'Compras, dinheiro e viagem', kitGroupMoneySub: 'Cartão, dinheiro, trens e ingressos resolvidos antes de desembarcar.',
+      kitEmgTitle: 'Números de emergência · sempre na tela',
+      kitEmg1330: 'Linha turística da Coreia · 24h EN/JP/ZH', kitEmg119: 'Bombeiros e ambulância', kitEmg112: 'Polícia',
+      kitEmgTip: 'Disque 1330 de qualquer telefone na Coreia — 24h em inglês, japonês e chinês, sem taxa extra. Transferem você para o 119 ou a polícia turística.',
+      kitUnlock: 'Desbloqueie os 12 guias de apps com o MalPop Pro',
+      kitUnlockSub: 'Prévia grátis: números de emergência e o que cada app faz. O Pro abre todos os links de download e dicas de configuração.',
+      kitLockRow: '🔒 Desbloqueie este app com o MalPop Pro',
+      kitProUnlocked: '✓ Pro desbloqueado — todos os links e dicas estão abertos',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Site oficial', kitTmoneyGuide: 'Guia do T-money',
+      kitFoot: 'Apenas links oficiais dos apps — sem links de afiliados. Conteúdo e preços variam conforme o fornecedor.',
+      proNoteKit: 'Kit de Sobrevivência na Coreia: todos os 12 guias de apps, links de download e dicas estão incluídos no MalPop Pro.',
+      proF7t: 'Kit de Sobrevivência na Coreia (bônus Pro)',
+      proF7s: '12 apps essenciais da Coreia com links + dicas · números de emergência sempre visíveis'
+    },
+    fr: {
+      kitBannerTitle: 'Kit de survie en Corée', kitBannerBadge: 'Bonus Pro',
+      kitBannerSub: '12 applis indispensables · 1330 · 119 · 112 · Pourquoi Google Maps ne marche pas en Corée',
+      kitBrandSub: 'Survie', kitKicker: '👑 BONUS PRO · APPLIS INDISPENSABLES', kitTitle: 'Kit de survie en Corée',
+      kitSub: '12 applis indispensables, 4 catégories et les 3 numéros d’urgence qui fonctionnent vraiment en Corée.',
+      kitHookT: 'Pourquoi Google Maps ne marche pas en Corée',
+      kitHookS: 'Google Maps ne donne ni itinéraires à pied ni en voiture ici : la Corée n’exporte pas ses données cartographiques. Ces applis comblent le vide.',
+      kitStats: '12 applis · 4 catégories · 3 numéros d’urgence',
+      kitCatCount: function (n) { return n + ' applis'; },
+      kitGroupMaps: 'Cartes et transports', kitGroupMapsSub: 'Google Maps ne calcule pas d’itinéraire ici — ces trois applis vous y emmènent vraiment.',
+      kitGroupTaxi: 'Taxi et trajets', kitGroupTaxiSub: 'Commandez un taxi sans parler coréen et payez par carte.',
+      kitGroupFood: 'Traduction et repas', kitGroupFoodSub: 'Traduisez les enseignes, réservez une table et commandez — sans numéro coréen.',
+      kitGroupMoney: 'Shopping, argent et voyage', kitGroupMoneySub: 'Carte, espèces, trains et billets réglés avant d’atterrir.',
+      kitEmgTitle: 'Numéros d’urgence · toujours à l’écran',
+      kitEmg1330: 'Ligne touristique de Corée · 24 h EN/JP/ZH', kitEmg119: 'Pompiers et ambulance', kitEmg112: 'Police',
+      kitEmgTip: 'Composez le 1330 depuis n’importe quel téléphone en Corée — 24 h/24 en anglais, japonais et chinois, sans frais supplémentaires. Ils peuvent vous mettre en relation avec le 119 ou la police touristique.',
+      kitUnlock: 'Débloquez les 12 guides d’applis avec MalPop Pro',
+      kitUnlockSub: 'Aperçu gratuit : numéros d’urgence et rôle de chaque appli. Pro ouvre tous les liens de téléchargement et astuces de configuration.',
+      kitLockRow: '🔒 Débloquer cette appli avec MalPop Pro',
+      kitProUnlocked: '✓ Pro débloqué — tous les liens et astuces sont ouverts',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Site officiel', kitTmoneyGuide: 'Guide T-money',
+      kitFoot: 'Liens officiels des applis uniquement — sans liens d’affiliation. Contenu et tarifs selon chaque fournisseur.',
+      proNoteKit: 'Kit de survie en Corée : les 12 guides d’applis, liens de téléchargement et astuces sont inclus avec MalPop Pro.',
+      proF7t: 'Kit de survie en Corée (bonus Pro)',
+      proF7s: '12 applis indispensables en Corée avec liens + astuces · numéros d’urgence toujours visibles'
+    },
+    de: {
+      kitBannerTitle: 'Korea-Überlebenskit', kitBannerBadge: 'Pro-Bonus',
+      kitBannerSub: '12 Must-have-Apps · 1330 · 119 · 112 · Warum Google Maps in Korea nicht funktioniert',
+      kitBrandSub: 'Überlebenskit', kitKicker: '👑 PRO-BONUS · MUST-HAVE-APPS', kitTitle: 'Korea-Überlebenskit',
+      kitSub: '12 Must-have-Apps, 4 Kategorien und die 3 Notrufnummern, die in Korea wirklich funktionieren.',
+      kitHookT: 'Warum Google Maps in Korea nicht funktioniert',
+      kitHookS: 'Google Maps liefert hier keine Fußgänger- oder Autorouten — Korea gibt seine Kartendaten nicht heraus. Diese Apps schließen die Lücke.',
+      kitStats: '12 Apps · 4 Kategorien · 3 Notrufnummern',
+      kitCatCount: function (n) { return n + ' Apps'; },
+      kitGroupMaps: 'Karten & Nahverkehr', kitGroupMapsSub: 'Google Maps berechnet hier keine Routen — diese drei bringen dich wirklich hin.',
+      kitGroupTaxi: 'Taxi & Fahren', kitGroupTaxiSub: 'Taxi rufen, ohne Koreanisch zu sprechen, und mit Karte zahlen.',
+      kitGroupFood: 'Übersetzen & Essen', kitGroupFoodSub: 'Schilder übersetzen, Tische buchen, Essen bestellen — ohne koreanische Nummer.',
+      kitGroupMoney: 'Shopping, Geld & Reisen', kitGroupMoneySub: 'Karte, Bargeld, Züge und Tickets schon vor der Landung geklärt.',
+      kitEmgTitle: 'Notrufnummern · immer auf dem Bildschirm',
+      kitEmg1330: 'Korea-Tourismus-Hotline · 24 h EN/JP/ZH', kitEmg119: 'Feuerwehr & Krankenwagen', kitEmg112: 'Polizei',
+      kitEmgTip: 'Wähle 1330 von jedem Telefon in Korea — rund um die Uhr auf Englisch, Japanisch und Chinesisch, ohne Zusatzgebühr. Sie verbinden dich mit 119 oder der Touristenpolizei.',
+      kitUnlock: 'Alle 12 App-Guides mit MalPop Pro freischalten',
+      kitUnlockSub: 'Gratis-Vorschau: Notrufnummern und was jede App kann. Pro öffnet alle Download-Links und Einrichtungstipps.',
+      kitLockRow: '🔒 Diese App mit MalPop Pro freischalten',
+      kitProUnlocked: '✓ Pro freigeschaltet — alle Links und Tipps sind offen',
+      kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Website', kitTmoneyGuide: 'T-money-Guide',
+      kitFoot: 'Nur offizielle App-Links — keine Affiliate-Links. Inhalte und Preise können je nach Anbieter variieren.',
+      proNoteKit: 'Korea-Überlebenskit: alle 12 App-Guides, Download-Links und Einrichtungstipps sind in MalPop Pro enthalten.',
+      proF7t: 'Korea-Überlebenskit (Pro-Bonus)',
+      proF7s: '12 Must-have-Apps für Korea mit Links + Tipps · Notrufnummern immer sichtbar'
+    }
+  };
+  Object.keys(KIT_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(KIT_I18N[code]).forEach(function (key) { I18N[code][key] = KIT_I18N[code][key]; });
+  });
+
+  /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
+  var KIT_GROUPS = [
+    { id: 'maps', emoji: '🗺️', key: 'kitGroupMaps', sub: 'kitGroupMapsSub' },
+    { id: 'taxi', emoji: '🚕', key: 'kitGroupTaxi', sub: 'kitGroupTaxiSub' },
+    { id: 'food', emoji: '🍜', key: 'kitGroupFood', sub: 'kitGroupFoodSub' },
+    { id: 'money', emoji: '💳', key: 'kitGroupMoney', sub: 'kitGroupMoneySub' }
+  ];
+  var KIT_APPS = [
+    {
+      id: 'navermap', group: 'maps', emoji: '🗺️', name: 'NAVER Map',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.nhn.android.nmap', ios: 'https://apps.apple.com/app/id311867728', web: 'https://map.naver.com/' },
+      tx: {
+        en: { tag: 'Korea’s #1 map — English UI with walking, bus, subway and driving directions.', tips: ['Turn on English in the app settings for English menus and navigation.', 'Open Directions → walk or transit for live bus arrivals and exit numbers.'] },
+        ja: { tag: '韓国No.1の地図アプリ — 英語UIで徒歩・バス・地下鉄・車のルート案内。', tips: ['アプリ設定で英語に切り替えると、メニューとナビが英語になります。', '「ルート検索」→ 徒歩・公共交通で、バスのリアルタイム到着や出口番号を確認。'] },
+        zh: { tag: '韓國第一名地圖 — 英文介面，提供步行、公車、地鐵與開車路線。', tips: ['在 App 設定中選英文，選單和導航都會變英文。', '點「路線」→ 步行或大眾運輸，可看公車即時到站與出口編號。'] },
+        es: { tag: 'El mapa n.º 1 de Corea: interfaz en inglés con rutas a pie, bus, metro y coche.', tips: ['Activa el inglés en los ajustes de la app para ver menús y navegación en inglés.', 'Abre Cómo llegar → a pie o transporte para ver buses en vivo y números de salida.'] },
+        id: { tag: 'Peta nomor 1 Korea — antarmuka Inggris dengan rute jalan kaki, bus, kereta bawah tanah, dan mobil.', tips: ['Atur bahasa Inggris di pengaturan aplikasi untuk menu dan navigasi berbahasa Inggris.', 'Buka Rute → jalan kaki atau transportasi umum untuk jadwal bus langsung dan nomor pintu keluar.'] },
+        vi: { tag: 'Bản đồ số 1 Hàn Quốc — giao diện tiếng Anh với chỉ đường đi bộ, xe buýt, tàu điện ngầm và lái xe.', tips: ['Chọn tiếng Anh trong cài đặt ứng dụng để có menu và chỉ đường bằng tiếng Anh.', 'Mở Chỉ đường → đi bộ hoặc phương tiện công cộng để xem xe buýt thời gian thực và số cổng ra.'] },
+        th: { tag: 'แผนที่อันดับ 1 ของเกาหลี — หน้าภาษาอังกฤษ พร้อมเส้นทางเดิน รถเมล์ รถไฟใต้ดิน และขับรถ', tips: ['ตั้งภาษาอังกฤษในแอปเพื่อให้เมนูและการนำทางเป็นภาษาอังกฤษ', 'เปิด เส้นทาง → เดินหรือขนส่งสาธารณะ ดูเวลารถเมล์จริงและหมายเลขทางออก'] },
+        pt: { tag: 'O mapa n.º 1 da Coreia — interface em inglês com rotas a pé, ônibus, metrô e carro.', tips: ['Ative o inglês nas configurações do app para menus e navegação em inglês.', 'Abra Rotas → a pé ou transporte público para ver ônibus em tempo real e números de saída.'] },
+        fr: { tag: 'La carte n° 1 en Corée — interface anglaise avec itinéraires à pied, bus, métro et voiture.', tips: ['Choisissez l’anglais dans les réglages de l’appli pour les menus et la navigation.', 'Ouvrez Itinéraires → à pied ou transports pour les bus en direct et les numéros de sortie.'] },
+        de: { tag: 'Koreas Karte Nr. 1 — englische Oberfläche mit Fuß-, Bus-, U-Bahn- und Autorouten.', tips: ['Stelle in den App-Einstellungen auf Englisch um, für englische Menüs und Navigation.', 'Öffne Route → zu Fuß oder ÖPNV für Live-Busankünfte und Ausgangsnummern.'] }
+      }
+    },
+    {
+      id: 'kakaomap', group: 'maps', emoji: '🧭', name: 'KakaoMap',
+      links: { play: 'https://play.google.com/store/apps/details?id=net.daum.android.map', ios: 'https://apps.apple.com/app/id304608425', web: 'https://map.kakao.com/' },
+      tx: {
+        en: { tag: 'Fast English map with quick walking, transit, cycling and driving routes.', tips: ['Search by English place name, or paste the Korean address from your booking.', 'Use the bike tab in Directions to find cycling routes and rental bikes.'] },
+        ja: { tag: '英語対応で軽快な地図 — 徒歩・公共交通・自転車・車の最速ルート。', tips: ['英語の地名で検索するか、予約確認書の韓国語住所を貼り付けて検索。', '「ルート検索」の自転車タブで、サイクリングコースとレンタル自転車を確認。'] },
+        zh: { tag: '快速的英文地圖 — 步行、大眾運輸、單車與開車的快速路線。', tips: ['用英文地名搜尋，或貼上訂房確認信裡的韓文地址。', '在「路線」選單點單車分頁，找單車路線與租借站。'] },
+        es: { tag: 'Mapa rápido en inglés con rutas a pie, transporte, bici y coche.', tips: ['Busca por nombre de lugar en inglés o pega la dirección en coreano de tu reserva.', 'Usa la pestaña de bicicleta en Cómo llegar para ver rutas y bicis de alquiler.'] },
+        id: { tag: 'Peta cepat berbahasa Inggris dengan rute jalan kaki, transportasi umum, sepeda, dan mobil.', tips: ['Cari dengan nama tempat berbahasa Inggris, atau tempel alamat Korea dari bukti booking.', 'Gunakan tab sepeda di Rute untuk melihat jalur sepeda dan sewa sepeda.'] },
+        vi: { tag: 'Bản đồ tiếng Anh nhanh gọn với chỉ đường đi bộ, công cộng, xe đạp và ô tô.', tips: ['Tìm theo tên địa điểm tiếng Anh, hoặc dán địa chỉ tiếng Hàn từ xác nhận đặt chỗ.', 'Dùng tab xe đạp trong Chỉ đường để xem tuyến đạp xe và chỗ thuê xe.'] },
+        th: { tag: 'แผนที่ภาษาอังกฤษที่เร็ว — เส้นทางเดิน ขนส่งสาธารณะ จักรยาน และขับรถ', tips: ['ค้นหาด้วยชื่อสถานที่ภาษาอังกฤษ หรือวางที่อยู่ภาษาเกาหลีจากใบจอง', 'ใช้แท็บจักรยานใน เส้นทาง เพื่อดูเส้นทางปั่นและจุดเช่าจักรยาน'] },
+        pt: { tag: 'Mapa rápido em inglês com rotas a pé, transporte, bicicleta e carro.', tips: ['Pesquise pelo nome do lugar em inglês ou cole o endereço em coreano da sua reserva.', 'Use a aba de bicicleta em Rotas para ver ciclovias e aluguéis de bike.'] },
+        fr: { tag: 'Carte rapide en anglais avec itinéraires à pied, transports, vélo et voiture.', tips: ['Cherchez par nom de lieu en anglais ou collez l’adresse coréenne de votre réservation.', 'Onglet vélo dans Itinéraires pour voir les pistes cyclables et les vélos en location.'] },
+        de: { tag: 'Schnelle Karte auf Englisch mit Fuß-, ÖPNV-, Rad- und Autorouten.', tips: ['Suche nach dem englischen Ortsnamen oder füge die koreanische Adresse aus deiner Buchung ein.', 'Nutze im Routen-Menü den Reiter Fahrrad für Radwege und Leihräder.'] }
+      }
+    },
+    {
+      id: 'subwaykorea', group: 'maps', emoji: '🚇', name: 'Subway Korea',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.imagedrome.jihachul', ios: 'https://apps.apple.com/app/id325924444' },
+      tx: {
+        en: { tag: 'Live subway timetable, fastest transfers, exit numbers and door-side tips.', tips: ['Choose your city (Seoul, Busan, Daegu, Daejeon, Gwangju) and search a station in English.', 'Check the fast-transfer car and exit number before you board.'] },
+        ja: { tag: 'リアルタイムの地下鉄時刻表、最速の乗り換え、出口番号、降車ドア案内。', tips: ['都市（ソウル・釜山・大邱・大田・光州）を選び、駅名を英語で検索。', '乗る前に「快速乗り換え」の車両と出口番号を確認。'] },
+        zh: { tag: '即時地鐵時刻表、最快轉乘、出口編號與車門提示。', tips: ['先選城市（首爾、釜山、大邱、大田、光州），再用英文搜尋車站。', '上車前先看快速轉乘車廂與出口編號。'] },
+        es: { tag: 'Horario de metro en vivo, transbordos más rápidos, números de salida y consejos de puerta.', tips: ['Elige tu ciudad (Seúl, Busan, Daegu, Daejeon, Gwangju) y busca una estación en inglés.', 'Mira el vagón de transbordo rápido y el número de salida antes de subir.'] },
+        id: { tag: 'Jadwal kereta bawah tanah langsung, transit tercepat, nomor pintu keluar, dan tips gerbong.', tips: ['Pilih kota (Seoul, Busan, Daegu, Daejeon, Gwangju) dan cari stasiun dalam bahasa Inggris.', 'Cek gerbong transit cepat dan nomor pintu keluar sebelum naik.'] },
+        vi: { tag: 'Lịch tàu điện ngầm trực tiếp, chuyển tuyến nhanh nhất, số cổng ra và mẹo chọn toa.', tips: ['Chọn thành phố (Seoul, Busan, Daegu, Daejeon, Gwangju) và tìm ga bằng tiếng Anh.', 'Xem toa chuyển tuyến nhanh và số cổng ra trước khi lên tàu.'] },
+        th: { tag: 'ตารางรถไฟใต้ดินเรียลไทม์ การต่อรถที่เร็วที่สุด หมายเลขทางออก และเคล็ดลับเลือกตู้', tips: ['เลือกเมือง (โซล ปูซาน แดกู แดจอน กวางจู) แล้วค้นหาสถานีเป็นภาษาอังกฤษ', 'ดูตู้ต่อรถเร็วและหมายเลขทางออกก่อนขึ้นรถ'] },
+        pt: { tag: 'Horário de metrô ao vivo, baldeações mais rápidas, números de saída e dicas de porta.', tips: ['Escolha a cidade (Seul, Busan, Daegu, Daejeon, Gwangju) e busque a estação em inglês.', 'Confira o vagão de baldeação rápida e o número da saída antes de embarcar.'] },
+        fr: { tag: 'Horaires de métro en direct, correspondances les plus rapides, numéros de sortie et conseils de porte.', tips: ['Choisissez votre ville (Séoul, Busan, Daegu, Daejeon, Gwangju) et cherchez une station en anglais.', 'Vérifiez la voiture de correspondance rapide et le numéro de sortie avant de monter.'] },
+        de: { tag: 'Live-U-Bahn-Fahrplan, schnellste Umstiege, Ausgangsnummern und Tür-Tipps.', tips: ['Wähle deine Stadt (Seoul, Busan, Daegu, Daejeon, Gwangju) und suche eine Station auf Englisch.', 'Prüfe vor dem Einsteigen die Schnellumstiegs-Wagen und die Ausgangsnummer.'] }
+      }
+    },
+    {
+      id: 'kakaot', group: 'taxi', emoji: '🚕', name: 'Kakao T',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.kakao.taxi', ios: 'https://apps.apple.com/app/id981110422' },
+      tx: {
+        en: { tag: 'Korea’s main taxi app — hail a taxi and pay in-app with a foreign card.', tips: ['Add a Visa or Mastercard in the payment menu to pay in the app — no cash needed.', 'Sign-up usually needs a Korean phone number — if you don’t have one, use Uber below.'] },
+        ja: { tag: '韓国定番のタクシーアプリ — タクシーを呼んで、海外カードでアプリ払い。', tips: ['支払いメニューにVisaかMastercardを登録すれば、現金なしでアプリ払い。', '登録には韓国の電話番号が必要なことが多いです。ない場合は下のUberを。'] },
+        zh: { tag: '韓國最常用的計程車 App — 叫車並用外國卡片在 App 內付款。', tips: ['在付款選單加入 Visa 或 Mastercard，就能在 App 內付款、不用現金。', '註冊通常需要韓國手機號碼——沒有的話，改用下方的 Uber。'] },
+        es: { tag: 'La app de taxi principal de Corea: pide un taxi y paga en la app con tarjeta extranjera.', tips: ['Añade una Visa o Mastercard en el menú de pago para pagar en la app, sin efectivo.', 'El registro suele pedir un número coreano; si no tienes, usa Uber (abajo).'] },
+        id: { tag: 'Aplikasi taksi utama Korea — pesan taksi dan bayar di aplikasi dengan kartu asing.', tips: ['Tambahkan Visa atau Mastercard di menu pembayaran untuk bayar di aplikasi — tanpa uang tunai.', 'Pendaftaran biasanya butuh nomor telepon Korea — kalau tidak punya, pakai Uber di bawah.'] },
+        vi: { tag: 'Ứng dụng taxi chính ở Hàn Quốc — gọi taxi và thanh toán trong ứng dụng bằng thẻ quốc tế.', tips: ['Thêm Visa hoặc Mastercard vào mục thanh toán để trả trong ứng dụng — không cần tiền mặt.', 'Đăng ký thường cần số điện thoại Hàn Quốc — nếu không có, hãy dùng Uber bên dưới.'] },
+        th: { tag: 'แอปแท็กซี่หลักของเกาหลี — เรียกแท็กซี่และจ่ายในแอปด้วยบัตรต่างประเทศ', tips: ['เพิ่ม Visa หรือ Mastercard ในเมนูชำระเงินเพื่อจ่ายในแอป ไม่ต้องใช้เงินสด', 'สมัครมักต้องใช้เบอร์โทรเกาหลี — ถ้าไม่มี ให้ใช้ Uber ด้านล่าง'] },
+        pt: { tag: 'O principal app de táxi da Coreia — chame um táxi e pague no app com cartão estrangeiro.', tips: ['Adicione um Visa ou Mastercard no menu de pagamento para pagar no app — sem dinheiro.', 'O cadastro normalmente pede um número coreano — se não tiver, use o Uber abaixo.'] },
+        fr: { tag: 'L’appli taxi principale en Corée — commandez un taxi et payez dans l’appli avec une carte étrangère.', tips: ['Ajoutez une Visa ou Mastercard dans le menu de paiement pour payer dans l’appli, sans espèces.', 'L’inscription demande souvent un numéro coréen — sinon, utilisez Uber ci-dessous.'] },
+        de: { tag: 'Koreas Taxi-App Nr. 1 — Taxi rufen und in der App mit ausländischer Karte zahlen.', tips: ['Füge im Zahlungsmenü eine Visa oder Mastercard hinzu, um bargeldlos in der App zu zahlen.', 'Für die Anmeldung braucht man meist eine koreanische Nummer — sonst nutze Uber unten.'] }
+      }
+    },
+    {
+      id: 'uber', group: 'taxi', emoji: '🚗', name: 'Uber (UT Korea)',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.ubercab', ios: 'https://apps.apple.com/app/id368677368', web: 'https://www.uber.com/kr/en/' },
+      tx: {
+        en: { tag: 'Use your existing Uber account in Korea — easiest for tourists and foreign cards.', tips: ['Your Uber account, saved card and app language work in Korea as they are.', 'Uber matches licensed local taxis — pay by card in-app or choose in-person payment.'] },
+        ja: { tag: 'いつものUberアカウントが韓国でも使える — 旅行者と海外カードに一番かんたん。', tips: ['Uberアカウント、登録済みカード、アプリの言語がそのまま韓国でも使えます。', 'Uberは認可された現地タクシーとマッチング — アプリのカード払いか対面払いを選択。'] },
+        zh: { tag: '在韓國也能用原有的 Uber 帳號 — 對旅客和外國卡片最方便。', tips: ['你的 Uber 帳號、已存卡片和 App 語言在韓國都能直接使用。', 'Uber 會配對合法的當地計程車——可在 App 內刷卡或選當面付款。'] },
+        es: { tag: 'Usa tu cuenta de Uber de siempre en Corea: lo más fácil para turistas y tarjetas extranjeras.', tips: ['Tu cuenta de Uber, tu tarjeta guardada y el idioma de la app funcionan igual en Corea.', 'Uber te conecta con taxis locales con licencia: paga con tarjeta en la app o elige pago en persona.'] },
+        id: { tag: 'Pakai akun Uber yang sudah ada di Korea — paling mudah untuk turis dan kartu asing.', tips: ['Akun Uber, kartu tersimpan, dan bahasa aplikasimu langsung berfungsi di Korea.', 'Uber menghubungkanmu dengan taksi lokal berizin — bayar dengan kartu di aplikasi atau pilih bayar langsung.'] },
+        vi: { tag: 'Dùng tài khoản Uber hiện có của bạn tại Hàn Quốc — dễ nhất cho khách du lịch và thẻ quốc tế.', tips: ['Tài khoản Uber, thẻ đã lưu và ngôn ngữ ứng dụng hoạt động nguyên vẹn tại Hàn Quốc.', 'Uber kết nối với taxi địa phương có giấy phép — trả bằng thẻ trong ứng dụng hoặc chọn trả trực tiếp.'] },
+        th: { tag: 'ใช้บัญชี Uber เดิมของคุณในเกาหลี — ง่ายที่สุดสำหรับนักท่องเที่ยวและบัตรต่างประเทศ', tips: ['บัญชี Uber บัตรที่บันทึกไว้ และภาษาของแอปใช้ได้ทันทีในเกาหลี', 'Uber จับคู่กับแท็กซี่ท้องถิ่นที่มีใบอนุญาต — จ่ายด้วยบัตรในแอปหรือเลือกจ่ายตรงกับคนขับ'] },
+        pt: { tag: 'Use sua conta Uber que já tem na Coreia — o mais fácil para turistas e cartões estrangeiros.', tips: ['Sua conta Uber, o cartão salvo e o idioma do app funcionam normalmente na Coreia.', 'O Uber conecta você a táxis locais licenciados — pague com cartão no app ou escolha pagamento presencial.'] },
+        fr: { tag: 'Utilisez votre compte Uber habituel en Corée — le plus simple pour les touristes et les cartes étrangères.', tips: ['Votre compte Uber, votre carte enregistrée et la langue de l’appli fonctionnent tels quels en Corée.', 'Uber vous met en relation avec des taxis locaux agréés — payez par carte dans l’appli ou en personne.'] },
+        de: { tag: 'Nutze dein bestehendes Uber-Konto in Korea — am einfachsten für Touristen und ausländische Karten.', tips: ['Dein Uber-Konto, die gespeicherte Karte und die App-Sprache funktionieren in Korea einfach weiter.', 'Uber vermittelt lizenzierte lokale Taxis — zahle per Karte in der App oder wähle Barzahlung vor Ort.'] }
+      }
+    },
+    {
+      id: 'papago', group: 'food', emoji: '🦜', name: 'Papago',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.naver.labs.translator', ios: 'https://apps.apple.com/app/id1147874819', web: 'https://papago.naver.com/' },
+      tx: {
+        en: { tag: 'NAVER’s translator — much better than Google for Korean menus, signs and phrases.', tips: ['Use camera mode to translate menus and signs live, and voice mode for short chats.', 'Download Korean offline to translate in subway dead zones.'] },
+        ja: { tag: 'NAVERの翻訳アプリ — 韓国のメニューや看板、フレーズの翻訳はGoogleより断然自然です。', tips: ['カメラモードでメニューや看板をその場で翻訳、音声モードで短い会話も。', '韓国語をオフライン保存しておけば、地下鉄の電波が届かない場所でも翻訳できます。'] },
+        zh: { tag: 'NAVER 的翻譯工具 — 翻韓文菜單、招牌和句子比 Google 準確得多。', tips: ['用相機模式即時翻譯菜單和招牌，用語音模式聊幾句。', '先下載韓語離線包，地鐵沒訊號時也能翻譯。'] },
+        es: { tag: 'El traductor de NAVER: mucho mejor que Google para menús, carteles y frases en coreano.', tips: ['Usa el modo cámara para traducir menús y carteles en vivo, y el modo voz para charlas cortas.', 'Descarga el coreano sin conexión para traducir en zonas sin señal del metro.'] },
+        id: { tag: 'Penerjemah dari NAVER — jauh lebih bagus daripada Google untuk menu, papan nama, dan frasa Korea.', tips: ['Pakai mode kamera untuk menerjemahkan menu dan papan nama secara langsung, dan mode suara untuk obrolan singkat.', 'Unduh bahasa Korea offline agar bisa menerjemah di area tanpa sinyal kereta bawah tanah.'] },
+        vi: { tag: 'Ứng dụng dịch của NAVER — tốt hơn Google nhiều với thực đơn, biển hiệu và cụm từ tiếng Hàn.', tips: ['Dùng chế độ camera để dịch thực đơn và biển hiệu trực tiếp, chế độ giọng nói cho vài câu ngắn.', 'Tải tiếng Hàn ngoại tuyến để dịch ở nơi tàu điện ngầm mất sóng.'] },
+        th: { tag: 'แอปแปลของ NAVER — ดีกว่า Google มากสำหรับเมนู ป้ายร้าน และวลีภาษาเกาหลี', tips: ['ใช้โหมดกล้องแปลเมนูและป้ายแบบเรียลไทม์ และโหมดเสียงสำหรับคุยสั้น ๆ', 'ดาวน์โหลดภาษาเกาหลีแบบออฟไลน์ไว้ใช้ในจุดที่รถไฟใต้ดินไม่มีสัญญาณ'] },
+        pt: { tag: 'O tradutor da NAVER — muito melhor que o Google para menus, placas e frases em coreano.', tips: ['Use o modo câmera para traduzir menus e placas na hora, e o modo voz para conversas curtas.', 'Baixe o coreano offline para traduzir em áreas sem sinal do metrô.'] },
+        fr: { tag: 'Le traducteur de NAVER — bien meilleur que Google pour les menus, panneaux et phrases en coréen.', tips: ['Mode caméra pour traduire en direct menus et panneaux, mode voix pour de petites conversations.', 'Téléchargez le coréen hors ligne pour traduire dans le métro sans signal.'] },
+        de: { tag: 'NAVERs Übersetzer — viel besser als Google für koreanische Menüs, Schilder und Sätze.', tips: ['Kameramodus übersetzt Menüs und Schilder live, Sprachmodus hilft bei kurzen Gesprächen.', 'Lade Koreanisch offline herunter, um auch im U-Bahn-Funkloch zu übersetzen.'] }
+      }
+    },
+    {
+      id: 'catchtable', group: 'food', emoji: '🍽️', name: 'CatchTable Global',
+      links: { play: 'https://play.google.com/store/apps/details?id=kr.co.catchtable.global.catchtable_global', ios: 'https://apps.apple.com/app/id1639046576', web: 'https://www.catchtable.net/' },
+      tx: {
+        en: { tag: 'Book viral Seoul and Busan restaurants and join waitlists — no Korean phone number.', tips: ['Sign up with Google, Apple or email — no Korean phone number or ID needed.', 'Popular spots open bookings days or weeks ahead — check the deposit and cancellation terms first.'] },
+        ja: { tag: 'ソウル・釜山の話題レストランを予約・順番待ち — 韓国の電話番号は不要。', tips: ['Google・Apple・メールで登録でき、韓国の電話番号や身分証は要りません。', '人気店は数日〜数週間前から予約可能 — 保証金とキャンセル条件を先に確認。'] },
+        zh: { tag: '預訂首爾、釜山的熱門餐廳與候位 — 不需要韓國手機號碼。', tips: ['用 Google、Apple 或電子郵件就能註冊，不需要韓國手機或證件。', '熱門店家會提前幾天到幾週開放訂位——先看清訂金與取消條件。'] },
+        es: { tag: 'Reserva restaurantes virales en Seúl y Busan y apúntate a la lista de espera sin número coreano.', tips: ['Regístrate con Google, Apple o email: no hace falta número ni documento coreano.', 'Los sitios populares abren reservas días o semanas antes: revisa primero el depósito y la cancelación.'] },
+        id: { tag: 'Pesan restoran viral di Seoul dan Busan serta ikut antrean — tanpa nomor telepon Korea.', tips: ['Daftar dengan Google, Apple, atau email — tidak perlu nomor atau identitas Korea.', 'Tempat populer membuka reservasi beberapa hari atau minggu sebelumnya — cek dulu ketentuan deposit dan pembatalan.'] },
+        vi: { tag: 'Đặt chỗ và xếp hàng tại các nhà hàng nổi tiếng Seoul, Busan — không cần số điện thoại Hàn Quốc.', tips: ['Đăng ký bằng Google, Apple hoặc email — không cần số điện thoại hay giấy tờ Hàn Quốc.', 'Quán hot mở đặt chỗ trước vài ngày đến vài tuần — xem kỹ điều kiện đặt cọc và hủy trước.'] },
+        th: { tag: 'จองร้านดังในโซลและปูซาน หรือต่อคิวรอ — ไม่ต้องใช้เบอร์โทรเกาหลี', tips: ['สมัครด้วย Google, Apple หรืออีเมล — ไม่ต้องใช้เบอร์โทรหรือบัตรประชาชนเกาหลี', 'ร้านดังเปิดจองล่วงหน้าหลายวันถึงหลายสัปดาห์ — ดูเงื่อนไขมัดจำและการยกเลิกก่อน'] },
+        pt: { tag: 'Reserve restaurantes badalados em Seul e Busan e entre em listas de espera — sem número coreano.', tips: ['Cadastre-se com Google, Apple ou e-mail — não precisa de número nem documento coreano.', 'Lugares populares abrem reservas dias ou semanas antes — confira antes os termos de depósito e cancelamento.'] },
+        fr: { tag: 'Réservez les restaurants en vogue à Séoul et Busan et rejoignez les listes d’attente — sans numéro coréen.', tips: ['Inscription avec Google, Apple ou e-mail — aucun numéro ni pièce d’identité coréenne requis.', 'Les adresses populaires ouvrent les réservations des jours ou semaines à l’avance — vérifiez d’abord l’acompte et l’annulation.'] },
+        de: { tag: 'Buche angesagte Restaurants in Seoul und Busan und stell dich auf Wartelisten — ohne koreanische Nummer.', tips: ['Registrierung mit Google, Apple oder E-Mail — keine koreanische Nummer oder ID nötig.', 'Beliebte Läden öffnen Buchungen Tage oder Wochen vorher — prüfe zuerst Anzahlung und Stornierung.'] }
+      }
+    },
+    {
+      id: 'shuttle', group: 'food', emoji: '🛵', name: 'Shuttle Delivery',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.goshuttle', ios: 'https://apps.apple.com/app/id1220751968', web: 'https://www.shuttledelivery.co.kr/en' },
+      tx: {
+        en: { tag: 'English food delivery that accepts foreign cards — no Korean number needed.', tips: ['Sign up with email and pay by international card or PayPal.', 'Enter your exact address first: zones cover parts of Seoul, Busan, Daegu and Pyeongtaek.'] },
+        ja: { tag: '海外カードOKの英語フードデリバリー — 韓国の電話番号は不要。', tips: ['メールで登録し、海外発行カードかPayPalで支払い。', 'まず正確な住所を入力：ソウル・釜山・大邱・平沢の一部エリアが配達対象。'] },
+        zh: { tag: '接受外國卡片的英文外送服務 — 不需要韓國手機號碼。', tips: ['用電子郵件註冊，以國際信用卡或 PayPal 付款。', '先輸入正確地址：服務範圍涵蓋首爾、釜山、大邱與平澤部分地區。'] },
+        es: { tag: 'Reparto de comida en inglés que acepta tarjetas extranjeras, sin número coreano.', tips: ['Regístrate con email y paga con tarjeta internacional o PayPal.', 'Ingresa tu dirección exacta primero: hay zonas en partes de Seúl, Busan, Daegu y Pyeongtaek.'] },
+        id: { tag: 'Pesan makanan antarmuka Inggris yang menerima kartu asing — tanpa nomor Korea.', tips: ['Daftar dengan email dan bayar dengan kartu internasional atau PayPal.', 'Masukkan alamat lengkapmu dulu: zona layanan mencakup sebagian Seoul, Busan, Daegu, dan Pyeongtaek.'] },
+        vi: { tag: 'Đặt đồ ăn giao hàng bằng tiếng Anh, nhận thẻ quốc tế — không cần số điện thoại Hàn Quốc.', tips: ['Đăng ký bằng email và thanh toán bằng thẻ quốc tế hoặc PayPal.', 'Nhập chính xác địa chỉ trước: khu vực phục vụ gồm một phần Seoul, Busan, Daegu và Pyeongtaek.'] },
+        th: { tag: 'ส่งอาหารหน้าภาษาอังกฤษที่รับบัตรต่างประเทศ — ไม่ต้องใช้เบอร์เกาหลี', tips: ['สมัครด้วยอีเมลและจ่ายด้วยบัตรระหว่างประเทศหรือ PayPal', 'กรอกที่อยู่ให้ถูกต้องก่อน: พื้นที่ให้บริการครอบคลุมบางส่วนของโซล ปูซาน แดกู และพยองแท็ก'] },
+        pt: { tag: 'Delivery de comida em inglês que aceita cartões estrangeiros — sem número coreano.', tips: ['Cadastre-se com e-mail e pague com cartão internacional ou PayPal.', 'Informe primeiro o endereço exato: há zonas em partes de Seul, Busan, Daegu e Pyeongtaek.'] },
+        fr: { tag: 'Livraison de repas en anglais qui accepte les cartes étrangères — sans numéro coréen.', tips: ['Inscrivez-vous par e-mail et payez par carte internationale ou PayPal.', 'Saisissez d’abord l’adresse exacte : les zones couvrent des quartiers de Séoul, Busan, Daegu et Pyeongtaek.'] },
+        de: { tag: 'Essenslieferung auf Englisch, die ausländische Karten akzeptiert — ohne koreanische Nummer.', tips: ['Melde dich per E-Mail an und zahle mit internationaler Karte oder PayPal.', 'Gib zuerst deine genaue Adresse ein: Zonen gibt es in Teilen von Seoul, Busan, Daegu und Pyeongtaek.'] }
+      }
+    },
+    {
+      id: 'baemin', group: 'food', emoji: '🍗', name: 'Baemin',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.sampleapp', ios: 'https://apps.apple.com/app/id378084485', web: 'https://www.baemin.com/' },
+      tx: {
+        en: { tag: 'Korea’s biggest delivery app — best if you have a Korean number or a local friend.', tips: ['The app has English menus, but sign-up usually requires a Korean phone number.', 'No Korean card? Pick cash on delivery (현금결제) or ask a local friend to order for you.'] },
+        ja: { tag: '韓国最大のフードデリバリー — 韓国の電話番号か現地の友だちがいると便利。', tips: ['アプリは英語メニューにも対応していますが、登録には通常韓国の電話番号が必要です。', '韓国のカードがない場合は「現金決済（현금결제）」を選ぶか、現地の友だちに注文を頼みましょう。'] },
+        zh: { tag: '韓國最大的外送 App — 有韓國電話或當地朋友會更好用。', tips: ['App 有英文介面，但註冊通常需要韓國手機號碼。', '沒有韓國卡片？選擇貨到付款現金（현금결제），或請當地朋友幫你訂。'] },
+        es: { tag: 'La app de reparto más grande de Corea: mejor si tienes número coreano o un amigo local.', tips: ['La app tiene menús en inglés, pero el registro suele exigir un número coreano.', '¿Sin tarjeta coreana? Elige pago en efectivo al recibir (현금결제) o pide a un amigo local que haga el pedido.'] },
+        id: { tag: 'Aplikasi pesan-antar terbesar di Korea — paling cocok kalau punya nomor Korea atau teman lokal.', tips: ['Aplikasi punya menu bahasa Inggris, tetapi pendaftaran biasanya butuh nomor telepon Korea.', 'Tidak punya kartu Korea? Pilih bayar tunai saat diantar (현금결제) atau minta teman lokal memesankan.'] },
+        vi: { tag: 'Ứng dụng giao đồ ăn lớn nhất Hàn Quốc — thuận tiện nhất khi có số Hàn Quốc hoặc bạn bản địa.', tips: ['Ứng dụng có menu tiếng Anh, nhưng đăng ký thường cần số điện thoại Hàn Quốc.', 'Không có thẻ Hàn Quốc? Chọn trả tiền mặt khi nhận hàng (현금결제) hoặc nhờ bạn bản địa đặt giúp.'] },
+        th: { tag: 'แอปส่งอาหารที่ใหญ่ที่สุดในเกาหลี — ใช้สะดวกสุดถ้ามีเบอร์เกาหลีหรือเพื่อนท้องถิ่น', tips: ['แอปมีเมนูภาษาอังกฤษ แต่การสมัครมักต้องใช้เบอร์โทรเกาหลี', 'ไม่มีบัตรเกาหลี? เลือกจ่ายเงินสดปลายทาง (현금결제) หรือให้เพื่อนท้องถิ่นสั่งให้'] },
+        pt: { tag: 'O maior app de delivery da Coreia — melhor se você tiver número coreano ou um amigo local.', tips: ['O app tem menus em inglês, mas o cadastro geralmente pede um número de telefone coreano.', 'Sem cartão coreano? Escolha pagamento em dinheiro na entrega (현금결제) ou peça a um amigo local para fazer o pedido.'] },
+        fr: { tag: 'La plus grande appli de livraison de Corée — idéale avec un numéro coréen ou un ami sur place.', tips: ['L’appli propose des menus en anglais, mais l’inscription demande généralement un numéro coréen.', 'Pas de carte coréenne ? Choisissez le paiement en espèces à la livraison (현금결제) ou demandez à un ami local de commander.'] },
+        de: { tag: 'Koreas größte Liefer-App — am besten mit koreanischer Nummer oder einem Freund vor Ort.', tips: ['Die App hat englische Menüs, für die Anmeldung braucht man aber meist eine koreanische Telefonnummer.', 'Keine koreanische Karte? Wähle Barzahlung bei Lieferung (현금결제) oder lass einen lokalen Freund bestellen.'] }
+      }
+    },
+    {
+      id: 'wowpass', group: 'money', emoji: '💳', name: 'WOWPASS · T-money',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.wow.wowpass', ios: 'https://apps.apple.com/app/id1626691440', web: 'https://www.wowpass.io/en', web2: 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663' },
+      tx: {
+        en: { tag: 'Airport prepaid card + transit card in one — top up, tap and go.', tips: ['Get WOWPASS at a WOW Exchange kiosk (airports, subway stations, hotels) and top up KRW at the machine or in the app.', 'WOWPASS payment and T-money transit balances are separate: top up transit at convenience stores or subway machines, and tap in AND out on every ride.'] },
+        ja: { tag: '空港のプリペイドカード＋交通カードが1枚に — チャージしてタッチするだけ。', tips: ['WOWPASSはWOW Exchange端末（空港・地下鉄駅・ホテル）で入手し、端末かアプリでウォンをチャージ。', 'WOWPASSの決済残高とT-moneyの交通残高は別々です。交通残高はコンビニや駅の機械でチャージし、乗り降りの両方でタッチを忘れずに。'] },
+        zh: { tag: '機場預付卡＋交通卡二合一 — 儲值、感應、出發。', tips: ['在 WOW Exchange 機台（機場、地鐵站、飯店）領取 WOWPASS，並在機台或 App 儲值韓元。', 'WOWPASS 消費餘額與 T-money 交通餘額是分開的：交通餘額要在便利商店或地鐵站機器儲值，上下車都要感應。'] },
+        es: { tag: 'Tarjeta prepago de aeropuerto + tarjeta de transporte en una: recarga, acerca y listo.', tips: ['Consigue WOWPASS en una máquina WOW Exchange (aeropuertos, metro, hoteles) y recarga wones en la máquina o en la app.', 'El saldo de pago WOWPASS y el de transporte T-money son separados: recarga el transporte en tiendas o máquinas del metro y acerca al entrar Y al salir.'] },
+        id: { tag: 'Kartu prabayar bandara + kartu transportasi dalam satu kartu — isi saldo, tap, jalan.', tips: ['Ambil WOWPASS di mesin WOW Exchange (bandara, stasiun bawah tanah, hotel) dan isi saldo won di mesin atau aplikasi.', 'Saldo pembayaran WOWPASS dan saldo transportasi T-money terpisah: isi saldo transportasi di minimarket atau mesin stasiun, lalu tap saat naik DAN turun.'] },
+        vi: { tag: 'Thẻ trả trước sân bay + thẻ đi lại trong một — nạp tiền, chạm, đi.', tips: ['Lấy WOWPASS tại máy WOW Exchange (sân bay, ga tàu điện ngầm, khách sạn) và nạp KRW tại máy hoặc trong ứng dụng.', 'Số dư thanh toán WOWPASS và số dư đi lại T-money tách riêng: nạp tiền đi lại ở cửa hàng tiện lợi hoặc máy ở ga, và chạm cả khi lên lẫn khi xuống.'] },
+        th: { tag: 'บัตรเติมเงินสนามบิน + บัตรเดินทางในใบเดียว — เติมเงิน แตะ แล้วไป', tips: ['รับ WOWPASS ที่ตู้ WOW Exchange (สนามบิน สถานีรถไฟใต้ดิน โรงแรม) และเติมเงินวอนที่ตู้หรือในแอป', 'ยอดเงินชำระของ WOWPASS กับยอดเดินทาง T-money แยกกัน: เติมยอดเดินทางที่ร้านสะดวกซื้อหรือตู้ในสถานี และแตะทั้งขาขึ้นและขาลง'] },
+        pt: { tag: 'Cartão pré-pago de aeroporto + cartão de transporte em um só — carregue, encoste e vá.', tips: ['Pegue o WOWPASS numa máquina WOW Exchange (aeroportos, metrô, hotéis) e recarregue wons na máquina ou no app.', 'O saldo de pagamento do WOWPASS e o saldo de transporte T-money são separados: recarregue o transporte em lojas de conveniência ou máquinas do metrô e encoste ao entrar E ao sair.'] },
+        fr: { tag: 'Carte prépayée d’aéroport + carte de transport en une seule — rechargez, approchez, partez.', tips: ['Obtenez WOWPASS à une borne WOW Exchange (aéroports, stations de métro, hôtels) et rechargez des wons à la borne ou dans l’appli.', 'Le solde de paiement WOWPASS et le solde de transport T-money sont séparés : rechargez le transport en supérette ou aux bornes du métro, et validez à la montée ET à la descente.'] },
+        de: { tag: 'Flughafen-Prepaidkarte + Verkehrskarte in einer — aufladen, tippen, los.', tips: ['Hol dir WOWPASS am WOW-Exchange-Automaten (Flughäfen, U-Bahn-Stationen, Hotels) und lade Won am Automaten oder in der App auf.', 'WOWPASS-Zahlungssaldo und T-money-Verkehrssaldo sind getrennt: Verkehrsguthaben im Convenience Store oder am Automaten in der Station aufladen — und beim Ein- UND Aussteigen tippen.'] }
+      }
+    },
+    {
+      id: 'klook', group: 'money', emoji: '🎟️', name: 'Klook',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.klook', ios: 'https://apps.apple.com/app/id961850126', web: 'https://www.klook.com/' },
+      tx: {
+        en: { tag: 'Book airport trains, SIM/eSIM, attraction tickets and tours in English with foreign cards.', tips: ['Buy AREX airport train tickets, SIM/eSIM and attraction passes in advance — scan the QR code to redeem.', 'Compare Klook for KTX/SRT train tickets and airport transfers before you fly.'] },
+        ja: { tag: '空港列車・SIM/eSIM・入場券・ツアーを英語で、海外カードで予約。', tips: ['AREX空港鉄道、SIM/eSIM、入場券を事前購入 — QRコードをスキャンして利用。', '飛行機に乗る前に、KlookでKTX/SRTの列車券や空港送迎も比較してみましょう。'] },
+        zh: { tag: '用英文介面和外國卡片，預訂機場快線、SIM/eSIM、景點門票與行程。', tips: ['事先買好 AREX 機場快線、SIM/eSIM 和景點票券——掃 QR 碼就能使用。', '出發前在 Klook 比一比 KTX/SRT 車票與機場接送。'] },
+        es: { tag: 'Reserva trenes de aeropuerto, SIM/eSIM, entradas y tours en inglés con tarjetas extranjeras.', tips: ['Compra por adelantado el tren AREX, SIM/eSIM y entradas: escanea el código QR para canjear.', 'Compara en Klook los billetes de KTX/SRT y los traslados al aeropuerto antes de volar.'] },
+        id: { tag: 'Pesan kereta bandara, SIM/eSIM, tiket atraksi dan tur dalam bahasa Inggris dengan kartu asing.', tips: ['Beli tiket kereta AREX, SIM/eSIM, dan tiket atraksi lebih awal — pindai kode QR untuk menukarkannya.', 'Bandingkan di Klook untuk tiket kereta KTX/SRT dan antar-jemput bandara sebelum terbang.'] },
+        vi: { tag: 'Đặt tàu sân bay, SIM/eSIM, vé tham quan và tour bằng tiếng Anh với thẻ quốc tế.', tips: ['Mua trước vé tàu AREX, SIM/eSIM và vé tham quan — quét mã QR để sử dụng.', 'So sánh trên Klook vé tàu KTX/SRT và đưa đón sân bay trước khi bay.'] },
+        th: { tag: 'จองรถไฟสนามบิน SIM/eSIM ตั๋วสถานที่เที่ยวและทัวร์ เป็นภาษาอังกฤษด้วยบัตรต่างประเทศ', tips: ['ซื้อตั๋วรถไฟ AREX, SIM/eSIM และตั๋วสถานที่เที่ยวล่วงหน้า — สแกน QR เพื่อใช้', 'เทียบราคา Klook สำหรับตั๋ว KTX/SRT และรถรับส่งสนามบินก่อนบิน'] },
+        pt: { tag: 'Reserve trens de aeroporto, SIM/eSIM, ingressos e passeios em inglês com cartões estrangeiros.', tips: ['Compre antecipado o trem AREX, SIM/eSIM e ingressos — escaneie o QR code para usar.', 'Compare na Klook passagens de KTX/SRT e traslados de aeroporto antes de viajar.'] },
+        fr: { tag: 'Réservez trains d’aéroport, SIM/eSIM, billets d’attractions et visites en anglais avec des cartes étrangères.', tips: ['Achetez à l’avance le train AREX, la SIM/eSIM et les billets : scannez le QR code pour valider.', 'Comparez sur Klook les billets KTX/SRT et les transferts aéroport avant de partir.'] },
+        de: { tag: 'Flughafenzüge, SIM/eSIM, Attraktionstickets und Touren auf Englisch mit ausländischer Karte buchen.', tips: ['Kaufe AREX-Flughafenzug, SIM/eSIM und Attraktionstickets vorab — QR-Code scannen und einlösen.', 'Vergleiche auf Klook KTX/SRT-Tickets und Flughafentransfers, bevor du fliegst.'] }
+      }
+    },
+    {
+      id: 'korail', group: 'money', emoji: '🚄', name: 'KORAIL+ (KorailTalk)',
+      links: { play: 'https://play.google.com/store/apps/details?id=com.korail.talk', ios: 'https://apps.apple.com/app/id1000558562', web: 'https://www.korail.com/' },
+      tx: {
+        en: { tag: 'Official KORAIL app for KTX and SRT train tickets and the KORAIL Pass.', tips: ['English menus — book KTX/SRT seats up to 2 months ahead; your ticket lives on your phone.', 'Visiting several cities? Check the KORAIL Pass for multi-day train travel.'] },
+        ja: { tag: 'KTX・SRTの列車券とKORAIL Passの公式アプリ。', tips: ['英語メニュー対応 — KTX/SRTは最大2か月前から予約でき、チケットはスマホに表示されます。', '複数の都市を回るなら、数日乗り放題のKORAIL Passをチェック。'] },
+        zh: { tag: 'KTX、SRT 車票與 KORAIL Pass 的官方 App。', tips: ['有英文介面——KTX/SRT 可提前 2 個月訂票，車票直接顯示在手機裡。', '要跑好幾個城市？看看可多日搭乘的 KORAIL Pass。'] },
+        es: { tag: 'La app oficial de KORAIL para billetes de tren KTX y SRT y el KORAIL Pass.', tips: ['Menús en inglés: reserva KTX/SRT con hasta 2 meses de antelación y lleva el billete en el móvil.', '¿Vas a varias ciudades? Mira el KORAIL Pass para viajar en tren varios días.'] },
+        id: { tag: 'Aplikasi resmi KORAIL untuk tiket kereta KTX dan SRT serta KORAIL Pass.', tips: ['Menu berbahasa Inggris — pesan kursi KTX/SRT hingga 2 bulan sebelumnya; tiket tersimpan di ponselmu.', 'Mau ke beberapa kota? Cek KORAIL Pass untuk perjalanan kereta beberapa hari.'] },
+        vi: { tag: 'Ứng dụng chính thức của KORAIL cho vé tàu KTX, SRT và KORAIL Pass.', tips: ['Menu tiếng Anh — đặt ghế KTX/SRT trước tối đa 2 tháng; vé lưu ngay trên điện thoại.', 'Đi nhiều thành phố? Xem KORAIL Pass cho các chuyến tàu nhiều ngày.'] },
+        th: { tag: 'แอปทางการของ KORAIL สำหรับตั๋วรถไฟ KTX และ SRT และ KORAIL Pass', tips: ['เมนูภาษาอังกฤษ — จองที่นั่ง KTX/SRT ล่วงหน้าได้ถึง 2 เดือน ตั๋วอยู่ในมือถือเลย', 'จะเที่ยวหลายเมือง? ลองดู KORAIL Pass ที่นั่งรถไฟได้หลายวัน'] },
+        pt: { tag: 'App oficial da KORAIL para passagens de trem KTX e SRT e o KORAIL Pass.', tips: ['Menus em inglês — reserve assentos KTX/SRT com até 2 meses de antecedência; a passagem fica no celular.', 'Vai visitar várias cidades? Confira o KORAIL Pass para viajar de trem por vários dias.'] },
+        fr: { tag: 'L’appli officielle KORAIL pour les billets de train KTX et SRT et le KORAIL Pass.', tips: ['Menus en anglais — réservez les places KTX/SRT jusqu’à 2 mois à l’avance ; le billet reste sur votre téléphone.', 'Plusieurs villes au programme ? Regardez le KORAIL Pass pour voyager en train plusieurs jours.'] },
+        de: { tag: 'Die offizielle KORAIL-App für KTX- und SRT-Tickets und den KORAIL Pass.', tips: ['Englische Menüs — buche KTX/SRT-Plätze bis zu 2 Monate im Voraus; das Ticket liegt auf dem Handy.', 'Mehrere Städte besuchen? Schau dir den KORAIL Pass für mehrtägige Zugfahrten an.'] }
+      }
+    }
+  ];
+
   /* Template helper for the generated language entries: "{n} patterns" → "10 patterns".
      spec is either a string or {one, other} (plural chosen when map.n === 1). */
   function fmt(spec, map) {
@@ -2308,6 +2780,7 @@
   var selectedPlan = 'yearly';
   var repeatTotal = 0;
   var quizReturnTab = 'dialects'; /* tab to return to when leaving the 🎮 Quiz panel (v1.7) */
+  var kitReturnTab = 'dialects'; /* tab to return to when leaving the 👑 Korea Survival Kit panel */
 
   /* ───────── Pagination — render 24 cards first, "Show more (N left)" reveals the next 24 ───────── */
   var PAGE_SIZE = 24;
@@ -3915,19 +4388,79 @@
     }
   }
 
+  /* ───────── 👑 Korea Survival Kit — Pro Bonus (teaser always visible; download links + setup tips unlock with Pro) ───────── */
+  function kitTx(app) { return app.tx[lang] || app.tx.en; }
+  function kitGroupCount(gid) { return KIT_APPS.filter(function (a) { return a.group === gid; }).length; }
+  function kitCardHTML(app, pro) {
+    var tx = kitTx(app);
+    var tips = (tx.tips || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    var links = '';
+    if (pro) {
+      var L = app.links || {};
+      links = '<div class="kit-links">' +
+        (L.play ? '<a class="kit-link is-play" href="' + esc(L.play) + '" target="_blank" rel="noopener"><span class="kl-ico" aria-hidden="true">▶</span>' + esc(t('kitPlay')) + '<span class="kl-arrow" aria-hidden="true">↗</span></a>' : '') +
+        (L.ios ? '<a class="kit-link is-ios" href="' + esc(L.ios) + '" target="_blank" rel="noopener"><span class="kl-ico" aria-hidden="true"></span>' + esc(t('kitAppStore')) + '<span class="kl-arrow" aria-hidden="true">↗</span></a>' : '') +
+        (L.web ? '<a class="kit-link is-web" href="' + esc(L.web) + '" target="_blank" rel="noopener"><span class="kl-ico" aria-hidden="true">🌐</span>' + esc(t('kitWeb')) + '<span class="kl-arrow" aria-hidden="true">↗</span></a>' : '') +
+        (L.web2 ? '<a class="kit-link is-web" href="' + esc(L.web2) + '" target="_blank" rel="noopener"><span class="kl-ico" aria-hidden="true">🌐</span>' + esc(t('kitTmoneyGuide')) + '<span class="kl-arrow" aria-hidden="true">↗</span></a>' : '') +
+        '</div>';
+    }
+    var lockRow = pro ? '' : '<button class="lock-row kit-lock-row" type="button" data-pro-open="kit"><span>' + esc(t('kitLockRow')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>';
+    return '<article class="card kit-card' + (pro ? '' : ' is-locked') + '" data-kit-app="' + esc(app.id) + '"' + (pro ? '' : ' role="button" tabindex="0" aria-label="' + esc(app.name + ' — ' + t('kitLockRow')) + '"') + '>' +
+      '<div class="kit-card-head">' +
+        '<span class="kit-ico" aria-hidden="true">' + app.emoji + '</span>' +
+        '<div class="kit-card-txt"><b class="kit-name">' + esc(app.name) + '</b><span class="kit-tag">' + esc(tx.tag) + '</span></div>' +
+        (pro ? '<span class="kit-pro-check" aria-hidden="true">✓</span>' : '<span class="kit-lock-ico" aria-hidden="true">🔒</span>') +
+      '</div>' +
+      '<ul class="kit-tips' + (pro ? '' : ' is-blurred') + '">' + tips + '</ul>' +
+      links + lockRow +
+    '</article>';
+  }
+  function kitGroupHTML(g, pro) {
+    var apps = KIT_APPS.filter(function (a) { return a.group === g.id; });
+    return '<section class="kit-group" id="kit-group-' + g.id + '" aria-labelledby="kit-gh-' + g.id + '">' +
+      '<div class="kit-group-head">' +
+        '<h3 class="kit-group-title" id="kit-gh-' + g.id + '"><span aria-hidden="true">' + g.emoji + '</span> ' + esc(t(g.key)) + ' <i>' + esc(tFn('kitCatCount', apps.length)) + '</i></h3>' +
+        '<p class="kit-group-sub">' + esc(t(g.sub)) + '</p>' +
+      '</div>' +
+      '<div class="kit-list">' + apps.map(function (a) { return kitCardHTML(a, pro); }).join('') + '</div>' +
+    '</section>';
+  }
+  function renderKit() {
+    var host = $('#kitGroups');
+    if (!host || !$('#panel-kit')) return;
+    var pro = isPro();
+    var stats = $('#kitStats');
+    if (stats) stats.textContent = t('kitStats');
+    var cats = $('#kitCats');
+    if (cats) cats.innerHTML = KIT_GROUPS.map(function (g) {
+      return '<span class="kit-cat"><span aria-hidden="true">' + g.emoji + '</span>' + esc(t(g.key)) + '<i>' + esc(tFn('kitCatCount', kitGroupCount(g.id))) + '</i></span>';
+    }).join('');
+    var bar = $('#kitLockBar');
+    if (bar) {
+      bar.innerHTML = pro
+        ? '<div class="kit-pro-state" role="status">' + esc(t('kitProUnlocked')) + '</div>'
+        : '<button class="kit-unlock" id="kitUnlockBtn" type="button" data-pro-open="kit"><span class="ku-ico" aria-hidden="true">👑</span><span class="ku-txt"><b>' + esc(t('kitUnlock')) + '</b><small>' + esc(t('kitUnlockSub')) + '</small></span><span class="lock-arrow" aria-hidden="true">›</span></button>';
+    }
+    host.innerHTML = KIT_GROUPS.map(function (g) { return kitGroupHTML(g, pro); }).join('');
+    var pill = $('#kitProPill');
+    if (pill) pill.setAttribute('aria-pressed', pro ? 'true' : 'false');
+  }
+
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 200 · Cinema 150) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
     if (tab === 'vocab' && activeTab !== 'vocab') vocReturnTab = activeTab || 'dialects';
+    if (tab === 'kit' && activeTab !== 'kit') kitReturnTab = activeTab || 'dialects';
     stopAudio();
     stopPackAudio();
     stopSong();
     activeTab = tab;
     document.body.classList.toggle('quiz-open', tab === 'quiz');
     document.body.classList.toggle('vocab-open', tab === 'vocab');
+    document.body.classList.toggle('kit-open', tab === 'kit');
     $$('.mode-tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === tab;
       b.classList.toggle('is-active', on);
@@ -3940,6 +4473,7 @@
     if (tab === 'patterns') ensurePatterns(function () { renderPatternPills(); renderPatterns(); });
     if (tab === 'vocab') ensureVocab(function () { renderVocabPills(); renderVocab(); });
     if (tab === 'kpop') ensureKpopAlbum(function () { renderKpopAlbum(); });
+    if (tab === 'kit') renderKit();
   }
 
   function setLang(next) {
@@ -3960,6 +4494,7 @@
     renderSlang();
     renderCinema();
     renderKpop();
+    renderKit();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
     if (vsBound) { paintVsTrack(); paintVsButton(); }
     if (kpaReady) { paintKpaTrack(); paintKpaButton(); paintKpaProgress(); }
@@ -4013,7 +4548,9 @@
     renderDialects();
     renderSurvival();
     if (patReady) renderPatterns();
+    if (vocReady) renderVocab();
     renderCompare();
+    renderKit();
     if (!$('#repeatModal').hidden) renderRepeat();
     if (!$('#proModal').hidden) updateProView();
   }
@@ -4446,7 +4983,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -4595,6 +5132,11 @@
     if (tgt.closest('#vocabBanner')) { setTab('vocab'); return; }
     if (tgt.closest('#vocabBackBtn')) { setTab(vocReturnTab || 'dialects'); return; }
     if (tgt.closest('#vocabProPill')) { openPro('vocab'); return; }
+
+    /* 👑 Korea Survival Kit — Pro Bonus */
+    if (tgt.closest('#kitBanner')) { setTab('kit'); return; }
+    if (tgt.closest('#kitBackBtn')) { setTab(kitReturnTab || 'dialects'); return; }
+    if (tgt.closest('#kitProPill')) { openPro('kit'); return; }
     var vocSave = tgt.closest('[data-vocab-save]');
     if (vocSave) { toggleVocabSave(vocSave.getAttribute('data-vocab-save')); return; }
     var vocModeBtn = tgt.closest('[data-vocab-mode]');
@@ -4716,6 +5258,7 @@
     if (repBtn) { ev.preventDefault(); openRepeat(repBtn.getAttribute('data-repeat')); return; }
 
     if (tgt.closest('#proTopBtn')) { openPro(); return; }
+    if (tgt.closest('.kit-card.is-locked')) { openPro('kit'); return; }
     var proOpen = tgt.closest('[data-pro-open]');
     if (proOpen) { openPro(proOpen.getAttribute('data-pro-open') || null); return; }
 
@@ -4744,6 +5287,7 @@
       var tgt = ev.target instanceof Element ? ev.target : null;
       var tipLock = tgt && tgt.closest('.tip-box.is-locked');
       if (tipLock) { ev.preventDefault(); openPro('tip'); }
+      else if (tgt && tgt.closest('.kit-card.is-locked')) { ev.preventDefault(); openPro('kit'); }
       else if (tgt && tgt.matches && tgt.matches('[data-vocab-flip]')) { ev.preventDefault(); flipVocabCard(); }
     }
   });
@@ -4759,6 +5303,7 @@
         if (!$('#repeatModal').hidden) { closeModal('repeatModal'); return; }
         if (activeTab === 'quiz') { setTab(quizReturnTab || 'dialects'); return; }
         if (activeTab === 'vocab') { setTab(vocReturnTab || 'dialects'); return; }
+        if (activeTab === 'kit') { setTab(kitReturnTab || 'dialects'); return; }
         if (activeTab !== 'dialects') { setTab('dialects'); return; }
         try {
           if (C.Plugins.App.exitApp) C.Plugins.App.exitApp();
@@ -4790,6 +5335,7 @@
     renderSlang();
     renderCinema();
     renderKpop();
+    renderKit();
     initSongPlayer();
     initVocabSongPlayer();
     updateStreakBadge();
@@ -4840,6 +5386,7 @@
     _vocab: function () { return V; },
     _vocSaved: readVocSaved,
     _vocMode: function () { return { mode: vocMode, filter: vocFilter, limit: vocLimit, flashIdx: vocFlashIdx, flipped: vocFlipped }; },
+    _kit: function () { return { pro: isPro(), apps: KIT_APPS.length, groups: KIT_GROUPS.length, lockedCards: document.querySelectorAll('.kit-card.is-locked').length, linkCount: document.querySelectorAll('#kitGroups .kit-link').length, activeTab: activeTab, returnTab: kitReturnTab }; },
     _langs: LANGS,
     _i18n: I18N,
     setLang: setLang,
