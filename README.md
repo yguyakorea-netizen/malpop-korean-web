@@ -2,10 +2,10 @@
 
 MalPop Korean의 독립 웹 사이트 저장소입니다. GitHub Pages(`main` 브랜치 루트)에서 **https://korean.malpop.com/** 로 서비스됩니다.
 
-- 앱 버전: **MalPop Korean v2.2** (웹 앱) — 10개 학습 언어(EN·日本語·中文·ES·ID·VI·TH·PT·FR·DE)
-- 콘텐츠: **📚 필수 한국어 단어 1,000(10주제 × 100 · 50 free / 950 Pro · 카드 리스트 24장 + 더 보기 · 1탭 플래시카드 · 첫 오픈 시 지연 로드 · 🎵 10트랙 필수 단어 송 미니플레이어)** · 지역 방언 500 · 여행 생존 회화 150 · **핵심 패턴 1,000(예문 2,000)** · **지역 비교 50세트(250문장)** · 🔤 3분 한글 읽기 · 🎮 오늘의 1분 퀴즈(120문제) · 바이럴 슬랭 200 · K-시네마 150 · 🎤 K-Pop 팬·콘서트 100 (+ 4트랙 싱어롱 미니플레이어)
-- 오디오: 방언 클립 15개(`audio/`) + 슬랭·시네마·K-Pop 클립 470개 + K-Pop 싱어롱 곡 4개(`assets/audio/`) + **필수 단어 송 10곡 `vocab-01..10.mp3`(`audio/vocab-songs/`, 각 ~30초, 100% 오리지널)** — 모두 저장소에 포함된 자체 완결 구성
-- 데이터: `catalog-data.js`(슬랭 200·시네마 150·K-Pop 100, 11개 언어 뜻), `data-dialects.js`(방언 500 + `compareItems` 150), `data-survival.js`, `data-patterns.js`(패턴 1,000 — 패턴 탭 첫 오픈 시 지연 로드), `data-vocab.js`(필수 단어 1,000 × 10개 언어 — 📚 Vocab 배너 첫 오픈 시 지연 로드), `data-hangul.js`, `quiz-data.json` + `quiz-engine.js`/`quiz.css`
+- 앱 버전: **MalPop Korean v2.3** (웹 앱) — 10개 학습 언어(EN·日本語·中文·ES·ID·VI·TH·PT·FR·DE)
+- 콘텐츠: **📚 필수 한국어 단어 1,000(10주제 × 100 · 50 free / 950 Pro · 카드 리스트 24장 + 더 보기 · 1탭 플래시카드 · 첫 오픈 시 지연 로드 · 🎵 10트랙 필수 단어 송 미니플레이어)** · 지역 방언 500 · **여행 생존 회화 650(13개 상황 × 50 · 첫 3개씩 39 무료 / 611 Pro)** · **핵심 패턴 1,000(예문 2,000)** · **지역 비교 200세트(1,000문장 · #01–#03 무료 / #04–#200 Pro)** · 🔤 3분 한글 읽기 · 🎮 오늘의 1분 퀴즈(120문제) · 바이럴 슬랭 200 · **K-시네마 300** · 🎤 K-Pop 팬·콘서트 100 (+ 4트랙 싱어롱 미니플레이어)
+- 오디오: 방언 클립 15개(`audio/`) + 슬랭·시네마·K-Pop 클립 620개 + K-Pop 싱어롱 곡 4개(`assets/audio/`) + **필수 단어 송 10곡 `vocab-01..10.mp3`(`audio/vocab-songs/`, 각 ~30초, 100% 오리지널)** — 모두 저장소에 포함된 자체 완결 구성
+- 데이터: `catalog-data.js`(슬랭 200·시네마 300·K-Pop 100, 11개 언어 뜻), `data-dialects.js`(방언 500 + Compare 200세트·`compareItems` 500), `data-survival.js`, `data-patterns.js`(패턴 1,000 — 패턴 탭 첫 오픈 시 지연 로드), `data-vocab.js`(필수 단어 1,000 × 10개 언어 — 📚 Vocab 배너 첫 오픈 시 지연 로드), `data-hangul.js`, `quiz-data.json` + `quiz-engine.js`/`quiz.css`
 - 상단 바: `← MalPop Korean` → https://korean.malpop.com/ (자체 홈) · 푸터에 상위 허브 https://malpop.com/ 링크 · 문의 onviatrading365@gmail.com
 - PC 와이드 레이아웃: `≥900px`에서 `max-width: 1080px` · 모드 탭 8열 1줄 · 카드 목록 2열 그리드. 모바일(≤899px)은 탭 4+4 2줄 그리드
 - 개인정보처리방침: https://korean.malpop.com/privacy.html
@@ -15,10 +15,10 @@ MalPop Korean의 독립 웹 사이트 저장소입니다. GitHub Pages(`main` �
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 메인 페이지 (8개 탭: 방언·생존·패턴·비교·한글·슬랭·시네마·K-Pop + 상단 퀴즈 배너 + 📚 Vocab 1,000 배너·전용 패널) |
-| `app.js` / `styles.css` / `quiz.css` | 앱 로직·스타일 (앱 v2.2 + 웹 전용 슬랭/시네마/K-Pop 팩 + 4트랙 싱어롱 미니플레이어) |
-| `catalog-data.js` | 슬랭 200 + K-시네마 150 + K-Pop 100 (11개 언어) — 웹 전용 |
-| `data-*.js` · `quiz-data.json` · `quiz-engine.js` | 방언(비교 50 포함)·생활 회화·패턴·한글·단어 1,000·퀴즈 데이터 |
-| `assets/` | 로고·마스코트 이미지(WebP), 슬랭·시네마·K-Pop MP3 470개 + K-Pop 싱어롱 곡 4개(`kpop-song-01.mp3`·`-02.mp3`·`-03.mp3`·`-04-dialects.mp3`) |
+| `app.js` / `styles.css` / `quiz.css` | 앱 로직·스타일 (앱 v2.3 + 웹 전용 슬랭/시네마/K-Pop 팩 + 4트랙 싱어롱 미니플레이어) |
+| `catalog-data.js` | 슬랭 200 + K-시네마 300 + K-Pop 100 (11개 언어) — 웹 전용 |
+| `data-*.js` · `quiz-data.json` · `quiz-engine.js` | 방언(비교 200 포함)·생활 회화 650·패턴·한글·단어 1,000·퀴즈 데이터 |
+| `assets/` | 로고·마스코트 이미지(WebP), 슬랭·시네마·K-Pop MP3 620개 + K-Pop 싱어롱 곡 4개(`kpop-song-01.mp3`·`-02.mp3`·`-03.mp3`·`-04-dialects.mp3`) |
 | `audio/` | 방언 비교 음성 클립 15개 (set1–set3 × 5지역) · `vocab-songs/vocab-01..10.mp3` 필수 단어 송 10곡 (주제별 ~30초) |
 | `privacy.html` | 개인정보처리방침 |
 
