@@ -1,15 +1,16 @@
 /* MalPop Korean — app logic (EN | 日本語 | 中文 | ES | ID | VI | TH | PT | FR | DE — 10 learner languages)
-   Data: data-dialects.js (500 expressions, 5 regions, 50 compare sets = 250 regional sentences)
+   Data: data-dialects.js (1,000 expressions, 5 regions, 200 compare sets = 1,000 regional sentences)
          data-survival.js (800 survival expressions, 16 categories, 3 free + 47 pro each)
          data-patterns.js (1,000 core patterns × 2 examples = 2,000, 10 categories, 1 free + 99 pro each)
          — loaded lazily on first open of the Patterns tab (v1.9) so startup stays instant
          data-vocab.js (2,000 essential words × 1 example = 2,000, 10 topics, 5 free + 195 pro each · card list + flashcard)
          — loaded lazily on first open of the 📚 Vocab (2,000) banner (v2.1)
          data-hangul.js (3-min Hangul reading cheat sheet, v1.6, 100% free)
-         catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 200 viral slang + 150 original
-         K-cinema lines + 100 K-Pop fan & concert lines with 470 bundled MP3s in assets/audio/
-         (11-language meanings) — adds the Slang (200), Cinema (150) & K-Pop (100) tabs on top of
-         the shared v1.9 app, plus a 4-track K-Pop sing-along mini-player.
+         catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 500 viral slang + 600 original
+         K-cinema lines + 100 K-Pop fan & concert lines (11-language meanings) with bundled MP3s in
+         assets/audio/ for Slang #001–#200 & Cinema #1–#300 (Slang 201–500 · Cinema 301–600 use TTS)
+         — adds the Slang (500), Cinema (600) & K-Pop (100) tabs on top of the shared v1.9 app,
+         plus a 4-track K-Pop sing-along mini-player.
          data-kpop-album-60.js — 🎧 K-POP MINI-ALBUM · 60 original songs (#05–#64 in two volumes:
          Vol. 1 #05–#34 + Vol. 2 #35–#64, audio/kpop-album/), lazy-loaded the first time the K-Pop
          tab opens (ensureKpopAlbum) — never on initial load.
@@ -21,7 +22,7 @@
   var S = window.MALPOP_KR_SURVIVAL;
   var P = null; /* 1,000 core patterns — lazily loaded from data-patterns.js (v1.9) */
   var H = window.MALPOP_KR_HANGUL || null; /* 🔤 3-Minute Hangul cheat sheet (v1.6, 100% free) */
-  var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 200 · Cinema 150 · K-Pop 100) */
+  var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 500 · Cinema 600 · K-Pop 100) */
   if (!D || !S) { console.error('MalPop Korean: data files failed to load'); return; }
 
   var LS_PHON = 'malpop_kr_phon_v1';
@@ -38,10 +39,10 @@
     en: {
       docTitle: 'MalPop Korean — Learn Real Korean & Regional Dialects',
       heroTitle: 'Speak real Korean,<br>one pop at a time.',
-      heroSub: '1,000 core patterns · 500 dialects · 800 survival · 3-min Hangul',
+      heroSub: '1,000 core patterns · 1,000 dialects · 800 survival · 3-min Hangul',
       phonTitle: 'Easy Phonetic',
       phonSample: '“bop moot-nah?” style',
-      tabDialects: 'Dialects (500)',
+      tabDialects: 'Dialects (1,000)',
       tabSurvival: 'Survival (800)',
       tabPatterns: 'Patterns (1,000)',
       tabCompare: 'Compare (200)',
@@ -111,8 +112,8 @@
       proF1s: '3 free in every category · unlock the other 752',
       proF2t: 'All 200 region comparisons',
       proF2s: 'Sets #01–#03 are free · unlock the other 197',
-      proF3t: 'All 1,000 cultural tips',
-      proF3s: 'Free on the first 3 sets · unlock the other 985',
+      proF3t: 'All 1,500 cultural tips',
+      proF3s: 'Free on the first 3 sets · unlock the other 1,485',
       proF4t: 'Unlimited 3× Repeat Loops',
       proF4s: '3 free loops a day · unlimited with Pro',
       priceMonthly: 'Monthly',
@@ -180,10 +181,10 @@
     ja: {
       docTitle: 'MalPop Korean — 本物の韓国語と方言をひとくちずつ',
       heroTitle: '本物の韓国語を、<br>ひとくちずつ。',
-      heroSub: '核心パターン 1,000 · 方言 500 · サバイバル 800 · 3分ハングル',
+      heroSub: '核心パターン 1,000 · 方言 1,000 · サバイバル 800 · 3分ハングル',
       phonTitle: 'かんたん発音',
       phonSample: '「パプ ムンナ？」みたいに',
-      tabDialects: '方言 (500)',
+      tabDialects: '方言 (1,000)',
       tabSurvival: 'サバイバル (800)',
       tabPatterns: 'パターン (1,000)',
       tabCompare: '地域くらべ (200)',
@@ -253,8 +254,8 @@
       proF1s: '各カテゴリ3つは無料 · 残り752フレーズを解放',
       proF2t: '地域くらべ 200セットすべて',
       proF2s: 'セット#01〜#03は無料 · 残り197セットを解放',
-      proF3t: '文化メモ1,000個すべて',
-      proF3s: '最初の3セットは無料 · 残り985個を解放',
+      proF3t: '文化メモ1,500個すべて',
+      proF3s: '最初の3セットは無料 · 残り1,485個を解放',
       proF4t: '3回リピートが無制限',
       proF4s: '1日3回までは無料 · Proで無制限',
       priceMonthly: '月額',
@@ -322,10 +323,10 @@
     zh: {
       docTitle: 'MalPop Korean — 學會真正的韓語與方言',
       heroTitle: '說出真正的韓語，<br>一口一口學會。',
-      heroSub: '1,000 個核心句型 · 500 句方言 · 800 句生存韓語 · 3 分鐘韓文字',
+      heroSub: '1,000 個核心句型 · 1,000 句方言 · 800 句生存韓語 · 3 分鐘韓文字',
       phonTitle: '注音發音',
       phonSample: '像「帕普 莫勾搜喲？」這樣',
-      tabDialects: '方言 (500)',
+      tabDialects: '方言 (1,000)',
       tabSurvival: '生存 (800)',
       tabPatterns: '句型 (1,000)',
       tabCompare: '地區對比 (200)',
@@ -395,8 +396,8 @@
       proF1s: '每類 3 句免費 · 解鎖其餘 752 句',
       proF2t: '全部 200 組地區對比',
       proF2s: '#01–#03 免費 · 解鎖其餘 197 組',
-      proF3t: '全部 1,000 則文化小知識',
-      proF3s: '前 3 組免費 · 解鎖其餘 985 則',
+      proF3t: '全部 1,500 則文化小知識',
+      proF3s: '前 3 組免費 · 解鎖其餘 1,485 則',
       proF4t: '無限次 3 次重複練習',
       proF4s: '每天 3 次免費 · Pro 無限使用',
       priceMonthly: '月付',
@@ -465,10 +466,10 @@
     es: {
       docTitle: "MalPop Korean — Aprende coreano real y sus dialectos",
       heroTitle: "Habla coreano de verdad,<br>poquito a poco.",
-      heroSub: '1.000 patrones clave · 500 dialectos · 800 de supervivencia · Hangul en 3 min',
+      heroSub: '1.000 patrones clave · 1.000 dialectos · 800 de supervivencia · Hangul en 3 min',
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanización en inglés",
-      tabDialects: "Dialectos (500)",
+      tabDialects: "Dialectos (1.000)",
       tabSurvival: 'Supervivencia (800)',
       tabPatterns: "Patrones (1.000)",
       tabCompare: 'Comparar (200)',
@@ -538,8 +539,8 @@
       proF1s: '3 gratis en cada categoría · desbloquea las otras 752',
       proF2t: 'Las 200 comparaciones regionales',
       proF2s: 'Los sets #01–#03 son gratis · desbloquea los otros 197',
-      proF3t: 'Los 1.000 consejos culturales',
-      proF3s: 'Gratis en los 3 primeros sets · desbloquea los otros 985',
+      proF3t: 'Los 1.500 consejos culturales',
+      proF3s: 'Gratis en los 3 primeros sets · desbloquea los otros 1.485',
       proF4t: "Repeticiones 3× ilimitadas",
       proF4s: "3 repeticiones gratis al día · ilimitadas con Pro",
       priceMonthly: "Mensual",
@@ -607,10 +608,10 @@
     id: {
       docTitle: "MalPop Korean — Belajar Bahasa Korea Asli & Dialeknya",
       heroTitle: "Bicara bahasa Korea asli,<br>sedikit demi sedikit.",
-      heroSub: '1.000 pola inti · 500 dialek · 800 ungkapan darurat · Hangul 3 menit',
+      heroSub: '1.000 pola inti · 1.000 dialek · 800 ungkapan darurat · Hangul 3 menit',
       phonTitle: "Ejaan mudah",
       phonSample: "“bop moot-nah?” — cara baca bahasa Inggris",
-      tabDialects: "Dialek (500)",
+      tabDialects: "Dialek (1.000)",
       tabSurvival: 'Darurat (800)',
       tabPatterns: "Pola (1.000)",
       tabCompare: 'Bandingkan (200)',
@@ -680,8 +681,8 @@
       proF1s: '3 gratis di tiap kategori · buka 752 lainnya',
       proF2t: 'Semua 200 perbandingan daerah',
       proF2s: 'Set #01–#03 gratis · buka 197 lainnya',
-      proF3t: 'Semua 1.000 tips budaya',
-      proF3s: 'Gratis di 3 set pertama · buka 985 lainnya',
+      proF3t: 'Semua 1.500 tips budaya',
+      proF3s: 'Gratis di 3 set pertama · buka 1.485 lainnya',
       proF4t: "Ulangan 3× tanpa batas",
       proF4s: "3 ulangan gratis sehari · tanpa batas dengan Pro",
       priceMonthly: "Bulanan",
@@ -749,10 +750,10 @@
     vi: {
       docTitle: "MalPop Korean — Học tiếng Hàn thực tế & phương ngữ",
       heroTitle: "Nói tiếng Hàn thật,<br>từng chút một.",
-      heroSub: '1.000 mẫu câu cốt lõi · 500 phương ngữ · 800 câu sinh tồn · Hangul 3 phút',
+      heroSub: '1.000 mẫu câu cốt lõi · 1.000 phương ngữ · 800 câu sinh tồn · Hangul 3 phút',
       phonTitle: "Phiên âm dễ",
       phonSample: "“bop moot-nah?” — phiên âm tiếng Anh",
-      tabDialects: "Phương ngữ (500)",
+      tabDialects: "Phương ngữ (1.000)",
       tabSurvival: 'Sinh tồn (800)',
       tabPatterns: "Mẫu câu (1.000)",
       tabCompare: 'So sánh (200)',
@@ -822,8 +823,8 @@
       proF1s: '3 câu miễn phí mỗi mục · mở 752 câu còn lại',
       proF2t: 'Toàn bộ 200 bộ so sánh vùng miền',
       proF2s: 'Bộ #01–#03 miễn phí · mở 197 bộ còn lại',
-      proF3t: 'Toàn bộ 1.000 mẹo văn hóa',
-      proF3s: 'Miễn phí ở 3 bộ đầu · mở 985 mẹo còn lại',
+      proF3t: 'Toàn bộ 1.500 mẹo văn hóa',
+      proF3s: 'Miễn phí ở 3 bộ đầu · mở 1.485 mẹo còn lại',
       proF4t: "Lặp 3× không giới hạn",
       proF4s: "3 lượt miễn phí mỗi ngày · không giới hạn với Pro",
       priceMonthly: "Theo tháng",
@@ -891,10 +892,10 @@
     th: {
       docTitle: "MalPop Korean — เรียนภาษาเกาหลีจริง ๆ พร้อมภาษาถิ่น",
       heroTitle: "พูดเกาหลีได้จริง<br>ทีละคำ",
-      heroSub: '1,000 สำนวนหลัก · 500 ภาษาถิ่น · 800 ประโยคเอาตัวรอด · ฮันกึล 3 นาที',
+      heroSub: '1,000 สำนวนหลัก · 1,000 ภาษาถิ่น · 800 ประโยคเอาตัวรอด · ฮันกึล 3 นาที',
       phonTitle: "คำอ่านง่าย ๆ",
       phonSample: "“bop moot-nah?” — คำอ่านอักษรอังกฤษ",
-      tabDialects: "ภาษาถิ่น (500)",
+      tabDialects: "ภาษาถิ่น (1,000)",
       tabSurvival: 'เอาตัวรอด (800)',
       tabPatterns: "สำนวน (1,000)",
       tabCompare: 'เทียบถิ่น (200)',
@@ -964,8 +965,8 @@
       proF1s: 'ฟรี 3 ประโยคทุกหมวด · ปลดล็อกอีก 752 ประโยค',
       proF2t: 'การเทียบภูมิภาคครบ 200 ชุด',
       proF2s: 'ชุด #01–#03 ฟรี · ปลดล็อกอีก 197 ชุด',
-      proF3t: 'เกร็ดวัฒนธรรมครบ 1,000 ข้อ',
-      proF3s: 'ฟรี 3 ชุดแรก · ปลดล็อกอีก 985 ข้อ',
+      proF3t: 'เกร็ดวัฒนธรรมครบ 1,500 ข้อ',
+      proF3s: 'ฟรี 3 ชุดแรก · ปลดล็อกอีก 1,485 ข้อ',
       proF4t: "ฝึกซ้ำ 3× ไม่จำกัด",
       proF4s: "ฟรีวันละ 3 รอบ · ไม่จำกัดด้วย Pro",
       priceMonthly: "รายเดือน",
@@ -1033,10 +1034,10 @@
     pt: {
       docTitle: "MalPop Korean — Aprenda coreano de verdade e seus dialetos",
       heroTitle: "Fale coreano de verdade,<br>aos pouquinhos.",
-      heroSub: '1.000 padrões essenciais · 500 dialetos · 800 de sobrevivência · Hangul em 3 min',
+      heroSub: '1.000 padrões essenciais · 1.000 dialetos · 800 de sobrevivência · Hangul em 3 min',
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanização em inglês",
-      tabDialects: "Dialetos (500)",
+      tabDialects: "Dialetos (1.000)",
       tabSurvival: 'Sobrevivência (800)',
       tabPatterns: "Padrões (1.000)",
       tabCompare: 'Comparar (200)',
@@ -1106,8 +1107,8 @@
       proF1s: '3 grátis em cada categoria · desbloqueie as outras 752',
       proF2t: 'Todas as 200 comparações regionais',
       proF2s: 'Os conjuntos #01–#03 são grátis · desbloqueie os outros 197',
-      proF3t: 'Todas as 1.000 dicas culturais',
-      proF3s: 'Grátis nos 3 primeiros conjuntos · desbloqueie as outras 985',
+      proF3t: 'Todas as 1.500 dicas culturais',
+      proF3s: 'Grátis nos 3 primeiros conjuntos · desbloqueie as outras 1.485',
       proF4t: "Repetições 3× ilimitadas",
       proF4s: "3 repetições grátis por dia · ilimitadas com o Pro",
       priceMonthly: "Mensal",
@@ -1175,10 +1176,10 @@
     fr: {
       docTitle: "MalPop Korean — Apprenez le vrai coréen et ses dialectes",
       heroTitle: "Parlez un vrai coréen,<br>petit à petit.",
-      heroSub: '1 000 schémas clés · 500 dialectes · 800 formules de survie · Hangul en 3 min',
+      heroSub: '1 000 schémas clés · 1 000 dialectes · 800 formules de survie · Hangul en 3 min',
       phonTitle: "Phonétique facile",
       phonSample: "“bop moot-nah?” — romanisation anglaise",
-      tabDialects: "Dialectes (500)",
+      tabDialects: "Dialectes (1 000)",
       tabSurvival: 'Survie (800)',
       tabPatterns: "Structures (1 000)",
       tabCompare: 'Comparer (200)',
@@ -1248,8 +1249,8 @@
       proF1s: '3 gratuites par catégorie · débloquez les 752 autres',
       proF2t: 'Les 200 comparaisons régionales',
       proF2s: 'Les séries #01–#03 sont gratuites · débloquez les 197 autres',
-      proF3t: 'Les 1 000 astuces culturelles',
-      proF3s: 'Gratuites sur les 3 premières séries · débloquez les 985 autres',
+      proF3t: 'Les 1 500 astuces culturelles',
+      proF3s: 'Gratuites sur les 3 premières séries · débloquez les 1 485 autres',
       proF4t: "Répétitions 3× illimitées",
       proF4s: "3 répétitions gratuites par jour · illimitées avec Pro",
       priceMonthly: "Mensuel",
@@ -1317,10 +1318,10 @@
     de: {
       docTitle: "MalPop Korean — Echtes Koreanisch & Dialekte lernen",
       heroTitle: "Sprich echtes Koreanisch,<br>Schluck für Schluck.",
-      heroSub: '1.000 Kernmuster · 500 Dialekte · 800 Survival-Sätze · Hangeul in 3 Min.',
+      heroSub: '1.000 Kernmuster · 1.000 Dialekte · 800 Survival-Sätze · Hangeul in 3 Min.',
       phonTitle: "Einfache Lautschrift",
       phonSample: "“bop moot-nah?” — englische Umschrift",
-      tabDialects: "Dialekte (500)",
+      tabDialects: "Dialekte (1.000)",
       tabSurvival: 'Survival (800)',
       tabPatterns: "Muster (1.000)",
       tabCompare: 'Vergleichen (200)',
@@ -1390,8 +1391,8 @@
       proF1s: '3 gratis in jeder Kategorie · die anderen 752 freischalten',
       proF2t: 'Alle 200 Regionsvergleiche',
       proF2s: 'Sets #01–#03 sind gratis · die anderen 197 freischalten',
-      proF3t: 'Alle 1.000 Kultur-Tipps',
-      proF3s: 'Gratis in den ersten 3 Sets · die anderen 985 freischalten',
+      proF3t: 'Alle 1.500 Kultur-Tipps',
+      proF3s: 'Gratis in den ersten 3 Sets · die anderen 1.485 freischalten',
       proF4t: "Unbegrenzte 3×-Wiederholungen",
       proF4s: "3 Wiederholungen gratis pro Tag · mit Pro unbegrenzt",
       priceMonthly: "Monatlich",
@@ -1459,104 +1460,104 @@
     /* @langs-new:end */
   };
 
-  /* ───────── Web-exclusive pack tabs (Slang 200 · Cinema 150) — i18n for all 10 learner languages ───────── */
+  /* ───────── Web-exclusive pack tabs (Slang 500 · Cinema 600) — i18n for all 10 learner languages ───────── */
   var PACK_I18N = {
     en: {
-      tabSlang: 'Slang (200)', tabCinema: 'Cinema (300)',
+      tabSlang: 'Slang (500)', tabCinema: 'Cinema (600)',
       metaHintSlang: 'Tap ▶ to hear it · 1.0x / 0.75x', metaHintCinema: 'Tap ▶ to hear it · 1.0x / 0.75x',
       emptySlang: 'No slang matches that filter.', emptyCinema: 'No cinema lines match that mood.',
-      slAll: 'All (200)', slOmg: 'OMG', slFood: 'Food & Fun', slMood: 'Mood', slTrend: 'Trend',
-      cnAll: 'All (300)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Comfort',
+      slAll: 'All (500)', slOmg: 'OMG', slFood: 'Food & Fun', slMood: 'Mood', slTrend: 'Trend',
+      cnAll: 'All (600)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Comfort',
       cinemaNote: 'Original lines — not from any real movie',
       showMore: 'Show more ({n} left)',
       toastPackFail: 'Audio didn’t play — tap again.'
     },
     ja: {
-      tabSlang: 'スラング (200)', tabCinema: 'Kシネマ (300)',
+      tabSlang: 'スラング (500)', tabCinema: 'Kシネマ (600)',
       metaHintSlang: '▶ をタップして聞く · 1.0x / 0.75x', metaHintCinema: '▶ をタップして聞く · 1.0x / 0.75x',
       emptySlang: '条件に合うスラングがありません。', emptyCinema: 'その気分に合うセリフがありません。',
-      slAll: 'すべて (200)', slOmg: 'OMG', slFood: 'グルメ・遊び', slMood: '気分', slTrend: 'トレンド',
-      cnAll: 'すべて (300)', cnRomance: 'ロマンス', cnDrama: 'ドラマ', cnComfort: '癒し',
+      slAll: 'すべて (500)', slOmg: 'OMG', slFood: 'グルメ・遊び', slMood: '気分', slTrend: 'トレンド',
+      cnAll: 'すべて (600)', cnRomance: 'ロマンス', cnDrama: 'ドラマ', cnComfort: '癒し',
       cinemaNote: 'オリジナル台詞 — 実際の映画の引用ではありません',
       showMore: 'もっと見る（残り {n}）',
       toastPackFail: '音声を再生できませんでした — もう一度タップしてね。'
     },
     zh: {
-      tabSlang: '流行語 (200)', tabCinema: 'K-Cinema (300)',
+      tabSlang: '流行語 (500)', tabCinema: 'K-Cinema (600)',
       metaHintSlang: '點 ▶ 聆聽 · 1.0x / 0.75x', metaHintCinema: '點 ▶ 聆聽 · 1.0x / 0.75x',
       emptySlang: '沒有符合條件的流行語。', emptyCinema: '沒有符合這個心情的台詞。',
-      slAll: '全部 (200)', slOmg: 'OMG', slFood: '美食・玩樂', slMood: '心情', slTrend: '潮流',
-      cnAll: '全部 (300)', cnRomance: '浪漫', cnDrama: '戲劇', cnComfort: '療癒',
+      slAll: '全部 (500)', slOmg: 'OMG', slFood: '美食・玩樂', slMood: '心情', slTrend: '潮流',
+      cnAll: '全部 (600)', cnRomance: '浪漫', cnDrama: '戲劇', cnComfort: '療癒',
       cinemaNote: '原創台詞 — 不是任何真實電影的台詞',
       showMore: '顯示更多（剩 {n} 句）',
       toastPackFail: '語音沒有播放 — 再點一次試試。'
     },
     es: {
-      tabSlang: 'Jerga (200)', tabCinema: 'Cine (300)',
+      tabSlang: 'Jerga (500)', tabCinema: 'Cine (600)',
       metaHintSlang: 'Toca ▶ para oírlo · 1.0x / 0.75x', metaHintCinema: 'Toca ▶ para oírlo · 1.0x / 0.75x',
       emptySlang: 'Ninguna jerga coincide con ese filtro.', emptyCinema: 'Ninguna frase de cine coincide con ese ánimo.',
-      slAll: 'Todos (200)', slOmg: 'OMG', slFood: 'Comida y diversión', slMood: 'Ánimo', slTrend: 'Tendencia',
-      cnAll: 'Todos (300)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Consuelo',
+      slAll: 'Todos (500)', slOmg: 'OMG', slFood: 'Comida y diversión', slMood: 'Ánimo', slTrend: 'Tendencia',
+      cnAll: 'Todos (600)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Consuelo',
       cinemaNote: 'Frases originales — no son de ninguna película real',
       showMore: 'Ver más (quedan {n})',
       toastPackFail: 'El audio no sonó — toca de nuevo.'
     },
     id: {
-      tabSlang: 'Bahasa Gaul (200)', tabCinema: 'Sinema (300)',
+      tabSlang: 'Bahasa Gaul (500)', tabCinema: 'Sinema (600)',
       metaHintSlang: 'Ketuk ▶ untuk mendengar · 1.0x / 0.75x', metaHintCinema: 'Ketuk ▶ untuk mendengar · 1.0x / 0.75x',
       emptySlang: 'Tidak ada bahasa gaul yang cocok dengan filter itu.', emptyCinema: 'Tidak ada kalimat sinema yang cocok dengan suasana itu.',
-      slAll: 'Semua (200)', slOmg: 'OMG', slFood: 'Kuliner & Seru', slMood: 'Suasana hati', slTrend: 'Tren',
-      cnAll: 'Semua (300)', cnRomance: 'Romansa', cnDrama: 'Drama', cnComfort: 'Kenyamanan',
+      slAll: 'Semua (500)', slOmg: 'OMG', slFood: 'Kuliner & Seru', slMood: 'Suasana hati', slTrend: 'Tren',
+      cnAll: 'Semua (600)', cnRomance: 'Romansa', cnDrama: 'Drama', cnComfort: 'Kenyamanan',
       cinemaNote: 'Kalimat orisinal — bukan dari film sungguhan',
       showMore: 'Tampilkan lebih banyak (sisa {n})',
       toastPackFail: 'Audio tidak diputar — ketuk lagi.'
     },
     vi: {
-      tabSlang: 'Tiếng lóng (200)', tabCinema: 'Điện ảnh (300)',
+      tabSlang: 'Tiếng lóng (500)', tabCinema: 'Điện ảnh (600)',
       metaHintSlang: 'Nhấn ▶ để nghe · 1.0x / 0.75x', metaHintCinema: 'Nhấn ▶ để nghe · 1.0x / 0.75x',
       emptySlang: 'Không có tiếng lóng nào khớp bộ lọc.', emptyCinema: 'Không có câu điện ảnh nào khớp cảm xúc đó.',
-      slAll: 'Tất cả (200)', slOmg: 'OMG', slFood: 'Ăn uống & Giải trí', slMood: 'Cảm xúc', slTrend: 'Xu hướng',
-      cnAll: 'Tất cả (300)', cnRomance: 'Lãng mạn', cnDrama: 'Kịch tính', cnComfort: 'Chữa lành',
+      slAll: 'Tất cả (500)', slOmg: 'OMG', slFood: 'Ăn uống & Giải trí', slMood: 'Cảm xúc', slTrend: 'Xu hướng',
+      cnAll: 'Tất cả (600)', cnRomance: 'Lãng mạn', cnDrama: 'Kịch tính', cnComfort: 'Chữa lành',
       cinemaNote: 'Lời thoại gốc — không trích từ phim thật nào',
       showMore: 'Xem thêm (còn {n})',
       toastPackFail: 'Âm thanh không phát — hãy nhấn lại.'
     },
     th: {
-      tabSlang: 'สแลง (200)', tabCinema: 'ซีเนม่า (300)',
+      tabSlang: 'สแลง (500)', tabCinema: 'ซีเนม่า (600)',
       metaHintSlang: 'แตะ ▶ เพื่อฟัง · 1.0x / 0.75x', metaHintCinema: 'แตะ ▶ เพื่อฟัง · 1.0x / 0.75x',
       emptySlang: 'ไม่มีคำสแลงที่ตรงกับตัวกรอง', emptyCinema: 'ไม่มีบทภาพยนตร์ที่ตรงกับอารมณ์นั้น',
-      slAll: 'ทั้งหมด (200)', slOmg: 'OMG', slFood: 'อาหาร & ความสนุก', slMood: 'อารมณ์', slTrend: 'เทรนด์',
-      cnAll: 'ทั้งหมด (300)', cnRomance: 'โรแมนซ์', cnDrama: 'ดราม่า', cnComfort: 'ปลอบใจ',
+      slAll: 'ทั้งหมด (500)', slOmg: 'OMG', slFood: 'อาหาร & ความสนุก', slMood: 'อารมณ์', slTrend: 'เทรนด์',
+      cnAll: 'ทั้งหมด (600)', cnRomance: 'โรแมนซ์', cnDrama: 'ดราม่า', cnComfort: 'ปลอบใจ',
       cinemaNote: 'บทพูดออริจินัล — ไม่ได้มาจากหนังเรื่องจริง',
       showMore: 'แสดงเพิ่มเติม (เหลือ {n})',
       toastPackFail: 'เสียงไม่เล่น — แตะอีกครั้ง'
     },
     pt: {
-      tabSlang: 'Gíria (200)', tabCinema: 'Cinema (300)',
+      tabSlang: 'Gíria (500)', tabCinema: 'Cinema (600)',
       metaHintSlang: 'Toque ▶ para ouvir · 1.0x / 0.75x', metaHintCinema: 'Toque ▶ para ouvir · 1.0x / 0.75x',
       emptySlang: 'Nenhuma gíria corresponde a esse filtro.', emptyCinema: 'Nenhuma fala de cinema corresponde a esse clima.',
-      slAll: 'Todas (200)', slOmg: 'OMG', slFood: 'Comida e diversão', slMood: 'Humor', slTrend: 'Tendência',
-      cnAll: 'Todas (300)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Conforto',
+      slAll: 'Todas (500)', slOmg: 'OMG', slFood: 'Comida e diversão', slMood: 'Humor', slTrend: 'Tendência',
+      cnAll: 'Todas (600)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Conforto',
       cinemaNote: 'Falas originais — não são de nenhum filme real',
       showMore: 'Ver mais (faltam {n})',
       toastPackFail: 'O áudio não tocou — toque de novo.'
     },
     fr: {
-      tabSlang: 'Argot (200)', tabCinema: 'Cinéma (300)',
+      tabSlang: 'Argot (500)', tabCinema: 'Cinéma (600)',
       metaHintSlang: 'Appuyez sur ▶ pour écouter · 1.0x / 0.75x', metaHintCinema: 'Appuyez sur ▶ pour écouter · 1.0x / 0.75x',
       emptySlang: 'Aucun argot ne correspond à ce filtre.', emptyCinema: 'Aucune réplique de cinéma ne correspond à cette humeur.',
-      slAll: 'Tout (200)', slOmg: 'OMG', slFood: 'Cuisine & Fun', slMood: 'Humeur', slTrend: 'Tendance',
-      cnAll: 'Tout (300)', cnRomance: 'Romance', cnDrama: 'Drame', cnComfort: 'Réconfort',
+      slAll: 'Tout (500)', slOmg: 'OMG', slFood: 'Cuisine & Fun', slMood: 'Humeur', slTrend: 'Tendance',
+      cnAll: 'Tout (600)', cnRomance: 'Romance', cnDrama: 'Drame', cnComfort: 'Réconfort',
       cinemaNote: 'Répliques originales — tirées d’aucun vrai film',
       showMore: 'Afficher plus ({n} restants)',
       toastPackFail: 'L’audio n’a pas joué — appuyez à nouveau.'
     },
     de: {
-      tabSlang: 'Slang (200)', tabCinema: 'Kino (300)',
+      tabSlang: 'Slang (500)', tabCinema: 'Kino (600)',
       metaHintSlang: 'Tippe ▶ zum Anhören · 1.0x / 0.75x', metaHintCinema: 'Tippe ▶ zum Anhören · 1.0x / 0.75x',
       emptySlang: 'Kein Slang passt zu diesem Filter.', emptyCinema: 'Keine Filmzeile passt zu dieser Stimmung.',
-      slAll: 'Alle (200)', slOmg: 'OMG', slFood: 'Essen & Spaß', slMood: 'Stimmung', slTrend: 'Trend',
-      cnAll: 'Alle (300)', cnRomance: 'Romanze', cnDrama: 'Drama', cnComfort: 'Trost',
+      slAll: 'Alle (500)', slOmg: 'OMG', slFood: 'Essen & Spaß', slMood: 'Stimmung', slTrend: 'Trend',
+      cnAll: 'Alle (600)', cnRomance: 'Romanze', cnDrama: 'Drama', cnComfort: 'Trost',
       cinemaNote: 'Eigene Zeilen — nicht aus einem echten Film',
       showMore: 'Mehr anzeigen (noch {n})',
       toastPackFail: 'Audio lief nicht — tippe nochmal.'
@@ -3616,13 +3617,32 @@
     } catch (e) {}
   }
 
-  /* ───────── WEB PREVIEW packs: Slang (200) & Cinema (150) — catalog-data.js + assets/audio/ ─────────
-     Web-exclusive tabs: the 200 viral slang lines and 150 original K-cinema lines live in the hub's
-     catalog-data.js with meanings/tags in all 11 languages, and their 370 MP3 clips in assets/audio/. */
+  /* ───────── WEB PREVIEW packs: Slang (500) & Cinema (600) — catalog-data.js + assets/audio/ ─────────
+     Web-exclusive tabs: the 500 viral slang lines and 600 original K-cinema lines live in the hub's
+     catalog-data.js with meanings/tags in all 11 languages. Slang #001–#200 & Cinema #1–#300 play
+     their 500 bundled MP3 clips in assets/audio/; the newer lines (Slang 201–500 · Cinema 301–600)
+     have no MP3 yet and are spoken through the TTS chain (Web Speech ko-KR / native TTS). */
   var CAT_SLANG = (CAT && CAT.slang) || [];
   var CAT_CINEMA = (CAT && CAT.cinema) || [];
   var CAT_KPOP = (CAT && CAT.kpop) || [];
   var PACK_AUDIO_BASE = 'assets/audio/';
+  /* Bundled MP3s exist for Slang #001–#200 (slug clips + slang-101..200.mp3) and Cinema #1–#300.
+     The expanded lines — Slang 201–500 & Cinema 301–600 — ship without an MP3 yet, so they get no
+     data-clip and are spoken through the TTS chain (Web Speech ko-KR / native TTS): no 404 requests,
+     no broken audio buttons. */
+  function packHasAudio(it, kind) {
+    var clip = (it && it.clip) || '';
+    if (!clip) return false;
+    if (kind === 'slang') {
+      var ms = /^slang-(\d+)\.mp3$/.exec(clip);
+      return !ms || Number(ms[1]) <= 200;
+    }
+    if (kind === 'cinema') {
+      var mc = /^cinema-(\d+)\.mp3$/.exec(clip);
+      return !mc || Number(mc[1]) <= 300;
+    }
+    return true;
+  }
   var slangFilter = 'all';
   var cinemaFilter = 'all';
   var kpopFilter = 'all';
@@ -3638,7 +3658,8 @@
   function packCardHTML(it, kind) {
     var isCinema = kind === 'cinema';
     var theme = it.theme || (isCinema ? 's-ink' : 's-coral');
-    return '<article class="card pack-card' + (isCinema ? ' pack-cinema' : '') + ' ' + esc(theme) + '" data-pack="' + kind + '" data-id="' + esc(it.id) + '" data-clip="' + esc(it.clip) + '" data-cat="' + esc(it.cat) + '">' +
+    var hasAudio = packHasAudio(it, kind);
+    return '<article class="card pack-card' + (isCinema ? ' pack-cinema' : '') + ' ' + esc(theme) + '" data-pack="' + kind + '" data-id="' + esc(it.id) + '"' + (hasAudio ? ' data-clip="' + esc(it.clip) + '"' : ' data-tts="1"') + ' data-cat="' + esc(it.cat) + '">' +
       '<div class="card-top">' +
         '<span class="chip pack-tag notranslate" translate="no"><span class="pack-emoji" aria-hidden="true">' + esc(it.emoji) + '</span>' + esc(packTag(it)) + '</span>' +
         '<span class="pack-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
@@ -4349,6 +4370,21 @@
     return packAudio;
   }
 
+  /* Expanded lines with no bundled MP3 (Slang 201–500 · Cinema 301–600): speak with the app's TTS
+     chain (native TextToSpeech → Web Speech ko-KR). No audio file is requested → no 404 error. */
+  function speakPackCard(card, btn, rate) {
+    var koEl = card.querySelector('.hangul');
+    var text = koEl ? koEl.textContent : '';
+    if (!text) return;
+    if (playingBtn) playingBtn.classList.remove('is-playing');
+    playingBtn = btn;
+    btn.classList.add('is-playing');
+    speakPhrase({ text: text, rate: rate, clip: null }, function (result) {
+      if (playingBtn === btn) { btn.classList.remove('is-playing'); playingBtn = null; }
+      if (result !== 'done') showToast(t('toastNoAudio'));
+    });
+  }
+
   function playPack(btn) {
     var card = btn.closest('.pack-card');
     if (!card) return;
@@ -4357,6 +4393,8 @@
     stopAudio();
     stopPackAudio();
     stopSong();
+    if (playingBtn) { playingBtn.classList.remove('is-playing'); playingBtn = null; }
+    if (!clip) { speakPackCard(card, btn, rate); return; }
     var a = getPackAudio();
     if (!a) { showToast(t('toastPackFail')); return; }
     var token = ++packToken;
@@ -4447,7 +4485,7 @@
   }
 
   /* ───────── Tabs & language ───────── */
-  /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 200 · Cinema 150) */
+  /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 600) */
   var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
