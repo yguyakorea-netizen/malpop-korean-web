@@ -627,7 +627,7 @@ html[lang="de"] .webpreview-bar .wp-lang-de { display: inline; }
 .ly-ro { font-size: 12px; font-weight: 700; color: #8A1B4E; line-height: 1.35; }
 .song-note { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink-3); line-height: 1.4; }
 
-/* ───────── 🎵 Vocabulary 1,000 · 10-track vocab song playlist (top of #panel-vocab) ───────── */
+/* ───────── 🎵 Vocabulary 2,000 · 10-track vocab song playlist (top of #panel-vocab) ───────── */
 .vcs-card { margin: 4px 0 10px; }
 .vcs-now-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 11px; }
 .vcs-now-row .song-now-title { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.3; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -710,7 +710,7 @@ html[lang="de"] .webpreview-bar .wp-lang-de { display: inline; }
 
 /* ───────── 📚 Essential Korean Vocabulary 500 (v2.0 · 10 topics × 50 words · card list + flashcard) ───────── */
 
-/* ───────── 📚 Essential Korean Vocabulary 1,000 (v2.1 · 10 topics × 100 words · card list + flashcard) ───────── */
+/* ───────── 📚 Essential Korean Vocabulary 2,000 (v2.1 · 10 topics × 200 words · card list + flashcard) ───────── */
 .vocab-banner { background: linear-gradient(120deg, #EAF3FF 0%, #FFFFFF 62%); border-color: #CFE0F5; }
 .vocab-banner .qb-ico { background: var(--sky); }
 .vocab-banner .qb-badge { background: var(--sky-ink); }
