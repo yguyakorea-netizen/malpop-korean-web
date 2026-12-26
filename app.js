@@ -10,6 +10,8 @@
          K-cinema lines + 100 K-Pop fan & concert lines with 470 bundled MP3s in assets/audio/
          (11-language meanings) — adds the Slang (200), Cinema (150) & K-Pop (100) tabs on top of
          the shared v1.9 app, plus a 4-track K-Pop sing-along mini-player.
+         data-kpop-album-30.js — 🎧 K-POP MINI-ALBUM · 30 original songs (#05–#34, audio/kpop-album/),
+         lazy-loaded the first time the K-Pop tab opens (ensureKpopAlbum) — never on initial load.
 */
 (function () {
   'use strict';
@@ -1960,6 +1962,174 @@
     Object.keys(VOCSONG_I18N[code]).forEach(function (key) { I18N[code][key] = VOCSONG_I18N[code][key]; });
   });
 
+  /* ───────── 🎧 K-Pop Mini-Album · 30 songs (#05–#34) player — i18n (10 learner languages) ───────── */
+  var KPALBUM_I18N = {
+    "en": {
+      "kpaKicker": "🎧 K-POP MINI-ALBUM · FREE",
+      "kpaTitle": "K-Pop Mini-Album · 30 Songs",
+      "kpaSub": "30 short original songs (#05–#34) — everyday Korean from the subway to a Seoul night. Pick a track and sing along!",
+      "kpaPlaylist": "Tracklist · 30 songs (#05–#34)",
+      "kpaLyrics": "Lyrics · KO / Romanization / EN",
+      "kpaKo": "한국어",
+      "kpaRom": "Romanization",
+      "kpaEn": "English",
+      "kpaNote": "30 original songs · 100% copyright-free · made for MalPop",
+      "kpaPrev": "Previous song",
+      "kpaNext": "Next song",
+      "kpaAuto": "Auto-play",
+      "kpaTrackLabel": "Track switcher (#05–#34)",
+      "kpaPhrasesLabel": "Key phrases"
+    },
+    "ja": {
+      "kpaKicker": "🎧 K-POP ミニアルバム · 無料",
+      "kpaTitle": "K-POP ミニアルバム · 30曲",
+      "kpaSub": "オリジナル短曲30曲（#05〜#34）— 地下鉄からソウルの夜まで、毎日の韓国語。曲を選んで一緒に歌おう！",
+      "kpaPlaylist": "曲リスト · 30曲 (#05–#34)",
+      "kpaLyrics": "歌詞 · 韓国語 / ローマ字 / 英語",
+      "kpaKo": "한국어",
+      "kpaRom": "ローマ字",
+      "kpaEn": "英語",
+      "kpaNote": "30曲 · 100%オリジナル · MalPopのために制作",
+      "kpaPrev": "前の曲",
+      "kpaNext": "次の曲",
+      "kpaAuto": "自動再生",
+      "kpaTrackLabel": "曲の切り替え (#05–#34)",
+      "kpaPhrasesLabel": "キーフレーズ"
+    },
+    "zh": {
+      "kpaKicker": "🎧 K-POP 迷你專輯 · 免費",
+      "kpaTitle": "K-POP 迷你專輯 · 30 首",
+      "kpaSub": "30 首原創短歌（#05–#34）— 從地鐵到首爾之夜的生活韓語。選一首一起唱吧！",
+      "kpaPlaylist": "曲目 · 30 首 (#05–#34)",
+      "kpaLyrics": "歌詞 · 韓語 / 羅馬拼音 / 英語",
+      "kpaKo": "한국어",
+      "kpaRom": "羅馬拼音",
+      "kpaEn": "英語",
+      "kpaNote": "30 首歌 · 100% 原創 · 為 MalPop 製作",
+      "kpaPrev": "上一首",
+      "kpaNext": "下一首",
+      "kpaAuto": "自動播放",
+      "kpaTrackLabel": "切換曲目 (#05–#34)",
+      "kpaPhrasesLabel": "重點短語"
+    },
+    "es": {
+      "kpaKicker": "🎧 MINIÁLBUM K-POP · GRATIS",
+      "kpaTitle": "Miniálbum K-Pop · 30 canciones",
+      "kpaSub": "30 canciones originales cortas (#05–#34): coreano cotidiano del metro a una noche en Seúl. ¡Elige una pista y canta!",
+      "kpaPlaylist": "Lista · 30 canciones (#05–#34)",
+      "kpaLyrics": "Letra · KO / Romanización / EN",
+      "kpaKo": "한국어",
+      "kpaRom": "Romanización",
+      "kpaEn": "Inglés",
+      "kpaNote": "30 canciones · 100 % originales · hechas para MalPop",
+      "kpaPrev": "Canción anterior",
+      "kpaNext": "Canción siguiente",
+      "kpaAuto": "Auto",
+      "kpaTrackLabel": "Selector de pista (#05–#34)",
+      "kpaPhrasesLabel": "Frases clave"
+    },
+    "id": {
+      "kpaKicker": "🎧 MINI ALBUM K-POP · GRATIS",
+      "kpaTitle": "Mini Album K-Pop · 30 Lagu",
+      "kpaSub": "30 lagu orisinal pendek (#05–#34) — bahasa Korea sehari-hari dari kereta bawah tanah sampai malam di Seoul. Pilih lagu dan nyanyi bersama!",
+      "kpaPlaylist": "Daftar lagu · 30 lagu (#05–#34)",
+      "kpaLyrics": "Lirik · KO / Romanisasi / EN",
+      "kpaKo": "한국어",
+      "kpaRom": "Romanisasi",
+      "kpaEn": "Inggris",
+      "kpaNote": "30 lagu · 100% orisinal · dibuat untuk MalPop",
+      "kpaPrev": "Lagu sebelumnya",
+      "kpaNext": "Lagu berikutnya",
+      "kpaAuto": "Otomatis",
+      "kpaTrackLabel": "Pilih lagu (#05–#34)",
+      "kpaPhrasesLabel": "Frasa kunci"
+    },
+    "vi": {
+      "kpaKicker": "🎧 MINI ALBUM K-POP · MIỄN PHÍ",
+      "kpaTitle": "Mini Album K-Pop · 30 Bài",
+      "kpaSub": "30 bài hát ngắn nguyên bản (#05–#34) — tiếng Hàn hằng ngày từ tàu điện ngầm đến đêm Seoul. Chọn bài và hát cùng nhé!",
+      "kpaPlaylist": "Danh sách bài · 30 bài (#05–#34)",
+      "kpaLyrics": "Lời hát · KO / Phiên âm / EN",
+      "kpaKo": "한국어",
+      "kpaRom": "Phiên âm",
+      "kpaEn": "Tiếng Anh",
+      "kpaNote": "30 bài hát · 100% nguyên bản · làm cho MalPop",
+      "kpaPrev": "Bài trước",
+      "kpaNext": "Bài sau",
+      "kpaAuto": "Tự động",
+      "kpaTrackLabel": "Chọn bài (#05–#34)",
+      "kpaPhrasesLabel": "Cụm từ chính"
+    },
+    "th": {
+      "kpaKicker": "🎧 มินิอัลบั้ม K-POP · ฟรี",
+      "kpaTitle": "มินิอัลบั้ม K-Pop · 30 เพลง",
+      "kpaSub": "เพลงสั้นออริจินัล 30 เพลง (#05–#34) — เกาหลีในชีวิตประจำวันตั้งแต่รถไฟใต้ดินถึงค่ำคืนในโซล เลือกเพลงแล้วร้องตามได้เลย!",
+      "kpaPlaylist": "รายการเพลง · 30 เพลง (#05–#34)",
+      "kpaLyrics": "เนื้อเพลง · เกาหลี / คำอ่าน / อังกฤษ",
+      "kpaKo": "한국어",
+      "kpaRom": "คำอ่าน",
+      "kpaEn": "อังกฤษ",
+      "kpaNote": "30 เพลง · ออริจินัล 100% · ทำเพื่อ MalPop",
+      "kpaPrev": "เพลงก่อนหน้า",
+      "kpaNext": "เพลงถัดไป",
+      "kpaAuto": "เล่นต่อ",
+      "kpaTrackLabel": "เลือกเพลง (#05–#34)",
+      "kpaPhrasesLabel": "วลีสำคัญ"
+    },
+    "pt": {
+      "kpaKicker": "🎧 MINIÁLBUM K-POP · GRÁTIS",
+      "kpaTitle": "Miniálbum K-Pop · 30 Músicas",
+      "kpaSub": "30 músicas originais e curtas (#05–#34) — coreano do dia a dia do metrô a uma noite em Seul. Escolha uma faixa e cante junto!",
+      "kpaPlaylist": "Lista · 30 músicas (#05–#34)",
+      "kpaLyrics": "Letra · KO / Romanização / EN",
+      "kpaKo": "한국어",
+      "kpaRom": "Romanização",
+      "kpaEn": "Inglês",
+      "kpaNote": "30 músicas · 100% originais · feitas para o MalPop",
+      "kpaPrev": "Música anterior",
+      "kpaNext": "Próxima música",
+      "kpaAuto": "Auto",
+      "kpaTrackLabel": "Seletor de faixa (#05–#34)",
+      "kpaPhrasesLabel": "Frases-chave"
+    },
+    "fr": {
+      "kpaKicker": "🎧 MINI-ALBUM K-POP · GRATUIT",
+      "kpaTitle": "Mini-album K-Pop · 30 chansons",
+      "kpaSub": "30 courtes chansons originales (#05–#34) — le coréen du quotidien, du métro à une nuit à Séoul. Choisissez une piste et chantez !",
+      "kpaPlaylist": "Liste des pistes · 30 chansons (#05–#34)",
+      "kpaLyrics": "Paroles · KO / Romanisation / EN",
+      "kpaKo": "한국어",
+      "kpaRom": "Romanisation",
+      "kpaEn": "Anglais",
+      "kpaNote": "30 chansons · 100 % originales · créées pour MalPop",
+      "kpaPrev": "Chanson précédente",
+      "kpaNext": "Chanson suivante",
+      "kpaAuto": "Auto",
+      "kpaTrackLabel": "Sélecteur de piste (#05–#34)",
+      "kpaPhrasesLabel": "Phrases clés"
+    },
+    "de": {
+      "kpaKicker": "🎧 K-POP-MINIALBUM · GRATIS",
+      "kpaTitle": "K-Pop-Minialbum · 30 Songs",
+      "kpaSub": "30 kurze Originalsongs (#05–#34) — Alltagskoreanisch von der U-Bahn bis zur Nacht in Seoul. Wähle einen Track und sing mit!",
+      "kpaPlaylist": "Titelliste · 30 Songs (#05–#34)",
+      "kpaLyrics": "Songtext · KO / Romanisierung / EN",
+      "kpaKo": "한국어",
+      "kpaRom": "Romanisierung",
+      "kpaEn": "Englisch",
+      "kpaNote": "30 Songs · 100 % originell · für MalPop gemacht",
+      "kpaPrev": "Vorheriger Song",
+      "kpaNext": "Nächster Song",
+      "kpaAuto": "Auto",
+      "kpaTrackLabel": "Titelauswahl (#05–#34)",
+      "kpaPhrasesLabel": "Schlüsselphrasen"
+    }
+  };
+  Object.keys(KPALBUM_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(KPALBUM_I18N[code]).forEach(function (key) { I18N[code][key] = KPALBUM_I18N[code][key]; });
+  });
+
   /* Template helper for the generated language entries: "{n} patterns" → "10 patterns".
      spec is either a string or {one, other} (plural chosen when map.n === 1). */
   function fmt(spec, map) {
@@ -3350,6 +3520,240 @@
     selectVocabSong(vsTrack + delta, wasPlaying);
   }
 
+  /* ───────── 🎧 30-track K-Pop Mini-Album player (#05–#34 · audio/kpop-album/*.mp3 · data-kpop-album-30.js)
+     Lives in #panel-kpop right below the 4-song sing-along card. The catalog (~49 KB) is lazy-loaded
+     the first time the K-Pop tab opens (ensureKpopAlbum), and #kpaAudio stays preload="none" until
+     Play: no MP3 is fetched on initial page load. Play/pause, prev/next, auto-play roll-on, 30 track
+     pills (#05–#34), key-phrase chips, and collapsible KO / Romanization / EN lyrics. */
+  var KPA_BASE = 'audio/kpop-album/';
+  var KPA = null; /* window.MALPOP_KR_KPOP_ALBUM once loaded */
+  var kpaReady = false, kpaLoading = false, kpaWaiters = [];
+  var kpaAudio = null;
+  var kpaTrack = 0;
+  var kpaAuto = true;
+  var kpaBound = false;
+  var kpaShow = { ko: true, rom: true, en: true };
+
+  function ensureKpopAlbum(cb) {
+    if (kpaReady) { if (cb) cb(); return; }
+    if (cb) kpaWaiters.push(cb);
+    if (kpaLoading) return;
+    kpaLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-kpop-album-30.js';
+    sc.async = true;
+    sc.onload = function () {
+      kpaLoading = false;
+      KPA = window.MALPOP_KR_KPOP_ALBUM || null;
+      if (!KPA || !KPA.tracks || !KPA.tracks.length) { console.error('MalPop Korean: data-kpop-album-30.js invalid'); return; }
+      kpaReady = true;
+      initKpopAlbumPlayer();
+      var ws = kpaWaiters; kpaWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[kpop-album]', e); } });
+      document.dispatchEvent(new Event('malpop:kpop-album-ready'));
+    };
+    sc.onerror = function () { kpaLoading = false; console.error('MalPop Korean: data-kpop-album-30.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  function kpaNo(i) { return '#' + String(KPA.tracks[i].track_no).padStart(2, '0'); }
+  function kpaTitleText(i) { return (KPA && KPA.tracks && KPA.tracks[i]) ? (kpaNo(i) + ' · ' + KPA.tracks[i].title_en) : ''; }
+  function kpaDuration() {
+    if (kpaAudio && isFinite(kpaAudio.duration) && kpaAudio.duration > 0) return kpaAudio.duration;
+    return (KPA && KPA.tracks[kpaTrack]) ? KPA.tracks[kpaTrack].duration_s : 28;
+  }
+  function paintKpaProgress() {
+    var cur = kpaAudio ? kpaAudio.currentTime : 0;
+    var dur = kpaDuration();
+    var pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+    var fill = $('#kpaProgFill');
+    if (fill) fill.style.width = pct + '%';
+    var bar = $('#kpaProg');
+    if (bar) {
+      bar.setAttribute('aria-valuemax', String(Math.round(dur)));
+      bar.setAttribute('aria-valuenow', String(Math.round(cur)));
+      bar.setAttribute('aria-valuetext', fmtTime(cur) + ' / ' + fmtTime(dur));
+    }
+    var tm = $('#kpaTime');
+    if (tm) tm.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+  }
+  function paintKpaButton() {
+    var btn = $('#kpaPlay');
+    if (!btn) return;
+    var playing = !!(kpaAudio && !kpaAudio.paused && !kpaAudio.ended);
+    btn.classList.toggle('is-playing', playing);
+    var ico = btn.querySelector('.song-play-ico');
+    if (ico) ico.textContent = playing ? '❚❚' : '▶';
+    var lbl = btn.querySelector('.song-play-lbl');
+    if (lbl) { lbl.textContent = playing ? t('songPause') : t('songPlay'); lbl.setAttribute('data-i18n', playing ? 'songPause' : 'songPlay'); }
+    var kpaTitle = kpaTitleText(kpaTrack);
+    btn.setAttribute('aria-label', (playing ? t('songPause') : t('songPlay')) + (kpaTitle ? ': ' + kpaTitle : ''));
+    var au = $('#kpaAuto');
+    if (au) {
+      au.classList.toggle('is-on', kpaAuto);
+      au.setAttribute('aria-pressed', kpaAuto ? 'true' : 'false');
+    }
+  }
+  function paintKpaLyrics() {
+    var box = $('#kpaLyrics');
+    if (!box || !KPA || !KPA.tracks) return;
+    var tr = KPA.tracks[kpaTrack];
+    var ko = tr.lyrics_ko.split('\n');
+    var rom = tr.lyrics_rom.split('\n');
+    var en = tr.lyrics_en.split('\n');
+    var n = Math.max(ko.length, rom.length, en.length);
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var a = (ko[i] || '').trim(), r = (rom[i] || '').trim(), e = (en[i] || '').trim();
+      if (!a && !r && !e) continue;
+      var m = /^\[(.+)\]$/.exec(a);
+      if (m) {
+        var low = m[1].toLowerCase();
+        var tag = low === 'verse' ? t('vsVerse') : (low === 'chorus' ? t('vsChorus') : m[1]);
+        out.push('<div class="kpa-stanza-tag"><span class="ly-tag">' + esc(tag) + '</span></div>');
+        continue;
+      }
+      out.push('<div class="kpa-ly-row">' +
+        '<span class="ly-ko notranslate" lang="ko" translate="no">' + esc(a) + '</span>' +
+        '<span class="ly-ro notranslate" translate="no">' + esc(r) + '</span>' +
+        '<span class="ly-en" translate="no">' + esc(e) + '</span></div>');
+    }
+    box.innerHTML = out.join('');
+    box.classList.toggle('hide-ko', !kpaShow.ko);
+    box.classList.toggle('hide-rom', !kpaShow.rom);
+    box.classList.toggle('hide-en', !kpaShow.en);
+  }
+  function renderKpaPills() {
+    var wrap = $('#kpaTrackPills');
+    if (!wrap || !KPA) return;
+    wrap.innerHTML = KPA.tracks.map(function (tr, i) {
+      var no = '#' + String(tr.track_no).padStart(2, '0');
+      var label = no + ' · ' + tr.title_en + ' · ' + tr.theme_en;
+      return '<button class="kpa-pill" type="button" data-kpa-track="' + i + '" aria-pressed="false" title="' + esc(label) + '" aria-label="' + esc(no + ' · ' + tr.title_en) + '">' +
+        '<span class="kpa-num">' + esc(no) + '</span>' +
+        '<span class="kpa-name">' + esc(tr.title_en) + '</span></button>';
+    }).join('');
+    wrap.setAttribute('aria-label', t('kpaTrackLabel'));
+    var cnt = $('#kpaTrackCount');
+    if (cnt) cnt.textContent = String(KPA.tracks.length);
+  }
+  function paintKpaTrack() {
+    if (!KPA) return;
+    var tr = KPA.tracks[kpaTrack];
+    var now = $('#kpaNowTitle');
+    if (now) now.textContent = kpaTitleText(kpaTrack);
+    var meta = $('#kpaMeta');
+    if (meta) meta.textContent = tr.theme_ko + ' · ' + tr.genre;
+    var ph = $('#kpaPhrases');
+    if (ph) {
+      ph.innerHTML = tr.key_phrases.map(function (p) {
+        return '<span class="kpa-ph"><b class="notranslate" lang="ko" translate="no">' + esc(p.ko) + '</b>' +
+          '<small class="notranslate" translate="no">' + esc(p.rom) + '</small>' +
+          '<em translate="no">' + esc(p.en) + '</em></span>';
+      }).join('');
+      ph.setAttribute('aria-label', t('kpaPhrasesLabel'));
+    }
+    $$('.kpa-pill').forEach(function (b) {
+      var on = Number(b.getAttribute('data-kpa-track')) === kpaTrack;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var pills = $('#kpaTrackPills');
+    if (pills) pills.setAttribute('aria-label', t('kpaTrackLabel'));
+    var prev = $('#kpaPrev'), next = $('#kpaNext');
+    if (prev) prev.setAttribute('aria-label', t('kpaPrev'));
+    if (next) next.setAttribute('aria-label', t('kpaNext'));
+    paintKpaLyrics();
+  }
+  function renderKpopAlbum() {
+    if (!kpaReady || !KPA) return;
+    renderKpaPills();
+    paintKpaTrack();
+    paintKpaProgress();
+    paintKpaButton();
+  }
+  function initKpopAlbumPlayer() {
+    kpaAudio = $('#kpaAudio');
+    if (!kpaAudio || kpaBound) return;
+    kpaBound = true;
+    kpaAudio.addEventListener('timeupdate', paintKpaProgress);
+    kpaAudio.addEventListener('loadedmetadata', paintKpaProgress);
+    kpaAudio.addEventListener('durationchange', paintKpaProgress);
+    kpaAudio.addEventListener('play', paintKpaButton);
+    kpaAudio.addEventListener('pause', paintKpaButton);
+    kpaAudio.addEventListener('ended', function () {
+      if (kpaAuto && KPA && KPA.tracks.length) {
+        selectKpopAlbum((kpaTrack + 1) % KPA.tracks.length, true);
+      } else {
+        paintKpaButton();
+        paintKpaProgress();
+      }
+    });
+    kpaAudio.addEventListener('error', function () { paintKpaButton(); });
+    renderKpopAlbum();
+  }
+  function stopKpopAlbum() {
+    if (kpaAudio && !kpaAudio.paused) { try { kpaAudio.pause(); } catch (e) { /* ignore */ } }
+    paintKpaButton();
+  }
+  function toggleKpopAlbum() {
+    if (!kpaReady || !KPA) return;
+    if (!kpaAudio) kpaAudio = $('#kpaAudio');
+    if (!kpaAudio) return;
+    if (!kpaAudio.paused && !kpaAudio.ended) { try { kpaAudio.pause(); } catch (e) { /* ignore */ } paintKpaButton(); return; }
+    if (!kpaAudio.getAttribute('src')) {
+      kpaAudio.src = KPA_BASE + KPA.tracks[kpaTrack].filename;
+      try { kpaAudio.load(); } catch (e) { /* ignore */ }
+    }
+    stopSong();
+    stopAudio();
+    try { if (kpaAudio.ended) kpaAudio.currentTime = 0; } catch (e) { /* ignore */ }
+    var p = null;
+    try { p = kpaAudio.play(); } catch (e) { paintKpaButton(); return; }
+    if (p && typeof p.then === 'function') p.catch(function () { paintKpaButton(); });
+  }
+  function selectKpopAlbum(idx, autoplay) {
+    if (!kpaReady || !KPA) return;
+    if (!kpaAudio) kpaAudio = $('#kpaAudio');
+    var n = KPA.tracks.length;
+    idx = ((idx % n) + n) % n;
+    var wasPlaying = !!(kpaAudio && !kpaAudio.paused && !kpaAudio.ended);
+    var go = !!(autoplay || wasPlaying);
+    if (go) { stopSong(); stopAudio(); }
+    kpaTrack = idx;
+    if (kpaAudio) {
+      kpaAudio.src = KPA_BASE + KPA.tracks[idx].filename;
+      try { kpaAudio.load(); } catch (e) { /* ignore */ }
+    }
+    paintKpaTrack();
+    paintKpaProgress();
+    if (go && kpaAudio) {
+      var p = null;
+      try { p = kpaAudio.play(); } catch (e) { /* ignore */ }
+      if (p && typeof p.then === 'function') p.catch(function () { paintKpaButton(); });
+    } else {
+      paintKpaButton();
+    }
+  }
+  function stepKpopAlbum(delta) {
+    var wasPlaying = !!(kpaAudio && !kpaAudio.paused && !kpaAudio.ended);
+    selectKpopAlbum(kpaTrack + delta, wasPlaying);
+  }
+  function toggleKpaAuto() {
+    kpaAuto = !kpaAuto;
+    paintKpaButton();
+  }
+  function toggleKpaLang(which) {
+    if (!kpaShow.hasOwnProperty(which)) return;
+    kpaShow[which] = !kpaShow[which];
+    $$('.kpa-lang').forEach(function (btn) {
+      var k = btn.getAttribute('data-kpa-lang');
+      btn.classList.toggle('is-on', !!kpaShow[k]);
+      btn.setAttribute('aria-pressed', kpaShow[k] ? 'true' : 'false');
+    });
+    paintKpaLyrics();
+  }
+
   /* Pack cards play the real bundled MP3s (assets/audio/*.mp3) at 1.0x or 0.75x. */
   function clearPackUI() {
     if (packBtn) packBtn.classList.remove('is-playing');
@@ -3441,6 +3845,7 @@
     window.scrollTo(0, 0);
     if (tab === 'patterns') ensurePatterns(function () { renderPatternPills(); renderPatterns(); });
     if (tab === 'vocab') ensureVocab(function () { renderVocabPills(); renderVocab(); });
+    if (tab === 'kpop') ensureKpopAlbum(function () { renderKpopAlbum(); });
   }
 
   function setLang(next) {
@@ -3463,6 +3868,7 @@
     renderKpop();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
     if (vsBound) { paintVsTrack(); paintVsButton(); }
+    if (kpaReady) { paintKpaTrack(); paintKpaButton(); paintKpaProgress(); }
     updateStreakBadge();
     renderQuizBanner();
     syncQuizLang();
@@ -3570,6 +3976,7 @@
     audioSeq++;
     stopPackAudio();
     stopVocabSong();
+    stopKpopAlbum();
     if (playingAudio) { try { playingAudio.pause(); } catch (e) {} playingAudio = null; }
     try { if (hasWebSpeech()) window.speechSynthesis.cancel(); } catch (e) {}
     var tp = ttsPlugin();
@@ -4158,6 +4565,16 @@
     var vsChip = tgt.closest('.vcs-chip[data-vs-track]');
     if (vsChip) { selectVocabSong(Number(vsChip.getAttribute('data-vs-track')) || 0, true); return; }
 
+    /* 🎧 30-track K-Pop Mini-Album player (inside #panel-kpop) */
+    if (tgt.closest('#kpaPlay')) { toggleKpopAlbum(); return; }
+    var kpaStepBtn = tgt.closest('#kpaPrev, #kpaNext');
+    if (kpaStepBtn) { stepKpopAlbum(kpaStepBtn.id === 'kpaNext' ? 1 : -1); return; }
+    var kpaPill = tgt.closest('.kpa-pill[data-kpa-track]');
+    if (kpaPill) { selectKpopAlbum(Number(kpaPill.getAttribute('data-kpa-track')) || 0, true); return; }
+    if (tgt.closest('#kpaAuto')) { toggleKpaAuto(); return; }
+    var kpaLangBtn = tgt.closest('.kpa-lang[data-kpa-lang]');
+    if (kpaLangBtn) { toggleKpaLang(kpaLangBtn.getAttribute('data-kpa-lang')); return; }
+
     var packPlayBtn = tgt.closest('.pack-play');
     if (packPlayBtn) { playPack(packPlayBtn); return; }
 
@@ -4345,6 +4762,7 @@
         shown: { dialects: shownCount.dialects, survival: shownCount.survival, patterns: patLimit, compare: shownCount.compare, slang: shownCount.slang, cinema: shownCount.cinema, kpop: shownCount.kpop },
         song: { track: songTrack, playing: !!(songAudio && !songAudio.paused && !songAudio.ended), src: songAudio ? songAudio.src : '', time: songAudio ? songAudio.currentTime : 0 },
         vocabSong: { track: vsTrack, total: VS_SONGS.length, playing: !!(vsAudio && !vsAudio.paused && !vsAudio.ended), ended: !!(vsAudio && vsAudio.ended), src: vsAudio ? vsAudio.src : '', time: vsAudio ? vsAudio.currentTime : 0, dur: vsDuration() },
+        kpopAlbum: { ready: kpaReady, track: kpaTrack, total: (KPA && KPA.tracks) ? KPA.tracks.length : 0, playing: !!(kpaAudio && !kpaAudio.paused && !kpaAudio.ended), ended: !!(kpaAudio && kpaAudio.ended), src: kpaAudio ? kpaAudio.src : '', time: kpaAudio ? kpaAudio.currentTime : 0, dur: kpaDuration(), auto: kpaAuto, lang: { ko: kpaShow.ko, rom: kpaShow.rom, en: kpaShow.en } },
         src: packAudio ? packAudio.src : '',
         rate: packAudio ? packAudio.playbackRate : null,
         paused: packAudio ? packAudio.paused : true,

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 1,000 essential Korean words across 10 topics (card list + 1-tap flashcard), Free 3-minute Hangul reading cheat sheet, 1,000 core Korean patterns with 2,000 examples, 500 regional dialects, 650 survival phrases across 13 everyday categories, 200 regional comparisons across 5 regions, plus Slang (200), K-Cinema (300) and K-Pop Fan & Concert Korean (100) with 620 audio clips — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
+<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 1,000 essential Korean words across 10 topics (card list + 1-tap flashcard), Free 3-minute Hangul reading cheat sheet, 1,000 core Korean patterns with 2,000 examples, 500 regional dialects, 650 survival phrases across 13 everyday categories, 200 regional comparisons across 5 regions, plus Slang (200), K-Cinema (300), K-Pop Fan & Concert Korean (100) with 620 audio clips and a 30-song original K-Pop Mini-Album — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
 <title>MalPop Korean — Learn Real Korean &amp; Regional Dialects</title>
 <link rel="canonical" href="https://korean.malpop.com/">
 <link rel="icon" type="image/webp" href="assets/malpop-logo-v2.webp">
@@ -430,6 +430,50 @@
         </details>
         <p class="song-note" data-i18n="songNote">Original songs made for MalPop — 100% copyright-free</p>
         <audio id="songAudio" src="assets/audio/kpop-song-01.mp3" preload="metadata"></audio>
+      </section>
+
+      <!-- 🎧 30-track K-Pop Mini-Album player (#05–#34 · audio/kpop-album/*.mp3 · data-kpop-album-30.js lazy-loaded on first open) -->
+      <section class="song-card kpa-card" id="kpopAlbum" aria-labelledby="kpaTitle">
+        <div class="song-head">
+          <span class="song-kicker" data-i18n="kpaKicker">🎧 K-POP MINI-ALBUM · FREE</span>
+          <h3 class="song-title" id="kpaTitle" data-i18n="kpaTitle">K-Pop Mini-Album · 30 Songs</h3>
+          <p class="song-sub" data-i18n="kpaSub">30 short original songs (#05–#34) — everyday Korean from the subway to a Seoul night. Pick a track and sing along!</p>
+        </div>
+        <div class="vcs-now-row">
+          <b class="song-now-title" id="kpaNowTitle">#05 · This Stop Is...</b>
+          <span class="song-time" id="kpaTime">0:00 / 0:28</span>
+        </div>
+        <div class="song-player vcs-player">
+          <button class="song-play" id="kpaPlay" type="button" aria-label="Play">
+            <span class="song-play-ico" aria-hidden="true">▶</span>
+            <span class="song-play-lbl" data-i18n="songPlay">Play</span>
+          </button>
+          <div class="song-bar" id="kpaProg" role="progressbar" aria-label="Song progress" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0"><span class="song-bar-fill" id="kpaProgFill"></span></div>
+          <div class="vcs-skips">
+            <button class="vcs-skip" id="kpaPrev" type="button" aria-label="Previous song"><span aria-hidden="true">⏮</span></button>
+            <button class="vcs-skip" id="kpaNext" type="button" aria-label="Next song"><span aria-hidden="true">⏭</span></button>
+          </div>
+        </div>
+        <div class="kpa-tools">
+          <button class="kpa-auto is-on" id="kpaAuto" type="button" aria-pressed="true"><span class="kpa-auto-dot" aria-hidden="true"></span><span data-i18n="kpaAuto">Auto-play</span></button>
+          <span class="kpa-meta" id="kpaMeta">지하철 환승 · Upbeat Electropop</span>
+        </div>
+        <div class="kpa-phrases" id="kpaPhrases" aria-label="Key phrases"></div>
+        <details class="kpa-tracklist" id="kpaTrackBox">
+          <summary><span class="kpa-sum-txt" data-i18n="kpaPlaylist">Tracklist · 30 songs (#05–#34)</span><span class="kpa-count" id="kpaTrackCount">30</span></summary>
+          <div class="kpa-pills" id="kpaTrackPills" role="group" aria-label="Track switcher (#05–#34)"></div>
+        </details>
+        <details class="song-lyrics-box kpa-lyrics-box" id="kpaLyricsBox">
+          <summary data-i18n="kpaLyrics">Lyrics · KO / Romanization / EN</summary>
+          <div class="kpa-lang-row" role="group" aria-label="Lyrics language">
+            <button class="kpa-lang is-on" type="button" data-kpa-lang="ko" aria-pressed="true" lang="ko" data-i18n="kpaKo">한국어</button>
+            <button class="kpa-lang is-on" type="button" data-kpa-lang="rom" aria-pressed="true" data-i18n="kpaRom">Romanization</button>
+            <button class="kpa-lang is-on" type="button" data-kpa-lang="en" aria-pressed="true" data-i18n="kpaEn">English</button>
+          </div>
+          <div class="song-lyrics kpa-lyrics" id="kpaLyrics"></div>
+        </details>
+        <p class="song-note" data-i18n="kpaNote">30 original songs · 100% copyright-free · made for MalPop</p>
+        <audio id="kpaAudio" preload="none"></audio>
       </section>
 
       <div class="pills" id="kpopPills" aria-label="K-Pop category filter"></div>
