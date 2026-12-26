@@ -2458,6 +2458,14 @@
      Data lazy-loads via ensureVocab(); the card list renders 24 at a time with Show more.
      Two views: Card List and 1-Tap Flashcard flip. Bookmarks persist in localStorage. */
   function vocUnlocked(it) { return !!it.free || isPro(); }
+  /* 🎨 50 free-word illustrations — assets/vocab-free/<id>.webp (400×400 WebP, ~5 KB each, no text inside the art).
+     Only the 50 free words (first 5 of each topic, it.free) carry a picture: Pro words never request a missing image. */
+  var FREE_VOCAB_IMG = (function () {
+    var cats = 'greet numbers food shop travel verbs adjs feelings body klife'.split(' '), o = {};
+    for (var i = 0; i < cats.length; i++) for (var n = 1; n <= 5; n++) o['voc-' + cats[i] + '-0' + n] = true;
+    return o;
+  })();
+  function vocImg(it) { return (it && it.free && FREE_VOCAB_IMG[it.id]) ? 'assets/vocab-free/' + it.id + '.webp' : ''; }
   function vocIdxOf(it) { return it.id.slice(it.id.lastIndexOf('-') + 1); }
   function vocPosKey(it) { return 'pos' + it.pos.charAt(0).toUpperCase() + it.pos.slice(1); }
   function readVocSaved() {
@@ -2514,15 +2522,19 @@
     var saveBtn = '<button class="vc-save-btn' + (saved ? ' is-saved' : '') + '" type="button" data-vocab-save="' + it.id + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="' + esc(t('vocabSave')) + '">🔖</button>';
     if (vocUnlocked(it)) {
       var exKo = esc(it.ex_ko);
-      return '<article class="card pattern-card vocab-card" data-id="' + it.id + '">' + top +
-        '<div class="ko-row">' +
+      var vimg = vocImg(it);
+      var vhead = '<div class="ko-row">' +
           '<h3 class="hangul vc-hangul notranslate" translate="no" lang="ko">' + esc(it.ko) + '</h3>' +
           '<div class="vc-row-acts">' + saveBtn +
             '<button class="vc-tts-btn" type="button" data-speak="' + esc(it.ko) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
           '</div>' +
         '</div>' +
         '<p class="phonetic notranslate" translate="no">' + esc(vocPhon(it)) + '</p>' +
-        '<p class="meaning">' + esc(vocMeaning(it)) + '</p>' +
+        '<p class="meaning">' + esc(vocMeaning(it)) + '</p>';
+      var vbody = vimg
+        ? '<div class="vc-has-illus"><span class="vc-illus"><img src="' + vimg + '" alt="" width="400" height="400" loading="lazy" decoding="async"></span><div class="vc-info">' + vhead + '</div></div>'
+        : vhead;
+      return '<article class="card pattern-card vocab-card' + (vimg ? ' has-illus' : '') + '" data-id="' + it.id + '">' + top + vbody +
         '<div class="ex-item vc-ex">' +
           '<p class="ex-ko notranslate" translate="no" lang="ko">' + exKo + '</p>' +
           '<p class="ex-phon notranslate" translate="no">' + esc(vocExPhon(it)) + '</p>' +
@@ -2561,7 +2573,9 @@
     var unlocked = vocUnlocked(it);
     vocFlipped = false;
     cnt.textContent = (vocFlashIdx + 1) + ' / ' + items.length;
+    var fimg = vocImg(it);
     var front = '<span class="vc-flash-tag">' + tp.icon + ' ' + esc(vocCatName(tp)) + ' · #' + vocIdxOf(it) + '</span>' +
+      (fimg ? '<span class="vc-flash-illus"><img src="' + fimg + '" alt="" width="400" height="400" decoding="async"></span>' : '') +
       '<span class="vc-flash-ko hangul notranslate" translate="no" lang="ko">' + esc(it.ko) + '</span>' +
       '<button class="vc-tts" type="button" data-speak="' + esc(it.ko) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
       (unlocked

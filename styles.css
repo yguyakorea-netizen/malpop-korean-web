@@ -674,6 +674,21 @@ body.vocab-open .hero, body.vocab-open .quiz-entry, body.vocab-open .tabs-wrap {
 .vc-save-btn.is-saved { background: var(--sand); border-color: var(--sand-line); filter: none; opacity: 1; }
 .vocab-card .vc-ex { margin-top: 10px; }
 
+/* 🎨 v2.2 — 50 free-word illustrations (assets/vocab-free/<id>.webp · 400×400 WebP · lazy · text-free art) */
+.vc-has-illus { display: flex; align-items: flex-start; gap: 12px; margin-top: 10px; }
+.vc-has-illus .vc-info { flex: 1 1 auto; min-width: 0; }
+.vc-has-illus .ko-row { margin-top: 0; }
+.vc-has-illus .vc-hangul { font-size: 24px; }
+.vc-illus { flex: none; display: block; width: 84px; height: 84px; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; background: #FFF8EE; border: 1.5px solid #F3E2CC; box-shadow: 0 8px 16px -12px rgba(120, 80, 40, .5); }
+.vc-illus img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vc-flash-illus { display: block; width: 148px; height: 148px; aspect-ratio: 1 / 1; border-radius: 24px; overflow: hidden; background: #FFF8EE; border: 1.5px solid #F3E2CC; box-shadow: 0 10px 20px -14px rgba(120, 80, 40, .55); margin: 4px 0 2px; }
+.vc-flash-illus img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .vc-illus { width: 108px; height: 108px; border-radius: 22px; }
+  .vc-has-illus .vc-hangul { font-size: 26px; }
+  .vc-flash-illus { width: 168px; height: 168px; }
+}
+
 /* 1-tap flashcard */
 .vc-flash-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 2px 10px; }
 .vc-nav { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1; display: grid; place-items: center; }
@@ -710,6 +725,8 @@ body.vocab-open .hero, body.vocab-open .quiz-entry, body.vocab-open .tabs-wrap {
   .vc-top { padding: 0 12px; }
   .vc-body { padding: 0 12px; }
   .vc-hangul { font-size: 23px; }
+  .vc-has-illus .vc-hangul { font-size: 22px; }
+  .vc-illus { width: 72px; height: 72px; border-radius: 18px; }
   .vc-flash-ko { font-size: 38px; }
   .vc-flash-mean { font-size: 18px; }
   .vc-pills .pill { font-size: 11px; padding: 6px 9px; }
