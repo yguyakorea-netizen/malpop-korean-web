@@ -1,5 +1,5 @@
 /* MalPop Korean — app logic (EN | 日本語 | 中文 | ES | ID | VI | TH | PT | FR | DE — 10 learner languages)
-   Data: data-dialects.js (100 expressions, 5 regions, 50 compare sets = 250 regional sentences)
+   Data: data-dialects.js (500 expressions, 5 regions, 50 compare sets = 250 regional sentences)
          data-survival.js (150 survival expressions, 10 categories, 3 free + 12 pro each)
          data-patterns.js (1,000 core patterns × 2 examples = 2,000, 10 categories, 1 free + 99 pro each)
          — loaded lazily on first open of the Patterns tab (v1.9) so startup stays instant
@@ -35,10 +35,10 @@
     en: {
       docTitle: 'MalPop Korean — Learn Real Korean & Regional Dialects',
       heroTitle: 'Speak real Korean,<br>one pop at a time.',
-      heroSub: '1,000 core patterns · 100 dialects · 150 survival · 3-min Hangul',
+      heroSub: '1,000 core patterns · 500 dialects · 150 survival · 3-min Hangul',
       phonTitle: 'Easy Phonetic',
       phonSample: '“bop moot-nah?” style',
-      tabDialects: 'Dialects (100)',
+      tabDialects: 'Dialects (500)',
       tabSurvival: 'Survival (150)',
       tabPatterns: 'Patterns (1,000)',
       tabCompare: 'Compare (50)',
@@ -177,10 +177,10 @@
     ja: {
       docTitle: 'MalPop Korean — 本物の韓国語と方言をひとくちずつ',
       heroTitle: '本物の韓国語を、<br>ひとくちずつ。',
-      heroSub: '核心パターン 1,000 · 方言 100 · サバイバル 150 · 3分ハングル',
+      heroSub: '核心パターン 1,000 · 方言 500 · サバイバル 150 · 3分ハングル',
       phonTitle: 'かんたん発音',
       phonSample: '「パプ ムンナ？」みたいに',
-      tabDialects: '方言 (100)',
+      tabDialects: '方言 (500)',
       tabSurvival: 'サバイバル (150)',
       tabPatterns: 'パターン (1,000)',
       tabCompare: '地域くらべ (50)',
@@ -319,10 +319,10 @@
     zh: {
       docTitle: 'MalPop Korean — 學會真正的韓語與方言',
       heroTitle: '說出真正的韓語，<br>一口一口學會。',
-      heroSub: '1,000 個核心句型 · 100 句方言 · 150 句生存韓語 · 3 分鐘韓文字',
+      heroSub: '1,000 個核心句型 · 500 句方言 · 150 句生存韓語 · 3 分鐘韓文字',
       phonTitle: '注音發音',
       phonSample: '像「帕普 莫勾搜喲？」這樣',
-      tabDialects: '方言 (100)',
+      tabDialects: '方言 (500)',
       tabSurvival: '生存 (150)',
       tabPatterns: '句型 (1,000)',
       tabCompare: '地區對比 (50)',
@@ -462,10 +462,10 @@
     es: {
       docTitle: "MalPop Korean — Aprende coreano real y sus dialectos",
       heroTitle: "Habla coreano de verdad,<br>poquito a poco.",
-      heroSub: "1.000 patrones clave · 100 dialectos · 150 de supervivencia · Hangul en 3 min",
+      heroSub: "1.000 patrones clave · 500 dialectos · 150 de supervivencia · Hangul en 3 min",
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanización en inglés",
-      tabDialects: "Dialectos (100)",
+      tabDialects: "Dialectos (500)",
       tabSurvival: "Supervivencia (150)",
       tabPatterns: "Patrones (1.000)",
       tabCompare: "Comparar (50)",
@@ -604,10 +604,10 @@
     id: {
       docTitle: "MalPop Korean — Belajar Bahasa Korea Asli & Dialeknya",
       heroTitle: "Bicara bahasa Korea asli,<br>sedikit demi sedikit.",
-      heroSub: "1.000 pola inti · 100 dialek · 150 ungkapan darurat · Hangul 3 menit",
+      heroSub: "1.000 pola inti · 500 dialek · 150 ungkapan darurat · Hangul 3 menit",
       phonTitle: "Ejaan mudah",
       phonSample: "“bop moot-nah?” — cara baca bahasa Inggris",
-      tabDialects: "Dialek (100)",
+      tabDialects: "Dialek (500)",
       tabSurvival: "Darurat (150)",
       tabPatterns: "Pola (1.000)",
       tabCompare: "Bandingkan (50)",
@@ -746,10 +746,10 @@
     vi: {
       docTitle: "MalPop Korean — Học tiếng Hàn thực tế & phương ngữ",
       heroTitle: "Nói tiếng Hàn thật,<br>từng chút một.",
-      heroSub: "1.000 mẫu câu cốt lõi · 100 phương ngữ · 150 câu sinh tồn · Hangul 3 phút",
+      heroSub: "1.000 mẫu câu cốt lõi · 500 phương ngữ · 150 câu sinh tồn · Hangul 3 phút",
       phonTitle: "Phiên âm dễ",
       phonSample: "“bop moot-nah?” — phiên âm tiếng Anh",
-      tabDialects: "Phương ngữ (100)",
+      tabDialects: "Phương ngữ (500)",
       tabSurvival: "Sinh tồn (150)",
       tabPatterns: "Mẫu câu (1.000)",
       tabCompare: "So sánh (50)",
@@ -888,10 +888,10 @@
     th: {
       docTitle: "MalPop Korean — เรียนภาษาเกาหลีจริง ๆ พร้อมภาษาถิ่น",
       heroTitle: "พูดเกาหลีได้จริง<br>ทีละคำ",
-      heroSub: "1,000 สำนวนหลัก · 100 ภาษาถิ่น · 150 ประโยคเอาตัวรอด · ฮันกึล 3 นาที",
+      heroSub: "1,000 สำนวนหลัก · 500 ภาษาถิ่น · 150 ประโยคเอาตัวรอด · ฮันกึล 3 นาที",
       phonTitle: "คำอ่านง่าย ๆ",
       phonSample: "“bop moot-nah?” — คำอ่านอักษรอังกฤษ",
-      tabDialects: "ภาษาถิ่น (100)",
+      tabDialects: "ภาษาถิ่น (500)",
       tabSurvival: "เอาตัวรอด (150)",
       tabPatterns: "สำนวน (1,000)",
       tabCompare: "เทียบถิ่น (50)",
@@ -1030,10 +1030,10 @@
     pt: {
       docTitle: "MalPop Korean — Aprenda coreano de verdade e seus dialetos",
       heroTitle: "Fale coreano de verdade,<br>aos pouquinhos.",
-      heroSub: "1.000 padrões essenciais · 100 dialetos · 150 de sobrevivência · Hangul em 3 min",
+      heroSub: "1.000 padrões essenciais · 500 dialetos · 150 de sobrevivência · Hangul em 3 min",
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanização em inglês",
-      tabDialects: "Dialetos (100)",
+      tabDialects: "Dialetos (500)",
       tabSurvival: "Sobrevivência (150)",
       tabPatterns: "Padrões (1.000)",
       tabCompare: "Comparar (50)",
@@ -1172,10 +1172,10 @@
     fr: {
       docTitle: "MalPop Korean — Apprenez le vrai coréen et ses dialectes",
       heroTitle: "Parlez un vrai coréen,<br>petit à petit.",
-      heroSub: "1 000 schémas clés · 100 dialectes · 150 formules de survie · Hangul en 3 min",
+      heroSub: "1 000 schémas clés · 500 dialectes · 150 formules de survie · Hangul en 3 min",
       phonTitle: "Phonétique facile",
       phonSample: "“bop moot-nah?” — romanisation anglaise",
-      tabDialects: "Dialectes (100)",
+      tabDialects: "Dialectes (500)",
       tabSurvival: "Survie (150)",
       tabPatterns: "Structures (1 000)",
       tabCompare: "Comparer (50)",
@@ -1314,10 +1314,10 @@
     de: {
       docTitle: "MalPop Korean — Echtes Koreanisch & Dialekte lernen",
       heroTitle: "Sprich echtes Koreanisch,<br>Schluck für Schluck.",
-      heroSub: "1.000 Kernmuster · 100 Dialekte · 150 Survival-Sätze · Hangeul in 3 Min.",
+      heroSub: "1.000 Kernmuster · 500 Dialekte · 150 Survival-Sätze · Hangeul in 3 Min.",
       phonTitle: "Einfache Lautschrift",
       phonSample: "“bop moot-nah?” — englische Umschrift",
-      tabDialects: "Dialekte (100)",
+      tabDialects: "Dialekte (500)",
       tabSurvival: "Survival (150)",
       tabPatterns: "Muster (1.000)",
       tabCompare: "Vergleichen (50)",
