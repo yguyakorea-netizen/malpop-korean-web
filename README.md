@@ -9,12 +9,13 @@ MalPop Korean의 독립 웹 사이트 저장소입니다. GitHub Pages(`main` �
 - 상단 바: `← MalPop Korean` → https://korean.malpop.com/ (자체 홈) · 푸터에 상위 허브 https://malpop.com/ 링크 · 문의 onviatrading365@gmail.com
 - PC 와이드 레이아웃: `≥900px`에서 `max-width: 1080px` · 모드 탭 8열 1줄 · 카드 목록 2열 그리드. 모바일(≤899px)은 탭 4+4 2줄 그리드
 - 개인정보처리방침: https://korean.malpop.com/privacy.html
+- 📘 **2027 Real Korean Workbook 배너**: 히어로 바로 아래 `wb-entry` 스트립 — `2027 Real Korean Workbook (98p PDF + 50 Flashcards) — $9.99` + `Get the Workbook →` → https://malpopkorean.gumroad.com/l/2027-real-korean-workbook (새 탭 · `rel="noopener"` · 10개 언어 i18n `wbTitle`·`wbSub`·`wbCta`, `WORKBOOK_I18N` in `app.js`). 퀴즈/단어장 화면(`body.quiz-open`·`body.vocab-open`)에서는 숨겨짐.
 
 ## 구조
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 메인 페이지 (8개 탭: 방언·생존·패턴·비교·한글·슬랭·시네마·K-Pop + 상단 퀴즈 배너 + 📚 Vocab 1,000 배너·전용 패널) |
+| `index.html` | 메인 페이지 (8개 탭: 방언·생존·패턴·비교·한글·슬랭·시네마·K-Pop + 📘 워크북 배너 + 상단 퀴즈 배너 + 📚 Vocab 1,000 배너·전용 패널) |
 | `app.js` / `styles.css` / `quiz.css` | 앱 로직·스타일 (앱 v2.3 + 웹 전용 슬랭/시네마/K-Pop 팩 + 4트랙 싱어롱 미니플레이어 + 🎧 30곡 K-Pop 미니앨범 플레이어) |
 | `catalog-data.js` | 슬랭 200 + K-시네마 300 + K-Pop 100 (11개 언어) — 웹 전용 |
 | `data-*.js` · `quiz-data.json` · `quiz-engine.js` | 방언(비교 200 포함)·생활 회화 650·패턴·한글·단어 1,000·퀴즈 데이터 |

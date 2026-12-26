@@ -2130,6 +2130,25 @@
     Object.keys(KPALBUM_I18N[code]).forEach(function (key) { I18N[code][key] = KPALBUM_I18N[code][key]; });
   });
 
+  /* ───────── 📘 2027 Real Korean Workbook — optional $9.99 Gumroad bundle (98p PDF + 50 Flashcards) · 10 languages ─────────
+     The product name stays English (it is the title printed on the PDF cover); the detail line and the CTA are localized. */
+  var WORKBOOK_I18N = {
+    en: { wbTitle: '2027 Real Korean Workbook', wbSub: '(98p PDF + 50 Flashcards) — $9.99', wbCta: 'Get the Workbook →' },
+    ja: { wbTitle: '2027 Real Korean Workbook', wbSub: '（98ページ PDF + フラッシュカード50枚）— $9.99', wbCta: 'ワークブックを入手 →' },
+    zh: { wbTitle: '2027 Real Korean Workbook', wbSub: '（98 頁 PDF + 50 張字卡）— $9.99', wbCta: '取得工作簿 →' },
+    es: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF de 98 págs. + 50 tarjetas de memoria) — $9.99', wbCta: 'Consigue el Workbook →' },
+    id: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF 98 hlm + 50 kartu flash) — $9.99', wbCta: 'Dapatkan Workbook →' },
+    vi: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF 98 trang + 50 thẻ ghi nhớ) — $9.99', wbCta: 'Nhận Workbook →' },
+    th: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF 98 หน้า + แฟลชการ์ด 50 ใบ) — $9.99', wbCta: 'รับสมุดแบบฝึกหัด →' },
+    pt: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF de 98 pág. + 50 cartões de memória) — $9.99', wbCta: 'Obter o Workbook →' },
+    fr: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF de 98 p. + 50 cartes mémo) — $9.99', wbCta: 'Obtenir le Workbook →' },
+    de: { wbTitle: '2027 Real Korean Workbook', wbSub: '(98-Seiten-PDF + 50 Lernkarten) — $9.99', wbCta: 'Workbook holen →' }
+  };
+  Object.keys(WORKBOOK_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(WORKBOOK_I18N[code]).forEach(function (key) { I18N[code][key] = WORKBOOK_I18N[code][key]; });
+  });
+
   /* Template helper for the generated language entries: "{n} patterns" → "10 patterns".
      spec is either a string or {one, other} (plural chosen when map.n === 1). */
   function fmt(spec, map) {
