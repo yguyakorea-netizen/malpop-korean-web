@@ -3,6 +3,8 @@
          data-survival.js (150 survival expressions, 10 categories, 3 free + 12 pro each)
          data-patterns.js (1,000 core patterns × 2 examples = 2,000, 10 categories, 1 free + 99 pro each)
          — loaded lazily on first open of the Patterns tab (v1.9) so startup stays instant
+         data-vocab.js (1,000 essential words × 1 example = 1,000, 10 topics, 5 free + 95 pro each · card list + flashcard)
+         — loaded lazily on first open of the 📚 Vocab (1,000) banner (v2.1)
          data-hangul.js (3-min Hangul reading cheat sheet, v1.6, 100% free)
          catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 200 viral slang + 150 original
          K-cinema lines + 100 K-Pop fan & concert lines with 470 bundled MP3s in assets/audio/
@@ -139,7 +141,38 @@
       proNoteQuiz: 'Quiz retry: replay fresh 5-question practice rounds as often as you like with Pro.',
       proF5t: 'Unlimited 1-Min Quiz retries',
       proF5s: 'Daily 5-question quiz is always free · Pro adds unlimited fresh practice rounds',
-      proLater: 'Maybe later'
+      proLater: 'Maybe later',
+      vocabBannerTitle: "Essential Vocab 1,000",
+      vocabBannerBadge: "50 free",
+      vocabBannerSub: "10 topics × 100 words · 10 languages · flashcards",
+      vocabBrandSub: "Vocab 1,000",
+      vocabTitle: "Essential Korean Vocabulary 1,000",
+      vocabIntro: "10 topics × 100 everyday words · 50 free · 950 Pro",
+      vocabModeList: "📇 Card list",
+      vocabModeFlash: "🃏 Flashcard",
+      metaHintVocab: "First 5 words in every topic are free",
+      catFreeVocab: "5 free · 95 pro",
+      lockVocabRow: "🔒 Unlock this word with MalPop Pro",
+      proNoteVocab: "Essential Korean Vocabulary: the first 5 words in each of the 10 topics are free (50 free) — the other 950 are Pro.",
+      proF6t: "Essential Korean Vocabulary 1,000",
+      proF6s: "First 5 words in every topic free (50 free) · unlock the other 950",
+      countVocab: function (n) { return n + (n === 1 ? ' word' : ' words'); },
+      vocabShowMore: "Show more",
+      vocabFlipHint: "Tap to flip",
+      vocabSavedPill: function (n) { return '🔖 Saved (' + n + ')'; },
+      vocabSavedEmpty: "No saved words yet — tap 🔖 on a word to save it.",
+      vocabSave: "Save word",
+      vocabFlashLocked: "🔒 Unlock this word with Pro",
+      vocabBack: "Back",
+      posNoun: "noun",
+      posVerb: "verb",
+      posAdj: "adjective",
+      posAdv: "adverb",
+      posNum: "number",
+      posPron: "pronoun",
+      posDet: "determiner",
+      posInterj: "interjection",
+      posPhrase: "expression"
     },
     ja: {
       docTitle: 'MalPop Korean — 本物の韓国語と方言をひとくちずつ',
@@ -250,7 +283,38 @@
       proNoteQuiz: 'クイズの再挑戦：Proなら新しい5問の練習ラウンドを何度でも。',
       proF5t: '1分クイズの再挑戦が無制限',
       proF5s: '毎日の5問は常に無料 · Proで新しい練習ラウンドが無制限',
-      proLater: 'あとで'
+      proLater: 'あとで',
+      vocabBannerTitle: "必須単語 1,000",
+      vocabBannerBadge: "50語無料",
+      vocabBannerSub: "10テーマ × 100語 · 10言語 · 単語カード",
+      vocabBrandSub: "単語1,000",
+      vocabTitle: "韓国語 必須単語 1,000",
+      vocabIntro: "10テーマ × 100語の日常単語 · 50語無料 · 950語 Pro",
+      vocabModeList: "📇 カード一覧",
+      vocabModeFlash: "🃏 フラッシュカード",
+      metaHintVocab: "各テーマの最初の5語は無料",
+      catFreeVocab: "5語無料 · 95語 Pro",
+      lockVocabRow: "🔒 この単語は MalPop Pro で解放",
+      proNoteVocab: "必須単語1,000：10テーマそれぞれの最初の5語（計50語）は無料、残りの950語は Pro です。",
+      proF6t: "韓国語 必須単語 1,000",
+      proF6s: "各テーマの最初の5語が無料（50語）· 残り950語を解放",
+      countVocab: function (n) { return n + '語'; },
+      vocabShowMore: "もっと見る",
+      vocabFlipHint: "タップでめくる",
+      vocabSavedPill: function (n) { return '🔖 保存済み (' + n + ')'; },
+      vocabSavedEmpty: "保存した単語はまだありません — 単語の 🔖 をタップして保存。",
+      vocabSave: "単語を保存",
+      vocabFlashLocked: "🔒 Pro でこの単語を解放",
+      vocabBack: "戻る",
+      posNoun: "名詞",
+      posVerb: "動詞",
+      posAdj: "形容詞",
+      posAdv: "副詞",
+      posNum: "数詞",
+      posPron: "代名詞",
+      posDet: "連体詞",
+      posInterj: "感嘆詞",
+      posPhrase: "表現"
     },
     zh: {
       docTitle: 'MalPop Korean — 學會真正的韓語與方言',
@@ -361,7 +425,38 @@
       proNoteQuiz: '重新挑戰：升級 Pro 後可無限次練習新的 5 題回合。',
       proF5t: '1 分鐘測驗無限重新挑戰',
       proF5s: '每日 5 題永遠免費 · Pro 可無限練習全新回合',
-      proLater: '再看看'
+      proLater: '再看看',
+      vocabBannerTitle: "必備單字 1,000",
+      vocabBannerBadge: "50 個免費",
+      vocabBannerSub: "10 主題 × 100 字 · 10 語言 · 單字卡",
+      vocabBrandSub: "單字 1,000",
+      vocabTitle: "韓語必備單字 1,000",
+      vocabIntro: "10 主題 × 100 個日常單字 · 50 個免費 · 950 個 Pro",
+      vocabModeList: "📇 卡片清單",
+      vocabModeFlash: "🃏 單字卡",
+      metaHintVocab: "每個主題前 5 個單字免費",
+      catFreeVocab: "5 個免費 · 95 個 Pro",
+      lockVocabRow: "🔒 用 MalPop Pro 解鎖這個單字",
+      proNoteVocab: "必備單字 1,000：10 個主題各前 5 個字（共 50 個）免費，其餘 950 個為 Pro。",
+      proF6t: "韓語必備單字 1,000",
+      proF6s: "每個主題前 5 個單字免費（50 個）· 解鎖其餘 950 個",
+      countVocab: function (n) { return n + ' 個單字'; },
+      vocabShowMore: "載入更多",
+      vocabFlipHint: "點一下翻面",
+      vocabSavedPill: function (n) { return '🔖 已收藏 (' + n + ')'; },
+      vocabSavedEmpty: "還沒有收藏的單字 — 點單字上的 🔖 收藏。",
+      vocabSave: "收藏單字",
+      vocabFlashLocked: "🔒 用 Pro 解鎖這個單字",
+      vocabBack: "返回",
+      posNoun: "名詞",
+      posVerb: "動詞",
+      posAdj: "形容詞",
+      posAdv: "副詞",
+      posNum: "數詞",
+      posPron: "代名詞",
+      posDet: "冠形詞",
+      posInterj: "感嘆詞",
+      posPhrase: "慣用語"
     },
     /* @langs-new:start */
     es: {
@@ -473,7 +568,38 @@
       proNoteQuiz: "Reintento del quiz: con Pro, repite rondas de práctica de 5 preguntas nuevas sin límite.",
       proF5t: "Reintentos ilimitados del quiz de 1 minuto",
       proF5s: "El quiz diario de 5 preguntas siempre es gratis · Pro añade rondas de práctica ilimitadas",
-      proLater: "Quizás más tarde"
+      proLater: "Quizás más tarde",
+      vocabBannerTitle: "Vocabulario esencial 1,000",
+      vocabBannerBadge: "50 gratis",
+      vocabBannerSub: "10 temas × 100 palabras · 10 idiomas · tarjetas didácticas",
+      vocabBrandSub: "vocabulario 1,000",
+      vocabTitle: "Vocabulario coreano esencial 1,000",
+      vocabIntro: "10 temas × 100 palabras cotidianas · 50 gratis · 950 Pro",
+      vocabModeList: "📇 Lista de tarjetas",
+      vocabModeFlash: "🃏 Tarjeta didáctica",
+      metaHintVocab: "Las primeras 5 palabras de cada tema son gratuitas.",
+      catFreeVocab: "5 gratis · 95 pro",
+      lockVocabRow: "🔒 Desbloquea esta palabra con MalPop Pro",
+      proNoteVocab: "Vocabulario coreano esencial: las primeras 5 palabras de cada uno de los 10 temas son gratuitas (50 gratis); las otras 950 son Pro.",
+      proF6t: "Vocabulario coreano esencial 1,000",
+      proF6s: "Las primeras 5 palabras de cada tema gratis (50 gratis) · desbloquea las otras 950",
+      countVocab: function (n) { return fmt({one:"{n} palabra",other:"{n} palabras"}, { n: n }); },
+      vocabShowMore: "Mostrar más",
+      vocabFlipHint: "Toque para voltear",
+      vocabSavedPill: function (n) { return fmt("🔖 Guardadas ({n})", { n: n }); },
+      vocabSavedEmpty: "Aún no hay palabras guardadas: toca 🔖 en una palabra para guardarla.",
+      vocabSave: "Guardar palabra",
+      vocabFlashLocked: "🔒 Desbloquea esta palabra con Pro",
+      vocabBack: "Atrás",
+      posNoun: "sustantivo",
+      posVerb: "verbo",
+      posAdj: "adjetivo",
+      posAdv: "adverbio",
+      posNum: "número",
+      posPron: "pronombre",
+      posDet: "determinante",
+      posInterj: "interjección",
+      posPhrase: "expresión"
     },
     id: {
       docTitle: "MalPop Korean — Belajar Bahasa Korea Asli & Dialeknya",
@@ -584,7 +710,38 @@
       proNoteQuiz: "Ulang kuis: dengan Pro, mainkan ulang ronde latihan 5 soal baru sesering yang kamu mau.",
       proF5t: "Ulang kuis 1 menit tanpa batas",
       proF5s: "Kuis harian 5 soal selalu gratis · Pro menambah ronde latihan tanpa batas",
-      proLater: "Nanti saja"
+      proLater: "Nanti saja",
+      vocabBannerTitle: "Kosakata Penting 1,000",
+      vocabBannerBadge: "50 gratis",
+      vocabBannerSub: "10 topik × 100 kata · 10 bahasa · kartu flash",
+      vocabBrandSub: "Kosakata 1,000",
+      vocabTitle: "Kosakata Penting Bahasa Korea 1,000",
+      vocabIntro: "10 topik × 100 kata sehari-hari · 50 gratis · 950 Pro",
+      vocabModeList: "📇 Daftar kartu",
+      vocabModeFlash: "🃏 Kartu Flash",
+      metaHintVocab: "5 kata pertama di setiap topik gratis",
+      catFreeVocab: "5 gratis · 95 pro",
+      lockVocabRow: "🔒 Buka kunci kata ini dengan MalPop Pro",
+      proNoteVocab: "Kosakata Penting Bahasa Korea: 5 kata pertama di masing-masing 10 topik gratis (50 gratis) — 950 kata lainnya adalah Pro.",
+      proF6t: "Kosakata Penting Bahasa Korea 1,000",
+      proF6s: "5 kata pertama di setiap topik gratis (50 gratis) · buka 950 kata lainnya",
+      countVocab: function (n) { return fmt({one:"{n} kata",other:"{n} kata"}, { n: n }); },
+      vocabShowMore: "Tampilkan lebih banyak",
+      vocabFlipHint: "Ketuk untuk membalik",
+      vocabSavedPill: function (n) { return fmt("🔖 Disimpan ({n})", { n: n }); },
+      vocabSavedEmpty: "Belum ada kata yang disimpan — ketuk 🔖 pada kata untuk menyimpannya.",
+      vocabSave: "Simpan kata",
+      vocabFlashLocked: "🔒 Buka kunci kata ini dengan Pro",
+      vocabBack: "Kembali",
+      posNoun: "kata benda",
+      posVerb: "kata kerja",
+      posAdj: "kata sifat",
+      posAdv: "kata keterangan",
+      posNum: "kata bilangan",
+      posPron: "kata ganti",
+      posDet: "penentu",
+      posInterj: "kata seru",
+      posPhrase: "ekspresi"
     },
     vi: {
       docTitle: "MalPop Korean — Học tiếng Hàn thực tế & phương ngữ",
@@ -695,7 +852,38 @@
       proNoteQuiz: "Làm lại quiz: với Pro, luyện lại các vòng 5 câu mới không giới hạn.",
       proF5t: "Làm lại quiz 1 phút không giới hạn",
       proF5s: "Quiz 5 câu hằng ngày luôn miễn phí · Pro mở thêm vòng luyện không giới hạn",
-      proLater: "Để sau"
+      proLater: "Để sau",
+      vocabBannerTitle: "Từ Vựng Thiết Yếu 1,000",
+      vocabBannerBadge: "50 miễn phí",
+      vocabBannerSub: "10 chủ đề × 100 từ · 10 ngôn ngữ · flashcards",
+      vocabBrandSub: "Từ vựng 1,000",
+      vocabTitle: "Từ Vựng Tiếng Hàn Cần Thiết 1,000",
+      vocabIntro: "10 chủ đề × 100 từ ngữ thường ngày · 50 miễn phí · 950 Pro",
+      vocabModeList: "📇 Danh sách thẻ",
+      vocabModeFlash: "🃏 Thẻ nhớ",
+      metaHintVocab: "5 từ đầu tiên trong mỗi chủ đề là miễn phí",
+      catFreeVocab: "5 miễn phí · 95 Pro",
+      lockVocabRow: "🔒 Mở khóa từ này với MalPop Pro",
+      proNoteVocab: "Từ vựng tiếng Hàn thiết yếu: 5 từ đầu tiên trong mỗi chủ đề trong số 10 chủ đề là miễn phí (50 từ miễn phí) — 950 từ còn lại là Pro.",
+      proF6t: "Từ Vựng Tiếng Hàn Cần Thiết 1,000",
+      proF6s: "5 từ đầu tiên trong mỗi chủ đề miễn phí (50 miễn phí) · mở khóa 950 từ còn lại",
+      countVocab: function (n) { return fmt({one:"{n} từ",other:"{n} từ"}, { n: n }); },
+      vocabShowMore: "Hiển thị thêm",
+      vocabFlipHint: "Nhấn để lật",
+      vocabSavedPill: function (n) { return fmt("🔖 Đã lưu ({n})", { n: n }); },
+      vocabSavedEmpty: "Chưa có từ nào được lưu — hãy nhấn 🔖 vào một từ để lưu.",
+      vocabSave: "Lưu từ",
+      vocabFlashLocked: "🔒 Mở khóa từ này với Pro",
+      vocabBack: "Quay lại",
+      posNoun: "danh từ",
+      posVerb: "động từ",
+      posAdj: "tính từ",
+      posAdv: "trạng từ",
+      posNum: "số từ",
+      posPron: "đại từ",
+      posDet: "từ hạn định",
+      posInterj: "thán từ",
+      posPhrase: "biểu hiện"
     },
     th: {
       docTitle: "MalPop Korean — เรียนภาษาเกาหลีจริง ๆ พร้อมภาษาถิ่น",
@@ -806,7 +994,38 @@
       proNoteQuiz: "เล่นควิซซ้ำ: Pro เล่นรอบฝึก 5 ข้อใหม่ได้ไม่จำกัด",
       proF5t: "เล่นควิซ 1 นาทีซ้ำได้ไม่จำกัด",
       proF5s: "ควิซวันละ 5 ข้อฟรีเสมอ · Pro เพิ่มรอบฝึกใหม่ไม่จำกัด",
-      proLater: "ไว้ทีหลัง"
+      proLater: "ไว้ทีหลัง",
+      vocabBannerTitle: "คำศัพท์สำคัญ 1,000",
+      vocabBannerBadge: "ฟรี 50",
+      vocabBannerSub: "10 หัวข้อ × 100 คำ · 10 ภาษา · บัตรคำศัพท์",
+      vocabBrandSub: "คำศัพท์ 1,000",
+      vocabTitle: "คำศัพท์ภาษาเกาหลีที่จำเป็น 1,000",
+      vocabIntro: "10 หัวข้อ × 100 คำศัพท์ในชีวิตประจำวัน · ฟรี 50 รายการ · 950 Pro",
+      vocabModeList: "📇 รายการการ์ด",
+      vocabModeFlash: "🃏 แฟลชการ์ด",
+      metaHintVocab: "5 คำแรกในทุกหัวข้อฟรี",
+      catFreeVocab: "ฟรี 5 รายการ · 95 โปร",
+      lockVocabRow: "🔒 ปลดล็อคคำนี้ด้วย MalPop Pro",
+      proNoteVocab: "คำศัพท์ภาษาเกาหลีที่จำเป็น: 5 คำแรกในแต่ละหัวข้อจาก 10 หัวข้อนั้นฟรี (ฟรี 50 หัวข้อ) — อีก 950 คำที่เหลือเป็นระดับ Pro",
+      proF6t: "คำศัพท์ภาษาเกาหลีที่จำเป็น 1,000",
+      proF6s: "5 คำแรกทุกหัวข้อฟรี (50 ฟรี) · ปลดล็อคที่เหลือ 950",
+      countVocab: function (n) { return fmt({one:"{n} คำ",other:"{n} คำ"}, { n: n }); },
+      vocabShowMore: "แสดงเพิ่มเติม",
+      vocabFlipHint: "แตะเพื่อพลิก",
+      vocabSavedPill: function (n) { return fmt("🔖 บันทึกแล้ว ({n})", { n: n }); },
+      vocabSavedEmpty: "ยังไม่มีคำที่บันทึกไว้ — แตะ 🔖 ที่คำเพื่อบันทึก",
+      vocabSave: "บันทึกคำ",
+      vocabFlashLocked: "🔒 ปลดล็อคคำนี้ด้วย Pro",
+      vocabBack: "กลับ",
+      posNoun: "คำนาม",
+      posVerb: "กริยา",
+      posAdj: "คำคุณศัพท์",
+      posAdv: "คำวิเศษณ์",
+      posNum: "ตัวเลข",
+      posPron: "สรรพนาม",
+      posDet: "คำกำหนด",
+      posInterj: "คำอุทาน",
+      posPhrase: "การแสดงออก"
     },
     pt: {
       docTitle: "MalPop Korean — Aprenda coreano de verdade e seus dialetos",
@@ -917,7 +1136,38 @@
       proNoteQuiz: "Refazer o quiz: com o Pro, jogue rodadas de prática com 5 perguntas novas quantas vezes quiser.",
       proF5t: "Refazer o quiz de 1 minuto sem limite",
       proF5s: "O quiz diário de 5 perguntas é sempre grátis · Pro adiciona rodadas de prática ilimitadas",
-      proLater: "Talvez depois"
+      proLater: "Talvez depois",
+      vocabBannerTitle: "Vocabulário Essencial 1,000",
+      vocabBannerBadge: "50 grátis",
+      vocabBannerSub: "10 tópicos × 100 palavras · 10 idiomas · flashcards",
+      vocabBrandSub: "Vocabulário 1,000",
+      vocabTitle: "Vocabulário Coreano Essencial 1,000",
+      vocabIntro: "10 tópicos × 100 palavras do dia a dia · 50 grátis · 950 Pro",
+      vocabModeList: "📇 Lista de cartões",
+      vocabModeFlash: "🃏 Cartão Flash",
+      metaHintVocab: "As primeiras 5 palavras em cada tópico são gratuitas",
+      catFreeVocab: "5 grátis · 95 profissionais",
+      lockVocabRow: "🔒 Desbloqueie esta palavra com MalPop Pro",
+      proNoteVocab: "Vocabulário Coreano Essencial: as primeiras 5 palavras em cada um dos 10 tópicos são gratuitas (50 gratuitas) — as outras 950 são Pro.",
+      proF6t: "Vocabulário Coreano Essencial 1,000",
+      proF6s: "As primeiras 5 palavras em cada tópico são gratuitas (50 gratuitas) · desbloqueie as outras 950",
+      countVocab: function (n) { return fmt({one:"{n} palavra",other:"{n} palavras"}, { n: n }); },
+      vocabShowMore: "Mostrar mais",
+      vocabFlipHint: "Toque para virar",
+      vocabSavedPill: function (n) { return fmt("🔖 Salvos ({n})", { n: n }); },
+      vocabSavedEmpty: "Nenhuma palavra salva ainda – toque em 🔖 em uma palavra para salvá-la.",
+      vocabSave: "Salvar palavra",
+      vocabFlashLocked: "🔒 Desbloqueie esta palavra com Pro",
+      vocabBack: "Voltar",
+      posNoun: "substantivo",
+      posVerb: "verbo",
+      posAdj: "adjetivo",
+      posAdv: "advérbio",
+      posNum: "numeral",
+      posPron: "pronome",
+      posDet: "determinante",
+      posInterj: "interjeição",
+      posPhrase: "expressão"
     },
     fr: {
       docTitle: "MalPop Korean — Apprenez le vrai coréen et ses dialectes",
@@ -1028,7 +1278,38 @@
       proNoteQuiz: "Rejouer le quiz : avec Pro, enchaînez les manches d’entraînement de 5 nouvelles questions sans limite.",
       proF5t: "Rejouer le quiz d'1 minute sans limite",
       proF5s: "Le quiz quotidien de 5 questions est toujours gratuit · Pro ajoute des manches illimitées",
-      proLater: "Plus tard"
+      proLater: "Plus tard",
+      vocabBannerTitle: "Vocabulaire essentiel 1,000",
+      vocabBannerBadge: "50 gratuits",
+      vocabBannerSub: "10 sujets × 100 mots · 10 langues · flashcards",
+      vocabBrandSub: "Vocabulaire 1,000",
+      vocabTitle: "Vocabulaire coréen essentiel 1,000",
+      vocabIntro: "10 sujets × 100 mots de tous les jours · 50 gratuits · 950 Pro",
+      vocabModeList: "📇 Liste des cartes",
+      vocabModeFlash: "🃏 Flashcard",
+      metaHintVocab: "Les 5 premiers mots de chaque sujet sont gratuits",
+      catFreeVocab: "5 gratuits · 95 pro",
+      lockVocabRow: "🔒 Débloquez ce mot avec MalPop Pro",
+      proNoteVocab: "Vocabulaire coréen essentiel : les 5 premiers mots de chacun des 10 sujets sont gratuits (50 gratuits) — les 950 autres sont Pro.",
+      proF6t: "Vocabulaire coréen essentiel 1,000",
+      proF6s: "5 premiers mots dans chaque sujet gratuits (50 gratuits) · débloquez les 950 autres",
+      countVocab: function (n) { return fmt({one:"{n} mot",other:"{n} mots"}, { n: n }); },
+      vocabShowMore: "Afficher plus",
+      vocabFlipHint: "Appuyez pour retourner",
+      vocabSavedPill: function (n) { return fmt("🔖 Enregistrés ({n})", { n: n }); },
+      vocabSavedEmpty: "Aucun mot enregistré pour l'instant — appuyez sur 🔖 sur un mot pour l'enregistrer.",
+      vocabSave: "Enregistrer le mot",
+      vocabFlashLocked: "🔒 Débloquez ce mot avec Pro",
+      vocabBack: "Retour",
+      posNoun: "nom",
+      posVerb: "verbe",
+      posAdj: "adjectif",
+      posAdv: "adverbe",
+      posNum: "numéral",
+      posPron: "pronom",
+      posDet: "déterminant",
+      posInterj: "interjection",
+      posPhrase: "expression"
     },
     de: {
       docTitle: "MalPop Korean — Echtes Koreanisch & Dialekte lernen",
@@ -1139,7 +1420,38 @@
       proNoteQuiz: "Quiz wiederholen: Mit Pro spielst du so oft du willst neue 5-Fragen-Übungsrunden.",
       proF5t: "Unbegrenzt 1-Minuten-Quiz wiederholen",
       proF5s: "Das tägliche 5-Fragen-Quiz ist immer gratis · Pro schaltet unbegrenzte Übungsrunden frei",
-      proLater: "Vielleicht später"
+      proLater: "Vielleicht später",
+      vocabBannerTitle: "Grundlegender Wortschatz 1,000",
+      vocabBannerBadge: "50 gratis",
+      vocabBannerSub: "10 Themen × 100 Wörter · 10 Sprachen · Lernkarten",
+      vocabBrandSub: "Vokabeln 1,000",
+      vocabTitle: "Grundlegender koreanischer Wortschatz 1,000",
+      vocabIntro: "10 Themen × 100 alltägliche Wörter · 50 kostenlos · 950 Pro",
+      vocabModeList: "📇 Kartenliste",
+      vocabModeFlash: "🃏 Karteikarte",
+      metaHintVocab: "Die ersten 5 Wörter in jedem Thema sind kostenlos",
+      catFreeVocab: "5 kostenlos · 95 pro",
+      lockVocabRow: "🔒 Schalten Sie dieses Wort mit MalPop Pro frei",
+      proNoteVocab: "Grundlegender koreanischer Wortschatz: Die ersten 5 Wörter in jedem der 10 Themen sind kostenlos (50 kostenlos) – die anderen 950 sind Pro.",
+      proF6t: "Grundlegender koreanischer Wortschatz 1,000",
+      proF6s: "Die ersten 5 Wörter in jedem Thema kostenlos (50 kostenlos) · die anderen 950 freischalten",
+      countVocab: function (n) { return fmt({one:"{n} Wort",other:"{n} Wörter"}, { n: n }); },
+      vocabShowMore: "Mehr anzeigen",
+      vocabFlipHint: "Zum Umdrehen tippen",
+      vocabSavedPill: function (n) { return fmt("🔖 Gespeichert ({n})", { n: n }); },
+      vocabSavedEmpty: "Noch keine gespeicherten Wörter – tippen Sie auf 🔖 auf ein Wort, um es zu speichern.",
+      vocabSave: "Wort speichern",
+      vocabFlashLocked: "🔒 Schalten Sie dieses Wort mit Pro frei",
+      vocabBack: "Zurück",
+      posNoun: "Substantiv",
+      posVerb: "Verb",
+      posAdj: "Adjektiv",
+      posAdv: "Adverb",
+      posNum: "Zahlwort",
+      posPron: "Pronomen",
+      posDet: "Artikelwort",
+      posInterj: "Interjektion",
+      posPhrase: "Ausdruck"
     }
     /* @langs-new:end */
   };
@@ -1594,6 +1906,36 @@
     sc.onerror = function () { patLoading = false; console.error('MalPop Korean: data-patterns.js failed to load'); };
     document.head.appendChild(sc);
   }
+  /* v2.1 — data-vocab.js (1,000 essential words / 1,000 examples / 10 languages, ~1 MB) loads on demand
+     the first time the 📚 Vocab (1,000) banner opens, so app start stays light. */
+  var V = null;
+  var vocCatById = {}, vocById = {};
+  var vocReady = false, vocLoading = false, vocWaiters = [];
+  function initVocabData() {
+    if (vocReady || !V) return;
+    vocReady = true;
+    V.topics.forEach(function (tp) { vocCatById[tp.id] = tp; });
+    V.items.forEach(function (it) { vocById[it.id] = it; });
+  }
+  function ensureVocab(cb) {
+    if (vocReady) { if (cb) cb(); return; }
+    if (cb) vocWaiters.push(cb);
+    if (vocLoading) return;
+    vocLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-vocab.js';
+    sc.async = true;
+    sc.onload = function () {
+      vocLoading = false;
+      V = window.MALPOP_KR_VOCAB;
+      initVocabData();
+      var ws = vocWaiters; vocWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[vocab]', e); } });
+      document.dispatchEvent(new Event('malpop:vocab-ready'));
+    };
+    sc.onerror = function () { vocLoading = false; console.error('MalPop Korean: data-vocab.js failed to load'); };
+    document.head.appendChild(sc);
+  }
   var REGION_ORDER = D.regions.map(function (r) { return r.id; });
 
   /* ───────── state ───────── */
@@ -1606,6 +1948,14 @@
   var patCatFilter = 'greet';
   var PAT_PAGE = 20; /* v1.9 — first batch + each 'Show more' step (100 cards per category) */
   var patLimit = PAT_PAGE;
+  var VOC_PAGE = 24; /* v2.1 — first batch + each 'Show more' step in the 1,000-word vocabulary list */
+  var LS_VOCAB_SAVED = 'malpop_kr_vocab_saved_v1';
+  var vocFilter = 'all';
+  var vocLimit = VOC_PAGE;
+  var vocMode = 'list';
+  var vocFlashIdx = 0;
+  var vocFlipped = false;
+  var vocReturnTab = 'dialects';
   var openSet = 1;
   var selectedPlan = 'yearly';
   var repeatTotal = 0;
@@ -1675,6 +2025,13 @@
   function patCatTagline(c) { return L(c, 'tagline_'); }
   function exPhon(ex) { return PH(ex, 'easy'); }
   function exMeaning(ex) { return L(ex, 'meaning_'); }
+  /* 📚 vocabulary pickers (v2.1) */
+  function vocPhon(it) { return PH(it, 'easy'); }
+  function vocExPhon(it) { if (lang === 'ja') return it.ex_kana; if (lang === 'zh') return it.ex_zh_phon; return it.ex_easy; }
+  function vocMeaning(it) { return L(it, 'meaning_'); }
+  function vocExMeaning(it) { return L(it, 'ex_'); }
+  function vocCatName(tp) { return L(tp, 'name_'); }
+  function vocCatTagline(tp) { return L(tp, 'tagline_'); }
 
   /* ───────── static text (data-i18n) ───────── */
   function applyStaticI18n() {
@@ -1976,6 +2333,193 @@
     }
     $('#patternList').innerHTML = html;
     $('#patternCount').textContent = tFn('countPatterns', items.length);
+  }
+
+  /* ───────── 📚 Essential Korean Vocabulary 1,000 (10 topics × 100 words · v2.1) ─────────
+     Honest free rule: the first 5 words in each of the 10 topics are free — 50 free, 950 Pro.
+     Data lazy-loads via ensureVocab(); the card list renders 24 at a time with Show more.
+     Two views: Card List and 1-Tap Flashcard flip. Bookmarks persist in localStorage. */
+  function vocUnlocked(it) { return !!it.free || isPro(); }
+  function vocIdxOf(it) { return it.id.slice(it.id.lastIndexOf('-') + 1); }
+  function vocPosKey(it) { return 'pos' + it.pos.charAt(0).toUpperCase() + it.pos.slice(1); }
+  function readVocSaved() {
+    try {
+      var a = JSON.parse(store.get(LS_VOCAB_SAVED) || '[]');
+      if (!a || typeof a.length !== 'number') return [];
+      return a.filter(function (x) { return typeof x === 'string' && !!vocById[x]; });
+    } catch (e) { return []; }
+  }
+  function vocSavedSet() {
+    var o = {}, a = readVocSaved();
+    for (var i = 0; i < a.length; i++) o[a[i]] = true;
+    return o;
+  }
+  function toggleVocabSave(id) {
+    if (!vocById[id]) return;
+    var cur = readVocSaved(), i = cur.indexOf(id);
+    if (i >= 0) cur.splice(i, 1); else cur.push(id);
+    store.set(LS_VOCAB_SAVED, JSON.stringify(cur));
+    renderVocabPills();
+    renderVocab();
+  }
+  function vocFiltered() {
+    if (!vocReady) return [];
+    if (vocFilter === 'saved') {
+      var ss = vocSavedSet();
+      return V.items.filter(function (it) { return !!ss[it.id]; });
+    }
+    if (vocFilter === 'all') return V.items;
+    return V.items.filter(function (it) { return it.cat === vocFilter; });
+  }
+  function renderVocabPills() {
+    if (!vocReady) return;
+    var savedN = readVocSaved().length;
+    var html = '<button class="pill' + (vocFilter === 'all' ? ' is-active' : '') + '" type="button" data-vocfilter="all">' + esc(t('all')) + ' · ' + V.total.toLocaleString('en-US') + '</button>';
+    V.topics.forEach(function (tp) {
+      html += '<button class="pill' + (vocFilter === tp.id ? ' is-active' : '') + '" type="button" data-vocfilter="' + tp.id + '">' + tp.icon + ' ' + esc(vocCatName(tp)) + '</button>';
+    });
+    html += '<button class="pill' + (vocFilter === 'saved' ? ' is-active' : '') + '" type="button" data-vocfilter="saved">' + esc(tFn('vocabSavedPill', savedN)) + '</button>';
+    $('#vocabTopicPills').innerHTML = html;
+    var pill = $('#vocabProPill');
+    if (pill) pill.setAttribute('aria-pressed', isPro() ? 'true' : 'false');
+  }
+  function vocabCardHTML(it, ss) {
+    var tp = vocCatById[it.cat];
+    var saved = !!ss[it.id];
+    var top = '<div class="card-top">' +
+        '<span class="chip pat-num">#' + vocIdxOf(it) + '</span>' +
+        '<span class="chip sit-chip">' + tp.icon + ' ' + esc(vocCatName(tp)) + '</span>' +
+        '<span class="chip vc-pos">' + esc(t(vocPosKey(it))) + '</span>' +
+        (it.free ? '<span class="free-badge">' + esc(t('patternFree')) + '</span>' : '<span class="pro-badge">👑 PRO</span>') +
+      '</div>';
+    var saveBtn = '<button class="vc-save-btn' + (saved ? ' is-saved' : '') + '" type="button" data-vocab-save="' + it.id + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="' + esc(t('vocabSave')) + '">🔖</button>';
+    if (vocUnlocked(it)) {
+      var exKo = esc(it.ex_ko);
+      return '<article class="card pattern-card vocab-card" data-id="' + it.id + '">' + top +
+        '<div class="ko-row">' +
+          '<h3 class="hangul vc-hangul notranslate" translate="no" lang="ko">' + esc(it.ko) + '</h3>' +
+          '<div class="vc-row-acts">' + saveBtn +
+            '<button class="vc-tts-btn" type="button" data-speak="' + esc(it.ko) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="phonetic notranslate" translate="no">' + esc(vocPhon(it)) + '</p>' +
+        '<p class="meaning">' + esc(vocMeaning(it)) + '</p>' +
+        '<div class="ex-item vc-ex">' +
+          '<p class="ex-ko notranslate" translate="no" lang="ko">' + exKo + '</p>' +
+          '<p class="ex-phon notranslate" translate="no">' + esc(vocExPhon(it)) + '</p>' +
+          '<p class="ex-mean">' + esc(vocExMeaning(it)) + '</p>' +
+          '<div class="ex-acts">' +
+            '<button class="ex-btn ex-play" type="button" data-speak="' + exKo + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + exKo + '">▶ 1.0x</button>' +
+            '<button class="ex-btn ex-slow" type="button" data-speak="' + exKo + '" data-rate="0.75">🐢 0.75x</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }
+    return '<article class="card pattern-card vocab-card is-locked" data-id="' + it.id + '" data-pro-open="vocab">' + top +
+      '<div class="ko-row">' +
+        '<h3 class="hangul vc-hangul notranslate" translate="no" lang="ko">' + esc(it.ko) + '</h3>' +
+        '<div class="vc-row-acts">' + saveBtn + '<span class="lock-ico" aria-hidden="true">🔒</span></div>' +
+      '</div>' +
+      '<p class="phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(vocPhon(it)) + '</p>' +
+      '<p class="meaning">' + esc(vocMeaning(it)) + '</p>' +
+      '<button class="lock-row" type="button" data-pro-open="vocab"><span>' + esc(t('lockVocabRow')) + '</span><span class="lock-arrow">›</span></button>' +
+    '</article>';
+  }
+  function renderVocabFlash(items) {
+    items = items || vocFiltered();
+    var scene = $('#vocabFlashScene'), acts = $('#vocabFlashActs'), cnt = $('#vocabFlashCount');
+    if (!items.length) {
+      cnt.textContent = '0 / 0';
+      scene.innerHTML = '<div class="empty">' + esc(t('vocabSavedEmpty')) + '</div>';
+      acts.innerHTML = '';
+      return;
+    }
+    if (vocFlashIdx >= items.length) vocFlashIdx = 0;
+    if (vocFlashIdx < 0) vocFlashIdx = items.length - 1;
+    var it = items[vocFlashIdx];
+    var tp = vocCatById[it.cat];
+    var saved = !!vocSavedSet()[it.id];
+    var unlocked = vocUnlocked(it);
+    vocFlipped = false;
+    cnt.textContent = (vocFlashIdx + 1) + ' / ' + items.length;
+    var front = '<span class="vc-flash-tag">' + tp.icon + ' ' + esc(vocCatName(tp)) + ' · #' + vocIdxOf(it) + '</span>' +
+      '<span class="vc-flash-ko hangul notranslate" translate="no" lang="ko">' + esc(it.ko) + '</span>' +
+      '<button class="vc-tts" type="button" data-speak="' + esc(it.ko) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
+      (unlocked
+        ? '<span class="vc-flash-hint">' + esc(t('vocabFlipHint')) + '</span>'
+        : '<span class="vc-flash-lock">' + esc(t('vocabFlashLocked')) + '</span>');
+    var back = unlocked
+      ? '<span class="vc-flash-phon notranslate" translate="no">' + esc(vocPhon(it)) + '</span>' +
+        '<span class="vc-flash-mean">' + esc(vocMeaning(it)) + '</span>' +
+        '<span class="vc-flash-ex-ko notranslate" translate="no" lang="ko">' + esc(it.ex_ko) + '</span>' +
+        '<span class="vc-flash-ex-phon notranslate" translate="no">' + esc(vocExPhon(it)) + '</span>' +
+        '<span class="vc-flash-ex-mean">' + esc(vocExMeaning(it)) + '</span>'
+      : '<span class="vc-flash-mean">' + esc(vocMeaning(it)) + '</span>' +
+        '<span class="vc-flash-lock">' + esc(t('vocabFlashLocked')) + '</span>';
+    scene.innerHTML = '<div class="vc-flash" id="vocabFlash" data-vocab-flip="' + it.id + '" role="button" tabindex="0" aria-pressed="false" aria-label="' + esc(t('vocabFlipHint')) + ': ' + esc(it.ko) + '">' +
+      '<div class="vc-flash-inner">' +
+        '<div class="vc-face vc-flash-front">' + front + '</div>' +
+        '<div class="vc-face vc-flash-back">' + back + '</div>' +
+      '</div>' +
+    '</div>';
+    var listenText = unlocked ? it.ex_ko : it.ko;
+    acts.innerHTML =
+      '<button class="ex-btn ex-play" type="button" data-speak="' + esc(listenText) + '" data-rate="1" aria-label="' + esc(t('listen')) + '">🔊 ' + esc(t('listen')) + '</button>' +
+      '<button class="ex-btn vc-save-flash" type="button" data-vocab-save="' + it.id + '" aria-pressed="' + (saved ? 'true' : 'false') + '">🔖 ' + esc(t('vocabSave')) + '</button>';
+  }
+  function renderVocab() {
+    if (!vocReady) return;
+    var items = vocFiltered();
+    var list = $('#vocabList'), wrap = $('#vocabFlashWrap');
+    var isFlash = (vocMode === 'flash');
+    list.hidden = isFlash;
+    wrap.hidden = !isFlash;
+    $('#vocabCount').textContent = tFn('countVocab', items.length);
+    if (isFlash) { renderVocabFlash(items); return; }
+    if (!items.length) {
+      list.innerHTML = '<div class="empty">' + esc(vocFilter === 'saved' ? t('vocabSavedEmpty') : t('emptyDialect')) + '</div>';
+      return;
+    }
+    var ss = vocSavedSet();
+    var shown = items.slice(0, vocLimit);
+    var html = shown.map(function (it) { return vocabCardHTML(it, ss); }).join('');
+    if (items.length > shown.length) {
+      html += '<div class="pat-more-wrap"><button class="btn-secondary pat-more" type="button" data-vocab-more>' +
+        esc(t('vocabShowMore')) + ' (+' + (items.length - shown.length) + ')</button></div>';
+    }
+    list.innerHTML = html;
+  }
+  function setVocabMode(mode) {
+    vocMode = (mode === 'flash') ? 'flash' : 'list';
+    $$('.vc-mode').forEach(function (b) {
+      var on = b.getAttribute('data-vocab-mode') === vocMode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderVocab();
+  }
+  function flipVocabCard() {
+    var el = $('#vocabFlash');
+    if (!el) return;
+    var it = vocById[el.getAttribute('data-vocab-flip')];
+    if (!it) return;
+    if (!vocUnlocked(it)) { openPro('vocab'); return; }
+    vocFlipped = !vocFlipped;
+    el.classList.toggle('is-flipped', vocFlipped);
+    el.setAttribute('aria-pressed', vocFlipped ? 'true' : 'false');
+  }
+  function stepVocabFlash(delta) {
+    var items = vocFiltered();
+    if (!items.length) return;
+    vocFlashIdx = (vocFlashIdx + delta + items.length) % items.length;
+    renderVocabFlash(items);
+  }
+  function setVocabFilter(f) {
+    vocFilter = f;
+    vocLimit = VOC_PAGE;
+    vocFlashIdx = 0;
+    renderVocabPills();
+    renderVocab();
   }
 
   /* ───────── 🔤 3-Minute Hangul reading cheat sheet (v1.6 · 100% free · 10 learner languages) ─────────
@@ -2500,23 +3044,26 @@
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 200 · Cinema 150) */
   var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop'];
   function setTab(tab) {
-    if (TABS.indexOf(tab) === -1) return;
+    if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
+    if (tab === 'vocab' && activeTab !== 'vocab') vocReturnTab = activeTab || 'dialects';
     stopAudio();
     stopPackAudio();
     stopSong();
     activeTab = tab;
     document.body.classList.toggle('quiz-open', tab === 'quiz');
+    document.body.classList.toggle('vocab-open', tab === 'vocab');
     $$('.mode-tab').forEach(function (b) {
       var on = b.getAttribute('data-tab') === tab;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    TABS.forEach(function (id) {
+    TABS.concat(['vocab']).forEach(function (id) {
       $('#panel-' + id).hidden = (id !== tab);
     });
     window.scrollTo(0, 0);
     if (tab === 'patterns') ensurePatterns(function () { renderPatternPills(); renderPatterns(); });
+    if (tab === 'vocab') ensureVocab(function () { renderVocabPills(); renderVocab(); });
   }
 
   function setLang(next) {
@@ -2531,6 +3078,7 @@
     renderCatPills();
     renderSurvival();
     if (patReady) { patLimit = PAT_PAGE; renderPatternPills(); renderPatterns(); }
+    if (vocReady) { vocLimit = VOC_PAGE; renderVocabPills(); renderVocab(); }
     renderCompare();
     renderHangul();
     renderSlang();
@@ -3018,7 +3566,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -3163,6 +3711,19 @@
     if (tgt.closest('#quizBanner')) { setTab('quiz'); return; }
     if (tgt.closest('#quizBackBtn')) { setTab(quizReturnTab || 'dialects'); return; }
 
+    /* 📚 Essential Korean Vocabulary 1,000 (v2.1) */
+    if (tgt.closest('#vocabBanner')) { setTab('vocab'); return; }
+    if (tgt.closest('#vocabBackBtn')) { setTab(vocReturnTab || 'dialects'); return; }
+    if (tgt.closest('#vocabProPill')) { openPro('vocab'); return; }
+    var vocSave = tgt.closest('[data-vocab-save]');
+    if (vocSave) { toggleVocabSave(vocSave.getAttribute('data-vocab-save')); return; }
+    var vocModeBtn = tgt.closest('[data-vocab-mode]');
+    if (vocModeBtn) { setVocabMode(vocModeBtn.getAttribute('data-vocab-mode')); return; }
+    var vocPill = tgt.closest('#vocabTopicPills .pill');
+    if (vocPill) { setVocabFilter(vocPill.getAttribute('data-vocfilter')); return; }
+    var vocMore = tgt.closest('[data-vocab-more]');
+    if (vocMore) { vocLimit += VOC_PAGE; renderVocab(); return; }
+
     var regPill = tgt.closest('#regionPills .pill');
     if (regPill) { regionFilter = regPill.getAttribute('data-region'); resetShown('dialects'); renderRegionPills(); renderDialects(); return; }
 
@@ -3265,6 +3826,12 @@
 
     var spk = tgt.closest('[data-speak]');
     if (spk) { playFromButton(spk); return; }
+
+    /* 📚 Vocab flashcard: flip + prev/next (after [data-speak] so the TTS button inside the card stays a TTS tap) */
+    var vFlip = tgt.closest('[data-vocab-flip]');
+    if (vFlip) { flipVocabCard(); return; }
+    if (tgt.closest('[data-vocab-prev]')) { stepVocabFlash(-1); return; }
+    if (tgt.closest('[data-vocab-next]')) { stepVocabFlash(1); return; }
   });
 
   document.addEventListener('keydown', function (ev) {
@@ -3277,6 +3844,7 @@
       var tgt = ev.target instanceof Element ? ev.target : null;
       var tipLock = tgt && tgt.closest('.tip-box.is-locked');
       if (tipLock) { ev.preventDefault(); openPro('tip'); }
+      else if (tgt && tgt.matches && tgt.matches('[data-vocab-flip]')) { ev.preventDefault(); flipVocabCard(); }
     }
   });
 
@@ -3290,6 +3858,7 @@
         if (!$('#proModal').hidden) { closeModal('proModal'); return; }
         if (!$('#repeatModal').hidden) { closeModal('repeatModal'); return; }
         if (activeTab === 'quiz') { setTab(quizReturnTab || 'dialects'); return; }
+        if (activeTab === 'vocab') { setTab(vocReturnTab || 'dialects'); return; }
         if (activeTab !== 'dialects') { setTab('dialects'); return; }
         try {
           if (C.Plugins.App.exitApp) C.Plugins.App.exitApp();
@@ -3365,6 +3934,11 @@
     getLang: function () { return lang; },
     _patternsReady: function () { return patReady; },
     _ensurePatterns: ensurePatterns,
+    _vocabReady: function () { return vocReady; },
+    _ensureVocab: ensureVocab,
+    _vocab: function () { return V; },
+    _vocSaved: readVocSaved,
+    _vocMode: function () { return { mode: vocMode, filter: vocFilter, limit: vocLimit, flashIdx: vocFlashIdx, flipped: vocFlipped }; },
     _langs: LANGS,
     _i18n: I18N,
     setLang: setLang,
