@@ -2577,6 +2577,154 @@
     Object.keys(KFOOD_I18N[code]).forEach(function (key) { I18N[code][key] = KFOOD_I18N[code][key]; });
   });
 
+  /* ───────── 🔍 Global Instant Search (top-bar 🔍 Search + overlay) — i18n (10 learner languages) ───────── */
+  var SEARCH_I18N = {
+    en: {
+      searchBtn: 'Search', searchTitle: '🔍 Search everything', searchBtnAria: 'Search all tabs',
+      searchPh: 'Korean, romanization or your language…',
+      searchHint: 'Type Hangul, romanization or your language — results from every tab, instantly.',
+      searchEmpty: 'No matches. Try another word.',
+      searchClear: 'Clear search', searchClose: 'Close', searchLoading: 'Loading more tabs…',
+      searchCount: function (n) { return n + (n === 1 ? ' match' : ' matches'); },
+      searchTop: function (shown, total) { return 'Top ' + shown + ' of ' + total + ' matches'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('en-US') + ' items · every tab · instant'; },
+      searchOpenIn: function (tab) { return 'Open in ' + tab; },
+      seTabDialects: 'Dialects', seTabSurvival: 'Survival', seTabPatterns: 'Patterns', seTabVocab: 'Vocab',
+      seTabSlang: 'Slang', seTabCinema: 'Cinema', seTabNoir: 'K-Noir', seTabKpop: 'K-Pop', seTabAlbum: 'K-Pop Album',
+      seTabTone: 'Tone', seTabPlaces: 'Places', seTabKfood: 'K-Food'
+    },
+    ja: {
+      searchBtn: '検索', searchTitle: '🔍 すべて検索', searchBtnAria: 'すべてのタブを検索',
+      searchPh: '韓国語・ローマ字・あなたの言語…',
+      searchHint: 'ハングル・ローマ字・母語で入力 — すべてのタブから瞬時に検索します。',
+      searchEmpty: '一致する結果がありません。別の言葉で試してください。',
+      searchClear: '検索をクリア', searchClose: '閉じる', searchLoading: '他のタブを読み込み中…',
+      searchCount: function (n) { return n + ' 件'; },
+      searchTop: function (shown, total) { return '上位 ' + shown + ' 件 / 全 ' + total + ' 件'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('ja-JP') + ' 件 · 全タブ · 即時'; },
+      searchOpenIn: function (tab) { return tab + ' で開く'; },
+      seTabDialects: '方言', seTabSurvival: 'サバイバル', seTabPatterns: 'パターン', seTabVocab: '単語',
+      seTabSlang: 'スラング', seTabCinema: 'Kシネマ', seTabNoir: 'Kノワール', seTabKpop: 'K-POP', seTabAlbum: 'K-POPアルバム',
+      seTabTone: 'トーン', seTabPlaces: '名所', seTabKfood: 'Kフード'
+    },
+    zh: {
+      searchBtn: '搜尋', searchTitle: '🔍 搜尋全部', searchBtnAria: '搜尋所有分頁',
+      searchPh: '韓語、羅馬拼音或你的語言…',
+      searchHint: '輸入韓文、羅馬拼音或你的母語 — 立即搜尋所有分頁。',
+      searchEmpty: '沒有符合的結果，換個詞試試。',
+      searchClear: '清除搜尋', searchClose: '關閉', searchLoading: '正在載入其他分頁…',
+      searchCount: function (n) { return n + ' 筆結果'; },
+      searchTop: function (shown, total) { return '前 ' + shown + ' 筆，共 ' + total + ' 筆'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('zh-TW') + ' 筆 · 全部分頁 · 即時'; },
+      searchOpenIn: function (tab) { return '在「' + tab + '」開啟'; },
+      seTabDialects: '方言', seTabSurvival: '生存', seTabPatterns: '句型', seTabVocab: '單字',
+      seTabSlang: '流行語', seTabCinema: 'K-Cinema', seTabNoir: 'K-Noir', seTabKpop: 'K-POP', seTabAlbum: 'K-POP專輯',
+      seTabTone: '語氣', seTabPlaces: '景點', seTabKfood: '韓食'
+    },
+    es: {
+      searchBtn: 'Buscar', searchTitle: '🔍 Buscar en todo', searchBtnAria: 'Buscar en todas las pestañas',
+      searchPh: 'Coreano, romanización o tu idioma…',
+      searchHint: 'Escribe en hangul, romanización o tu idioma — resultados de todas las pestañas al instante.',
+      searchEmpty: 'Sin coincidencias. Prueba otra palabra.',
+      searchClear: 'Borrar búsqueda', searchClose: 'Cerrar', searchLoading: 'Cargando más pestañas…',
+      searchCount: function (n) { return n + (n === 1 ? ' coincidencia' : ' coincidencias'); },
+      searchTop: function (shown, total) { return 'Top ' + shown + ' de ' + total + ' coincidencias'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('es') + ' elementos · todas las pestañas · al instante'; },
+      searchOpenIn: function (tab) { return 'Abrir en ' + tab; },
+      seTabDialects: 'Dialectos', seTabSurvival: 'Supervivencia', seTabPatterns: 'Patrones', seTabVocab: 'Vocab',
+      seTabSlang: 'Jerga', seTabCinema: 'Cine', seTabNoir: 'K-Noir', seTabKpop: 'K-Pop', seTabAlbum: 'Álbum K-Pop',
+      seTabTone: 'Tono', seTabPlaces: 'Lugares', seTabKfood: 'Comida K'
+    },
+    id: {
+      searchBtn: 'Cari', searchTitle: '🔍 Cari semua', searchBtnAria: 'Cari di semua tab',
+      searchPh: 'Bahasa Korea, romanisasi, atau bahasamu…',
+      searchHint: 'Ketik hangul, romanisasi, atau bahasamu — hasil dari semua tab, instan.',
+      searchEmpty: 'Tidak ada hasil. Coba kata lain.',
+      searchClear: 'Hapus pencarian', searchClose: 'Tutup', searchLoading: 'Memuat tab lain…',
+      searchCount: function (n) { return n + ' hasil'; },
+      searchTop: function (shown, total) { return 'Top ' + shown + ' dari ' + total + ' hasil'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('id') + ' entri · semua tab · instan'; },
+      searchOpenIn: function (tab) { return 'Buka di ' + tab; },
+      seTabDialects: 'Dialek', seTabSurvival: 'Darurat', seTabPatterns: 'Pola', seTabVocab: 'Kosakata',
+      seTabSlang: 'Bahasa Gaul', seTabCinema: 'Sinema', seTabNoir: 'K-Noir', seTabKpop: 'K-Pop', seTabAlbum: 'Album K-Pop',
+      seTabTone: 'Nada', seTabPlaces: 'Tempat', seTabKfood: 'Kuliner K'
+    },
+    vi: {
+      searchBtn: 'Tìm', searchTitle: '🔍 Tìm tất cả', searchBtnAria: 'Tìm trong mọi tab',
+      searchPh: 'Tiếng Hàn, phiên âm hoặc tiếng của bạn…',
+      searchHint: 'Nhập hangul, phiên âm hoặc tiếng của bạn — kết quả từ mọi tab, tức thì.',
+      searchEmpty: 'Không có kết quả. Thử từ khác.',
+      searchClear: 'Xóa tìm kiếm', searchClose: 'Đóng', searchLoading: 'Đang tải thêm tab…',
+      searchCount: function (n) { return n + ' kết quả'; },
+      searchTop: function (shown, total) { return 'Top ' + shown + ' / ' + total + ' kết quả'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('vi') + ' mục · mọi tab · tức thì'; },
+      searchOpenIn: function (tab) { return 'Mở trong ' + tab; },
+      seTabDialects: 'Phương ngữ', seTabSurvival: 'Sinh tồn', seTabPatterns: 'Mẫu câu', seTabVocab: 'Từ vựng',
+      seTabSlang: 'Tiếng lóng', seTabCinema: 'Điện ảnh', seTabNoir: 'K-Noir', seTabKpop: 'K-Pop', seTabAlbum: 'Album K-Pop',
+      seTabTone: 'Ngữ điệu', seTabPlaces: 'Địa điểm', seTabKfood: 'Ẩm thực K'
+    },
+    th: {
+      searchBtn: 'ค้นหา', searchTitle: '🔍 ค้นหาทั้งหมด', searchBtnAria: 'ค้นหาในทุกแท็บ',
+      searchPh: 'เกาหลี คำอ่าน หรือภาษาของคุณ…',
+      searchHint: 'พิมพ์ฮันกึล คำอ่าน หรือภาษาของคุณ — ค้นจากทุกแท็บทันที',
+      searchEmpty: 'ไม่พบผลลัพธ์ ลองคำอื่น',
+      searchClear: 'ล้างการค้นหา', searchClose: 'ปิด', searchLoading: 'กำลังโหลดแท็บอื่น…',
+      searchCount: function (n) { return n + ' ผลลัพธ์'; },
+      searchTop: function (shown, total) { return 'แสดง ' + shown + ' จาก ' + total + ' ผลลัพธ์'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('th') + ' รายการ · ทุกแท็บ · ทันที'; },
+      searchOpenIn: function (tab) { return 'เปิดใน ' + tab; },
+      seTabDialects: 'ภาษาถิ่น', seTabSurvival: 'เอาตัวรอด', seTabPatterns: 'สำนวน', seTabVocab: 'คำศัพท์',
+      seTabSlang: 'สแลง', seTabCinema: 'ซีเนม่า', seTabNoir: 'K-Noir', seTabKpop: 'K-POP', seTabAlbum: 'อัลบั้ม K-POP',
+      seTabTone: 'โทนเสียง', seTabPlaces: 'สถานที่', seTabKfood: 'อาหารเกาหลี'
+    },
+    pt: {
+      searchBtn: 'Buscar', searchTitle: '🔍 Buscar em tudo', searchBtnAria: 'Buscar em todas as abas',
+      searchPh: 'Coreano, romanização ou seu idioma…',
+      searchHint: 'Digite em hangul, romanização ou seu idioma — resultados de todas as abas na hora.',
+      searchEmpty: 'Nenhum resultado. Tente outra palavra.',
+      searchClear: 'Limpar busca', searchClose: 'Fechar', searchLoading: 'Carregando mais abas…',
+      searchCount: function (n) { return n + (n === 1 ? ' resultado' : ' resultados'); },
+      searchTop: function (shown, total) { return 'Top ' + shown + ' de ' + total + ' resultados'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('pt') + ' itens · todas as abas · instantâneo'; },
+      searchOpenIn: function (tab) { return 'Abrir em ' + tab; },
+      seTabDialects: 'Dialetos', seTabSurvival: 'Sobrevivência', seTabPatterns: 'Padrões', seTabVocab: 'Vocabulário',
+      seTabSlang: 'Gíria', seTabCinema: 'Cinema', seTabNoir: 'K-Noir', seTabKpop: 'K-Pop', seTabAlbum: 'Álbum K-Pop',
+      seTabTone: 'Tom', seTabPlaces: 'Lugares', seTabKfood: 'Comida K'
+    },
+    fr: {
+      searchBtn: 'Rechercher', searchTitle: '🔍 Tout rechercher', searchBtnAria: 'Rechercher dans tous les onglets',
+      searchPh: 'Coréen, romanisation ou votre langue…',
+      searchHint: 'Saisissez en hangul, romanisation ou votre langue — résultats de tous les onglets, instantanés.',
+      searchEmpty: 'Aucun résultat. Essayez un autre mot.',
+      searchClear: 'Effacer la recherche', searchClose: 'Fermer', searchLoading: 'Chargement des autres onglets…',
+      searchCount: function (n) { return n + (n === 1 ? ' résultat' : ' résultats'); },
+      searchTop: function (shown, total) { return 'Top ' + shown + ' sur ' + total + ' résultats'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('fr') + ' entrées · tous les onglets · instantané'; },
+      searchOpenIn: function (tab) { return 'Ouvrir dans ' + tab; },
+      seTabDialects: 'Dialectes', seTabSurvival: 'Survie', seTabPatterns: 'Structures', seTabVocab: 'Vocabulaire',
+      seTabSlang: 'Argot', seTabCinema: 'Cinéma', seTabNoir: 'K-Noir', seTabKpop: 'K-Pop', seTabAlbum: 'Album K-Pop',
+      seTabTone: 'Ton', seTabPlaces: 'Lieux', seTabKfood: 'Cuisine K'
+    },
+    de: {
+      searchBtn: 'Suchen', searchTitle: '🔍 Alles durchsuchen', searchBtnAria: 'Alle Tabs durchsuchen',
+      searchPh: 'Koreanisch, Lautschrift oder deine Sprache…',
+      searchHint: 'Gib Hangul, Romanisierung oder deine Sprache ein — Treffer aus allen Tabs, sofort.',
+      searchEmpty: 'Keine Treffer. Versuch ein anderes Wort.',
+      searchClear: 'Suche löschen', searchClose: 'Schließen', searchLoading: 'Weitere Tabs werden geladen…',
+      searchCount: function (n) { return n + ' Treffer'; },
+      searchTop: function (shown, total) { return 'Top ' + shown + ' von ' + total + ' Treffern'; },
+      searchIndexInfo: function (n) { return n.toLocaleString('de') + ' Einträge · alle Tabs · sofort'; },
+      searchOpenIn: function (tab) { return 'In ' + tab + ' öffnen'; },
+      seTabDialects: 'Dialekte', seTabSurvival: 'Survival', seTabPatterns: 'Muster', seTabVocab: 'Vokabeln',
+      seTabSlang: 'Slang', seTabCinema: 'Kino', seTabNoir: 'K-Noir', seTabKpop: 'K-Pop', seTabAlbum: 'K-Pop-Album',
+      seTabTone: 'Ton', seTabPlaces: 'Orte', seTabKfood: 'K-Food'
+    }
+  };
+  Object.keys(SEARCH_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(SEARCH_I18N[code]).forEach(function (key) { I18N[code][key] = SEARCH_I18N[code][key]; });
+  });
+
   /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
   var KIT_GROUPS = [
     { id: 'maps', emoji: '🗺️', key: 'kitGroupMaps', sub: 'kitGroupMapsSub' },
@@ -3000,6 +3148,7 @@
       var delta = (ar.left - br.left) - (bar.clientWidth - ar.width) / 2;
       if (delta > 1 || delta < -1) bar.scrollLeft = Math.max(0, bar.scrollLeft + delta);
     }
+    applySearchI18n();
   }
 
   /* ───────── Dialects tab ───────── */
@@ -5171,6 +5320,359 @@
     if (em) em.hidden = items.length > 0;
   }
 
+  /* ───────── 🔍 Global Instant Search — top-bar 🔍 Search + overlay across every tab ─────────
+     Tapping the top-bar 🔍 Search opens a sheet that searches EVERY tab at once by Hangul,
+     romanization (roman / easy phonetic / kana / zh phonetics) or the current + English meaning.
+     A normalized index is lazily built on first open (and rebuilt whenever a lazy dataset such as
+     Vocab 2,000 · Patterns 1,000 · Tone 100 · Places · K-Food · K-Pop Mini-Album finishes loading),
+     so startup stays untouched. Results are ranked by match quality and capped at SEARCH_MAX. */
+  var SEARCH_MAX = 40;
+  var searchIndex = null;
+  var searchIndexLang = null;
+  var searchOpen = false;
+  var searchTimer = null;
+  var searchResults = [];
+  var searchTotal = 0;
+  var SEARCH_BADGES = {
+    dialects: ['🗣️', 'seTabDialects'], survival: ['🆘', 'seTabSurvival'], patterns: ['🧩', 'seTabPatterns'],
+    vocab: ['📚', 'seTabVocab'], slang: ['😎', 'seTabSlang'], cinema: ['🎬', 'seTabCinema'],
+    noir: ['🕶️', 'seTabNoir'], kpop: ['🎤', 'seTabKpop'], album: ['🎧', 'seTabAlbum'],
+    tone: ['🎭', 'seTabTone'], places: ['🗺️', 'seTabPlaces'], kfood: ['🍜', 'seTabKfood']
+  };
+  var SEARCH_TAB_KEYS = {
+    dialects: 'seTabDialects', survival: 'seTabSurvival', patterns: 'seTabPatterns', vocab: 'seTabVocab',
+    slang: 'seTabSlang', cinema: 'seTabCinema', kpop: 'seTabKpop', tone: 'seTabTone',
+    places: 'seTabPlaces', kfood: 'seTabKfood'
+  };
+
+  /* Lowercase, strip Latin diacritics, turn punctuation into spaces — Hangul stays composed. */
+  function normSearch(s) {
+    s = String(s == null ? '' : s).toLowerCase();
+    s = s.replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, function (ch) {
+      try { return ch.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { return ch; }
+    });
+    return s.replace(/[’'`"“”‘.,!?¿¡。、，！？:;()\[\]{}<>_/\\~·•…—–|+*=]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function searchAllDataReady() {
+    return patReady && vocReady && kpaReady && toneReady && placesReady && kfoodReady;
+  }
+  function searchDataArrived() {
+    if (!searchIndex) return;
+    searchIndex = null;
+    if (searchOpen) renderSearchResults();
+  }
+  function ensureSearchData() {
+    try { ensurePatterns(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureVocab(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureKpopAlbum(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureTone(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensurePlaces(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureKfood(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+  }
+
+  function buildSearchIndex() {
+    var out = [];
+    var seq = 0;
+    function add(e) {
+      e.nKo = normSearch(e.ko);
+      e.nRom = normSearch(e.rom || '');
+      e.nMean = normSearch((e.mean || '') + ' ' + (e.meanEn || ''));
+      e.nExtra = normSearch(e.extra || '');
+      e.hay = e.nKo + ' ' + e.nRom + ' ' + e.nMean + ' ' + e.nExtra;
+      e.order = seq++;
+      out.push(e);
+    }
+
+    /* ── Dialects (1,000 expressions across 5 regions) ── */
+    D.regions.forEach(function (r) {
+      var rExtra = [r.name_en || '', r.short_en || '', r.name_ja || '', r.name_zh || '', L(r, 'name_'), L(r, 'short_')].join(' ');
+      r.items.forEach(function (it) {
+        var sit = sitById[it.sit];
+        add({
+          kind: 'dialects', tab: 'dialects', badge: 'dialects', id: it.id,
+          ko: it.ko, phon: dPhon(it),
+          rom: [it.roman, it.easy_phonetic, it.kana, it.zh_phon].join(' '),
+          mean: dMeaning(it), meanEn: it.en,
+          sub: r.flag + ' ' + rPill(r) + (sit ? ' · ' + sit.icon + ' ' + sitShort(sit) : ''),
+          speak: it.ko, clip: clipForItem(it),
+          extra: rExtra + ' ' + (it.standard || '') + (sit ? ' ' + (sit.label_en || '') + ' ' + sitLabel(sit) : '')
+        });
+      });
+    });
+
+    /* ── Survival (800 phrases across 16 categories) ── */
+    S.items.forEach(function (it) {
+      var cat = catById[it.category];
+      add({
+        kind: 'survival', tab: 'survival', badge: 'survival', id: it.id,
+        ko: it.hangul, phon: sPhon(it),
+        rom: [it.easy_phonetic, it.kana, it.zh_phon].join(' '),
+        mean: sMeaning(it), meanEn: it.meaning_en,
+        sub: (cat ? cat.icon + ' ' + catName(cat) : '') + (it.polite_level ? ' · ' + (it.polite_level === 'polite' ? t('politeLabel') : t('casualLabel')) : ''),
+        speak: it.hangul, clip: null,
+        extra: cat ? [(cat.name_en || ''), (cat.tagline_en || ''), catName(cat)].join(' ') : ''
+      });
+    });
+
+    /* ── Core Patterns (1,000 — lazy data-patterns.js) ── */
+    if (P && P.items) {
+      P.items.forEach(function (it) {
+        var pc = patCatById[it.category];
+        var ex0 = it.examples && it.examples[0];
+        add({
+          kind: 'patterns', tab: 'patterns', badge: 'patterns', id: it.id,
+          ko: it.pattern, phon: patPhon(it),
+          rom: [it.easy, it.kana, it.zh_phon].join(' '),
+          mean: patMeaning(it), meanEn: it.meaning_en,
+          sub: pc ? pc.icon + ' ' + patCatName(pc) : '',
+          speak: it.pattern, clip: null,
+          extra: [(pc ? pc.name_en || '' : ''), ex0 ? (ex0.ko || '') + ' ' + (ex0.meaning_en || '') : ''].join(' ')
+        });
+      });
+    }
+
+    /* ── Essential Vocab (2,000 — lazy data-vocab.js) ── */
+    if (V && V.items) {
+      V.items.forEach(function (it) {
+        var tp = vocCatById[it.cat];
+        add({
+          kind: 'vocab', tab: 'vocab', badge: 'vocab', id: it.id,
+          ko: it.ko, phon: vocPhon(it),
+          rom: [it.easy, it.kana, it.zh_phon].join(' '),
+          mean: vocMeaning(it), meanEn: it.meaning_en,
+          sub: tp ? tp.icon + ' ' + vocCatName(tp) : '',
+          speak: it.ko, clip: null,
+          extra: [(tp ? tp.name_en || '' : ''), it.ex_ko || '', it.ex_en || ''].join(' ')
+        });
+      });
+    }
+
+    /* ── Slang (500) · K-Cinema (630 incl. K-Noir 30) · K-Pop Fan (100) ── */
+    function addPack(list, kind, badgeFn) {
+      (list || []).forEach(function (it) {
+        add({
+          kind: kind, tab: kind, badge: badgeFn ? badgeFn(it) : kind, id: it.id,
+          ko: it.ko, phon: packPhon(it),
+          rom: [it.easy, it.kana, it.zhPhon].join(' '),
+          mean: packMeaning(it), meanEn: it.meaning && it.meaning.en,
+          sub: (it.emoji ? it.emoji + ' ' : '') + packTag(it),
+          speak: it.ko,
+          clip: packHasAudio(it, kind) ? (PACK_AUDIO_BASE + it.clip) : null,
+          extra: [(it.tag && it.tag.en) || '', (it.tone && it.tone.en) || ''].join(' ')
+        });
+      });
+    }
+    addPack(CAT_SLANG, 'slang', null);
+    addPack(CAT_CINEMA, 'cinema', function (it) { return it.cat === 'noir' ? 'noir' : 'cinema'; });
+    addPack(CAT_KPOP, 'kpop', null);
+
+    /* ── K-Pop Mini-Album (100 songs — titles, key phrases & lyrics · lazy data-kpop-album-100.js) ── */
+    if (KPA && KPA.tracks) {
+      KPA.tracks.forEach(function (tr, i) {
+        var no = String(tr.track_no || (i + 1));
+        var kp = (tr.key_phrases || []).map(function (k) { return (k.ko || '') + ' ' + (k.rom || '') + ' ' + (k.en || ''); }).join(' ');
+        add({
+          kind: 'album', tab: 'kpop', badge: 'album', id: tr.id,
+          ko: tr.title_ko || tr.title_en || '', phon: tr.title_en || '',
+          rom: '',
+          mean: tr.theme_en || tr.title_en || '', meanEn: tr.title_en || '',
+          sub: 'Vol. ' + (tr.vol || 1) + ' · #' + (no.length < 2 ? '0' + no : no) + (tr.genre ? ' · ' + tr.genre : ''),
+          speak: tr.title_ko || tr.title_en || '',
+          clip: tr.filename ? (KPA_BASE + tr.filename) : null,
+          extra: [tr.title_en || '', tr.theme_ko || '', tr.theme_en || '', kp, tr.lyrics_ko || '', tr.lyrics_rom || '', tr.lyrics_en || ''].join(' ')
+        });
+      });
+    }
+
+    /* ── Nunchi · Tone Slider (100 sets × 3 temperatures — lazy data-tone-100.js) ── */
+    if (TS && TS.sets) {
+      var TONE_LVS = [['casual', 'toneLvCasual'], ['polite', 'toneLvPolite'], ['formal', 'toneLvFormal']];
+      TS.sets.forEach(function (st) {
+        TONE_LVS.forEach(function (lv) {
+          var f = st[lv[0]];
+          if (!f || !f.ko) return;
+          add({
+            kind: 'tone', tab: 'tone', badge: 'tone', id: st.id + '-' + lv[0],
+            ko: f.ko, phon: f.rom || '',
+            rom: f.rom || '',
+            mean: f.en || '', meanEn: f.en || '',
+            sub: t(lv[1]) + ' · ' + (st.situation_en || ''),
+            speak: f.ko, clip: null,
+            extra: [st.situation_ko || '', st.situation_en || '', t('toneCat_' + st.category) || ''].join(' ')
+          });
+        });
+      });
+    }
+
+    /* ── Korea Top 20 Places (lazy data-places-20.js) ── */
+    if (PL && PL.places) {
+      PL.places.forEach(function (p) {
+        add({
+          kind: 'places', tab: 'places', badge: 'places', id: p.id,
+          ko: p.name_ko, phon: '',
+          rom: '',
+          mean: p.name_en || '', meanEn: p.name_en || '',
+          sub: '📍 ' + (t('placesRegion_' + p.region) || p.region || ''),
+          speak: p.name_ko, clip: null,
+          extra: [p.name_en || '', p.tagline_en || '', p.transit_ko || '', p.transit_rom || '', p.transit_en || '', p.region || ''].join(' ')
+        });
+      });
+    }
+
+    /* ── K-Food 20 (lazy data-kfood-20.js) ── */
+    if (KF && KF.items) {
+      KF.items.forEach(function (d) {
+        add({
+          kind: 'kfood', tab: 'kfood', badge: 'kfood', id: 'kf-' + String(parseInt(d.id, 10) || 0).padStart(2, '0'),
+          ko: d.name_ko, phon: '',
+          rom: d.order_rom || '',
+          mean: d.name_en || '', meanEn: d.name_en || '',
+          sub: kfoodCatLabel(d.category),
+          speak: d.name_ko, clip: null,
+          extra: [d.name_en || '', d.tagline_en || '', d.order_ko || '', d.order_rom || '', d.order_en || '', d.local_tip_en || ''].join(' ')
+        });
+      });
+    }
+
+    return out;
+  }
+
+  function searchFieldScore(text, q, wEq, wPre, wIn) {
+    if (!text || !q) return 0;
+    var i = text.indexOf(q);
+    if (i < 0) return 0;
+    if (text === q) return wEq;
+    if (i === 0 || text.charAt(i - 1) === ' ') return wPre;
+    return wIn;
+  }
+
+  function runSearchQuery(raw) {
+    var q = normSearch(raw);
+    if (!q || !searchIndex || !searchIndex.length) return { total: 0, list: [] };
+    var toks = q.split(' ').filter(Boolean);
+    var hits = [];
+    for (var i = 0; i < searchIndex.length; i++) {
+      var e = searchIndex[i];
+      var sc = 0, ok = true;
+      for (var k = 0; k < toks.length; k++) {
+        var tk = toks[k];
+        if (e.hay.indexOf(tk) < 0) { ok = false; break; }
+        sc += searchFieldScore(e.nKo, tk, 120, 70, 34) +
+              searchFieldScore(e.nRom, tk, 60, 36, 16) +
+              searchFieldScore(e.nMean, tk, 56, 32, 14) +
+              (e.nExtra.indexOf(tk) >= 0 ? 4 : 0);
+      }
+      if (!ok) continue;
+      if (toks.length > 1) {
+        sc += searchFieldScore(e.nKo, q, 150, 90, 0) + searchFieldScore(e.nMean, q, 70, 44, 0);
+      }
+      hits.push({ e: e, s: sc });
+    }
+    hits.sort(function (a, b) { return b.s - a.s || a.e.order - b.e.order; });
+    return { total: hits.length, list: hits.slice(0, SEARCH_MAX).map(function (h) { return h.e; }) };
+  }
+
+  function searchBadgeLabel(b) {
+    var d = SEARCH_BADGES[b] || SEARCH_BADGES.vocab;
+    return d[0] + ' ' + t(d[1]);
+  }
+  function searchTabLabel(tab) { return t(SEARCH_TAB_KEYS[tab] || 'searchBtn'); }
+
+  function searchRowHTML(e) {
+    var nKo = normSearch(e.ko);
+    var phon = e.phon && normSearch(e.phon) !== nKo ? '<span class="srch-phon notranslate" translate="no">' + esc(e.phon) + '</span>' : '';
+    var mean = e.mean && normSearch(e.mean) !== nKo ? '<span class="srch-mean">' + esc(e.mean) + '</span>' : '';
+    var play = e.speak
+      ? '<button class="srch-play" type="button" data-speak="' + esc(e.speak) + '"' + (e.clip ? ' data-clip="' + esc(e.clip) + '"' : '') + ' data-rate="1" aria-label="' + esc(t('listen') + ': ' + e.speak) + '">🔊</button>'
+      : '<span class="srch-play srch-play-off" aria-hidden="true"></span>';
+    var openLbl = tFn('searchOpenIn', searchTabLabel(e.tab));
+    return '<div class="srch-item" role="listitem">' + play +
+      '<button class="srch-main" type="button" data-srch-go="' + esc(e.tab) + '" aria-label="' + esc(openLbl + ': ' + e.ko) + '">' +
+        '<span class="srch-top"><span class="srch-badge srch-b-' + esc(e.badge) + '">' + esc(searchBadgeLabel(e.badge)) + '</span>' +
+        (e.sub ? '<span class="srch-sub">' + esc(e.sub) + '</span>' : '') + '</span>' +
+        '<span class="srch-ko notranslate" lang="ko" translate="no">' + esc(e.ko) + '</span>' +
+        phon + mean +
+      '</button></div>';
+  }
+
+  function renderSearchResults() {
+    var inp = $('#searchInput');
+    var box = $('#searchResults');
+    if (!inp || !box) return;
+    var q = inp.value || '';
+    var clr = $('#searchClear');
+    if (clr) clr.hidden = !q;
+    var promptEl = $('#searchPrompt');
+    var emptyEl = $('#searchEmpty');
+    var metaEl = $('#searchMeta');
+    if (!searchIndex || searchIndexLang !== lang) {
+      searchIndex = buildSearchIndex();
+      searchIndexLang = lang;
+    }
+    var nq = normSearch(q);
+    if (!nq) {
+      searchResults = []; searchTotal = 0;
+      box.innerHTML = '';
+      box.hidden = true;
+      if (promptEl) promptEl.hidden = false;
+      if (emptyEl) emptyEl.hidden = true;
+      if (metaEl) metaEl.textContent = searchAllDataReady() ? tFn('searchIndexInfo', searchIndex.length) : t('searchLoading');
+      return;
+    }
+    if (promptEl) promptEl.hidden = true;
+    var res = runSearchQuery(q);
+    searchResults = res.list; searchTotal = res.total;
+    box.hidden = res.total === 0;
+    box.innerHTML = res.list.map(searchRowHTML).join('');
+    if (emptyEl) emptyEl.hidden = res.total > 0;
+    if (metaEl) {
+      if (!res.total) metaEl.textContent = '';
+      else if (res.total > res.list.length) metaEl.textContent = tFn('searchTop', res.list.length, res.total);
+      else metaEl.textContent = tFn('searchCount', res.total);
+    }
+  }
+
+  function onSearchInput() {
+    var inp = $('#searchInput');
+    var clr = $('#searchClear');
+    if (inp && clr) clr.hidden = !inp.value;
+    if (searchTimer) window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(function () { searchTimer = null; renderSearchResults(); }, 150);
+  }
+
+  function applySearchI18n() {
+    var btn = $('#globalSearchBtn');
+    if (btn) btn.setAttribute('aria-label', t('searchBtnAria'));
+    var inp = $('#searchInput');
+    if (inp) { inp.setAttribute('placeholder', t('searchPh')); inp.setAttribute('aria-label', t('searchPh')); }
+    var clr = $('#searchClear');
+    if (clr) clr.setAttribute('aria-label', t('searchClear'));
+    var cls = $('#searchClose');
+    if (cls) cls.setAttribute('aria-label', t('searchClose'));
+  }
+
+  function openSearch() {
+    var m = $('#searchModal');
+    if (!m || !m.hidden) return;
+    if (!$('#repeatModal').hidden) closeModal('repeatModal');
+    if (!$('#proModal').hidden) closeModal('proModal');
+    stopAudio();
+    searchOpen = true;
+    m.hidden = false;
+    document.body.classList.add('modal-open');
+    ensureSearchData();
+    applySearchI18n();
+    renderSearchResults();
+    var inp = $('#searchInput');
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} } }
+  }
+
+  function searchJump(tab) {
+    closeModal('searchModal');
+    if (tab) setTab(tab);
+  }
+
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 630) */
   var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'kit'];
@@ -5210,6 +5712,7 @@
     stopAudio();
     stopPackAudio();
     applyStaticI18n();
+    if (searchOpen) { searchIndex = null; renderSearchResults(); }
     renderRegionPills();
     renderSitPills();
     renderDialects();
@@ -5757,7 +6260,14 @@
     if (!m || m.hidden) return;
     m.hidden = true;
     if (id === 'repeatModal') { stopMic(); stopAudio(); rep.busy = false; }
-    if ($('#repeatModal').hidden && $('#proModal').hidden) document.body.classList.remove('modal-open');
+    if (id === 'searchModal') {
+      searchOpen = false;
+      if (searchTimer) { window.clearTimeout(searchTimer); searchTimer = null; }
+      stopAudio();
+      var gb = $('#globalSearchBtn');
+      if (gb) { try { gb.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    if ($('#repeatModal').hidden && $('#proModal').hidden && $('#searchModal').hidden) document.body.classList.remove('modal-open');
   }
 
   /* ───────── Toast ───────── */
@@ -5856,6 +6366,22 @@
 
     var closeEl = tgt.closest('[data-close]');
     if (closeEl) { closeModal(closeEl.getAttribute('data-close')); return; }
+
+    /* 🔍 Global Instant Search */
+    if (tgt.closest('#globalSearchBtn')) { openSearch(); return; }
+    if (tgt.closest('#searchClear')) {
+      var sclrInp = $('#searchInput');
+      if (sclrInp) { sclrInp.value = ''; onSearchInput(); try { sclrInp.focus(); } catch (e) {} }
+      return;
+    }
+    var srchGo = tgt.closest('[data-srch-go]');
+    if (srchGo) { searchJump(srchGo.getAttribute('data-srch-go')); return; }
+    var srchSug = tgt.closest('[data-srch-suggest]');
+    if (srchSug) {
+      var sugInp = $('#searchInput');
+      if (sugInp) { sugInp.value = srchSug.getAttribute('data-srch-suggest') || ''; onSearchInput(); try { sugInp.focus(); } catch (e) {} }
+      return;
+    }
 
     var tabBtn = tgt.closest('.mode-tab');
     if (tabBtn) { setTab(tabBtn.getAttribute('data-tab')); return; }
@@ -6032,11 +6558,17 @@
     if (!tgt) return;
     var tr = tgt.closest('.tone-range[data-tone-range]');
     if (tr) setToneLevel(tr.getAttribute('data-tone-range'), Number(tr.value));
+    if (tgt.id === 'searchInput') onSearchInput();
   });
 
   document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && ev.target instanceof Element && ev.target.id === 'searchInput') {
+      if (searchResults.length) { ev.preventDefault(); searchJump(searchResults[0].tab); }
+      return;
+    }
     if (ev.key === 'Escape') {
-      if (!$('#repeatModal').hidden) closeModal('repeatModal');
+      if (!$('#searchModal').hidden) closeModal('searchModal');
+      else if (!$('#repeatModal').hidden) closeModal('repeatModal');
       else if (!$('#proModal').hidden) closeModal('proModal');
       return;
     }
@@ -6060,6 +6592,7 @@
     if (!isNativeApp() || !C.Plugins || !C.Plugins.App || !C.Plugins.App.addListener) return;
     try {
       C.Plugins.App.addListener('backButton', function () {
+        if (!$('#searchModal').hidden) { closeModal('searchModal'); return; }
         if (!$('#proModal').hidden) { closeModal('proModal'); return; }
         if (!$('#repeatModal').hidden) { closeModal('repeatModal'); return; }
         if (activeTab === 'quiz') { setTab(quizReturnTab || 'dialects'); return; }
@@ -6208,6 +6741,21 @@
       };
     },
     isPro: isPro,
+    _search: function () {
+      return {
+        open: searchOpen, lang: searchIndexLang, ready: searchAllDataReady(),
+        indexed: searchIndex ? searchIndex.length : 0,
+        total: searchTotal, shown: searchResults.length, max: SEARCH_MAX,
+        modalHidden: $('#searchModal') ? $('#searchModal').hidden : true,
+        results: searchResults.slice(0, 12).map(function (e) { return { kind: e.kind, tab: e.tab, id: e.id, ko: e.ko, mean: e.mean, clip: e.clip || null }; })
+      };
+    },
+    _searchQuery: function (q) {
+      if (!searchIndex || searchIndexLang !== lang) { searchIndex = buildSearchIndex(); searchIndexLang = lang; }
+      var r = runSearchQuery(q);
+      return { total: r.total, shown: r.list.length, list: r.list.map(function (e) { return { kind: e.kind, tab: e.tab, id: e.id, ko: e.ko, mean: e.mean, clip: e.clip || null }; }) };
+    },
+    openSearch: openSearch,
     speak: speakPhrase,
     toast: showToast,
     t: t,

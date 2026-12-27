@@ -1149,3 +1149,67 @@ body.kit-open .hero, body.kit-open .quiz-entry, body.kit-open .wb-entry, body.ki
   .kf-meta { gap: 7px 8px; }
   .kf-chip { font-size: 12.5px; }
 }
+
+/* ═════════ 🔍 Global Instant Search — top-bar 🔍 Search button + overlay across every tab (2026-12-28) ═════════ */
+.search-pill { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; min-width: 44px; padding: 0 11px; border-radius: 999px; background: var(--coral-soft); border: 1.5px solid var(--coral-line); color: var(--coral-d); font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; line-height: 1; transition: transform .12s, background .15s; }
+.search-pill:active { transform: scale(.96); }
+.search-pill > span[aria-hidden] { font-size: 13px; line-height: 1; }
+.search-modal { align-items: flex-start; padding: 10px 8px 0; }
+.search-sheet { display: flex; flex-direction: column; max-height: calc(100dvh - 20px); border-radius: 26px; padding: 12px 14px 14px; overflow: hidden; }
+.srch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.srch-title { font-size: 15px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.srch-close { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #F3ECDE; color: var(--ink-2); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+.srch-bar { margin-top: 9px; display: flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--coral-line); border-radius: 16px; padding: 0 6px 0 12px; min-height: 48px; box-shadow: 0 8px 20px -16px rgba(196,59,38,.7); }
+.srch-bar:focus-within { border-color: var(--coral-btn); box-shadow: 0 0 0 3px rgba(196,59,38,.16); }
+.srch-input:focus-visible { outline: none; }
+.srch-bar-ico { font-size: 15px; flex: none; line-height: 1; }
+.srch-input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; font-weight: 700; color: var(--ink); padding: 12px 0; line-height: 1.25; }
+.srch-input::placeholder { color: var(--ink-3); font-weight: 600; font-size: 13px; letter-spacing: -.01em; }
+.srch-input::-webkit-search-cancel-button, .srch-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.srch-clear { flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--ink-2); font-size: 12px; font-weight: 800; display: grid; place-items: center; background: #F6F0E4; }
+.srch-meta { min-height: 17px; margin: 7px 2px 0; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+.srch-prompt { padding: 8px 2px 4px; }
+.srch-prompt-txt { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; }
+.srch-sugs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.srch-sug { min-height: 40px; padding: 8px 13px; border-radius: 999px; background: var(--bg); border: 1.5px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.1; transition: transform .12s, border-color .15s; }
+.srch-sug:active { transform: scale(.96); }
+.srch-list { flex: 1 1 auto; min-height: 0; margin-top: 4px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 7px; padding-bottom: 4px; }
+.srch-empty { padding: 26px 10px 22px; }
+.srch-item { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 7px 8px 7px 9px; box-shadow: var(--shadow); flex: none; }
+.srch-play { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--coral-soft); color: var(--coral-d); display: grid; place-items: center; font-size: 16px; transition: transform .12s, background .15s; }
+.srch-play:active { transform: scale(.92); }
+.srch-play.is-playing { background: var(--coral-btn); color: #fff; }
+.srch-play-off { background: #F3ECDE; opacity: .5; }
+.srch-main { flex: 1 1 auto; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 1px; padding: 3px 20px 3px 2px; position: relative; }
+.srch-main::after { content: "›"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 700; color: var(--ink-3); line-height: 1; }
+.srch-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+.srch-badge { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; padding: 2px 7px; border-radius: 999px; line-height: 1.35; white-space: nowrap; }
+.srch-b-dialects { background: var(--sky); color: var(--sky-ink); }
+.srch-b-survival { background: var(--mint); color: var(--mint-ink); }
+.srch-b-patterns { background: #EFE7FB; color: #6137A6; }
+.srch-b-vocab { background: var(--sand); color: var(--sand-ink); }
+.srch-b-slang { background: var(--coral-soft); color: var(--coral-d); }
+.srch-b-cinema { background: #E9EDF7; color: var(--ink); }
+.srch-b-noir { background: #15243F; color: #FFF4E8; }
+.srch-b-kpop { background: #FFE4EF; color: #B2266A; }
+.srch-b-album { background: #FFE4EF; color: #B2266A; }
+.srch-b-tone { background: #FFF1D4; color: #8A5209; }
+.srch-b-places { background: var(--sky); color: var(--sky-ink); }
+.srch-b-kfood { background: var(--coral-soft); color: var(--coral-d); }
+.srch-sub { font-size: 10.5px; font-weight: 700; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.srch-ko { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1.28; word-break: keep-all; overflow-wrap: anywhere; }
+.srch-phon { display: block; font-size: 11.5px; font-weight: 700; color: var(--coral-d); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srch-mean { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.32; }
+@media (max-width: 369px) {
+  .search-pill { padding: 0 12px; }
+  .search-pill-txt { display: none; }
+}
+@media (max-width: 359px) {
+  .search-pill { min-height: 44px; padding: 0 11px; }
+  .srch-ko { font-size: 15px; }
+  .srch-title { font-size: 14px; }
+}
+@media (min-width: 900px) {
+  .search-modal { padding-top: 22px; }
+  .search-sheet { max-height: calc(100dvh - 44px); }
+}

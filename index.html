@@ -38,6 +38,9 @@
       <span class="brand-sub">Korean</span>
     </div>
     <div class="top-right">
+      <button class="search-pill" type="button" id="globalSearchBtn" aria-haspopup="dialog" aria-controls="searchModal" aria-label="Search all tabs">
+        <span aria-hidden="true">🔍</span><span class="search-pill-txt" data-i18n="searchBtn">Search</span>
+      </button>
       <button class="pro-pill" type="button" id="proTopBtn"><span>👑</span> Pro</button>
     </div>
   </header>
@@ -718,6 +721,34 @@
       <button class="btn-secondary" type="button" id="manageBtn" data-i18n="manageBtn">Manage subscription</button>
     </div>
     <button class="pro-later" type="button" data-close="proModal" data-i18n="proLater">Maybe later</button>
+  </div>
+</div>
+
+<!-- ───────── 🔍 Global Instant Search — top-bar button + overlay across every tab ───────── -->
+<div class="modal search-modal" id="searchModal" hidden>
+  <div class="modal-backdrop" data-close="searchModal"></div>
+  <div class="sheet search-sheet" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="srch-head">
+      <h2 class="srch-title" id="searchTitle" data-i18n="searchTitle">🔍 Search everything</h2>
+      <button class="srch-close" type="button" id="searchClose" data-close="searchModal" aria-label="Close">✕</button>
+    </div>
+    <div class="srch-bar">
+      <span class="srch-bar-ico" aria-hidden="true">🔍</span>
+      <input id="searchInput" class="srch-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Korean, romanization or your language…" aria-label="Search everything">
+      <button class="srch-clear" type="button" id="searchClear" aria-label="Clear search" hidden>✕</button>
+    </div>
+    <p class="srch-meta" id="searchMeta" aria-live="polite"></p>
+    <div class="srch-prompt" id="searchPrompt">
+      <p class="srch-prompt-txt" data-i18n="searchHint">Type Hangul, romanization or your language — results from every tab, instantly.</p>
+      <div class="srch-sugs">
+        <button class="srch-sug" type="button" data-srch-suggest="안녕" lang="ko">안녕</button>
+        <button class="srch-sug" type="button" data-srch-suggest="밥" lang="ko">밥</button>
+        <button class="srch-sug" type="button" data-srch-suggest="hello">hello</button>
+        <button class="srch-sug" type="button" data-srch-suggest="busan">busan</button>
+      </div>
+    </div>
+    <div class="srch-list" id="searchResults" role="list" aria-label="Search results"></div>
+    <div class="empty srch-empty" id="searchEmpty" hidden data-i18n="searchEmpty">No matches. Try another word.</div>
   </div>
 </div>
 
