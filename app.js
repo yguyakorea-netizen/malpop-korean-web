@@ -1,7 +1,7 @@
 /* MalPop Korean — app logic (EN | 日本語 | 中文 | ES | ID | VI | TH | PT | FR | DE — 10 learner languages)
    Data: data-dialects.js (1,000 expressions, 5 regions, 200 compare sets = 1,000 regional sentences)
          data-survival.js (800 survival expressions, 16 categories, 3 free + 47 pro each)
-         data-patterns.js (1,000 core patterns × 2 examples = 2,000, 10 categories, 1 free + 99 pro each)
+         data-patterns.js (1,000 core patterns × 2 examples = 2,000, 10 categories, 1 free + 99 pro each) + data-patterns-ext2k.js (+2,000 patterns, categories #101–#300, 1 example each → 3,000 patterns / 4,000 examples total)
          — loaded lazily on first open of the Patterns tab (v1.9) so startup stays instant
          data-vocab.js (2,000 essential words × 1 example = 2,000, 10 topics, 5 free + 195 pro each · card list + flashcard)
          — loaded lazily on first open of the 📚 Vocab (2,000) banner (v2.1)
@@ -24,7 +24,7 @@
 
   var D = window.MALPOP_KR_DIALECTS;
   var S = window.MALPOP_KR_SURVIVAL;
-  var P = null; /* 1,000 core patterns — lazily loaded from data-patterns.js (v1.9) */
+  var P = null; /* 3,000 core patterns — lazily loaded from data-patterns.js (v1.9) + data-patterns-ext2k.js (+2,000, v2.6) */
   var H = window.MALPOP_KR_HANGUL || null; /* 🔤 3-Minute Hangul cheat sheet (v1.6, 100% free) */
   var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 500 · Cinema 630 · K-Pop 100) */
   if (!D || !S) { console.error('MalPop Korean: data files failed to load'); return; }
@@ -43,17 +43,17 @@
     en: {
       docTitle: 'MalPop Korean — Learn Real Korean & Regional Dialects',
       heroTitle: 'Speak real Korean,<br>one pop at a time.',
-      heroSub: '1,000 core patterns · 1,000 dialects · 800 survival · 3-min Hangul',
+      heroSub: '3,000 core patterns · 1,000 dialects · 800 survival · 3-min Hangul',
       phonTitle: 'Easy Phonetic',
       phonSample: '“bop moot-nah?” style',
       tabDialects: 'Dialects (1,000)',
       tabSurvival: 'Survival (800)',
-      tabPatterns: 'Patterns (1,000)',
+      tabPatterns: 'Patterns (3,000)',
       tabCompare: 'Compare (200)',
       metaHintDialect: 'Tap 🔊 to hear it',
       metaHintSurvival: 'First 3 free in every category',
       metaHintPatterns: '1st pattern in every category is free',
-      catFreePatterns: '1 free · 99 pro',
+      catFreePatterns: '1 free · 299 pro',
       patternFree: 'FREE',
       examplesLabel: 'Examples',
       countPatterns: function (n) { return n + (n === 1 ? ' pattern' : ' patterns'); },
@@ -109,9 +109,9 @@
       repLeft: function (left) { return 'Free repeats left today: ' + left; },
       repAudioNote: '🔇 Audio isn’t available here — read it out loud, then tap Next.',
       proTitle: 'Go <span>Pro</span>',
-      proSub: 'Unlock Core Patterns 1,000, every Survival phrase, every region comparison, every cultural tip — and unlimited 3× repeats.',
-      proF0t: 'Core Patterns 1,000 (990 unlocked)',
-      proF0s: '1st pattern in each of the 10 categories free · unlock the other 990',
+      proSub: 'Unlock Core Patterns 3,000, every Survival phrase, every region comparison, every cultural tip — and unlimited 3× repeats.',
+      proF0t: 'Core Patterns 3,000 (2,990 unlocked)',
+      proF0s: '1st pattern in each of the 10 categories free · unlock the other 2,990',
       proF1t: 'All 800 Survival Korean phrases',
       proF1s: '3 free in every category · unlock the other 752',
       proF2t: 'All 200 region comparisons',
@@ -141,7 +141,7 @@
       proNoteCompare: 'Sets #04–#200 are included with Pro. Free preview: #01–#03.',
       proNoteTip: 'This cultural tip is included with Pro. Free tip preview: the first 3 sets.',
       proNoteSurvival: 'Survival Korean: the first 3 phrases in each category are free — the other 752 are Pro.',
-      proNotePatterns: 'Core Patterns: the 1st pattern in every category is free — the other 990 are Pro.',
+      proNotePatterns: 'Core Patterns: the 1st pattern in every category is free — the other 2,990 are Pro.',
       quizBannerTitle: "Today's 1-Min Quiz",
       quizBannerBadge: 'Daily 5',
       quizBannerSub: '5 new questions every day · 120 slang & dialect Qs · 1 minute',
@@ -185,17 +185,17 @@
     ja: {
       docTitle: 'MalPop Korean — 本物の韓国語と方言をひとくちずつ',
       heroTitle: '本物の韓国語を、<br>ひとくちずつ。',
-      heroSub: '核心パターン 1,000 · 方言 1,000 · サバイバル 800 · 3分ハングル',
+      heroSub: '核心パターン 3,000 · 方言 1,000 · サバイバル 800 · 3分ハングル',
       phonTitle: 'かんたん発音',
       phonSample: '「パプ ムンナ？」みたいに',
       tabDialects: '方言 (1,000)',
       tabSurvival: 'サバイバル (800)',
-      tabPatterns: 'パターン (1,000)',
+      tabPatterns: 'パターン (3,000)',
       tabCompare: '地域くらべ (200)',
       metaHintDialect: '🔊 をタップして聞く',
       metaHintSurvival: '各カテゴリ最初の3つは無料',
       metaHintPatterns: '各カテゴリの1つ目は無料',
-      catFreePatterns: '1つ無料 · 99個Pro',
+      catFreePatterns: '1つ無料 · 299個Pro',
       patternFree: '無料',
       examplesLabel: '例文',
       countPatterns: function (n) { return n + 'パターン'; },
@@ -251,9 +251,9 @@
       repLeft: function (left) { return '今日の無料リピート残り ' + left + '回'; },
       repAudioNote: '🔇 この環境では音声を再生できません — 声に出して読んでから「次へ」を押してね！',
       proTitle: '<span>Pro</span> にアップグレード',
-      proSub: '核心パターン1,000・サバイバル韓国語・地域くらべ・文化メモのすべてと、3回リピート無制限を解放。',
-      proF0t: '核心パターン 1,000（990個を解放）',
-      proF0s: '10カテゴリ各1つ目は無料 · 残り990個を解放',
+      proSub: '核心パターン3,000・サバイバル韓国語・地域くらべ・文化メモのすべてと、3回リピート無制限を解放。',
+      proF0t: '核心パターン 3,000（2,990個を解放）',
+      proF0s: '10カテゴリ各1つ目は無料 · 残り2,990個を解放',
       proF1t: 'サバイバル韓国語 800フレーズすべて',
       proF1s: '各カテゴリ3つは無料 · 残り752フレーズを解放',
       proF2t: '地域くらべ 200セットすべて',
@@ -283,7 +283,7 @@
       proNoteCompare: 'セット#04〜#200はProに含まれます。無料お試しは #01〜#03。',
       proNoteTip: 'この文化メモはProに含まれます。お試しは最初の3セット。',
       proNoteSurvival: 'サバイバル韓国語は各カテゴリ最初の3つが無料、残り752フレーズがPro。',
-      proNotePatterns: '核心パターンは各カテゴリの1つ目が無料、残り990個がProです。',
+      proNotePatterns: '核心パターンは各カテゴリの1つ目が無料、残り2,990個がProです。',
       quizBannerTitle: '今日の1分韓国語クイズ',
       quizBannerBadge: '毎日5問',
       quizBannerSub: '毎日新しい5問 · スラング・方言120問 · 1分で完了',
@@ -327,17 +327,17 @@
     zh: {
       docTitle: 'MalPop Korean — 學會真正的韓語與方言',
       heroTitle: '說出真正的韓語，<br>一口一口學會。',
-      heroSub: '1,000 個核心句型 · 1,000 句方言 · 800 句生存韓語 · 3 分鐘韓文字',
+      heroSub: '3,000 個核心句型 · 1,000 句方言 · 800 句生存韓語 · 3 分鐘韓文字',
       phonTitle: '注音發音',
       phonSample: '像「帕普 莫勾搜喲？」這樣',
       tabDialects: '方言 (1,000)',
       tabSurvival: '生存 (800)',
-      tabPatterns: '句型 (1,000)',
+      tabPatterns: '句型 (3,000)',
       tabCompare: '地區對比 (200)',
       metaHintDialect: '點 🔊 聆聽發音',
       metaHintSurvival: '每類前 3 句免費',
       metaHintPatterns: '每類第 1 個句型免費',
-      catFreePatterns: '1 個免費 · 99 個 Pro',
+      catFreePatterns: '1 個免費 · 299 個 Pro',
       patternFree: '免費',
       examplesLabel: '例句',
       countPatterns: function (n) { return n + ' 個句型'; },
@@ -393,9 +393,9 @@
       repLeft: function (left) { return '今日免費重複次數剩 ' + left + ' 次'; },
       repAudioNote: '🔇 此環境無法播放語音 — 大聲唸出來再按「下一步」！',
       proTitle: '升級 <span>Pro</span>',
-      proSub: '解鎖核心句型 1,000、全部生存韓語、所有地區對比、所有文化小知識，以及無限次 3 次重複練習。',
-      proF0t: '核心句型 1,000（解鎖 990 個）',
-      proF0s: '10 個類別各第 1 個免費 · 解鎖其餘 990 個',
+      proSub: '解鎖核心句型 3,000、全部生存韓語、所有地區對比、所有文化小知識，以及無限次 3 次重複練習。',
+      proF0t: '核心句型 3,000（解鎖 2,990 個）',
+      proF0s: '10 個類別各第 1 個免費 · 解鎖其餘 2,990 個',
       proF1t: '全部 800 句生存韓語',
       proF1s: '每類 3 句免費 · 解鎖其餘 752 句',
       proF2t: '全部 200 組地區對比',
@@ -425,7 +425,7 @@
       proNoteCompare: '#04–#200 組對比包含在 Pro 內。免費體驗：#01–#03。',
       proNoteTip: '這則文化小知識包含在 Pro 內。免費體驗：前 3 組。',
       proNoteSurvival: '生存韓語每類前 3 句免費，其餘 752 句為 Pro。',
-      proNotePatterns: '核心句型每類第 1 個免費，其餘 990 個為 Pro。',
+      proNotePatterns: '核心句型每類第 1 個免費，其餘 2,990 個為 Pro。',
       quizBannerTitle: '今日 1 分鐘韓語小測驗',
       quizBannerBadge: '每日 5 題',
       quizBannerSub: '每天 5 道新題 · 120 道流行語與方言 · 1 分鐘完成',
@@ -470,12 +470,12 @@
     es: {
       docTitle: "MalPop Korean — Aprende coreano real y sus dialectos",
       heroTitle: "Habla coreano de verdad,<br>poquito a poco.",
-      heroSub: '1.000 patrones clave · 1.000 dialectos · 800 de supervivencia · Hangul en 3 min',
+      heroSub: '3.000 patrones clave · 1.000 dialectos · 800 de supervivencia · Hangul en 3 min',
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanización en inglés",
       tabDialects: "Dialectos (1.000)",
       tabSurvival: 'Supervivencia (800)',
-      tabPatterns: "Patrones (1.000)",
+      tabPatterns: "Patrones (3.000)",
       tabCompare: 'Comparar (200)',
       metaHintDialect: "Toca 🔊 para escucharlo",
       metaHintSurvival: "Las 3 primeras de cada categoría son gratis",
@@ -536,9 +536,9 @@
       repLeft: function (left) { return fmt("Repeticiones gratis que quedan hoy: {left}", { left: left }); },
       repAudioNote: "🔇 Aquí no hay audio — léelo en voz alta y toca Siguiente.",
       proTitle: "Hazte <span>Pro</span>",
-      proSub: "Desbloquea los 1.000 patrones clave, todas las frases de supervivencia, todas las comparaciones regionales, todos los consejos culturales y repeticiones 3× ilimitadas.",
-      proF0t: "Patrones clave 1.000 (990 desbloqueados)",
-      proF0s: "1.er patrón de cada una de las 10 categorías gratis · desbloquea los otros 990",
+      proSub: "Desbloquea los 3.000 patrones clave, todas las frases de supervivencia, todas las comparaciones regionales, todos los consejos culturales y repeticiones 3× ilimitadas.",
+      proF0t: "Patrones clave 3.000 (2.990 desbloqueados)",
+      proF0s: "1.er patrón de cada una de las 10 categorías gratis · desbloquea los otros 2.990",
       proF1t: 'Las 800 frases de coreano de supervivencia',
       proF1s: '3 gratis en cada categoría · desbloquea las otras 752',
       proF2t: 'Las 200 comparaciones regionales',
@@ -568,7 +568,7 @@
       proNoteCompare: 'Los sets #04–#200 están incluidos con Pro. Vista previa gratis: #01–#03.',
       proNoteTip: "Este consejo cultural está incluido con Pro. Vista previa gratis: los 3 primeros sets.",
       proNoteSurvival: 'Supervivencia: las 3 primeras frases de cada categoría son gratis — las otras 752 son Pro.',
-      proNotePatterns: "Patrones clave: el 1.er patrón de cada categoría es gratis — los otros 990 son Pro.",
+      proNotePatterns: "Patrones clave: el 1.er patrón de cada categoría es gratis — los otros 2.990 son Pro.",
       quizBannerTitle: "Quiz de 1 minuto de hoy",
       quizBannerBadge: "5 al día",
       quizBannerSub: "5 preguntas nuevas cada día · 120 de jerga y dialecto · 1 minuto",
@@ -612,12 +612,12 @@
     id: {
       docTitle: "MalPop Korean — Belajar Bahasa Korea Asli & Dialeknya",
       heroTitle: "Bicara bahasa Korea asli,<br>sedikit demi sedikit.",
-      heroSub: '1.000 pola inti · 1.000 dialek · 800 ungkapan darurat · Hangul 3 menit',
+      heroSub: '3.000 pola inti · 1.000 dialek · 800 ungkapan darurat · Hangul 3 menit',
       phonTitle: "Ejaan mudah",
       phonSample: "“bop moot-nah?” — cara baca bahasa Inggris",
       tabDialects: "Dialek (1.000)",
       tabSurvival: 'Darurat (800)',
-      tabPatterns: "Pola (1.000)",
+      tabPatterns: "Pola (3.000)",
       tabCompare: 'Bandingkan (200)',
       metaHintDialect: "Ketuk 🔊 untuk mendengar",
       metaHintSurvival: "3 pertama di tiap kategori gratis",
@@ -678,9 +678,9 @@
       repLeft: function (left) { return fmt("Sisa ulangan gratis hari ini: {left}", { left: left }); },
       repAudioNote: "🔇 Audio tidak tersedia di sini — baca dengan suara keras lalu ketuk Lanjut.",
       proTitle: "Jadi <span>Pro</span>",
-      proSub: "Buka 1.000 Pola Inti, semua ungkapan Darurat, semua perbandingan daerah, semua tips budaya — dan ulangan 3× tanpa batas.",
-      proF0t: "1.000 Pola Inti (990 terbuka)",
-      proF0s: "Pola ke-1 di tiap 10 kategori gratis · buka 990 lainnya",
+      proSub: "Buka 3.000 Pola Inti, semua ungkapan Darurat, semua perbandingan daerah, semua tips budaya — dan ulangan 3× tanpa batas.",
+      proF0t: "3.000 Pola Inti (2.990 terbuka)",
+      proF0s: "Pola ke-1 di tiap 10 kategori gratis · buka 2.990 lainnya",
       proF1t: 'Semua 800 ungkapan Darurat',
       proF1s: '3 gratis di tiap kategori · buka 752 lainnya',
       proF2t: 'Semua 200 perbandingan daerah',
@@ -710,7 +710,7 @@
       proNoteCompare: 'Set #04–#200 termasuk dalam Pro. Pratinjau gratis: #01–#03.',
       proNoteTip: "Tips budaya ini termasuk dalam Pro. Pratinjau gratis: 3 set pertama.",
       proNoteSurvival: 'Darurat: 3 ungkapan pertama di tiap kategori gratis — 752 lainnya Pro.',
-      proNotePatterns: "Pola Inti: pola ke-1 di tiap kategori gratis — 990 lainnya Pro.",
+      proNotePatterns: "Pola Inti: pola ke-1 di tiap kategori gratis — 2.990 lainnya Pro.",
       quizBannerTitle: "Kuis 1 Menit Hari Ini",
       quizBannerBadge: "5 per hari",
       quizBannerSub: "5 soal baru setiap hari · 120 soal slang & dialek · 1 menit",
@@ -754,17 +754,17 @@
     vi: {
       docTitle: "MalPop Korean — Học tiếng Hàn thực tế & phương ngữ",
       heroTitle: "Nói tiếng Hàn thật,<br>từng chút một.",
-      heroSub: '1.000 mẫu câu cốt lõi · 1.000 phương ngữ · 800 câu sinh tồn · Hangul 3 phút',
+      heroSub: '3.000 mẫu câu cốt lõi · 1.000 phương ngữ · 800 câu sinh tồn · Hangul 3 phút',
       phonTitle: "Phiên âm dễ",
       phonSample: "“bop moot-nah?” — phiên âm tiếng Anh",
       tabDialects: "Phương ngữ (1.000)",
       tabSurvival: 'Sinh tồn (800)',
-      tabPatterns: "Mẫu câu (1.000)",
+      tabPatterns: "Mẫu câu (3.000)",
       tabCompare: 'So sánh (200)',
       metaHintDialect: "Nhấn 🔊 để nghe",
       metaHintSurvival: "3 câu đầu mỗi mục miễn phí",
       metaHintPatterns: "Mẫu câu đầu mỗi mục miễn phí",
-      catFreePatterns: "1 miễn phí · 99 Pro",
+      catFreePatterns: "1 miễn phí · 299 Pro",
       patternFree: "MIỄN PHÍ",
       examplesLabel: "Ví dụ",
       countPatterns: function (n) { return fmt("{n} mẫu câu", { n: n }); },
@@ -820,9 +820,9 @@
       repLeft: function (left) { return fmt("Lượt lặp miễn phí còn lại hôm nay: {left}", { left: left }); },
       repAudioNote: "🔇 Ở đây không có âm thanh — hãy đọc to rồi nhấn Tiếp.",
       proTitle: "Nâng cấp <span>Pro</span>",
-      proSub: "Mở khóa 1.000 mẫu câu cốt lõi, toàn bộ câu sinh tồn, mọi so sánh vùng miền, mọi mẹo văn hóa và lặp 3× không giới hạn.",
-      proF0t: "1.000 mẫu câu cốt lõi (mở 990)",
-      proF0s: "Mẫu câu đầu tiên mỗi mục trong 10 mục miễn phí · mở 990 mẫu còn lại",
+      proSub: "Mở khóa 3.000 mẫu câu cốt lõi, toàn bộ câu sinh tồn, mọi so sánh vùng miền, mọi mẹo văn hóa và lặp 3× không giới hạn.",
+      proF0t: "3.000 mẫu câu cốt lõi (mở 2.990)",
+      proF0s: "Mẫu câu đầu tiên mỗi mục trong 10 mục miễn phí · mở 2.990 mẫu còn lại",
       proF1t: 'Toàn bộ 800 câu tiếng Hàn sinh tồn',
       proF1s: '3 câu miễn phí mỗi mục · mở 752 câu còn lại',
       proF2t: 'Toàn bộ 200 bộ so sánh vùng miền',
@@ -852,7 +852,7 @@
       proNoteCompare: 'Các bộ #04–#200 có trong gói Pro. Xem trước miễn phí: #01–#03.',
       proNoteTip: "Mẹo văn hóa này có trong gói Pro. Xem trước miễn phí: 3 bộ đầu.",
       proNoteSurvival: 'Sinh tồn: 3 câu đầu mỗi mục miễn phí — 752 câu còn lại thuộc gói Pro.',
-      proNotePatterns: "Mẫu câu cốt lõi: mẫu đầu tiên mỗi mục miễn phí — 990 mẫu còn lại thuộc gói Pro.",
+      proNotePatterns: "Mẫu câu cốt lõi: mẫu đầu tiên mỗi mục miễn phí — 2.990 mẫu còn lại thuộc gói Pro.",
       quizBannerTitle: "Quiz 1 phút hôm nay",
       quizBannerBadge: "5 câu/ngày",
       quizBannerSub: "5 câu mới mỗi ngày · 120 câu tiếng lóng & phương ngữ · 1 phút",
@@ -896,17 +896,17 @@
     th: {
       docTitle: "MalPop Korean — เรียนภาษาเกาหลีจริง ๆ พร้อมภาษาถิ่น",
       heroTitle: "พูดเกาหลีได้จริง<br>ทีละคำ",
-      heroSub: '1,000 สำนวนหลัก · 1,000 ภาษาถิ่น · 800 ประโยคเอาตัวรอด · ฮันกึล 3 นาที',
+      heroSub: '3,000 สำนวนหลัก · 1,000 ภาษาถิ่น · 800 ประโยคเอาตัวรอด · ฮันกึล 3 นาที',
       phonTitle: "คำอ่านง่าย ๆ",
       phonSample: "“bop moot-nah?” — คำอ่านอักษรอังกฤษ",
       tabDialects: "ภาษาถิ่น (1,000)",
       tabSurvival: 'เอาตัวรอด (800)',
-      tabPatterns: "สำนวน (1,000)",
+      tabPatterns: "สำนวน (3,000)",
       tabCompare: 'เทียบถิ่น (200)',
       metaHintDialect: "แตะ 🔊 เพื่อฟังเสียง",
       metaHintSurvival: "3 ประโยคแรกของทุกหมวดฟรี",
       metaHintPatterns: "สำนวนแรกของทุกหมวดฟรี",
-      catFreePatterns: "ฟรี 1 · Pro 99",
+      catFreePatterns: "ฟรี 1 · Pro 299",
       patternFree: "ฟรี",
       examplesLabel: "ตัวอย่าง",
       countPatterns: function (n) { return fmt("{n} สำนวน", { n: n }); },
@@ -962,9 +962,9 @@
       repLeft: function (left) { return fmt("รอบซ้ำฟรีที่เหลือวันนี้: {left}", { left: left }); },
       repAudioNote: "🔇 ที่นี่ไม่มีเสียง — อ่านออกเสียงดัง ๆ แล้วแตะถัดไป",
       proTitle: "อัปเกรดเป็น <span>Pro</span>",
-      proSub: "ปลดล็อก 1,000 สำนวนหลัก ประโยคเอาตัวรอดทุกประโยค การเทียบทุกภูมิภาค เกร็ดวัฒนธรรมทุกข้อ และฝึกซ้ำ 3× แบบไม่จำกัด",
-      proF0t: "1,000 สำนวนหลัก (ปลดล็อก 990)",
-      proF0s: "สำนวนแรกของทั้ง 10 หมวดฟรี · ปลดล็อกอีก 990 สำนวน",
+      proSub: "ปลดล็อก 3,000 สำนวนหลัก ประโยคเอาตัวรอดทุกประโยค การเทียบทุกภูมิภาค เกร็ดวัฒนธรรมทุกข้อ และฝึกซ้ำ 3× แบบไม่จำกัด",
+      proF0t: "3,000 สำนวนหลัก (ปลดล็อก 2,990)",
+      proF0s: "สำนวนแรกของทั้ง 10 หมวดฟรี · ปลดล็อกอีก 2,990 สำนวน",
       proF1t: '800 ประโยคเอาตัวรอดครบชุด',
       proF1s: 'ฟรี 3 ประโยคทุกหมวด · ปลดล็อกอีก 752 ประโยค',
       proF2t: 'การเทียบภูมิภาคครบ 200 ชุด',
@@ -994,7 +994,7 @@
       proNoteCompare: 'ชุด #04–#200 รวมอยู่ใน Pro แล้ว ตัวอย่างฟรี: #01–#03',
       proNoteTip: "เกร็ดวัฒนธรรมนี้รวมอยู่ใน Pro ตัวอย่างฟรี: 3 ชุดแรก",
       proNoteSurvival: 'เอาตัวรอด: 3 ประโยคแรกของทุกหมวดฟรี — อีก 752 ประโยคเป็น Pro',
-      proNotePatterns: "สำนวนหลัก: สำนวนแรกของทุกหมวดฟรี — อีก 990 สำนวนเป็น Pro",
+      proNotePatterns: "สำนวนหลัก: สำนวนแรกของทุกหมวดฟรี — อีก 2,990 สำนวนเป็น Pro",
       quizBannerTitle: "ควิซ 1 นาทีวันนี้",
       quizBannerBadge: "วันละ 5 ข้อ",
       quizBannerSub: "ข้อใหม่ 5 ข้อทุกวัน · 120 ข้อสแลงและภาษาถิ่น · 1 นาที",
@@ -1038,12 +1038,12 @@
     pt: {
       docTitle: "MalPop Korean — Aprenda coreano de verdade e seus dialetos",
       heroTitle: "Fale coreano de verdade,<br>aos pouquinhos.",
-      heroSub: '1.000 padrões essenciais · 1.000 dialetos · 800 de sobrevivência · Hangul em 3 min',
+      heroSub: '3.000 padrões essenciais · 1.000 dialetos · 800 de sobrevivência · Hangul em 3 min',
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanização em inglês",
       tabDialects: "Dialetos (1.000)",
       tabSurvival: 'Sobrevivência (800)',
-      tabPatterns: "Padrões (1.000)",
+      tabPatterns: "Padrões (3.000)",
       tabCompare: 'Comparar (200)',
       metaHintDialect: "Toque em 🔊 para ouvir",
       metaHintSurvival: "As 3 primeiras de cada categoria são grátis",
@@ -1104,9 +1104,9 @@
       repLeft: function (left) { return fmt("Repetições grátis restantes hoje: {left}", { left: left }); },
       repAudioNote: "🔇 Sem áudio aqui — leia em voz alta e toque em Próximo.",
       proTitle: "Vire <span>Pro</span>",
-      proSub: "Desbloqueie os 1.000 padrões essenciais, todas as frases de sobrevivência, todas as comparações regionais, todas as dicas culturais — e repetições 3× ilimitadas.",
-      proF0t: "Padrões essenciais 1.000 (990 desbloqueados)",
-      proF0s: "1º padrão de cada uma das 10 categorias grátis · desbloqueie os outros 990",
+      proSub: "Desbloqueie os 3.000 padrões essenciais, todas as frases de sobrevivência, todas as comparações regionais, todas as dicas culturais — e repetições 3× ilimitadas.",
+      proF0t: "Padrões essenciais 3.000 (2.990 desbloqueados)",
+      proF0s: "1º padrão de cada uma das 10 categorias grátis · desbloqueie os outros 2.990",
       proF1t: 'Todas as 800 frases de sobrevivência',
       proF1s: '3 grátis em cada categoria · desbloqueie as outras 752',
       proF2t: 'Todas as 200 comparações regionais',
@@ -1136,7 +1136,7 @@
       proNoteCompare: 'Os conjuntos #04–#200 estão incluídos no Pro. Prévia grátis: #01–#03.',
       proNoteTip: "Esta dica cultural está incluída no Pro. Prévia grátis: os 3 primeiros conjuntos.",
       proNoteSurvival: 'Sobrevivência: as 3 primeiras frases de cada categoria são grátis — as outras 752 são Pro.',
-      proNotePatterns: "Padrões essenciais: o 1º padrão de cada categoria é grátis — os outros 990 são Pro.",
+      proNotePatterns: "Padrões essenciais: o 1º padrão de cada categoria é grátis — os outros 2.990 são Pro.",
       quizBannerTitle: "Quiz de 1 minuto de hoje",
       quizBannerBadge: "5 por dia",
       quizBannerSub: "5 perguntas novas por dia · 120 de gíria e dialeto · 1 minuto",
@@ -1180,17 +1180,17 @@
     fr: {
       docTitle: "MalPop Korean — Apprenez le vrai coréen et ses dialectes",
       heroTitle: "Parlez un vrai coréen,<br>petit à petit.",
-      heroSub: '1 000 schémas clés · 1 000 dialectes · 800 formules de survie · Hangul en 3 min',
+      heroSub: '3 000 schémas clés · 1 000 dialectes · 800 formules de survie · Hangul en 3 min',
       phonTitle: "Phonétique facile",
       phonSample: "“bop moot-nah?” — romanisation anglaise",
       tabDialects: "Dialectes (1 000)",
       tabSurvival: 'Survie (800)',
-      tabPatterns: "Structures (1 000)",
+      tabPatterns: "Structures (3 000)",
       tabCompare: 'Comparer (200)',
       metaHintDialect: "Touchez 🔊 pour écouter",
       metaHintSurvival: "Les 3 premières de chaque catégorie sont gratuites",
       metaHintPatterns: "Le 1er schéma de chaque catégorie est gratuit",
-      catFreePatterns: "1 gratuit · 99 Pro",
+      catFreePatterns: "1 gratuit · 299 Pro",
       patternFree: "GRATUIT",
       examplesLabel: "Exemples",
       countPatterns: function (n) { return fmt({one:"{n} schéma",other:"{n} schémas"}, { n: n }); },
@@ -1246,9 +1246,9 @@
       repLeft: function (left) { return fmt("Répétitions gratuites restantes aujourd’hui : {left}", { left: left }); },
       repAudioNote: "🔇 Pas d’audio ici — lisez à voix haute puis touchez Suivant.",
       proTitle: "Passez <span>Pro</span>",
-      proSub: "Débloquez les 1 000 schémas clés, toutes les formules de survie, toutes les comparaisons régionales, toutes les astuces culturelles — et des répétitions 3× illimitées.",
-      proF0t: "1 000 schémas clés (990 débloqués)",
-      proF0s: "1er schéma de chacune des 10 catégories gratuit · débloquez les 990 autres",
+      proSub: "Débloquez les 3 000 schémas clés, toutes les formules de survie, toutes les comparaisons régionales, toutes les astuces culturelles — et des répétitions 3× illimitées.",
+      proF0t: "3 000 schémas clés (2 990 débloqués)",
+      proF0s: "1er schéma de chacune des 10 catégories gratuit · débloquez les 2 990 autres",
       proF1t: 'Les 800 formules de survie',
       proF1s: '3 gratuites par catégorie · débloquez les 752 autres',
       proF2t: 'Les 200 comparaisons régionales',
@@ -1278,7 +1278,7 @@
       proNoteCompare: 'Les séries #04–#200 sont incluses avec Pro. Aperçu gratuit : #01–#03.',
       proNoteTip: "Cette astuce culturelle est incluse avec Pro. Aperçu gratuit : les 3 premières séries.",
       proNoteSurvival: 'Survie : les 3 premières formules de chaque catégorie sont gratuites — les 752 autres sont Pro.',
-      proNotePatterns: "Schémas clés : le 1er schéma de chaque catégorie est gratuit — les 990 autres sont Pro.",
+      proNotePatterns: "Schémas clés : le 1er schéma de chaque catégorie est gratuit — les 2 990 autres sont Pro.",
       quizBannerTitle: "Quiz d'1 minute du jour",
       quizBannerBadge: "5 par jour",
       quizBannerSub: "5 nouvelles questions par jour · 120 d'argot et de dialecte · 1 minute",
@@ -1322,12 +1322,12 @@
     de: {
       docTitle: "MalPop Korean — Echtes Koreanisch & Dialekte lernen",
       heroTitle: "Sprich echtes Koreanisch,<br>Schluck für Schluck.",
-      heroSub: '1.000 Kernmuster · 1.000 Dialekte · 800 Survival-Sätze · Hangeul in 3 Min.',
+      heroSub: '3.000 Kernmuster · 1.000 Dialekte · 800 Survival-Sätze · Hangeul in 3 Min.',
       phonTitle: "Einfache Lautschrift",
       phonSample: "“bop moot-nah?” — englische Umschrift",
       tabDialects: "Dialekte (1.000)",
       tabSurvival: 'Survival (800)',
-      tabPatterns: "Muster (1.000)",
+      tabPatterns: "Muster (3.000)",
       tabCompare: 'Vergleichen (200)',
       metaHintDialect: "Tippe auf 🔊 zum Anhören",
       metaHintSurvival: "Die ersten 3 jeder Kategorie sind gratis",
@@ -1388,9 +1388,9 @@
       repLeft: function (left) { return fmt("Gratis-Wiederholungen heute übrig: {left}", { left: left }); },
       repAudioNote: "🔇 Hier gibt es kein Audio — lies laut vor und tippe auf Weiter.",
       proTitle: "Hol dir <span>Pro</span>",
-      proSub: "Schalte alle 1.000 Kernmuster frei, alle Survival-Sätze, alle Regionsvergleiche, alle Kultur-Tipps — und unbegrenzte 3×-Wiederholungen.",
-      proF0t: "1.000 Kernmuster (990 freigeschaltet)",
-      proF0s: "1. Muster jeder der 10 Kategorien gratis · die anderen 990 freischalten",
+      proSub: "Schalte alle 3.000 Kernmuster frei, alle Survival-Sätze, alle Regionsvergleiche, alle Kultur-Tipps — und unbegrenzte 3×-Wiederholungen.",
+      proF0t: "3.000 Kernmuster (2.990 freigeschaltet)",
+      proF0s: "1. Muster jeder der 10 Kategorien gratis · die anderen 2.990 freischalten",
       proF1t: 'Alle 800 Survival-Sätze',
       proF1s: '3 gratis in jeder Kategorie · die anderen 752 freischalten',
       proF2t: 'Alle 200 Regionsvergleiche',
@@ -1420,7 +1420,7 @@
       proNoteCompare: 'Die Sets #04–#200 sind mit Pro enthalten. Gratis-Vorschau: #01–#03.',
       proNoteTip: "Dieser Kultur-Tipp ist mit Pro enthalten. Gratis-Vorschau: die ersten 3 Sets.",
       proNoteSurvival: 'Survival: Die ersten 3 Sätze jeder Kategorie sind gratis — die anderen 752 sind Pro.',
-      proNotePatterns: "Kernmuster: Das 1. Muster jeder Kategorie ist gratis — die anderen 990 sind Pro.",
+      proNotePatterns: "Kernmuster: Das 1. Muster jeder Kategorie ist gratis — die anderen 2.990 sind Pro.",
       quizBannerTitle: "Das 1-Minuten-Quiz von heute",
       quizBannerBadge: "Täglich 5",
       quizBannerSub: "Jeden Tag 5 neue Fragen · 120 Slang- & Dialektfragen · 1 Minute",
@@ -2964,7 +2964,29 @@
   var patReady = false, patLoading = false, patWaiters = [];
 
   /* v1.9 — data-patterns.js (1,000 patterns / 2,000 examples / 10 languages, ~3 MB) is loaded on demand
-     the first time the Patterns tab opens, so app start stays light. */
+     the first time the Patterns tab opens, so app start stays light.
+     v2.6 — Core Patterns 1,000 → 3,000: data-patterns-ext2k.js (+2,000 patterns, categories #101–#300 each)
+     loads right after it and its items are appended to P.items before the Patterns / Search index is built. */
+  function mergePatternExt() {
+    var E = window.MALPOP_KR_PATTERNS_EXT;
+    if (!E || !E.items || !P || P._extMerged) return 0;
+    P._extMerged = true;
+    var haveCat = {}, haveId = {}, i;
+    P.categories.forEach(function (c) { haveCat[c.id] = true; });
+    P.items.forEach(function (it) { haveId[it.id] = true; });
+    var added = 0;
+    E.items.forEach(function (it) {
+      if (it && it.id && !haveId[it.id] && haveCat[it.category]) {
+        P.items.push(it); haveId[it.id] = true; added++;
+      }
+    });
+    P.total = P.items.length;
+    var ex = 0;
+    P.items.forEach(function (it) { ex += (it.examples || []).length; });
+    P.exampleTotal = ex;
+    P.extTotal = added;
+    return added;
+  }
   function initPatternData() {
     if (patReady || !P) return;
     patReady = true;
@@ -2981,12 +3003,22 @@
     sc.src = 'data-patterns.js';
     sc.async = true;
     sc.onload = function () {
-      patLoading = false;
       P = window.MALPOP_KR_PATTERNS;
-      initPatternData();
-      var ws = patWaiters; patWaiters = [];
-      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[patterns]', e); } });
-      document.dispatchEvent(new Event('malpop:patterns-ready'));
+      var done = function () {
+        patLoading = false;
+        try { mergePatternExt(); } catch (e) { console.warn('[patterns-ext]', e); }
+        initPatternData();
+        var ws = patWaiters; patWaiters = [];
+        ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[patterns]', e); } });
+        document.dispatchEvent(new Event('malpop:patterns-ready'));
+      };
+      if (window.MALPOP_KR_PATTERNS_EXT) { done(); return; }
+      var sx = document.createElement('script');
+      sx.src = 'data-patterns-ext2k.js';
+      sx.async = true;
+      sx.onload = done;
+      sx.onerror = function () { console.warn('MalPop Korean: data-patterns-ext2k.js failed to load — showing 1,000 patterns'); done(); };
+      document.head.appendChild(sx);
     };
     sc.onerror = function () { patLoading = false; console.error('MalPop Korean: data-patterns.js failed to load'); };
     document.head.appendChild(sc);
@@ -3341,7 +3373,7 @@
     });
   }
 
-  /* ───────── Patterns tab (1,000 core patterns × 2 examples = 2,000 · v1.9) ─────────
+  /* ───────── Patterns tab (3,000 core patterns = 1,000 × 2 examples + 2,000 × 1 example · v2.6) ─────────
      Honest free rule: the 1st pattern in each of the 10 categories is free — 10 free, 990 Pro.
      Data lazy-loads via ensurePatterns(); cards render 20 at a time (patLimit) with a Show more button. */
   function patternUnlocked(it) { return !!it.free || isPro(); }
@@ -5415,7 +5447,7 @@
       });
     });
 
-    /* ── Core Patterns (1,000 — lazy data-patterns.js) ── */
+    /* ── Core Patterns (3,000 — lazy data-patterns.js + data-patterns-ext2k.js) ── */
     if (P && P.items) {
       P.items.forEach(function (it) {
         var pc = patCatById[it.category];
