@@ -220,10 +220,14 @@ def main():
         check('Tap-to-listen uses bundled MP3 clip when available (헐 → assets/audio/slang-heol.mp3)', clip_count >= 1 and clip_val == 'assets/audio/slang-heol.mp3', (clip_count, clip_val))
         if clip_count:
             cb = page.locator('#searchResults .srch-play[data-clip]').first
-            cb.click(); page.wait_for_timeout(180)
+            cb.click(); page.wait_for_timeout(200)
             playing = 'is-playing' in (cb.get_attribute('class') or '')
-            page.wait_for_timeout(1400)
-            stopped = 'is-playing' not in (cb.get_attribute('class') or '')
+            stopped = False
+            for _ in range(40):   # live network: wait up to 8s for the ~1-2s clip to finish
+                page.wait_for_timeout(200)
+                if 'is-playing' not in (cb.get_attribute('class') or ''):
+                    stopped = True
+                    break
             check('Clip play button toggles is-playing on tap and clears after playback', playing and stopped, (playing, stopped))
         page.fill('#searchInput', '밥'); page.wait_for_timeout(380)
         sp = page.eval_on_selector('#searchResults .srch-play', 'e => ({ speak: e.getAttribute("data-speak"), clip: e.getAttribute("data-clip") })')
