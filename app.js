@@ -14,6 +14,9 @@
          data-kpop-album-100.js — 🎧 K-POP MINI-ALBUM · 100 original songs (#05–#104 in three volumes:
          Vol. 1 #05–#34 + Vol. 2 #35–#64 + Vol. 3 #65–#104, audio/kpop-album/), lazy-loaded the first
          time the K-Pop tab opens (ensureKpopAlbum) — never on initial load.
+         data-tone-100.js — 🎭 NUNCHI · TONE SLIDER · 100 sets (casual 반말 / polite 해요체 / formal 합쇼체,
+         11 categories, first 10 free_sample · 90 Pro), lazy-loaded the first time the 🎭 Tone tab
+         opens (ensureTone) — never on initial load. TTS only (no MP3 → 0 audio requests).
 */
 (function () {
   'use strict';
@@ -2471,6 +2474,26 @@
     Object.keys(KIT_I18N[code]).forEach(function (key) { I18N[code][key] = KIT_I18N[code][key]; });
   });
 
+  /* ───────── 🎭 Nunchi · Tone Slider (100 sets · casual 반말 / polite 해요체 / formal 합쇼체) — i18n (10 learner languages) ─────────
+     UI labels are localized for all 10 learner languages; the set lines (ko/rom), English meanings and vibe_note_en in
+     data-tone-100.js are English learning content and carry lang="en" / translate="no" in the DOM. */
+  var TONE_I18N = {
+    "en": {"tabTone": "🎭 Tone (100)", "toneHeroKicker": "🎭 NUNCHI · TONE SLIDER", "toneHeroTitle": "One situation, three temperatures", "toneHeroSub": "Slide between casual 반말, polite 해요체 and formal 합쇼체 — same situation, a whole different social temperature.", "toneViewSlider": "🌡️ Slider", "toneViewCompare": "📋 All 3 side by side", "toneCat_greeting": "Greeting", "toneCat_cafe": "Cafe", "toneCat_restaurant": "Restaurant", "toneCat_taxi": "Taxi", "toneCat_shopping": "Shopping", "toneCat_request": "Requests", "toneCat_refusal": "Refusing", "toneCat_apology": "Apology", "toneCat_praise": "Praise", "toneCat_company": "Work", "toneCat_dating": "Dating", "toneLvCasual": "Casual", "toneLvPolite": "Polite", "toneLvFormal": "Formal", "toneLvCasualSub": "friends · same age", "toneLvPoliteSub": "everyday · shops · strangers", "toneLvFormalSub": "work · elders · official", "toneSliderAria": "Tone temperature — casual, polite or formal", "toneVibeTag": "👀 Vibe note", "toneSample": "Sample", "toneCountTpl": "{n} situations", "toneMetaHint": "First 10 situations open to try · 90 more with Pro", "toneMetaPro": "All 100 sets unlocked with Pro", "toneDataNote": "Meanings and vibe notes are shown in English.", "toneProNoteT": "Unlock the other 90 sets with Pro", "toneProNoteS": "The first 10 situations are open to try — 90 more across 10 categories.", "toneLockRow": "🔒 Unlock this set and 89 more with MalPop Pro", "toneEmpty": "No situations match that filter.", "proNoteTone": "Tone Slider: the first 10 situations are a free sample — the other 90 sets unlock with Pro.", "proF8t": "Nunchi · Tone Slider · 100 sets", "proF8s": "First 10 situations to try · unlock the other 90"},
+    "ja": {"tabTone": "🎭 トーン (100)", "toneHeroKicker": "🎭 ヌンチ · トーンスライダー", "toneHeroTitle": "ひとつの場面、3つの温度", "toneHeroSub": "반말（タメ口）・해요체（丁寧）・합쇼체（格式）をスライダーで切り替え — 同じ場面でも、話しかけ方の温度がまるで変わります。", "toneViewSlider": "🌡️ スライダー", "toneViewCompare": "📋 3段階を並べて見る", "toneCat_greeting": "あいさつ", "toneCat_cafe": "カフェ", "toneCat_restaurant": "レストラン", "toneCat_taxi": "タクシー", "toneCat_shopping": "買い物", "toneCat_request": "お願い", "toneCat_refusal": "断る", "toneCat_apology": "謝罪", "toneCat_praise": "ほめ言葉", "toneCat_company": "職場", "toneCat_dating": "恋愛", "toneLvCasual": "カジュアル", "toneLvPolite": "ていねい", "toneLvFormal": "フォーマル", "toneLvCasualSub": "友達・同世代", "toneLvPoliteSub": "日常・お店・初対面", "toneLvFormalSub": "職場・目上の人・公式", "toneSliderAria": "話し方の温度 — カジュアル・ていねい・フォーマル", "toneVibeTag": "👀 ニュアンスメモ", "toneSample": "お試し", "toneCountTpl": "{n} 場面", "toneMetaHint": "最初の10場面はお試し · 残り90はProで解放", "toneMetaPro": "Proですべての100セットが解放済み", "toneDataNote": "意味とニュアンスメモは英語で表示されます。", "toneProNoteT": "残り90セットをProで解放", "toneProNoteS": "最初の10場面だけお試しで開放 — 残り90場面は10カテゴリ。", "toneLockRow": "🔒 このセットと残り89セットをMalPop Proで解放", "toneEmpty": "条件に合う場面がありません。", "proNoteTone": "トーンスライダー：最初の10場面は無料お試し — 残り90セットはProで解放されます。", "proF8t": "ヌンチ・トーンスライダー · 100セット", "proF8s": "最初の10場面がお試し · 残り90セットを解放"},
+    "zh": {"tabTone": "🎭 語氣 (100)", "toneHeroKicker": "🎭 讀空氣 · 語氣溫度計", "toneHeroTitle": "一個情境，三種溫度", "toneHeroSub": "在 반말（半語）、해요체（敬語）、합쇼체（正式）之間滑動 — 同一句話，社交溫度完全不同。", "toneViewSlider": "🌡️ 滑桿", "toneViewCompare": "📋 三段並列", "toneCat_greeting": "打招呼", "toneCat_cafe": "咖啡廳", "toneCat_restaurant": "餐廳", "toneCat_taxi": "計程車", "toneCat_shopping": "購物", "toneCat_request": "請求", "toneCat_refusal": "拒絕", "toneCat_apology": "道歉", "toneCat_praise": "稱讚", "toneCat_company": "職場", "toneCat_dating": "戀愛", "toneLvCasual": "半語", "toneLvPolite": "禮貌", "toneLvFormal": "正式", "toneLvCasualSub": "朋友 · 同齡", "toneLvPoliteSub": "日常 · 商店 · 陌生人", "toneLvFormalSub": "職場 · 長輩 · 正式場合", "toneSliderAria": "語氣溫度 — 半語、禮貌、正式", "toneVibeTag": "👀 語感筆記", "toneSample": "試看", "toneCountTpl": "{n} 個情境", "toneMetaHint": "前 10 個情境可試看 · 其餘 90 個以 Pro 解鎖", "toneMetaPro": "Pro 已解鎖全部 100 組", "toneDataNote": "意思與語感筆記以英文顯示。", "toneProNoteT": "以 Pro 解鎖其餘 90 組", "toneProNoteS": "前 10 個情境開放試看 — 其餘 90 個橫跨 10 個分類。", "toneLockRow": "🔒 以 MalPop Pro 解鎖此組與其餘 89 組", "toneEmpty": "沒有符合篩選條件的情境。", "proNoteTone": "語氣溫度計：前 10 個情境為免費試看 — 其餘 90 組以 Pro 解鎖。", "proF8t": "讀空氣 · 語氣溫度計 · 100 組", "proF8s": "前 10 個情境可試看 · 解鎖其餘 90 組"},
+    "es": {"tabTone": "🎭 Tono (100)", "toneHeroKicker": "🎭 NUNCHI · DESLIZADOR DE TONO", "toneHeroTitle": "Una situación, tres temperaturas", "toneHeroSub": "Desliza entre 반말 informal, 해요체 cortés y 합쇼체 formal: la misma situación, una temperatura social totalmente distinta.", "toneViewSlider": "🌡️ Deslizador", "toneViewCompare": "📋 Los 3 en paralelo", "toneCat_greeting": "Saludo", "toneCat_cafe": "Cafetería", "toneCat_restaurant": "Restaurante", "toneCat_taxi": "Taxi", "toneCat_shopping": "Compras", "toneCat_request": "Peticiones", "toneCat_refusal": "Negarse", "toneCat_apology": "Disculpa", "toneCat_praise": "Elogio", "toneCat_company": "Trabajo", "toneCat_dating": "Citas", "toneLvCasual": "Informal", "toneLvPolite": "Cortés", "toneLvFormal": "Formal", "toneLvCasualSub": "amigos · misma edad", "toneLvPoliteSub": "día a día · tiendas · desconocidos", "toneLvFormalSub": "trabajo · mayores · oficial", "toneSliderAria": "Temperatura del tono — informal, cortés o formal", "toneVibeTag": "👀 Nota de matiz", "toneSample": "Muestra", "toneCountTpl": "{n} situaciones", "toneMetaHint": "Las 10 primeras situaciones son de prueba · 90 más con Pro", "toneMetaPro": "Las 100 situaciones desbloqueadas con Pro", "toneDataNote": "Los significados y las notas de matiz se muestran en inglés.", "toneProNoteT": "Desbloquea las otras 90 situaciones con Pro", "toneProNoteS": "Las 10 primeras situaciones están abiertas para probar — 90 más en 10 categorías.", "toneLockRow": "🔒 Desbloquea esta situación y 89 más con MalPop Pro", "toneEmpty": "Ninguna situación coincide con ese filtro.", "proNoteTone": "Deslizador de tono: las 10 primeras situaciones son una muestra gratuita — las otras 90 se desbloquean con Pro.", "proF8t": "Nunchi · Deslizador de tono · 100 sets", "proF8s": "10 primeras situaciones para probar · desbloquea las otras 90"},
+    "id": {"tabTone": "🎭 Nada (100)", "toneHeroKicker": "🎭 NUNCHI · PENGATUR NADA", "toneHeroTitle": "Satu situasi, tiga suhu", "toneHeroSub": "Geser antara 반말 santai, 해요체 sopan, dan 합쇼체 formal — situasi sama, suhu sosialnya beda jauh.", "toneViewSlider": "🌡️ Penggeser", "toneViewCompare": "📋 Tiga-tiganya berdampingan", "toneCat_greeting": "Sapaan", "toneCat_cafe": "Kafe", "toneCat_restaurant": "Restoran", "toneCat_taxi": "Taksi", "toneCat_shopping": "Belanja", "toneCat_request": "Permintaan", "toneCat_refusal": "Menolak", "toneCat_apology": "Permintaan maaf", "toneCat_praise": "Pujian", "toneCat_company": "Kantor", "toneCat_dating": "Pacaran", "toneLvCasual": "Santai", "toneLvPolite": "Sopan", "toneLvFormal": "Formal", "toneLvCasualSub": "teman · sebaya", "toneLvPoliteSub": "sehari-hari · toko · orang asing", "toneLvFormalSub": "kantor · orang tua · resmi", "toneSliderAria": "Suhu nada — santai, sopan, atau formal", "toneVibeTag": "👀 Catatan nuansa", "toneSample": "Contoh", "toneCountTpl": "{n} situasi", "toneMetaHint": "10 situasi pertama bisa dicoba · 90 lagi dengan Pro", "toneMetaPro": "Semua 100 set terbuka dengan Pro", "toneDataNote": "Arti dan catatan nuansa ditampilkan dalam bahasa Inggris.", "toneProNoteT": "Buka 90 set lainnya dengan Pro", "toneProNoteS": "10 situasi pertama terbuka untuk dicoba — 90 lagi di 10 kategori.", "toneLockRow": "🔒 Buka set ini dan 89 lainnya dengan MalPop Pro", "toneEmpty": "Tidak ada situasi yang cocok dengan filter itu.", "proNoteTone": "Pengatur Nada: 10 situasi pertama adalah contoh gratis — 90 set lainnya terbuka dengan Pro.", "proF8t": "Nunchi · Pengatur Nada · 100 set", "proF8s": "10 situasi pertama untuk dicoba · buka 90 lainnya"},
+    "vi": {"tabTone": "🎭 Giọng điệu (100)", "toneHeroKicker": "🎭 NUNCHI · THANH TRƯỢT GIỌNG ĐIỆU", "toneHeroTitle": "Một tình huống, ba nhiệt độ", "toneHeroSub": "Kéo giữa 반말 thân mật, 해요체 lịch sự và 합쇼체 trang trọng — cùng một tình huống, nhiệt độ giao tiếp khác hẳn.", "toneViewSlider": "🌡️ Thanh trượt", "toneViewCompare": "📋 Cả 3 cạnh nhau", "toneCat_greeting": "Chào hỏi", "toneCat_cafe": "Quán cà phê", "toneCat_restaurant": "Nhà hàng", "toneCat_taxi": "Taxi", "toneCat_shopping": "Mua sắm", "toneCat_request": "Nhờ vả", "toneCat_refusal": "Từ chối", "toneCat_apology": "Xin lỗi", "toneCat_praise": "Khen ngợi", "toneCat_company": "Công sở", "toneCat_dating": "Hẹn hò", "toneLvCasual": "Thân mật", "toneLvPolite": "Lịch sự", "toneLvFormal": "Trang trọng", "toneLvCasualSub": "bạn bè · cùng tuổi", "toneLvPoliteSub": "hằng ngày · cửa hàng · người lạ", "toneLvFormalSub": "công sở · người lớn tuổi · trang trọng", "toneSliderAria": "Nhiệt độ giọng điệu — thân mật, lịch sự hoặc trang trọng", "toneVibeTag": "👀 Ghi chú sắc thái", "toneSample": "Xem thử", "toneCountTpl": "{n} tình huống", "toneMetaHint": "10 tình huống đầu xem thử · 90 tình huống còn lại với Pro", "toneMetaPro": "Đã mở khóa toàn bộ 100 bộ với Pro", "toneDataNote": "Nghĩa và ghi chú sắc thái được hiển thị bằng tiếng Anh.", "toneProNoteT": "Mở khóa 90 bộ còn lại với Pro", "toneProNoteS": "10 tình huống đầu đang mở để xem thử — 90 tình huống nữa thuộc 10 danh mục.", "toneLockRow": "🔒 Mở khóa bộ này và 89 bộ nữa với MalPop Pro", "toneEmpty": "Không có tình huống nào khớp bộ lọc.", "proNoteTone": "Thanh trượt giọng điệu: 10 tình huống đầu là mẫu miễn phí — 90 bộ còn lại mở khóa với Pro.", "proF8t": "Nunchi · Thanh trượt giọng điệu · 100 bộ", "proF8s": "10 tình huống đầu xem thử · mở khóa 90 bộ còn lại"},
+    "th": {"tabTone": "🎭 โทนเสียง (100)", "toneHeroKicker": "🎭 นุนชิ · สไลเดอร์โทนเสียง", "toneHeroTitle": "หนึ่งสถานการณ์ สามระดับความสุภาพ", "toneHeroSub": "เลื่อนระหว่าง 반말 สนิทสนม, 해요체 สุภาพ และ 합쇼체 เป็นทางการ — สถานการณ์เดียวกัน แต่อุณหภูมิทางสังคมต่างกันคนละเรื่อง", "toneViewSlider": "🌡️ สไลเดอร์", "toneViewCompare": "📋 ทั้ง 3 แบบเทียบกัน", "toneCat_greeting": "ทักทาย", "toneCat_cafe": "คาเฟ่", "toneCat_restaurant": "ร้านอาหาร", "toneCat_taxi": "แท็กซี่", "toneCat_shopping": "ช้อปปิ้ง", "toneCat_request": "ขอร้อง", "toneCat_refusal": "ปฏิเสธ", "toneCat_apology": "ขอโทษ", "toneCat_praise": "คำชม", "toneCat_company": "ที่ทำงาน", "toneCat_dating": "เดต", "toneLvCasual": "กันเอง", "toneLvPolite": "สุภาพ", "toneLvFormal": "เป็นทางการ", "toneLvCasualSub": "เพื่อน · รุ่นเดียวกัน", "toneLvPoliteSub": "ทั่วไป · ร้านค้า · คนแปลกหน้า", "toneLvFormalSub": "ที่ทำงาน · ผู้ใหญ่ · ทางการ", "toneSliderAria": "อุณหภูมิของน้ำเสียง — กันเอง สุภาพ หรือเป็นทางการ", "toneVibeTag": "👀 โน้ตน้ำเสียง", "toneSample": "ตัวอย่าง", "toneCountTpl": "{n} สถานการณ์", "toneMetaHint": "10 สถานการณ์แรกทดลองได้ · อีก 90 ปลดล็อกด้วย Pro", "toneMetaPro": "ปลดล็อกครบทั้ง 100 ชุดด้วย Pro", "toneDataNote": "ความหมายและโน้ตน้ำเสียงแสดงเป็นภาษาอังกฤษ", "toneProNoteT": "ปลดล็อกอีก 90 ชุดด้วย Pro", "toneProNoteS": "10 สถานการณ์แรกเปิดให้ทดลอง — อีก 90 อยู่ใน 10 หมวด", "toneLockRow": "🔒 ปลดล็อกชุดนี้และอีก 89 ชุดด้วย MalPop Pro", "toneEmpty": "ไม่มีสถานการณ์ที่ตรงกับตัวกรองนี้", "proNoteTone": "สไลเดอร์โทนเสียง: 10 สถานการณ์แรกเป็นตัวอย่างฟรี — อีก 90 ชุดปลดล็อกด้วย Pro", "proF8t": "นุนชิ · สไลเดอร์โทนเสียง · 100 ชุด", "proF8s": "10 สถานการณ์แรกทดลองได้ · ปลดล็อกอีก 90 ชุด"},
+    "pt": {"tabTone": "🎭 Tom (100)", "toneHeroKicker": "🎭 NUNCHI · DESLIZADOR DE TOM", "toneHeroTitle": "Uma situação, três temperaturas", "toneHeroSub": "Deslize entre 반말 informal, 해요체 cortês e 합쇼체 formal — a mesma situação, uma temperatura social totalmente diferente.", "toneViewSlider": "🌡️ Deslizador", "toneViewCompare": "📋 Os 3 lado a lado", "toneCat_greeting": "Cumprimento", "toneCat_cafe": "Café", "toneCat_restaurant": "Restaurante", "toneCat_taxi": "Táxi", "toneCat_shopping": "Compras", "toneCat_request": "Pedidos", "toneCat_refusal": "Recusar", "toneCat_apology": "Desculpa", "toneCat_praise": "Elogio", "toneCat_company": "Trabalho", "toneCat_dating": "Namoro", "toneLvCasual": "Informal", "toneLvPolite": "Cortês", "toneLvFormal": "Formal", "toneLvCasualSub": "amigos · mesma idade", "toneLvPoliteSub": "dia a dia · lojas · desconhecidos", "toneLvFormalSub": "trabalho · mais velhos · oficial", "toneSliderAria": "Temperatura do tom — informal, cortês ou formal", "toneVibeTag": "👀 Nota de nuance", "toneSample": "Amostra", "toneCountTpl": "{n} situações", "toneMetaHint": "As 10 primeiras situações são de amostra · 90 mais com Pro", "toneMetaPro": "Todas as 100 situações liberadas com Pro", "toneDataNote": "Os significados e notas de nuance são exibidos em inglês.", "toneProNoteT": "Desbloqueie as outras 90 situações com Pro", "toneProNoteS": "As 10 primeiras situações estão abertas para testar — 90 mais em 10 categorias.", "toneLockRow": "🔒 Desbloqueie esta situação e mais 89 com MalPop Pro", "toneEmpty": "Nenhuma situação corresponde a esse filtro.", "proNoteTone": "Deslizador de tom: as 10 primeiras situações são uma amostra gratuita — as outras 90 são liberadas com Pro.", "proF8t": "Nunchi · Deslizador de tom · 100 conjuntos", "proF8s": "10 primeiras situações para testar · libere as outras 90"},
+    "fr": {"tabTone": "🎭 Ton (100)", "toneHeroKicker": "🎭 NUNCHI · CURSEUR DE TON", "toneHeroTitle": "Une situation, trois températures", "toneHeroSub": "Glissez entre 반말 familier, 해요체 poli et 합쇼체 formel — même situation, température sociale complètement différente.", "toneViewSlider": "🌡️ Curseur", "toneViewCompare": "📋 Les 3 côte à côte", "toneCat_greeting": "Salutations", "toneCat_cafe": "Café", "toneCat_restaurant": "Restaurant", "toneCat_taxi": "Taxi", "toneCat_shopping": "Achats", "toneCat_request": "Demandes", "toneCat_refusal": "Refuser", "toneCat_apology": "Excuses", "toneCat_praise": "Compliments", "toneCat_company": "Travail", "toneCat_dating": "Rencontres", "toneLvCasual": "Familier", "toneLvPolite": "Poli", "toneLvFormal": "Formel", "toneLvCasualSub": "amis · même âge", "toneLvPoliteSub": "quotidien · commerces · inconnus", "toneLvFormalSub": "travail · aînés · officiel", "toneSliderAria": "Température du ton — familier, poli ou formel", "toneVibeTag": "👀 Note de nuance", "toneSample": "Aperçu", "toneCountTpl": "{n} situations", "toneMetaHint": "Les 10 premières situations sont à essayer · 90 de plus avec Pro", "toneMetaPro": "Les 100 situations débloquées avec Pro", "toneDataNote": "Les sens et notes de nuance sont affichés en anglais.", "toneProNoteT": "Débloquez les 90 autres situations avec Pro", "toneProNoteS": "Les 10 premières situations sont ouvertes à l'essai — 90 de plus dans 10 catégories.", "toneLockRow": "🔒 Débloquez cette situation et 89 autres avec MalPop Pro", "toneEmpty": "Aucune situation ne correspond à ce filtre.", "proNoteTone": "Curseur de ton : les 10 premières situations sont un aperçu gratuit — les 90 autres se débloquent avec Pro.", "proF8t": "Nunchi · Curseur de ton · 100 séries", "proF8s": "10 premières situations à essayer · débloquez les 90 autres"},
+    "de": {"tabTone": "🎭 Ton (100)", "toneHeroKicker": "🎭 NUNCHI · TON-SLIDER", "toneHeroTitle": "Eine Situation, drei Temperaturen", "toneHeroSub": "Schiebe zwischen 반말 locker, 해요체 höflich und 합쇼체 formell — dieselbe Situation, ganz andere soziale Temperatur.", "toneViewSlider": "🌡️ Regler", "toneViewCompare": "📋 Alle 3 nebeneinander", "toneCat_greeting": "Begrüßung", "toneCat_cafe": "Café", "toneCat_restaurant": "Restaurant", "toneCat_taxi": "Taxi", "toneCat_shopping": "Einkaufen", "toneCat_request": "Bitten", "toneCat_refusal": "Ablehnen", "toneCat_apology": "Entschuldigung", "toneCat_praise": "Lob", "toneCat_company": "Arbeit", "toneCat_dating": "Dating", "toneLvCasual": "Locker", "toneLvPolite": "Höflich", "toneLvFormal": "Formell", "toneLvCasualSub": "Freunde · gleiches Alter", "toneLvPoliteSub": "Alltag · Läden · Fremde", "toneLvFormalSub": "Arbeit · Ältere · offiziell", "toneSliderAria": "Ton-Temperatur — locker, höflich oder formell", "toneVibeTag": "👀 Nuancen-Notiz", "toneSample": "Probe", "toneCountTpl": "{n} Situationen", "toneMetaHint": "Die ersten 10 Situationen sind zum Ausprobieren · 90 weitere mit Pro", "toneMetaPro": "Alle 100 Sätze mit Pro freigeschaltet", "toneDataNote": "Bedeutungen und Nuancen-Notizen werden auf Englisch angezeigt.", "toneProNoteT": "Die anderen 90 Sätze mit Pro freischalten", "toneProNoteS": "Die ersten 10 Situationen sind offen zum Ausprobieren — 90 weitere in 10 Kategorien.", "toneLockRow": "🔒 Diesen Satz und 89 weitere mit MalPop Pro freischalten", "toneEmpty": "Keine Situation passt zu diesem Filter.", "proNoteTone": "Ton-Slider: Die ersten 10 Situationen sind eine kostenlose Probe — die anderen 90 Sätze werden mit Pro freigeschaltet.", "proF8t": "Nunchi · Ton-Slider · 100 Sätze", "proF8s": "Die ersten 10 Situationen zum Ausprobieren · die anderen 90 freischalten"}
+  };
+  Object.keys(TONE_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(TONE_I18N[code]).forEach(function (key) { I18N[code][key] = TONE_I18N[code][key]; });
+  });
+
   /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
   var KIT_GROUPS = [
     { id: 'maps', emoji: '🗺️', key: 'kitGroupMaps', sub: 'kitGroupMapsSub' },
@@ -2796,7 +2819,7 @@
   /* ───────── Pagination — render 24 cards first, "Show more (N left)" reveals the next 24 ───────── */
   var PAGE_SIZE = 24;
   var shownCount = { dialects: PAGE_SIZE, survival: PAGE_SIZE, patterns: PAGE_SIZE, compare: PAGE_SIZE, slang: PAGE_SIZE, cinema: PAGE_SIZE, kpop: PAGE_SIZE };
-  function resetShown(key) { shownCount[key] = PAGE_SIZE; }
+  function resetShown(key) { shownCount[key] = (key === 'tone' ? TONE_PAGE : PAGE_SIZE); }
   function moreText(key, total) {
     var left = Math.max(0, total - shownCount[key]);
     return String(t('showMore') || 'Show more ({n} left)').replace('{n}', left);
@@ -4494,9 +4517,246 @@
     if (pill) pill.setAttribute('aria-pressed', pro ? 'true' : 'false');
   }
 
+  /* ───────── 🎭 Nunchi · Tone Slider (100 sets) — casual 반말 ↔ polite 해요체 ↔ formal 합쇼체 ─────────
+     One everyday situation, spoken at three social temperatures. Data: data-tone-100.js
+     (window.MALPOP_KR_TONE_SLIDER, ~74 KB) is lazy-loaded the first time the 🎭 Tone tab opens
+     (ensureTone) — never on initial load. First 10 sets (kt-001–kt-010, greeting) are
+     free_sample: true; the other 90 unlock with MalPop Pro.
+     Audio: no MP3 files — every level speaks through the app's own TTS chain (native TTS →
+     Web Speech ko-KR), so there are 0 audio requests and 0 404s. */
+  var TS = null;                    /* window.MALPOP_KR_TONE_SLIDER */
+  var toneById = {};
+  var toneReady = false, toneLoading = false, toneWaiters = [];
+  var TONE_PAGE = 12;               /* first batch + each "Show more" step */
+  var TONE_LEVELS = ['casual', 'polite', 'formal'];
+  var TONE_ICONS = ['😎', '🙂', '🎩'];
+  var TONE_KO = ['반말', '해요체', '합쇼체'];
+  var TONE_CATS = ['greeting', 'cafe', 'restaurant', 'taxi', 'shopping', 'request', 'refusal', 'apology', 'praise', 'company', 'dating'];
+  var TONE_CAT_ICONS = { greeting: '👋', cafe: '☕', restaurant: '🍽️', taxi: '🚕', shopping: '🛍️', request: '🙏', refusal: '✋', apology: '🙇', praise: '👏', company: '💼', dating: '💕' };
+  var TONE_CAT_KO = { greeting: '인사', cafe: '카페', restaurant: '식당', taxi: '택시·교통', shopping: '쇼핑', request: '부탁·요청', refusal: '거절', apology: '사과', praise: '칭찬·감사', company: '회사·직장', dating: '연애' };
+  var toneFilter = 'all';
+  var toneView = 'slider';          /* 'slider' — one temperature at a time · 'compare' — all 3 side by side */
+  var toneSel = {};                 /* set id → selected level 0 | 1 | 2 */
+  shownCount.tone = TONE_PAGE;
+
+  function toneSets() { return (TS && TS.sets) ? TS.sets : []; }
+  function toneUnlocked(it) { return !!(it && (it.free_sample || isPro())); }
+  function toneLevelOf(it) { var v = toneSel[it.id]; return (v === 0 || v === 1 || v === 2) ? v : 1; } /* polite = safe everyday default */
+  function toneLvName(lv) { return t(lv === 0 ? 'toneLvCasual' : lv === 1 ? 'toneLvPolite' : 'toneLvFormal'); }
+  function toneLvSub(lv) { return t(lv === 0 ? 'toneLvCasualSub' : lv === 1 ? 'toneLvPoliteSub' : 'toneLvFormalSub'); }
+  function toneCatLabel(cid) { return (TONE_CAT_ICONS[cid] || '🎭') + ' ' + t('toneCat_' + cid); }
+  function toneCountText(n) { return String(t('toneCountTpl') || '{n}').replace('{n}', n); }
+
+  function initToneData() {
+    if (toneReady || !TS) return;
+    toneReady = true;
+    toneById = {};
+    toneSets().forEach(function (it) { toneById[it.id] = it; });
+  }
+  function ensureTone(cb) {
+    if (toneReady) { if (cb) cb(); return; }
+    if (cb) toneWaiters.push(cb);
+    if (toneLoading) return;
+    toneLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-tone-100.js';
+    sc.async = true;
+    sc.onload = function () {
+      toneLoading = false;
+      TS = window.MALPOP_KR_TONE_SLIDER;
+      initToneData();
+      var ws = toneWaiters; toneWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[tone]', e); } });
+      document.dispatchEvent(new Event('malpop:tone-ready'));
+    };
+    sc.onerror = function () { toneLoading = false; console.error('MalPop Korean: data-tone-100.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  function toneFiltered() {
+    return toneSets().filter(function (it) { return toneFilter === 'all' || it.category === toneFilter; });
+  }
+  function tonePillsHTML() {
+    var sets = toneSets();
+    var html = '<button class="pill' + (toneFilter === 'all' ? ' is-active' : '') + '" type="button" data-tone-cat="all">' + esc(t('all')) + ' · ' + sets.length + '</button>';
+    TONE_CATS.forEach(function (cid) {
+      var n = 0;
+      for (var i = 0; i < sets.length; i++) if (sets[i].category === cid) n++;
+      html += '<button class="pill' + (toneFilter === cid ? ' is-active' : '') + '" type="button" data-tone-cat="' + cid + '">' + esc(toneCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function toneDialHTML(it, lv) {
+    var stops = '';
+    for (var i = 0; i < 3; i++) {
+      var on = i === lv;
+      stops += '<button class="tone-stop lv' + i + (on ? ' is-active' : '') + '" type="button" data-tone-set="' + esc(it.id) + '" data-tone-level="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="ts-ico" aria-hidden="true">' + TONE_ICONS[i] + '</span>' +
+        '<span class="ts-txt"><span class="ts-name">' + esc(toneLvName(i)) + '</span><span class="ts-ko notranslate" lang="ko" translate="no">' + TONE_KO[i] + '</span></span>' +
+      '</button>';
+    }
+    var aria = TONE_ICONS[lv] + ' ' + toneLvName(lv) + ' · ' + TONE_KO[lv];
+    return '<div class="tone-dial lv' + lv + '">' +
+      '<div class="tone-track-wrap">' +
+        '<span class="tone-tick t0" aria-hidden="true"></span><span class="tone-tick t1" aria-hidden="true"></span><span class="tone-tick t2" aria-hidden="true"></span>' +
+        '<input class="tone-range" type="range" min="0" max="2" step="1" value="' + lv + '" data-tone-range="' + esc(it.id) + '" aria-label="' + esc(t('toneSliderAria')) + '" aria-valuetext="' + esc(aria) + '">' +
+      '</div>' +
+      '<div class="tone-stops" role="group" aria-label="' + esc(t('toneSliderAria')) + '">' + stops + '</div>' +
+    '</div>';
+  }
+  function toneVibeHTML(it) {
+    return '<div class="tone-vibe"><span class="tone-vibe-tag">' + esc(t('toneVibeTag')) + '</span><p lang="en" translate="no">' + esc(it.vibe_note_en || '') + '</p></div>';
+  }
+  function toneNowHTML(it, lv) {
+    var cur = it[TONE_LEVELS[lv]] || {};
+    var ko = cur.ko || '';
+    return '<div class="tone-now-badge lv' + lv + '">' +
+        '<span class="tnb-ico" aria-hidden="true">' + TONE_ICONS[lv] + '</span>' +
+        '<b>' + esc(toneLvName(lv)) + ' · <span class="notranslate" lang="ko" translate="no">' + TONE_KO[lv] + '</span></b>' +
+        '<small>' + esc(toneLvSub(lv)) + '</small>' +
+      '</div>' +
+      '<div class="tone-now-body">' +
+        '<h3 class="tone-ko hangul notranslate" lang="ko" translate="no">' + esc(ko) + '</h3>' +
+        '<p class="tone-rom phonetic notranslate" translate="no">' + esc(cur.rom || '') + '</p>' +
+        '<p class="tone-en" lang="en" translate="no">' + esc(cur.en || '') + '</p>' +
+      '</div>' +
+      toneVibeHTML(it) +
+      '<div class="actions">' +
+        '<button class="act act-primary tone-play" type="button" data-speak="' + esc(ko) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(ko) + '">' + esc(t('actListen')) + '</button>' +
+        '<button class="act act-soft tone-play" type="button" data-speak="' + esc(ko) + '" data-rate="0.75" aria-label="' + esc(t('listen')) + ': ' + esc(ko) + '">' + esc(t('actSlow')) + '</button>' +
+      '</div>';
+  }
+  function toneCompareHTML(it, lv) {
+    var rows = '';
+    for (var i = 0; i < 3; i++) {
+      var cur = it[TONE_LEVELS[i]] || {};
+      var ko = cur.ko || '';
+      rows += '<div class="tone-cmp-row lv' + i + (i === lv ? ' is-active' : '') + '" data-tone-row="' + esc(it.id) + '" data-tone-level="' + i + '">' +
+        '<div class="tone-cmp-head">' +
+          '<span class="tone-cmp-badge lv' + i + '"><span aria-hidden="true">' + TONE_ICONS[i] + '</span> ' + esc(toneLvName(i)) + ' · <span class="notranslate" lang="ko" translate="no">' + TONE_KO[i] + '</span></span>' +
+          '<span class="tone-cmp-acts">' +
+            '<button class="tone-mini-play" type="button" data-speak="' + esc(ko) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(ko) + '">▶ 1.0x</button>' +
+            '<button class="tone-mini-play" type="button" data-speak="' + esc(ko) + '" data-rate="0.75" aria-label="' + esc(t('actSlow')) + ': ' + esc(ko) + '">🐢 0.75x</button>' +
+          '</span>' +
+        '</div>' +
+        '<h3 class="tone-ko hangul notranslate" lang="ko" translate="no">' + esc(ko) + '</h3>' +
+        '<p class="tone-rom phonetic notranslate" translate="no">' + esc(cur.rom || '') + '</p>' +
+        '<p class="tone-en" lang="en" translate="no">' + esc(cur.en || '') + '</p>' +
+      '</div>';
+    }
+    return '<div class="tone-cmp" role="group" aria-label="' + esc(t('toneViewCompare')) + '">' + rows + '</div>' + toneVibeHTML(it);
+  }
+  function toneCardHTML(it) {
+    var lv = toneLevelOf(it);
+    var num = '#' + String(parseInt(String(it.id).split('-')[1], 10) || 0).padStart(3, '0');
+    var unlocked = toneUnlocked(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + num + '</span>' +
+      '<span class="chip sit-chip">' + esc(toneCatLabel(it.category)) + '</span>' +
+      (TONE_CAT_KO[it.category] ? '<span class="chip tone-kocat notranslate" lang="ko" translate="no">' + esc(TONE_CAT_KO[it.category]) + '</span>' : '') +
+      (unlocked ? (it.free_sample && !isPro() ? '<span class="tone-sample">' + esc(t('toneSample')) + '</span>' : '') : '<span class="pro-badge">👑 PRO</span>') +
+    '</div>';
+    var sit = '<div class="tone-sit">' +
+      '<p class="tone-sit-en" lang="en" translate="no">' + esc(it.situation_en || '') + '</p>' +
+      '<p class="tone-sit-ko notranslate" lang="ko" translate="no">' + esc(it.situation_ko || '') + '</p>' +
+    '</div>';
+    if (!unlocked) {
+      var bl = '';
+      for (var i = 0; i < 3; i++) {
+        bl += '<div class="tone-locked-row lv' + i + '" aria-hidden="true"><span class="tl-ico">' + TONE_ICONS[i] + '</span><span class="tl-blur notranslate" lang="ko" translate="no">' + esc((it[TONE_LEVELS[i]] || {}).ko || '') + '</span></div>';
+      }
+      return '<article class="card tone-card is-locked" data-tone-id="' + esc(it.id) + '" data-pro-open="tone" role="button" tabindex="0" aria-label="' + esc((it.situation_en || '') + ' — ' + t('toneLockRow')) + '">' +
+        top + sit +
+        '<div class="tone-locked-preview">' + bl + '</div>' +
+        '<button class="lock-row" type="button" data-pro-open="tone"><span>' + esc(t('toneLockRow')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    var body = toneView === 'compare'
+      ? toneCompareHTML(it, lv)
+      : '<div class="tone-now" aria-live="polite">' + toneNowHTML(it, lv) + '</div>';
+    return '<article class="card tone-card lv' + lv + '" data-tone-id="' + esc(it.id) + '" data-tone-level="' + lv + '">' +
+      top + sit + toneDialHTML(it, lv) + body +
+    '</article>';
+  }
+  function renderTonePills() {
+    if (!toneReady) return;
+    var host = $('#tonePills');
+    if (host) host.innerHTML = tonePillsHTML();
+  }
+  function renderTone() {
+    if (!toneReady) return;
+    var items = toneFiltered();
+    var list = $('#toneList');
+    if (!list) return;
+    list.classList.toggle('is-compare', toneView === 'compare');
+    $$('.tone-view').forEach(function (b) {
+      var on = b.getAttribute('data-tone-view') === toneView;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderTonePills();
+    var cnt = $('#toneCount');
+    if (cnt) cnt.textContent = toneCountText(items.length);
+    var hint = $('#toneMetaHint');
+    if (hint) hint.textContent = isPro() ? t('toneMetaPro') : t('toneMetaHint');
+    var dn = $('#toneDataNote');
+    if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#toneProNote');
+    if (pn) {
+      if (isPro()) { pn.hidden = true; pn.innerHTML = ''; }
+      else {
+        pn.hidden = false;
+        pn.innerHTML = '<button class="tone-pro-btn" type="button" data-pro-open="tone">' +
+          '<span class="tpb-ico" aria-hidden="true">👑</span>' +
+          '<span class="tpb-txt"><b>' + esc(t('toneProNoteT')) + '</b><small>' + esc(t('toneProNoteS')) + '</small></span>' +
+          '<span class="lock-arrow" aria-hidden="true">›</span>' +
+        '</button>';
+      }
+    }
+    list.innerHTML = items.slice(0, shownCount.tone).map(toneCardHTML).join('');
+    var em = $('#toneEmpty');
+    if (em) em.hidden = items.length > 0;
+    updateMore('tone', items.length);
+  }
+  function paintToneCard(card, it, lv) {
+    if (!card || !it) return;
+    card.setAttribute('data-tone-level', String(lv));
+    card.className = card.className.replace(/\blv[012]\b/g, '').replace(/\s+/g, ' ').trim() + ' lv' + lv;
+    var dial = card.querySelector('.tone-dial');
+    if (dial) dial.className = dial.className.replace(/\blv[012]\b/g, '').replace(/\s+/g, ' ').trim() + ' lv' + lv;
+    var range = card.querySelector('.tone-range');
+    if (range) {
+      if (Number(range.value) !== lv) range.value = String(lv);
+      range.setAttribute('aria-valuetext', TONE_ICONS[lv] + ' ' + toneLvName(lv) + ' · ' + TONE_KO[lv]);
+    }
+    card.querySelectorAll('.tone-stop').forEach(function (b) {
+      var on = Number(b.getAttribute('data-tone-level')) === lv;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var now = card.querySelector('.tone-now');
+    if (now) now.innerHTML = toneNowHTML(it, lv);
+    card.querySelectorAll('.tone-cmp-row').forEach(function (r) {
+      r.classList.toggle('is-active', Number(r.getAttribute('data-tone-level')) === lv);
+    });
+  }
+  function setToneLevel(id, level) {
+    var it = toneById[id];
+    if (!it) return;
+    if (!toneUnlocked(it)) { openPro('tone'); return; }
+    level = Number(level);
+    if (level !== 0 && level !== 1 && level !== 2) level = 1;
+    if (toneSel[id] === level) return;
+    toneSel[id] = level;
+    try { if (hasWebSpeech()) window.speechSynthesis.cancel(); } catch (e) {}
+    if (playingBtn) { try { playingBtn.classList.remove('is-playing'); } catch (e) {} playingBtn = null; }
+    var card = document.querySelector('.tone-card[data-tone-id="' + id + '"]');
+    if (card) paintToneCard(card, it, level);
+  }
+
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 600) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'kit'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
@@ -4521,6 +4781,7 @@
     if (tab === 'patterns') ensurePatterns(function () { renderPatternPills(); renderPatterns(); });
     if (tab === 'vocab') ensureVocab(function () { renderVocabPills(); renderVocab(); });
     if (tab === 'kpop') ensureKpopAlbum(function () { renderKpopAlbum(); });
+    if (tab === 'tone') ensureTone(function () { renderTone(); });
     if (tab === 'kit') renderKit();
   }
 
@@ -4542,6 +4803,7 @@
     renderSlang();
     renderCinema();
     renderKpop();
+    if (toneReady) renderTone();
     renderKit();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
     if (vsBound) { paintVsTrack(); paintVsButton(); }
@@ -4597,6 +4859,7 @@
     renderSurvival();
     if (patReady) renderPatterns();
     if (vocReady) renderVocab();
+    if (toneReady) renderTone();
     renderCompare();
     renderKit();
     if (!$('#repeatModal').hidden) renderRepeat();
@@ -5031,7 +5294,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -5223,7 +5486,7 @@
     if (moreBtn) {
       var moreKey = moreBtn.getAttribute('data-more');
       if (moreKey && shownCount[moreKey] !== undefined) {
-        shownCount[moreKey] += PAGE_SIZE;
+        shownCount[moreKey] += (moreKey === 'tone' ? TONE_PAGE : PAGE_SIZE);
         if (moreKey === 'dialects') renderDialects();
         else if (moreKey === 'survival') renderSurvival();
         else if (moreKey === 'patterns') renderPatterns();
@@ -5231,6 +5494,7 @@
         else if (moreKey === 'slang') renderSlang();
         else if (moreKey === 'cinema') renderCinema();
         else if (moreKey === 'kpop') renderKpop();
+        else if (moreKey === 'tone') renderTone();
       }
       return;
     }
@@ -5263,6 +5527,16 @@
 
     var packPlayBtn = tgt.closest('.pack-play');
     if (packPlayBtn) { playPack(packPlayBtn); return; }
+
+    /* 🎭 Nunchi · Tone Slider (inside #panel-tone) — placed before [data-speak] so row taps select a tone while play taps still speak */
+    var toneCatPill = tgt.closest('#tonePills .pill');
+    if (toneCatPill) { toneFilter = toneCatPill.getAttribute('data-tone-cat') || 'all'; resetShown('tone'); renderTone(); return; }
+    var toneViewBtn = tgt.closest('.tone-view[data-tone-view]');
+    if (toneViewBtn) { toneView = toneViewBtn.getAttribute('data-tone-view') === 'compare' ? 'compare' : 'slider'; renderTone(); return; }
+    var toneStop = tgt.closest('.tone-stop[data-tone-set]');
+    if (toneStop) { setToneLevel(toneStop.getAttribute('data-tone-set'), Number(toneStop.getAttribute('data-tone-level'))); return; }
+    var toneRow = tgt.closest('.tone-cmp-row[data-tone-level]');
+    if (toneRow && !tgt.closest('[data-speak]')) { setToneLevel(toneRow.getAttribute('data-tone-row'), Number(toneRow.getAttribute('data-tone-level'))); return; }
 
     var hgConBtn = tgt.closest('[data-hg-con]');
     if (hgConBtn) { hgCon = hgConBtn.getAttribute('data-hg-con'); renderHangul(); hgPlaySyllable(); return; }
@@ -5325,6 +5599,13 @@
     if (tgt.closest('[data-vocab-next]')) { stepVocabFlash(1); return; }
   });
 
+  document.addEventListener('input', function (ev) {
+    var tgt = ev.target instanceof Element ? ev.target : null;
+    if (!tgt) return;
+    var tr = tgt.closest('.tone-range[data-tone-range]');
+    if (tr) setToneLevel(tr.getAttribute('data-tone-range'), Number(tr.value));
+  });
+
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape') {
       if (!$('#repeatModal').hidden) closeModal('repeatModal');
@@ -5336,6 +5617,7 @@
       var tipLock = tgt && tgt.closest('.tip-box.is-locked');
       if (tipLock) { ev.preventDefault(); openPro('tip'); }
       else if (tgt && tgt.closest('.kit-card.is-locked')) { ev.preventDefault(); openPro('kit'); }
+      else if (tgt && tgt.closest('.tone-card.is-locked')) { ev.preventDefault(); openPro('tone'); }
       else if (tgt && tgt.matches && tgt.matches('[data-vocab-flip]')) { ev.preventDefault(); flipVocabCard(); }
     }
   });
@@ -5435,6 +5717,15 @@
     _vocSaved: readVocSaved,
     _vocMode: function () { return { mode: vocMode, filter: vocFilter, limit: vocLimit, flashIdx: vocFlashIdx, flipped: vocFlipped }; },
     _kit: function () { return { pro: isPro(), apps: KIT_APPS.length, groups: KIT_GROUPS.length, lockedCards: document.querySelectorAll('.kit-card.is-locked').length, linkCount: document.querySelectorAll('#kitGroups .kit-link').length, activeTab: activeTab, returnTab: kitReturnTab }; },
+    _tone: function () {
+      return {
+        ready: toneReady, filter: toneFilter, view: toneView, pro: isPro(), activeTab: activeTab,
+        total: toneSets().length, shown: shownCount.tone, visibleCards: document.querySelectorAll('#toneList .tone-card').length,
+        unlockedCards: document.querySelectorAll('#toneList .tone-card:not(.is-locked)').length, lockedCards: document.querySelectorAll('#toneList .tone-card.is-locked').length,
+        sel: Object.assign({}, toneSel), rangeCount: document.querySelectorAll('#toneList .tone-range').length,
+        stopCount: document.querySelectorAll('#toneList .tone-stop').length, cmpRows: document.querySelectorAll('#toneList .tone-cmp-row').length
+      };
+    },
     _langs: LANGS,
     _i18n: I18N,
     setLang: setLang,
