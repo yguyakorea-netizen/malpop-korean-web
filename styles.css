@@ -502,9 +502,10 @@ body.quiz-open .hero, body.quiz-open .quiz-entry, body.quiz-open .wb-entry, body
 
 /* ═════════ Web preview additions (malpop.com/korean/) ═════════ */
 
-/* 10 tabs: Dialects · Survival · Patterns · Compare · Hangul · Slang · Cinema · K-Pop · 🎭 Tone · 🗺️ Places — 5×2 mobile grid */
-.mode-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* 11 tabs: Dialects · Survival · Patterns · Compare · Hangul · Slang · Cinema · K-Pop · 🎭 Tone · 🗺️ Places · 🍜 K-Food — 4×3 mobile grid (last tab spans 2) */
+.mode-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mode-tab, .mode-tab[data-tab="hangul"], .mode-tab.pack-tab { grid-column: span 1; }
+.mode-tab[data-tab="kfood"] { grid-column: span 2; }
 
 /* ───────── Slang (100) & Cinema (150) packs — ../catalog-data.js + ../assets/audio/ ───────── */
 .pack-note { display: flex; align-items: center; gap: 6px; margin-top: 6px; background: #FFF9EC; border: 1px dashed var(--sand-line); border-radius: 14px; padding: 9px 11px; font-size: 12px; font-weight: 700; color: var(--sand-ink); line-height: 1.35; }
@@ -566,8 +567,9 @@ html[lang="de"] .webpreview-bar .wp-lang-de { display: inline; }
   .phon-sample { font-size: 11.5px; }
   .tabs-wrap { padding: 12px 32px 10px; }
   .mode-tab { font-size: 12.5px; padding: 9px 4px; min-height: 44px; }
-  .mode-tabs { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .mode-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .mode-tab, .mode-tab[data-tab="hangul"], .mode-tab.pack-tab { grid-column: span 1; }
+  .mode-tab[data-tab="kfood"] { grid-column: span 2; }
   main { padding: 0 32px 56px; }
   .pills { padding: 4px 0; margin: 0; flex-wrap: wrap; overflow: visible; gap: 7px; }
   #panel-survival .pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
@@ -1110,4 +1112,30 @@ body.kit-open .hero, body.kit-open .quiz-entry, body.kit-open .wb-entry, body.ki
   .pc-tagline { font-size: 14.5px; }
   .pc-best { font-size: 12.5px; }
   .pc-links .pc-link { font-size: 12.5px; }
+}
+
+
+/* ═════════ 🍜 K-Food 20 — Must-Eat Korean Dishes (20 dishes · 7 categories) — #panel-kfood ═════════
+   4 SAMPLE dishes free (kf-01 삼겹살 · kf-02 돼지국밥 · kf-03 떡볶이 · kf-04 치맥) / 16 Pro.
+   Reuses the Places card system (.place-card · .pc-* · .places-hero · .places-pills) so both tabs look the same;
+   only K-Food extras live here: warm hero, price + spice chips, category tag tint. */
+.kfood-hero { background: linear-gradient(135deg, #4A1B10 0%, #B4321F 55%, #E5A13A 150%); }
+.kf-meta { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px 7px; align-items: center; }
+.kf-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; line-height: 1.25; }
+.kf-price { background: var(--sand); color: var(--sand-ink); overflow-wrap: anywhere; }
+.kf-spice { flex: none; background: #FFE8E2; color: #9B2C1A; white-space: nowrap; }
+.kf-spice-tag { margin-right: 2px; }
+.kf-pep { font-size: 11px; line-height: 1; opacity: .22; filter: grayscale(1); }
+.kf-pep.is-on { opacity: 1; filter: none; }
+.kf-spice-n { margin-left: 2px; font-variant-numeric: tabular-nums; }
+.kf-cat-bbq.pc-region { background: #FFE8E2; color: #9B2C1A; }
+.kf-cat-soup.pc-region { background: #FFF1D4; color: #8A4F08; }
+.kf-cat-street.pc-region { background: #E5EFFB; color: #1F5FA8; }
+.kf-cat-rice.pc-region { background: #E4F3EC; color: #0F6B4C; }
+.kf-cat-noodle.pc-region { background: #EFE7FB; color: #5A3199; }
+.kf-cat-meat.pc-region { background: #FFE4EF; color: #A22260; }
+.kf-cat-dessert.pc-region { background: #FDE8F4; color: #A0286A; }
+@media (min-width: 900px) {
+  .kf-meta { gap: 7px 8px; }
+  .kf-chip { font-size: 12.5px; }
 }

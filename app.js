@@ -2536,6 +2536,26 @@
     Object.keys(PLACES_I18N[code]).forEach(function (key) { I18N[code][key] = PLACES_I18N[code][key]; });
   });
 
+  /* ───────── 🍜 K-Food 20 — i18n (10 learner languages) ─────────
+     UI labels are localized for all 10 learner languages; dish names, taglines, order_*, local_tip_en and
+     price_range_en in data-kfood-20.js carry lang="ko"/lang="en" + translate="no" in the DOM. */
+  var KFOOD_I18N = {
+    "en": {"tabKfood": "🍜 K-Food (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · MUST-EAT KOREAN DISHES", "kfoodHeroTitle": "20 Korean dishes you must eat — and how to order them", "kfoodHeroSub": "From sizzling samgyeopsal to bingsu — the exact Korean to order each dish, how spicy it is, what it costs and a local tip.", "kfoodHeroStats": "20 dishes · 7 categories · 4 SAMPLE dishes", "kfoodCountTpl": "{n} dishes", "kfoodMetaHint": "4 dishes open to try · 16 more with Pro", "kfoodMetaPro": "All 20 dishes unlocked with Pro", "kfoodDataNote": "Dish names, tips and order phrases are shown in English.", "kfoodProNoteT": "Unlock the other 16 dishes with Pro", "kfoodProNoteS": "4 must-eat dishes are open to try — 16 more across BBQ, soup, street food, noodles and dessert.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Unlock with MalPop Pro", "kfoodLockAria": "Unlock this dish and 15 more with MalPop Pro", "kfoodOrderTag": "🗣️ How to order", "kfoodTipTag": "💡 Local tip", "kfoodSpiceTag": "Spice", "kfoodEmpty": "No dishes match that filter.", "proNoteKfood": "K-Food 20: 4 dishes are a free sample — the other 16 unlock with Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Soup", "kfoodCat_street": "Street", "kfoodCat_rice": "Rice", "kfoodCat_noodle": "Noodle", "kfoodCat_meat": "Meat", "kfoodCat_dessert": "Dessert"},
+    "ja": {"tabKfood": "🍜 Kフード (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · 食べるべき韓国グルメ", "kfoodHeroTitle": "韓国で必ず食べたい20の料理 — 注文の仕方付き", "kfoodHeroSub": "サムギョプサルからピンスまで — 料理ごとにそのまま伝わる韓国語の注文フレーズ、辛さ、値段、ローカルのコツ付き。", "kfoodHeroStats": "20料理 · 7カテゴリ · 4つはお試し", "kfoodCountTpl": "{n} 料理", "kfoodMetaHint": "4料理お試し可 · 残り16はProで解放", "kfoodMetaPro": "Proですべての20料理が解放済み", "kfoodDataNote": "料理名・コツ・注文フレーズは英語で表示されます。", "kfoodProNoteT": "残り16料理をProで解放", "kfoodProNoteS": "必食4料理がお試し開放 — 残り16はBBQ・スープ・屋台・麺・デザート。", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 MalPop Proで解放", "kfoodLockAria": "この料理と残り15をMalPop Proで解放", "kfoodOrderTag": "🗣️ 注文の仕方", "kfoodTipTag": "💡 ローカルのコツ", "kfoodSpiceTag": "辛さ", "kfoodEmpty": "条件に合う料理がありません。", "proNoteKfood": "K-Food 20：4料理は無料お試し — 残り16はProで解放されます。", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "スープ", "kfoodCat_street": "屋台", "kfoodCat_rice": "ごはん", "kfoodCat_noodle": "麺", "kfoodCat_meat": "肉", "kfoodCat_dessert": "デザート"},
+    "zh": {"tabKfood": "🍜 韓食 (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · 必吃韓國美食", "kfoodHeroTitle": "20 道必吃韓國料理 — 附點餐說法", "kfoodHeroSub": "從五花肉到刨冰 — 每道料理都有可直接說出口的韓語點餐句、辣度、價格與在地訣竅。", "kfoodHeroStats": "20 道料理 · 7 個分類 · 4 道免費試看", "kfoodCountTpl": "{n} 道料理", "kfoodMetaHint": "4 道料理可試看 · 其餘 16 道以 Pro 解鎖", "kfoodMetaPro": "Pro 已解鎖全部 20 道料理", "kfoodDataNote": "料理名稱、訣竅與點餐句子以英文顯示。", "kfoodProNoteT": "以 Pro 解鎖其餘 16 道料理", "kfoodProNoteS": "4 道必吃料理開放試看 — 其餘 16 道在燒烤、湯品、街頭小吃、麵食與甜點。", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 以 MalPop Pro 解鎖", "kfoodLockAria": "以 MalPop Pro 解鎖這道料理與其餘 15 道", "kfoodOrderTag": "🗣️ 怎麼點餐", "kfoodTipTag": "💡 在地訣竅", "kfoodSpiceTag": "辣度", "kfoodEmpty": "沒有符合篩選條件的料理。", "proNoteKfood": "K-Food 20：4 道料理為免費試看 — 其餘 16 道以 Pro 解鎖。", "kfoodCat_bbq": "燒烤", "kfoodCat_soup": "湯品", "kfoodCat_street": "街頭小吃", "kfoodCat_rice": "飯食", "kfoodCat_noodle": "麵食", "kfoodCat_meat": "肉類", "kfoodCat_dessert": "甜點"},
+    "es": {"tabKfood": "🍜 Comida K (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · PLATOS COREANOS IMPRESCINDIBLES", "kfoodHeroTitle": "20 platos coreanos que debes probar — y cómo pedirlos", "kfoodHeroSub": "Del samgyeopsal al bingsu: el coreano exacto para pedir cada plato, cuánto pica, cuánto cuesta y un consejo local.", "kfoodHeroStats": "20 platos · 7 categorías · 4 platos de muestra", "kfoodCountTpl": "{n} platos", "kfoodMetaHint": "4 platos de prueba · 16 más con Pro", "kfoodMetaPro": "Los 20 platos desbloqueados con Pro", "kfoodDataNote": "Los nombres, consejos y frases para pedir se muestran en inglés.", "kfoodProNoteT": "Desbloquea los otros 16 platos con Pro", "kfoodProNoteS": "4 platos imprescindibles están abiertos para probar — 16 más de BBQ, sopas, comida callejera, fideos y postres.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Desbloquea con MalPop Pro", "kfoodLockAria": "Desbloquea este plato y 15 más con MalPop Pro", "kfoodOrderTag": "🗣️ Cómo pedir", "kfoodTipTag": "💡 Consejo local", "kfoodSpiceTag": "Picante", "kfoodEmpty": "Ningún plato coincide con ese filtro.", "proNoteKfood": "K-Food 20: 4 platos son una muestra gratuita — los otros 16 se desbloquean con Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Sopas", "kfoodCat_street": "Callejera", "kfoodCat_rice": "Arroz", "kfoodCat_noodle": "Fideos", "kfoodCat_meat": "Carne", "kfoodCat_dessert": "Postre"},
+    "id": {"tabKfood": "🍜 Kuliner K (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · MAKANAN KOREA WAJIB COBA", "kfoodHeroTitle": "20 hidangan Korea yang wajib dicoba — dan cara memesannya", "kfoodHeroSub": "Dari samgyeopsal hingga bingsu — bahasa Korea untuk memesan tiap hidangan, level pedas, harga, dan tips lokal.", "kfoodHeroStats": "20 hidangan · 7 kategori · 4 contoh gratis", "kfoodCountTpl": "{n} hidangan", "kfoodMetaHint": "4 hidangan bisa dicoba · 16 lagi dengan Pro", "kfoodMetaPro": "Semua 20 hidangan terbuka dengan Pro", "kfoodDataNote": "Nama hidangan, tips, dan kalimat pemesanan ditampilkan dalam bahasa Inggris.", "kfoodProNoteT": "Buka 16 hidangan lainnya dengan Pro", "kfoodProNoteS": "4 hidangan wajib terbuka untuk dicoba — 16 lagi dari BBQ, sup, jajanan jalanan, mi, dan pencuci mulut.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Buka dengan MalPop Pro", "kfoodLockAria": "Buka hidangan ini dan 15 lainnya dengan MalPop Pro", "kfoodOrderTag": "🗣️ Cara memesan", "kfoodTipTag": "💡 Tips lokal", "kfoodSpiceTag": "Pedas", "kfoodEmpty": "Tidak ada hidangan yang cocok dengan filter itu.", "proNoteKfood": "K-Food 20: 4 hidangan adalah contoh gratis — 16 lainnya terbuka dengan Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Sup", "kfoodCat_street": "Jajanan", "kfoodCat_rice": "Nasi", "kfoodCat_noodle": "Mi", "kfoodCat_meat": "Daging", "kfoodCat_dessert": "Pencuci Mulut"},
+    "vi": {"tabKfood": "🍜 Ẩm thực Hàn (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · MÓN HÀN QUỐC PHẢI THỬ", "kfoodHeroTitle": "20 món Hàn Quốc phải thử — và cách gọi món", "kfoodHeroSub": "Từ samgyeopsal đến bingsu — câu tiếng Hàn để gọi từng món, độ cay, giá cả và mẹo bản địa.", "kfoodHeroStats": "20 món · 7 nhóm · 4 món mẫu miễn phí", "kfoodCountTpl": "{n} món", "kfoodMetaHint": "4 món xem thử · 16 món còn lại với Pro", "kfoodMetaPro": "Đã mở khóa cả 20 món với Pro", "kfoodDataNote": "Tên món, mẹo và câu gọi món được hiển thị bằng tiếng Anh.", "kfoodProNoteT": "Mở khóa 16 món còn lại với Pro", "kfoodProNoteS": "4 món phải thử đang mở để xem thử — 16 món nữa thuộc BBQ, canh, món đường phố, mì và tráng miệng.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Mở khóa với MalPop Pro", "kfoodLockAria": "Mở khóa món này và 15 món nữa với MalPop Pro", "kfoodOrderTag": "🗣️ Cách gọi món", "kfoodTipTag": "💡 Mẹo bản địa", "kfoodSpiceTag": "Độ cay", "kfoodEmpty": "Không có món nào khớp bộ lọc.", "proNoteKfood": "K-Food 20: 4 món là mẫu miễn phí — 16 món còn lại mở khóa với Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Canh", "kfoodCat_street": "Đường phố", "kfoodCat_rice": "Cơm", "kfoodCat_noodle": "Mì", "kfoodCat_meat": "Thịt", "kfoodCat_dessert": "Tráng miệng"},
+    "th": {"tabKfood": "🍜 อาหารเกาหลี (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · อาหารเกาหลีที่ต้องลอง", "kfoodHeroTitle": "20 เมนูเกาหลีที่ต้องลอง — พร้อมวิธีสั่ง", "kfoodHeroSub": "จากซัมกยอซัลถึงบิงซู — ประโยคเกาหลีสำหรับสั่งแต่ละเมนู ระดับความเผ็ด ราคา และทิปจากคนท้องถิ่น", "kfoodHeroStats": "20 เมนู · 7 หมวด · 4 ตัวอย่างฟรี", "kfoodCountTpl": "{n} เมนู", "kfoodMetaHint": "4 เมนูทดลองได้ · อีก 16 ปลดล็อกด้วย Pro", "kfoodMetaPro": "ปลดล็อกครบทั้ง 20 เมนูด้วย Pro", "kfoodDataNote": "ชื่อเมนู ทิป และประโยคสั่งอาหารแสดงเป็นภาษาอังกฤษ", "kfoodProNoteT": "ปลดล็อกอีก 16 เมนูด้วย Pro", "kfoodProNoteS": "4 เมนูที่ต้องลองเปิดให้ทดลอง — อีก 16 เมนูในหมวดปิ้งย่าง ซุป อาหารข้างทาง เส้น และของหวาน", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 ปลดล็อกด้วย MalPop Pro", "kfoodLockAria": "ปลดล็อกเมนูนี้และอีก 15 เมนูด้วย MalPop Pro", "kfoodOrderTag": "🗣️ วิธีสั่ง", "kfoodTipTag": "💡 ทิปจากคนท้องถิ่น", "kfoodSpiceTag": "ความเผ็ด", "kfoodEmpty": "ไม่มีเมนูที่ตรงกับตัวกรองนี้", "proNoteKfood": "K-Food 20: 4 เมนูเป็นตัวอย่างฟรี — อีก 16 เมนูปลดล็อกด้วย Pro", "kfoodCat_bbq": "ปิ้งย่าง", "kfoodCat_soup": "ซุป", "kfoodCat_street": "ข้างทาง", "kfoodCat_rice": "ข้าว", "kfoodCat_noodle": "เส้น", "kfoodCat_meat": "เนื้อ", "kfoodCat_dessert": "ของหวาน"},
+    "pt": {"tabKfood": "🍜 Comida K (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · PRATOS COREANOS IMPERDÍVEIS", "kfoodHeroTitle": "20 pratos coreanos para provar — e como pedir", "kfoodHeroSub": "Do samgyeopsal ao bingsu — o coreano exato para pedir cada prato, o nível de pimenta, o preço e uma dica local.", "kfoodHeroStats": "20 pratos · 7 categorias · 4 pratos de amostra", "kfoodCountTpl": "{n} pratos", "kfoodMetaHint": "4 pratos abertos para testar · 16 mais com Pro", "kfoodMetaPro": "Todos os 20 pratos liberados com Pro", "kfoodDataNote": "Os nomes, dicas e frases para pedir são exibidos em inglês.", "kfoodProNoteT": "Desbloqueie os outros 16 pratos com Pro", "kfoodProNoteS": "4 pratos imperdíveis estão abertos para testar — 16 mais de churrasco, sopas, comida de rua, macarrão e sobremesa.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Desbloqueie com MalPop Pro", "kfoodLockAria": "Desbloqueie este prato e mais 15 com MalPop Pro", "kfoodOrderTag": "🗣️ Como pedir", "kfoodTipTag": "💡 Dica local", "kfoodSpiceTag": "Picância", "kfoodEmpty": "Nenhum prato corresponde a esse filtro.", "proNoteKfood": "K-Food 20: 4 pratos são uma amostra grátis — os outros 16 são liberados com Pro.", "kfoodCat_bbq": "Churrasco", "kfoodCat_soup": "Sopas", "kfoodCat_street": "Comida de rua", "kfoodCat_rice": "Arroz", "kfoodCat_noodle": "Macarrão", "kfoodCat_meat": "Carnes", "kfoodCat_dessert": "Sobremesa"},
+    "fr": {"tabKfood": "🍜 Cuisine K (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · PLATS CORÉENS INCONTOURNABLES", "kfoodHeroTitle": "20 plats coréens à goûter — et comment commander", "kfoodHeroSub": "Du samgyeopsal au bingsu — la phrase coréenne exacte pour commander chaque plat, le niveau de piquant, le prix et une astuce locale.", "kfoodHeroStats": "20 plats · 7 catégories · 4 aperçus gratuits", "kfoodCountTpl": "{n} plats", "kfoodMetaHint": "4 plats à essayer · 16 de plus avec Pro", "kfoodMetaPro": "Les 20 plats débloqués avec Pro", "kfoodDataNote": "Les noms, astuces et phrases de commande sont affichés en anglais.", "kfoodProNoteT": "Débloquez les 16 autres plats avec Pro", "kfoodProNoteS": "4 plats incontournables sont ouverts à l'essai — 16 de plus en BBQ, soupes, street food, nouilles et dessert.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Débloquez avec MalPop Pro", "kfoodLockAria": "Débloquez ce plat et 15 autres avec MalPop Pro", "kfoodOrderTag": "🗣️ Comment commander", "kfoodTipTag": "💡 Astuce locale", "kfoodSpiceTag": "Piquant", "kfoodEmpty": "Aucun plat ne correspond à ce filtre.", "proNoteKfood": "K-Food 20 : 4 plats sont un aperçu gratuit — les 16 autres se débloquent avec Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Soupes", "kfoodCat_street": "Street food", "kfoodCat_rice": "Riz", "kfoodCat_noodle": "Nouilles", "kfoodCat_meat": "Viandes", "kfoodCat_dessert": "Dessert"},
+    "de": {"tabKfood": "🍜 K-Food (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · KOREAS MUST-EAT-GERICHTE", "kfoodHeroTitle": "20 koreanische Gerichte, die du probieren musst — und wie du sie bestellst", "kfoodHeroSub": "Vom Samgyeopsal bis zum Bingsu — das genaue Koreanisch zum Bestellen, wie scharf es ist, was es kostet und ein lokaler Tipp.", "kfoodHeroStats": "20 Gerichte · 7 Kategorien · 4 kostenlose Proben", "kfoodCountTpl": "{n} Gerichte", "kfoodMetaHint": "4 Gerichte zum Ausprobieren · 16 weitere mit Pro", "kfoodMetaPro": "Alle 20 Gerichte mit Pro freigeschaltet", "kfoodDataNote": "Gerichtnamen, Tipps und Bestellsätze werden auf Englisch angezeigt.", "kfoodProNoteT": "Die anderen 16 Gerichte mit Pro freischalten", "kfoodProNoteS": "4 Must-eat-Gerichte sind offen zum Ausprobieren — 16 weitere aus BBQ, Suppen, Street Food, Nudeln und Dessert.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Mit MalPop Pro freischalten", "kfoodLockAria": "Dieses Gericht und 15 weitere mit MalPop Pro freischalten", "kfoodOrderTag": "🗣️ So bestellst du", "kfoodTipTag": "💡 Lokaler Tipp", "kfoodSpiceTag": "Schärfe", "kfoodEmpty": "Keine Gerichte passen zu diesem Filter.", "proNoteKfood": "K-Food 20: 4 Gerichte sind eine kostenlose Probe — die anderen 16 werden mit Pro freigeschaltet.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Suppen", "kfoodCat_street": "Street Food", "kfoodCat_rice": "Reis", "kfoodCat_noodle": "Nudeln", "kfoodCat_meat": "Fleisch", "kfoodCat_dessert": "Dessert"}
+  };
+  Object.keys(KFOOD_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(KFOOD_I18N[code]).forEach(function (key) { I18N[code][key] = KFOOD_I18N[code][key]; });
+  });
+
   /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
   var KIT_GROUPS = [
     { id: 'maps', emoji: '🗺️', key: 'kitGroupMaps', sub: 'kitGroupMapsSub' },
@@ -4949,9 +4969,164 @@
     if (em) em.hidden = items.length > 0;
   }
 
+  /* ───────── 🍜 K-Food 20 (20 dishes · 7 categories) — BBQ 4 · Soup 4 · Street 5 · Rice 2 · Noodle 2 · Meat 2 · Dessert 1 ─────────
+     Data: data-kfood-20.js (window.MALPOP_KFOOD_20, ~17 KB) is lazy-loaded the first time the 🍜 K-Food tab opens
+     (ensureKfood) — never on initial load. 4 SAMPLE dishes (kf-01 삼겹살 · kf-02 돼지국밥 · kf-03 떡볶이 · kf-04 치맥)
+     are open to try; the other 16 unlock with MalPop Pro (photo + name + category + tagline + price + spice stay visible,
+     only the order Korean, local tip and Klook booking link are blurred). Images: assets/kfood/*.webp, loading="lazy".
+     Audio: no MP3 — every order phrase speaks through the app's TTS chain (Web Speech ko-KR), so 0 audio requests.
+     Booking link: 🎟️ Book on Klook (Adpick affiliate https://saleinfo.co.kr/rO5HgH, rel="noopener noreferrer sponsored",
+     data-affiliate="klook"), disclosed with the localized kitAffiliate notice at the bottom of #panel-kfood.
+     Card markup reuses the Places card system (.place-card · .pc-*); K-Food extras are .kf-* in styles.css. */
+  var KF = null;                    /* window.MALPOP_KFOOD_20 */
+  var kfoodReady = false, kfoodLoading = false, kfoodWaiters = [];
+  var KFOOD_CATS = ['bbq', 'soup', 'street', 'rice', 'noodle', 'meat', 'dessert'];
+  var KFOOD_CAT_ICONS = { bbq: '🔥', soup: '🍲', street: '🥟', rice: '🍚', noodle: '🍜', meat: '🍖', dessert: '🍧' };
+  var KFOOD_KLOOK_URL = 'https://saleinfo.co.kr/rO5HgH';
+  var kfoodFilter = 'all';
+
+  function kfoodList() { return (KF && KF.items) ? KF.items : []; }
+  function kfoodCode(it) { return 'kf-' + String(parseInt(it.id, 10) || 0).padStart(2, '0'); }
+  function kfoodUnlocked(it) { return !!(it && (it.tier === 'free' || isPro())); }
+  function kfoodCatLabel(cid) { return (KFOOD_CAT_ICONS[cid] || '🍽️') + ' ' + t('kfoodCat_' + cid); }
+  function kfoodCountText(n) { return String(t('kfoodCountTpl') || '{n}').replace('{n}', n); }
+
+  function ensureKfood(cb) {
+    if (kfoodReady) { if (cb) cb(); return; }
+    if (cb) kfoodWaiters.push(cb);
+    if (kfoodLoading) return;
+    kfoodLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-kfood-20.js';
+    sc.async = true;
+    sc.onload = function () {
+      kfoodLoading = false;
+      KF = window.MALPOP_KFOOD_20;
+      kfoodReady = true;
+      var ws = kfoodWaiters; kfoodWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[kfood]', e); } });
+      document.dispatchEvent(new Event('malpop:kfood-ready'));
+    };
+    sc.onerror = function () { kfoodLoading = false; console.error('MalPop Korean: data-kfood-20.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  function kfoodFiltered() {
+    return kfoodList().filter(function (it) { return kfoodFilter === 'all' || it.category === kfoodFilter; });
+  }
+  function kfoodPillsHTML() {
+    var list = kfoodList();
+    var html = '<button class="pill' + (kfoodFilter === 'all' ? ' is-active' : '') + '" type="button" data-kfood-cat="all">' + esc(t('all')) + ' · ' + list.length + '</button>';
+    KFOOD_CATS.forEach(function (cid) {
+      var n = 0;
+      for (var i = 0; i < list.length; i++) if (list[i].category === cid) n++;
+      html += '<button class="pill' + (kfoodFilter === cid ? ' is-active' : '') + '" type="button" data-kfood-cat="' + cid + '">' + esc(kfoodCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function kfoodSpiceHTML(lv) {
+    var n = Math.max(0, Math.min(3, parseInt(lv, 10) || 0));
+    var peps = '';
+    for (var i = 1; i <= 3; i++) peps += '<span class="kf-pep' + (i <= n ? ' is-on' : '') + '" aria-hidden="true">🌶️</span>';
+    return '<span class="kf-chip kf-spice" aria-label="' + esc(t('kfoodSpiceTag') + ' ' + n + '/3') + '"><span class="kf-spice-tag">' + esc(t('kfoodSpiceTag')) + '</span>' + peps + '<b class="kf-spice-n">' + n + '/3</b></span>';
+  }
+  function kfoodCardHTML(it) {
+    var unlocked = kfoodUnlocked(it);
+    var num = '#' + String(parseInt(it.id, 10) || 0).padStart(2, '0');
+    var code = kfoodCode(it);
+    var topBadge = unlocked
+      ? (it.tier === 'free' && !isPro() ? '<span class="pc-sample">' + esc(t('kfoodSample')) + '</span>' : '')
+      : '<span class="pc-pro">👑 PRO</span>';
+    var media = '<div class="pc-media">' +
+        '<img class="pc-img" src="' + esc(it.image) + '" alt="' + esc(it.name_ko + ' — ' + it.name_en) + '" width="960" height="600" loading="lazy" decoding="async">' +
+        '<span class="pc-rank">' + num + '</span>' +
+        topBadge +
+        '<span class="pc-region kf-cat kf-cat-' + esc(it.category) + '">' + esc(kfoodCatLabel(it.category)) + '</span>' +
+      '</div>';
+    var head = '<div class="pc-body">' +
+      '<h3 class="pc-ko hangul notranslate" lang="ko" translate="no">' + esc(it.name_ko) + '</h3>' +
+      '<p class="pc-en" lang="en" translate="no">' + esc(it.name_en) + '</p>' +
+      '<p class="pc-tagline" lang="en" translate="no">' + esc(it.tagline_en || '') + '</p>' +
+      '<div class="kf-meta" lang="en" translate="no">' +
+        '<span class="kf-chip kf-price">💰 ' + esc(it.price_range_en || '') + '</span>' +
+        kfoodSpiceHTML(it.spice_level) +
+      '</div>';
+    if (!unlocked) {
+      var locked = '<div class="pc-locked" aria-hidden="true">' +
+          '<div class="pc-locked-block"><span class="pc-sec-tag">' + esc(t('kfoodOrderTag')) + '</span>' +
+            '<p class="pc-blur hangul notranslate" lang="ko" translate="no">' + esc(it.order_ko || '') + '</p>' +
+            '<p class="pc-blur pc-blur-rom notranslate" translate="no">' + esc(it.order_rom || '') + '</p>' +
+          '</div>' +
+          '<div class="pc-locked-block"><span class="pc-sec-tag">' + esc(t('kfoodTipTag')) + '</span>' +
+            '<p class="pc-blur" lang="en" translate="no">' + esc(it.local_tip_en || '') + '</p>' +
+          '</div>' +
+          '<div class="pc-locked-links">' +
+            '<span class="pc-link pc-link-klook">🎟️ ' + esc(t('kitKlookBook')) + ' ↗</span>' +
+          '</div>' +
+        '</div>' +
+        '<button class="lock-row pc-lock" type="button" data-pro-open="kfood"><span>' + esc(t('kfoodUnlock')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+        '</div>';
+      return '<article class="card place-card kfood-card is-locked" data-kfood-id="' + code + '" data-pro-open="kfood" role="button" tabindex="0" aria-label="' + esc(it.name_en + ' — ' + t('kfoodLockAria')) + '">' +
+        media + head + locked +
+      '</article>';
+    }
+    var klookCta = it.klook_cta_en || (t('kitKlookBook') + ' ↗');
+    var body = '<div class="pc-transit">' +
+        '<span class="pc-sec-tag">' + esc(t('kfoodOrderTag')) + '</span>' +
+        '<p class="pc-ko-line hangul notranslate" lang="ko" translate="no">' + esc(it.order_ko || '') + '</p>' +
+        '<p class="pc-rom notranslate" translate="no">' + esc(it.order_rom || '') + '</p>' +
+        '<p class="pc-transit-en" lang="en" translate="no">' + esc(it.order_en || '') + '</p>' +
+        '<div class="actions pc-tts-row">' +
+          '<button class="act act-primary pc-tts" type="button" data-speak="' + esc(it.order_ko || '') + '" data-rate="1" aria-label="' + esc(t('listen') + ': ' + (it.order_ko || '')) + '">▶ 1.0x</button>' +
+          '<button class="act act-soft pc-tts" type="button" data-speak="' + esc(it.order_ko || '') + '" data-rate="0.75" aria-label="' + esc(t('actSlow') + ': ' + (it.order_ko || '')) + '">🐢 0.75x</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tip-box pc-tip"><span class="tip-tag">' + esc(t('kfoodTipTag')) + '</span><p lang="en" translate="no">' + esc(it.local_tip_en || '') + '</p></div>' +
+      '<div class="pc-links">' +
+        '<a class="pc-link pc-link-klook" href="' + esc((KF && KF.klook_url) || KFOOD_KLOOK_URL) + '" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="klook" data-klook-cta="' + esc(it.klook_cta_en || '') + '" title="' + esc(klookCta) + '" aria-label="' + esc(klookCta) + '">🎟️ ' + esc(t('kitKlookBook')) + ' ↗</a>' +
+      '</div>' +
+      '</div>';
+    return '<article class="card place-card kfood-card" data-kfood-id="' + code + '" data-category="' + esc(it.category) + '">' +
+      media + head + body +
+    '</article>';
+  }
+  function renderKfoodPills() {
+    if (!kfoodReady) return;
+    var host = $('#kfoodPills');
+    if (host) host.innerHTML = kfoodPillsHTML();
+  }
+  function renderKfood() {
+    if (!kfoodReady) return;
+    var items = kfoodFiltered();
+    var list = $('#kfoodList');
+    if (!list) return;
+    renderKfoodPills();
+    var cnt = $('#kfoodCount');
+    if (cnt) cnt.textContent = kfoodCountText(items.length);
+    var hint = $('#kfoodMetaHint');
+    if (hint) hint.textContent = isPro() ? t('kfoodMetaPro') : t('kfoodMetaHint');
+    var dn = $('#kfoodDataNote');
+    if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#kfoodProNote');
+    if (pn) {
+      if (isPro()) { pn.hidden = true; pn.innerHTML = ''; }
+      else {
+        pn.hidden = false;
+        pn.innerHTML = '<button class="tone-pro-btn" type="button" data-pro-open="kfood">' +
+          '<span class="tpb-ico" aria-hidden="true">👑</span>' +
+          '<span class="tpb-txt"><b>' + esc(t('kfoodProNoteT')) + '</b><small>' + esc(t('kfoodProNoteS')) + '</small></span>' +
+          '<span class="lock-arrow" aria-hidden="true">›</span>' +
+        '</button>';
+      }
+    }
+    list.innerHTML = items.map(kfoodCardHTML).join('');
+    var em = $('#kfoodEmpty');
+    if (em) em.hidden = items.length > 0;
+  }
+
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 600) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kit'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
@@ -4978,6 +5153,7 @@
     if (tab === 'kpop') ensureKpopAlbum(function () { renderKpopAlbum(); });
     if (tab === 'tone') ensureTone(function () { renderTone(); });
     if (tab === 'places') ensurePlaces(function () { renderPlaces(); });
+    if (tab === 'kfood') ensureKfood(function () { renderKfood(); });
     if (tab === 'kit') renderKit();
   }
 
@@ -5001,6 +5177,7 @@
     renderKpop();
     if (toneReady) renderTone();
     if (placesReady) renderPlaces();
+    if (kfoodReady) renderKfood();
     renderKit();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
     if (vsBound) { paintVsTrack(); paintVsButton(); }
@@ -5058,6 +5235,7 @@
     if (vocReady) renderVocab();
     if (toneReady) renderTone();
     if (placesReady) renderPlaces();
+    if (kfoodReady) renderKfood();
     renderCompare();
     renderKit();
     if (!$('#repeatModal').hidden) renderRepeat();
@@ -5492,7 +5670,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -5731,6 +5909,8 @@
     if (toneCatPill) { toneFilter = toneCatPill.getAttribute('data-tone-cat') || 'all'; resetShown('tone'); renderTone(); return; }
     var placePill = tgt.closest('#placesPills .pill');
     if (placePill) { placesFilter = placePill.getAttribute('data-place-region') || 'all'; renderPlaces(); return; }
+    var kfoodPill = tgt.closest('#kfoodPills .pill');
+    if (kfoodPill) { kfoodFilter = kfoodPill.getAttribute('data-kfood-cat') || 'all'; renderKfood(); return; }
     var toneViewBtn = tgt.closest('.tone-view[data-tone-view]');
     if (toneViewBtn) { toneView = toneViewBtn.getAttribute('data-tone-view') === 'compare' ? 'compare' : 'slider'; renderTone(); return; }
     var toneStop = tgt.closest('.tone-stop[data-tone-set]');
@@ -5818,6 +5998,7 @@
       if (tipLock) { ev.preventDefault(); openPro('tip'); }
       else if (tgt && tgt.closest('.kit-card.is-locked')) { ev.preventDefault(); openPro('kit'); }
       else if (tgt && tgt.closest('.tone-card.is-locked')) { ev.preventDefault(); openPro('tone'); }
+      else if (tgt && tgt.closest('.kfood-card.is-locked')) { ev.preventDefault(); openPro('kfood'); }
       else if (tgt && tgt.closest('.place-card.is-locked')) { ev.preventDefault(); openPro('places'); }
       else if (tgt && tgt.matches && tgt.matches('[data-vocab-flip]')) { ev.preventDefault(); flipVocabCard(); }
     }
@@ -5938,6 +6119,18 @@
         mapLinks: document.querySelectorAll('#placesList a.pc-link-map').length,
         klookLinks: document.querySelectorAll('#placesList a[data-affiliate="klook"]').length,
         images: document.querySelectorAll('#placesList .pc-img').length
+      };
+    },
+    _kfood: function () {
+      return {
+        ready: kfoodReady, filter: kfoodFilter, pro: isPro(), activeTab: activeTab,
+        total: kfoodList().length, visibleCards: document.querySelectorAll('#kfoodList .kfood-card').length,
+        unlockedCards: document.querySelectorAll('#kfoodList .kfood-card:not(.is-locked)').length,
+        lockedCards: document.querySelectorAll('#kfoodList .kfood-card.is-locked').length,
+        sampleBadges: document.querySelectorAll('#kfoodList .pc-sample').length,
+        ttsButtons: document.querySelectorAll('#kfoodList [data-speak]').length,
+        klookLinks: document.querySelectorAll('#kfoodList a[data-affiliate="klook"]').length,
+        images: document.querySelectorAll('#kfoodList .pc-img').length
       };
     },
     _langs: LANGS,
