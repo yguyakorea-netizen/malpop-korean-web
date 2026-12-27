@@ -2206,7 +2206,9 @@
 
   /* ───────── 👑 Korea Survival Kit — Pro Bonus: 12 must-have apps + emergency numbers (10 learner languages) ─────────
      The teaser (hook, app count, categories, emergency numbers) is always visible; download links + setup tips open with MalPop Pro.
-     All store / website links are official Google Play, App Store or brand sites — no affiliate parameters. */
+     Store links are official Google Play / App Store links; brand website links are official sites, except the Klook
+     "Book on Klook" web button, which uses an Adpick affiliate link (https://saleinfo.co.kr/rO5HgH) marked rel="sponsored"
+     and disclosed with the localized kitAffiliate notice at the bottom of #panel-kit. */
   var KIT_I18N = {
     en: {
       kitBannerTitle: 'Korea Survival Kit', kitBannerBadge: 'Pro Bonus',
@@ -2229,7 +2231,9 @@
       kitLockRow: '🔒 Unlock this app with MalPop Pro',
       kitProUnlocked: '✓ Pro unlocked — every download link and setup tip is open',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Website', kitTmoneyGuide: 'T-money guide',
-      kitFoot: 'Official app links only — no affiliate links. Apps, prices and details can change by provider.',
+      kitFoot: 'App download links go to the official Google Play, App Store or brand sites. Apps, prices and details can change by provider.',
+      kitKlookBook: 'Book on Klook',
+      kitAffiliate: 'Some travel links (such as Klook) are affiliate links — we may earn a small commission at no extra cost to you.',
       proNoteKit: 'Korea Survival Kit: all 12 app guides, download links and setup tips are included with MalPop Pro.',
       proF7t: 'Korea Survival Kit (Pro Bonus)',
       proF7s: '12 must-have Korea apps with download links + setup tips · emergency numbers always visible'
@@ -2255,7 +2259,9 @@
       kitLockRow: '🔒 MalPop Pro でこのアプリを解放',
       kitProUnlocked: '✓ Pro 解放済み — すべてのリンクと設定のコツが見られます',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: '公式サイト', kitTmoneyGuide: 'T-money ガイド',
-      kitFoot: '公式アプリのリンクのみ（アフィリエイトなし）。アプリの内容・料金は各提供元により変わります。',
+      kitFoot: 'アプリのダウンロードリンクは公式の Google Play・App Store・各ブランドサイトへ移動します。アプリの内容・料金は各提供元により変わります。',
+      kitKlookBook: 'Klookで予約',
+      kitAffiliate: '一部の旅行リンク（Klook など）はアフィリエイトリンクです — 追加料金なしで、予約時に少額の手数料を受け取ることがあります。',
       proNoteKit: '韓国サバイバルキット：アプリ12本のガイド、ダウンロードリンク、設定のコツは MalPop Pro に含まれます。',
       proF7t: '韓国サバイバルキット（Pro 特典）',
       proF7s: '韓国の必須アプリ12本のリンク＋設定のコツ · 緊急番号はいつでも表示'
@@ -2281,7 +2287,9 @@
       kitLockRow: '🔒 用 MalPop Pro 解鎖這個 App',
       kitProUnlocked: '✓ 已解鎖 Pro——所有下載連結與設定訣竅都已開放',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: '官方網站', kitTmoneyGuide: 'T-money 指南',
-      kitFoot: '僅收錄官方 App 連結，沒有聯盟連結。App 內容與價格依各提供者為準。',
+      kitFoot: 'App 下載連結會前往官方 Google Play、App Store 或品牌網站。App 內容與價格依各提供者為準。',
+      kitKlookBook: '在 Klook 預訂',
+      kitAffiliate: '部分旅遊連結（如 Klook）為聯盟連結——您預訂時不會加收任何費用，我們可能獲得少量佣金。',
       proNoteKit: '韓國求生包：12 個 App 指南、下載連結與設定訣竅都包含在 MalPop Pro 中。',
       proF7t: '韓國求生包（Pro 獎勵）',
       proF7s: '12 個韓國必備 App 的下載連結＋設定訣竅 · 緊急電話永遠顯示'
@@ -2307,7 +2315,9 @@
       kitLockRow: '🔒 Desbloquea esta app con MalPop Pro',
       kitProUnlocked: '✓ Pro desbloqueado: todos los enlaces y consejos están abiertos',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Sitio web', kitTmoneyGuide: 'Guía de T-money',
-      kitFoot: 'Solo enlaces oficiales de apps, sin enlaces de afiliados. El contenido y los precios dependen de cada proveedor.',
+      kitFoot: 'Los enlaces de descarga de apps llevan al sitio oficial de Google Play, App Store o de la marca. El contenido y los precios dependen de cada proveedor.',
+      kitKlookBook: 'Reservar en Klook',
+      kitAffiliate: 'Algunos enlaces de viaje (como Klook) son enlaces de afiliado: podemos ganar una pequeña comisión sin coste adicional para ti.',
       proNoteKit: 'Kit de Supervivencia de Corea: las 12 guías de apps, enlaces de descarga y consejos están incluidos en MalPop Pro.',
       proF7t: 'Kit de Supervivencia de Corea (bonus Pro)',
       proF7s: '12 apps imprescindibles de Corea con enlaces y consejos · números de emergencia siempre visibles'
@@ -2333,7 +2343,9 @@
       kitLockRow: '🔒 Buka aplikasi ini dengan MalPop Pro',
       kitProUnlocked: '✓ Pro terbuka — semua tautan unduhan dan tips sudah aktif',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Situs web', kitTmoneyGuide: 'Panduan T-money',
-      kitFoot: 'Hanya tautan aplikasi resmi — tanpa tautan afiliasi. Isi dan harga tiap aplikasi bisa berubah sesuai penyedianya.',
+      kitFoot: 'Tautan unduhan aplikasi mengarah ke Google Play, App Store, atau situs resmi merek. Isi dan harga tiap aplikasi bisa berubah sesuai penyedianya.',
+      kitKlookBook: 'Pesan di Klook',
+      kitAffiliate: 'Beberapa tautan perjalanan (seperti Klook) adalah tautan afiliasi — kami mungkin mendapat komisi kecil tanpa biaya tambahan untuk Anda.',
       proNoteKit: 'Kit Bertahan Hidup Korea: seluruh 12 panduan aplikasi, tautan unduhan, dan tips penyiapan termasuk dalam MalPop Pro.',
       proF7t: 'Kit Bertahan Hidup Korea (Bonus Pro)',
       proF7s: '12 aplikasi wajib Korea dengan tautan + tips · nomor darurat selalu tampil'
@@ -2359,7 +2371,9 @@
       kitLockRow: '🔒 Mở khóa ứng dụng này với MalPop Pro',
       kitProUnlocked: '✓ Đã mở khóa Pro — mọi liên kết tải về và mẹo đều mở',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Trang web', kitTmoneyGuide: 'Hướng dẫn T-money',
-      kitFoot: 'Chỉ liên kết chính thức của ứng dụng — không có liên kết tiếp thị. Nội dung và giá do từng nhà cung cấp quy định.',
+      kitFoot: 'Liên kết tải ứng dụng dẫn đến Google Play, App Store hoặc trang web chính thức của thương hiệu. Nội dung và giá do từng nhà cung cấp quy định.',
+      kitKlookBook: 'Đặt trên Klook',
+      kitAffiliate: 'Một số liên kết du lịch (như Klook) là liên kết tiếp thị — chúng tôi có thể nhận một khoản hoa hồng nhỏ mà bạn không phải trả thêm.',
       proNoteKit: 'Bộ sinh tồn Hàn Quốc: toàn bộ 12 hướng dẫn ứng dụng, liên kết tải về và mẹo thiết lập nằm trong MalPop Pro.',
       proF7t: 'Bộ sinh tồn Hàn Quốc (Quà Pro)',
       proF7s: '12 ứng dụng cần thiết cho Hàn Quốc kèm liên kết + mẹo · số khẩn cấp luôn hiển thị'
@@ -2385,7 +2399,9 @@
       kitLockRow: '🔒 ปลดล็อกแอปนี้กับ MalPop Pro',
       kitProUnlocked: '✓ ปลดล็อก Pro แล้ว — ลิงก์และเคล็ดลับทั้งหมดเปิด',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'เว็บไซต์', kitTmoneyGuide: 'คู่มือ T-money',
-      kitFoot: 'เฉพาะลิงก์แอปทางการเท่านั้น ไม่มีลิงก์ affiliate รายละเอียดและราคาขึ้นกับผู้ให้บริการแต่ละราย',
+      kitFoot: 'ลิงก์ดาวน์โหลดแอปจะไปยัง Google Play, App Store หรือเว็บไซต์ทางการของแบรนด์ รายละเอียดและราคาขึ้นกับผู้ให้บริการแต่ละราย',
+      kitKlookBook: 'จองบน Klook',
+      kitAffiliate: 'ลิงก์การเดินทางบางส่วน (เช่น Klook) เป็นลิงก์ affiliate — เราอาจได้รับค่าคอมมิชชันเล็กน้อยโดยไม่มีค่าใช้จ่ายเพิ่มเติมสำหรับคุณ',
       proNoteKit: 'ชุดเอาตัวรอดเกาหลี: คู่มือแอปทั้ง 12 ลิงก์ดาวน์โหลด และเคล็ดลับรวมอยู่ใน MalPop Pro',
       proF7t: 'ชุดเอาตัวรอดเกาหลี (โบนัส Pro)',
       proF7s: '12 แอปจำเป็นสำหรับเกาหลีพร้อมลิงก์ + เคล็ดลับ · เบอร์ฉุกเฉินแสดงเสมอ'
@@ -2411,7 +2427,9 @@
       kitLockRow: '🔒 Desbloqueie este app com o MalPop Pro',
       kitProUnlocked: '✓ Pro desbloqueado — todos os links e dicas estão abertos',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Site oficial', kitTmoneyGuide: 'Guia do T-money',
-      kitFoot: 'Apenas links oficiais dos apps — sem links de afiliados. Conteúdo e preços variam conforme o fornecedor.',
+      kitFoot: 'Os links de download dos apps levam ao Google Play, App Store ou site oficial da marca. Conteúdo e preços variam conforme o fornecedor.',
+      kitKlookBook: 'Reservar na Klook',
+      kitAffiliate: 'Alguns links de viagem (como a Klook) são links de afiliados — podemos ganhar uma pequena comissão sem custo extra para você.',
       proNoteKit: 'Kit de Sobrevivência na Coreia: todos os 12 guias de apps, links de download e dicas estão incluídos no MalPop Pro.',
       proF7t: 'Kit de Sobrevivência na Coreia (bônus Pro)',
       proF7s: '12 apps essenciais da Coreia com links + dicas · números de emergência sempre visíveis'
@@ -2437,7 +2455,9 @@
       kitLockRow: '🔒 Débloquer cette appli avec MalPop Pro',
       kitProUnlocked: '✓ Pro débloqué — tous les liens et astuces sont ouverts',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Site officiel', kitTmoneyGuide: 'Guide T-money',
-      kitFoot: 'Liens officiels des applis uniquement — sans liens d’affiliation. Contenu et tarifs selon chaque fournisseur.',
+      kitFoot: 'Les liens de téléchargement des applis mènent aux sites officiels Google Play, App Store ou de la marque. Contenu et tarifs selon chaque fournisseur.',
+      kitKlookBook: 'Réserver sur Klook',
+      kitAffiliate: 'Certains liens de voyage (comme Klook) sont des liens d’affiliation — nous pouvons percevoir une petite commission, sans frais supplémentaires pour vous.',
       proNoteKit: 'Kit de survie en Corée : les 12 guides d’applis, liens de téléchargement et astuces sont inclus avec MalPop Pro.',
       proF7t: 'Kit de survie en Corée (bonus Pro)',
       proF7s: '12 applis indispensables en Corée avec liens + astuces · numéros d’urgence toujours visibles'
@@ -2463,7 +2483,9 @@
       kitLockRow: '🔒 Diese App mit MalPop Pro freischalten',
       kitProUnlocked: '✓ Pro freigeschaltet — alle Links und Tipps sind offen',
       kitPlay: 'Google Play', kitAppStore: 'App Store', kitWeb: 'Website', kitTmoneyGuide: 'T-money-Guide',
-      kitFoot: 'Nur offizielle App-Links — keine Affiliate-Links. Inhalte und Preise können je nach Anbieter variieren.',
+      kitFoot: 'App-Download-Links führen zu den offiziellen Google Play-, App Store- oder Marken-Websites. Inhalte und Preise können je nach Anbieter variieren.',
+      kitKlookBook: 'Auf Klook buchen',
+      kitAffiliate: 'Einige Reise-Links (wie Klook) sind Affiliate-Links — wir erhalten möglicherweise eine kleine Provision, ohne dass für dich zusätzliche Kosten entstehen.',
       proNoteKit: 'Korea-Überlebenskit: alle 12 App-Guides, Download-Links und Einrichtungstipps sind in MalPop Pro enthalten.',
       proF7t: 'Korea-Überlebenskit (Pro-Bonus)',
       proF7s: '12 Must-have-Apps für Korea mit Links + Tipps · Notrufnummern immer sichtbar'
@@ -2664,7 +2686,7 @@
     },
     {
       id: 'klook', group: 'money', emoji: '🎟️', name: 'Klook',
-      links: { play: 'https://play.google.com/store/apps/details?id=com.klook', ios: 'https://apps.apple.com/app/id961850126', web: 'https://www.klook.com/' },
+      links: { play: 'https://play.google.com/store/apps/details?id=com.klook', ios: 'https://apps.apple.com/app/id961850126', web: 'https://saleinfo.co.kr/rO5HgH', webAffiliate: true },
       tx: {
         en: { tag: 'Book airport trains, SIM/eSIM, attraction tickets and tours in English with foreign cards.', tips: ['Buy AREX airport train tickets, SIM/eSIM and attraction passes in advance — scan the QR code to redeem.', 'Compare Klook for KTX/SRT train tickets and airport transfers before you fly.'] },
         ja: { tag: '空港列車・SIM/eSIM・入場券・ツアーを英語で、海外カードで予約。', tips: ['AREX空港鉄道、SIM/eSIM、入場券を事前購入 — QRコードをスキャンして利用。', '飛行機に乗る前に、KlookでKTX/SRTの列車券や空港送迎も比較してみましょう。'] },
@@ -4471,7 +4493,7 @@
       links = '<div class="kit-links">' +
         (L.play ? '<a class="kit-link is-play" href="' + esc(L.play) + '" target="_blank" rel="noopener"><span class="kl-ico" aria-hidden="true">▶</span>' + esc(t('kitPlay')) + '<span class="kl-arrow" aria-hidden="true">↗</span></a>' : '') +
         (L.ios ? '<a class="kit-link is-ios" href="' + esc(L.ios) + '" target="_blank" rel="noopener"><span class="kl-ico" aria-hidden="true"></span>' + esc(t('kitAppStore')) + '<span class="kl-arrow" aria-hidden="true">↗</span></a>' : '') +
-        (L.web ? '<a class="kit-link is-web" href="' + esc(L.web) + '" target="_blank" rel="noopener"><span class="kl-ico" aria-hidden="true">🌐</span>' + esc(t('kitWeb')) + '<span class="kl-arrow" aria-hidden="true">↗</span></a>' : '') +
+        (L.web ? '<a class="kit-link is-web' + (L.webAffiliate ? ' is-aff' : '') + '" href="' + esc(L.web) + '" target="_blank" rel="' + (L.webAffiliate ? 'noopener noreferrer sponsored' : 'noopener') + '"' + (L.webAffiliate ? ' data-affiliate="klook"' : '') + '><span class="kl-ico" aria-hidden="true">🌐</span>' + esc(L.webAffiliate ? t('kitKlookBook') : t('kitWeb')) + '<span class="kl-arrow" aria-hidden="true">↗</span></a>' : '') +
         (L.web2 ? '<a class="kit-link is-web" href="' + esc(L.web2) + '" target="_blank" rel="noopener"><span class="kl-ico" aria-hidden="true">🌐</span>' + esc(t('kitTmoneyGuide')) + '<span class="kl-arrow" aria-hidden="true">↗</span></a>' : '') +
         '</div>';
     }
