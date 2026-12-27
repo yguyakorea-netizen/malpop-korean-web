@@ -535,6 +535,16 @@ body.quiz-open .hero, body.quiz-open .quiz-entry, body.quiz-open .wb-entry, body
 .pack-card.is-playing .pack-wave i:nth-child(5) { animation-delay: -.15s; }
 @keyframes eq { 0%, 100% { height: 5px; } 50% { height: 18px; } }
 
+/* ───────── K-Cinema · K-Noir (30 lines: 3 SAMPLE open / 27 PRO locked) — tier badge, lock state, tone-tip line ───────── */
+.pack-badge { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 3px; padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .07em; line-height: 1.1; white-space: nowrap; }
+.pack-sample { background: #2EAF86; color: #fff; text-transform: uppercase; }
+.pack-pro { background: linear-gradient(135deg, #FFE9B8, #FFD37A); color: #7A4B05; font-size: 10.5px; letter-spacing: .05em; }
+.pack-card.is-locked { cursor: pointer; background: linear-gradient(180deg, #fff 0%, #FFFBF2 100%); }
+.pack-card.is-locked .locked-phon { filter: blur(4.5px); opacity: .65; user-select: none; pointer-events: none; }
+.pack-card.is-locked .lock-row { margin-top: 10px; }
+.pack-tone { margin-top: 8px; display: flex; align-items: flex-start; gap: 6px; background: var(--pb); color: var(--pi); border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; line-height: 1.35; }
+.pack-tone-ico { flex: none; line-height: 1.25; }
+
 /* ───────── Web preview banner (GitHub Pages hub) — 10 learner languages ───────── */
 .webpreview-bar { display: flex; align-items: center; gap: 8px; background: var(--ink); color: #FFF4E8; padding: 8px 14px; font-size: 11.5px; font-weight: 700; line-height: 1.3; letter-spacing: 0; }
 .webpreview-bar .wp-back { color: #FFB4A5; text-decoration: none; font-weight: 800; white-space: nowrap; flex: none; display: inline-flex; align-items: center; min-height: 28px; padding: 2px 0; }

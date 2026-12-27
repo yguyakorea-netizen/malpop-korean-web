@@ -6,10 +6,11 @@
          data-vocab.js (2,000 essential words × 1 example = 2,000, 10 topics, 5 free + 195 pro each · card list + flashcard)
          — loaded lazily on first open of the 📚 Vocab (2,000) banner (v2.1)
          data-hangul.js (3-min Hangul reading cheat sheet, v1.6, 100% free)
-         catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 500 viral slang + 600 original
-         K-cinema lines + 100 K-Pop fan & concert lines (11-language meanings) with bundled MP3s in
-         assets/audio/ for Slang #001–#200 & Cinema #1–#300 (Slang 201–500 · Cinema 301–600 use TTS)
-         — adds the Slang (500), Cinema (600) & K-Pop (100) tabs on top of the shared v1.9 app,
+         catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 500 viral slang + 630 original
+         K-cinema lines (romance · drama · comfort · K-Noir 30 — 3 SAMPLE / 27 PRO) + 100 K-Pop fan
+         & concert lines (11-language meanings + 10-language K-Noir tone tips) with bundled MP3s in
+         assets/audio/ for Slang #001–#200 & Cinema #1–#300 (Slang 201–500 · Cinema 301–630 use TTS)
+         — adds the Slang (500), Cinema (630) & K-Pop (100) tabs on top of the shared v1.9 app,
          plus a 4-track K-Pop sing-along mini-player.
          data-kpop-album-100.js — 🎧 K-POP MINI-ALBUM · 100 original songs (#05–#104 in three volumes:
          Vol. 1 #05–#34 + Vol. 2 #35–#64 + Vol. 3 #65–#104, audio/kpop-album/), lazy-loaded the first
@@ -25,7 +26,7 @@
   var S = window.MALPOP_KR_SURVIVAL;
   var P = null; /* 1,000 core patterns — lazily loaded from data-patterns.js (v1.9) */
   var H = window.MALPOP_KR_HANGUL || null; /* 🔤 3-Minute Hangul cheat sheet (v1.6, 100% free) */
-  var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 500 · Cinema 600 · K-Pop 100) */
+  var CAT = window.MALPOP_CATALOG || null; /* web preview only — catalog-data.js (Slang 500 · Cinema 630 · K-Pop 100) */
   if (!D || !S) { console.error('MalPop Korean: data files failed to load'); return; }
 
   var LS_PHON = 'malpop_kr_phon_v1';
@@ -1463,105 +1464,125 @@
     /* @langs-new:end */
   };
 
-  /* ───────── Web-exclusive pack tabs (Slang 500 · Cinema 600) — i18n for all 10 learner languages ───────── */
+  /* ───────── Web-exclusive pack tabs (Slang 500 · Cinema 630 incl. K-Noir 30) — i18n for all 10 learner languages ───────── */
   var PACK_I18N = {
     en: {
-      tabSlang: 'Slang (500)', tabCinema: 'Cinema (600)',
+      tabSlang: 'Slang (500)', tabCinema: 'Cinema (630)',
       metaHintSlang: 'Tap ▶ to hear it · 1.0x / 0.75x', metaHintCinema: 'Tap ▶ to hear it · 1.0x / 0.75x',
       emptySlang: 'No slang matches that filter.', emptyCinema: 'No cinema lines match that mood.',
       slAll: 'All (500)', slOmg: 'OMG', slFood: 'Food & Fun', slMood: 'Mood', slTrend: 'Trend',
-      cnAll: 'All (600)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Comfort',
+      cnAll: 'All (630)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Comfort', cnNoir: '🕶️ Noir',
+      cnSample: 'SAMPLE', cnLock: '🔒 Unlock this line with MalPop Pro',
       cinemaNote: 'Original lines — not from any real movie',
+      proNoteCinema: 'K-Noir: 3 lines are a free sample — the other 27 unlock with Pro.',
       showMore: 'Show more ({n} left)',
       toastPackFail: 'Audio didn’t play — tap again.'
     },
     ja: {
-      tabSlang: 'スラング (500)', tabCinema: 'Kシネマ (600)',
+      tabSlang: 'スラング (500)', tabCinema: 'Kシネマ (630)',
       metaHintSlang: '▶ をタップして聞く · 1.0x / 0.75x', metaHintCinema: '▶ をタップして聞く · 1.0x / 0.75x',
       emptySlang: '条件に合うスラングがありません。', emptyCinema: 'その気分に合うセリフがありません。',
       slAll: 'すべて (500)', slOmg: 'OMG', slFood: 'グルメ・遊び', slMood: '気分', slTrend: 'トレンド',
-      cnAll: 'すべて (600)', cnRomance: 'ロマンス', cnDrama: 'ドラマ', cnComfort: '癒し',
+      cnAll: 'すべて (630)', cnRomance: 'ロマンス', cnDrama: 'ドラマ', cnComfort: '癒し', cnNoir: '🕶️ ノワール',
+      cnSample: 'SAMPLE', cnLock: '🔒 MalPop Proでこのセリフを解放',
       cinemaNote: 'オリジナル台詞 — 実際の映画の引用ではありません',
+      proNoteCinema: 'Kノワール：3本は無料お試し — 残り27本はProで解放されます。',
       showMore: 'もっと見る（残り {n}）',
       toastPackFail: '音声を再生できませんでした — もう一度タップしてね。'
     },
     zh: {
-      tabSlang: '流行語 (500)', tabCinema: 'K-Cinema (600)',
+      tabSlang: '流行語 (500)', tabCinema: 'K-Cinema (630)',
       metaHintSlang: '點 ▶ 聆聽 · 1.0x / 0.75x', metaHintCinema: '點 ▶ 聆聽 · 1.0x / 0.75x',
       emptySlang: '沒有符合條件的流行語。', emptyCinema: '沒有符合這個心情的台詞。',
       slAll: '全部 (500)', slOmg: 'OMG', slFood: '美食・玩樂', slMood: '心情', slTrend: '潮流',
-      cnAll: '全部 (600)', cnRomance: '浪漫', cnDrama: '戲劇', cnComfort: '療癒',
+      cnAll: '全部 (630)', cnRomance: '浪漫', cnDrama: '戲劇', cnComfort: '療癒', cnNoir: '🕶️ 黑色電影',
+      cnSample: 'SAMPLE', cnLock: '🔒 用 MalPop Pro 解鎖這句台詞',
       cinemaNote: '原創台詞 — 不是任何真實電影的台詞',
+      proNoteCinema: 'K-Noir：3 句為免費試看 — 其餘 27 句以 Pro 解鎖。',
       showMore: '顯示更多（剩 {n} 句）',
       toastPackFail: '語音沒有播放 — 再點一次試試。'
     },
     es: {
-      tabSlang: 'Jerga (500)', tabCinema: 'Cine (600)',
+      tabSlang: 'Jerga (500)', tabCinema: 'Cine (630)',
       metaHintSlang: 'Toca ▶ para oírlo · 1.0x / 0.75x', metaHintCinema: 'Toca ▶ para oírlo · 1.0x / 0.75x',
       emptySlang: 'Ninguna jerga coincide con ese filtro.', emptyCinema: 'Ninguna frase de cine coincide con ese ánimo.',
       slAll: 'Todos (500)', slOmg: 'OMG', slFood: 'Comida y diversión', slMood: 'Ánimo', slTrend: 'Tendencia',
-      cnAll: 'Todos (600)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Consuelo',
+      cnAll: 'Todos (630)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Consuelo', cnNoir: '🕶️ Noir',
+      cnSample: 'SAMPLE', cnLock: '🔒 Desbloquea esta frase con MalPop Pro',
       cinemaNote: 'Frases originales — no son de ninguna película real',
+      proNoteCinema: 'K-Noir: 3 frases son una muestra gratuita — las otras 27 se desbloquean con Pro.',
       showMore: 'Ver más (quedan {n})',
       toastPackFail: 'El audio no sonó — toca de nuevo.'
     },
     id: {
-      tabSlang: 'Bahasa Gaul (500)', tabCinema: 'Sinema (600)',
+      tabSlang: 'Bahasa Gaul (500)', tabCinema: 'Sinema (630)',
       metaHintSlang: 'Ketuk ▶ untuk mendengar · 1.0x / 0.75x', metaHintCinema: 'Ketuk ▶ untuk mendengar · 1.0x / 0.75x',
       emptySlang: 'Tidak ada bahasa gaul yang cocok dengan filter itu.', emptyCinema: 'Tidak ada kalimat sinema yang cocok dengan suasana itu.',
       slAll: 'Semua (500)', slOmg: 'OMG', slFood: 'Kuliner & Seru', slMood: 'Suasana hati', slTrend: 'Tren',
-      cnAll: 'Semua (600)', cnRomance: 'Romansa', cnDrama: 'Drama', cnComfort: 'Kenyamanan',
+      cnAll: 'Semua (630)', cnRomance: 'Romansa', cnDrama: 'Drama', cnComfort: 'Kenyamanan', cnNoir: '🕶️ Noir',
+      cnSample: 'SAMPLE', cnLock: '🔒 Buka kunci kalimat ini dengan MalPop Pro',
       cinemaNote: 'Kalimat orisinal — bukan dari film sungguhan',
+      proNoteCinema: 'K-Noir: 3 kalimat adalah contoh gratis — 27 lainnya terbuka dengan Pro.',
       showMore: 'Tampilkan lebih banyak (sisa {n})',
       toastPackFail: 'Audio tidak diputar — ketuk lagi.'
     },
     vi: {
-      tabSlang: 'Tiếng lóng (500)', tabCinema: 'Điện ảnh (600)',
+      tabSlang: 'Tiếng lóng (500)', tabCinema: 'Điện ảnh (630)',
       metaHintSlang: 'Nhấn ▶ để nghe · 1.0x / 0.75x', metaHintCinema: 'Nhấn ▶ để nghe · 1.0x / 0.75x',
       emptySlang: 'Không có tiếng lóng nào khớp bộ lọc.', emptyCinema: 'Không có câu điện ảnh nào khớp cảm xúc đó.',
       slAll: 'Tất cả (500)', slOmg: 'OMG', slFood: 'Ăn uống & Giải trí', slMood: 'Cảm xúc', slTrend: 'Xu hướng',
-      cnAll: 'Tất cả (600)', cnRomance: 'Lãng mạn', cnDrama: 'Kịch tính', cnComfort: 'Chữa lành',
+      cnAll: 'Tất cả (630)', cnRomance: 'Lãng mạn', cnDrama: 'Kịch tính', cnComfort: 'Chữa lành', cnNoir: '🕶️ Noir',
+      cnSample: 'SAMPLE', cnLock: '🔒 Mở khóa câu này với MalPop Pro',
       cinemaNote: 'Lời thoại gốc — không trích từ phim thật nào',
+      proNoteCinema: 'K-Noir: 3 câu là mẫu miễn phí — 27 câu còn lại mở khóa với Pro.',
       showMore: 'Xem thêm (còn {n})',
       toastPackFail: 'Âm thanh không phát — hãy nhấn lại.'
     },
     th: {
-      tabSlang: 'สแลง (500)', tabCinema: 'ซีเนม่า (600)',
+      tabSlang: 'สแลง (500)', tabCinema: 'ซีเนม่า (630)',
       metaHintSlang: 'แตะ ▶ เพื่อฟัง · 1.0x / 0.75x', metaHintCinema: 'แตะ ▶ เพื่อฟัง · 1.0x / 0.75x',
       emptySlang: 'ไม่มีคำสแลงที่ตรงกับตัวกรอง', emptyCinema: 'ไม่มีบทภาพยนตร์ที่ตรงกับอารมณ์นั้น',
       slAll: 'ทั้งหมด (500)', slOmg: 'OMG', slFood: 'อาหาร & ความสนุก', slMood: 'อารมณ์', slTrend: 'เทรนด์',
-      cnAll: 'ทั้งหมด (600)', cnRomance: 'โรแมนซ์', cnDrama: 'ดราม่า', cnComfort: 'ปลอบใจ',
+      cnAll: 'ทั้งหมด (630)', cnRomance: 'โรแมนซ์', cnDrama: 'ดราม่า', cnComfort: 'ปลอบใจ', cnNoir: '🕶️ นัวร์',
+      cnSample: 'SAMPLE', cnLock: '🔒 ปลดล็อกบทนี้ด้วย MalPop Pro',
       cinemaNote: 'บทพูดออริจินัล — ไม่ได้มาจากหนังเรื่องจริง',
+      proNoteCinema: 'K-Noir: 3 บทเป็นตัวอย่างฟรี — อีก 27 บทปลดล็อกด้วย Pro',
       showMore: 'แสดงเพิ่มเติม (เหลือ {n})',
       toastPackFail: 'เสียงไม่เล่น — แตะอีกครั้ง'
     },
     pt: {
-      tabSlang: 'Gíria (500)', tabCinema: 'Cinema (600)',
+      tabSlang: 'Gíria (500)', tabCinema: 'Cinema (630)',
       metaHintSlang: 'Toque ▶ para ouvir · 1.0x / 0.75x', metaHintCinema: 'Toque ▶ para ouvir · 1.0x / 0.75x',
       emptySlang: 'Nenhuma gíria corresponde a esse filtro.', emptyCinema: 'Nenhuma fala de cinema corresponde a esse clima.',
       slAll: 'Todas (500)', slOmg: 'OMG', slFood: 'Comida e diversão', slMood: 'Humor', slTrend: 'Tendência',
-      cnAll: 'Todas (600)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Conforto',
+      cnAll: 'Todas (630)', cnRomance: 'Romance', cnDrama: 'Drama', cnComfort: 'Conforto', cnNoir: '🕶️ Noir',
+      cnSample: 'SAMPLE', cnLock: '🔒 Desbloqueie esta fala com MalPop Pro',
       cinemaNote: 'Falas originais — não são de nenhum filme real',
+      proNoteCinema: 'K-Noir: 3 falas são uma amostra grátis — as outras 27 são liberadas com Pro.',
       showMore: 'Ver mais (faltam {n})',
       toastPackFail: 'O áudio não tocou — toque de novo.'
     },
     fr: {
-      tabSlang: 'Argot (500)', tabCinema: 'Cinéma (600)',
+      tabSlang: 'Argot (500)', tabCinema: 'Cinéma (630)',
       metaHintSlang: 'Appuyez sur ▶ pour écouter · 1.0x / 0.75x', metaHintCinema: 'Appuyez sur ▶ pour écouter · 1.0x / 0.75x',
       emptySlang: 'Aucun argot ne correspond à ce filtre.', emptyCinema: 'Aucune réplique de cinéma ne correspond à cette humeur.',
       slAll: 'Tout (500)', slOmg: 'OMG', slFood: 'Cuisine & Fun', slMood: 'Humeur', slTrend: 'Tendance',
-      cnAll: 'Tout (600)', cnRomance: 'Romance', cnDrama: 'Drame', cnComfort: 'Réconfort',
+      cnAll: 'Tout (630)', cnRomance: 'Romance', cnDrama: 'Drame', cnComfort: 'Réconfort', cnNoir: '🕶️ Noir',
+      cnSample: 'SAMPLE', cnLock: '🔒 Débloquez cette réplique avec MalPop Pro',
       cinemaNote: 'Répliques originales — tirées d’aucun vrai film',
+      proNoteCinema: 'K-Noir : 3 répliques sont un aperçu gratuit — les 27 autres se débloquent avec Pro.',
       showMore: 'Afficher plus ({n} restants)',
       toastPackFail: 'L’audio n’a pas joué — appuyez à nouveau.'
     },
     de: {
-      tabSlang: 'Slang (500)', tabCinema: 'Kino (600)',
+      tabSlang: 'Slang (500)', tabCinema: 'Kino (630)',
       metaHintSlang: 'Tippe ▶ zum Anhören · 1.0x / 0.75x', metaHintCinema: 'Tippe ▶ zum Anhören · 1.0x / 0.75x',
       emptySlang: 'Kein Slang passt zu diesem Filter.', emptyCinema: 'Keine Filmzeile passt zu dieser Stimmung.',
       slAll: 'Alle (500)', slOmg: 'OMG', slFood: 'Essen & Spaß', slMood: 'Stimmung', slTrend: 'Trend',
-      cnAll: 'Alle (600)', cnRomance: 'Romanze', cnDrama: 'Drama', cnComfort: 'Trost',
+      cnAll: 'Alle (630)', cnRomance: 'Romanze', cnDrama: 'Drama', cnComfort: 'Trost', cnNoir: '🕶️ Noir',
+      cnSample: 'SAMPLE', cnLock: '🔒 Schalte diese Zeile mit MalPop Pro frei',
       cinemaNote: 'Eigene Zeilen — nicht aus einem echten Film',
+      proNoteCinema: 'K-Noir: 3 Zeilen sind eine kostenlose Probe — die anderen 27 werden mit Pro freigeschaltet.',
       showMore: 'Mehr anzeigen (noch {n})',
       toastPackFail: 'Audio lief nicht — tippe nochmal.'
     }
@@ -3712,19 +3733,21 @@
     } catch (e) {}
   }
 
-  /* ───────── WEB PREVIEW packs: Slang (500) & Cinema (600) — catalog-data.js + assets/audio/ ─────────
-     Web-exclusive tabs: the 500 viral slang lines and 600 original K-cinema lines live in the hub's
-     catalog-data.js with meanings/tags in all 11 languages. Slang #001–#200 & Cinema #1–#300 play
-     their 500 bundled MP3 clips in assets/audio/; the newer lines (Slang 201–500 · Cinema 301–600)
-     have no MP3 yet and are spoken through the TTS chain (Web Speech ko-KR / native TTS). */
+  /* ───────── WEB PREVIEW packs: Slang (500) & Cinema (630) — catalog-data.js + assets/audio/ ─────────
+     Web-exclusive tabs: the 500 viral slang lines and 630 original K-cinema lines (romance · drama ·
+     comfort · K-Noir 30 — 3 SAMPLE / 27 PRO) live in the hub's catalog-data.js with meanings/tags in
+     all 11 languages and 10-language tone tips on the K-Noir lines. Slang #001–#200 & Cinema #1–#300
+     play their 500 bundled MP3 clips in assets/audio/; the newer lines (Slang 201–500 ·
+     Cinema 301–630) have no MP3 yet and are spoken through the TTS chain (Web Speech ko-KR / native
+     TTS) → 0 audio requests, 0 404s. */
   var CAT_SLANG = (CAT && CAT.slang) || [];
   var CAT_CINEMA = (CAT && CAT.cinema) || [];
   var CAT_KPOP = (CAT && CAT.kpop) || [];
   var PACK_AUDIO_BASE = 'assets/audio/';
   /* Bundled MP3s exist for Slang #001–#200 (slug clips + slang-101..200.mp3) and Cinema #1–#300.
-     The expanded lines — Slang 201–500 & Cinema 301–600 — ship without an MP3 yet, so they get no
-     data-clip and are spoken through the TTS chain (Web Speech ko-KR / native TTS): no 404 requests,
-     no broken audio buttons. */
+     The expanded lines — Slang 201–500 & Cinema 301–630 (incl. K-Noir 601–630) — ship without an MP3
+     yet, so they get no data-clip and are spoken through the TTS chain (Web Speech ko-KR / native
+     TTS): no 404 requests, no broken audio buttons. */
   function packHasAudio(it, kind) {
     var clip = (it && it.clip) || '';
     if (!clip) return false;
@@ -3750,21 +3773,45 @@
   function packMeaning(it) { return (it.meaning && (it.meaning[lang] || it.meaning.en)) || ''; }
   function packPhon(it) { return lang === 'ja' ? it.kana : lang === 'zh' ? it.zhPhon : it.easy; }
 
+  function packTone(it) { return (it.tone && (it.tone[lang] || it.tone.en)) || ''; }
+
+  /* K-Cinema K-Noir (30 lines): 3 SAMPLE (tier 'free') stay open; 27 PRO (tier 'pro') stay locked until
+     MalPop Pro — the Korean line + meaning tease, the phonetic line blurs and the lock row opens the Pro
+     sheet (reason 'cinema' → proNoteCinema). Every other cinema line has no tier and stays free as before. */
   function packCardHTML(it, kind) {
     var isCinema = kind === 'cinema';
     var theme = it.theme || (isCinema ? 's-ink' : 's-coral');
     var hasAudio = packHasAudio(it, kind);
-    return '<article class="card pack-card' + (isCinema ? ' pack-cinema' : '') + ' ' + esc(theme) + '" data-pack="' + kind + '" data-id="' + esc(it.id) + '"' + (hasAudio ? ' data-clip="' + esc(it.clip) + '"' : ' data-tts="1"') + ' data-cat="' + esc(it.cat) + '">' +
-      '<div class="card-top">' +
+    var locked = isCinema && it.tier === 'pro' && !isPro();
+    var tierBadge = '';
+    if (isCinema && it.tier === 'free' && !isPro()) tierBadge = '<span class="pack-badge pack-sample">' + esc(t('cnSample')) + '</span>';
+    else if (locked) tierBadge = '<span class="pack-badge pack-pro">👑 PRO</span>';
+    var top = '<div class="card-top">' +
         '<span class="chip pack-tag notranslate" translate="no"><span class="pack-emoji" aria-hidden="true">' + esc(it.emoji) + '</span>' + esc(packTag(it)) + '</span>' +
-        '<span class="pack-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
-      '</div>' +
+        (tierBadge || '<span class="pack-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>') +
+      '</div>';
+    if (locked) {
+      return '<article class="card pack-card pack-cinema is-locked ' + esc(theme) + '" data-pack="cinema" data-id="' + esc(it.id) + '" data-cat="' + esc(it.cat) + '" data-pro-open="cinema" role="button" tabindex="0" aria-label="' + esc(it.ko + ' — ' + t('cnLock')) + '">' +
+        top +
+        '<div class="ko-row">' +
+          '<h3 class="hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+          '<span class="lock-ico" aria-hidden="true">🔒</span>' +
+        '</div>' +
+        '<p class="phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(packPhon(it)) + '</p>' +
+        '<p class="meaning notranslate" translate="no">' + esc(packMeaning(it)) + '</p>' +
+        '<button class="lock-row" type="button" data-pro-open="cinema"><span>' + esc(t('cnLock')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    var toneTxt = isCinema ? packTone(it) : '';
+    return '<article class="card pack-card' + (isCinema ? ' pack-cinema' : '') + ' ' + esc(theme) + '" data-pack="' + kind + '" data-id="' + esc(it.id) + '"' + (hasAudio ? ' data-clip="' + esc(it.clip) + '"' : ' data-tts="1"') + ' data-cat="' + esc(it.cat) + '">' +
+      top +
       '<div class="ko-row">' +
         '<h3 class="hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
         '<button class="speak-big pack-play" type="button" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
       '</div>' +
       '<p class="phonetic notranslate" translate="no">' + esc(packPhon(it)) + '</p>' +
       '<p class="meaning notranslate" translate="no">' + esc(packMeaning(it)) + '</p>' +
+      (toneTxt ? '<p class="pack-tone notranslate" translate="no"><span class="pack-tone-ico" aria-hidden="true">🎭</span><span>' + esc(toneTxt) + '</span></p>' : '') +
       '<div class="actions">' +
         '<button class="act act-primary pack-play" type="button" data-rate="1">' + esc(t('actListen')) + '</button>' +
         '<button class="act act-soft pack-play" type="button" data-rate="0.75">' + esc(t('actSlow')) + '</button>' +
@@ -3777,7 +3824,7 @@
     var defs = kind === 'slang'
       ? [['all', t('slAll')], ['omg', t('slOmg')], ['food', t('slFood')], ['mood', t('slMood')], ['trend', t('slTrend')]]
       : kind === 'cinema'
-        ? [['all', t('cnAll')], ['romance', t('cnRomance')], ['drama', t('cnDrama')], ['comfort', t('cnComfort')]]
+        ? [['all', t('cnAll')], ['romance', t('cnRomance')], ['drama', t('cnDrama')], ['comfort', t('cnComfort')], ['noir', t('cnNoir')]]
         : [['all', t('kpAll')], ['bias', t('kpBias')], ['concert', t('kpConcert')], ['stage', t('kpStage')], ['talk', t('kpTalk')]];
     return defs.map(function (d) {
       var on = cur === d[0];
@@ -4465,7 +4512,7 @@
     return packAudio;
   }
 
-  /* Expanded lines with no bundled MP3 (Slang 201–500 · Cinema 301–600): speak with the app's TTS
+  /* Expanded lines with no bundled MP3 (Slang 201–500 · Cinema 301–630): speak with the app's TTS
      chain (native TextToSpeech → Web Speech ko-KR). No audio file is requested → no 404 error. */
   function speakPackCard(card, btn, rate) {
     var koEl = card.querySelector('.hangul');
@@ -5125,7 +5172,7 @@
   }
 
   /* ───────── Tabs & language ───────── */
-  /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 600) */
+  /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 630) */
   var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
@@ -5236,6 +5283,7 @@
     if (toneReady) renderTone();
     if (placesReady) renderPlaces();
     if (kfoodReady) renderKfood();
+    renderCinema();
     renderCompare();
     renderKit();
     if (!$('#repeatModal').hidden) renderRepeat();
@@ -5670,7 +5718,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -6000,6 +6048,7 @@
       else if (tgt && tgt.closest('.tone-card.is-locked')) { ev.preventDefault(); openPro('tone'); }
       else if (tgt && tgt.closest('.kfood-card.is-locked')) { ev.preventDefault(); openPro('kfood'); }
       else if (tgt && tgt.closest('.place-card.is-locked')) { ev.preventDefault(); openPro('places'); }
+      else if (tgt && tgt.closest('.pack-card.is-locked')) { ev.preventDefault(); openPro('cinema'); }
       else if (tgt && tgt.matches && tgt.matches('[data-vocab-flip]')) { ev.preventDefault(); flipVocabCard(); }
     }
   });
