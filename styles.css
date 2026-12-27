@@ -502,8 +502,8 @@ body.quiz-open .hero, body.quiz-open .quiz-entry, body.quiz-open .wb-entry, body
 
 /* ═════════ Web preview additions (malpop.com/korean/) ═════════ */
 
-/* 9 tabs: Dialects · Survival · Patterns · Compare · Hangul · Slang · Cinema · K-Pop · 🎭 Tone — 3×3 mobile grid */
-.mode-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* 10 tabs: Dialects · Survival · Patterns · Compare · Hangul · Slang · Cinema · K-Pop · 🎭 Tone · 🗺️ Places — 5×2 mobile grid */
+.mode-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .mode-tab, .mode-tab[data-tab="hangul"], .mode-tab.pack-tab { grid-column: span 1; }
 
 /* ───────── Slang (100) & Cinema (150) packs — ../catalog-data.js + ../assets/audio/ ───────── */
@@ -565,8 +565,8 @@ html[lang="de"] .webpreview-bar .wp-lang-de { display: inline; }
   .phon-title { font-size: 13.5px; }
   .phon-sample { font-size: 11.5px; }
   .tabs-wrap { padding: 12px 32px 10px; }
-  .mode-tab { font-size: 13px; padding: 9px 6px; min-height: 44px; }
-  .mode-tabs { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .mode-tab { font-size: 12.5px; padding: 9px 4px; min-height: 44px; }
+  .mode-tabs { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .mode-tab, .mode-tab[data-tab="hangul"], .mode-tab.pack-tab { grid-column: span 1; }
   main { padding: 0 32px 56px; }
   .pills { padding: 4px 0; margin: 0; flex-wrap: wrap; overflow: visible; gap: 7px; }
@@ -1035,3 +1035,79 @@ body.kit-open .hero, body.kit-open .quiz-entry, body.kit-open .wb-entry, body.ki
   .tone-pro-btn { padding: 11px 16px; }
 }
 
+
+/* ═════════ 🗺️ Korea Top 20 Must-See Places (20 places · 5 regions) — #panel-places ═════════
+   4 SAMPLE places free (kp-01 경복궁 · kp-10 광안리 · kp-14 성산일출봉 · kp-17 불국사) / 16 Pro.
+   Pro-locked cards keep the photo + name + region + tagline visible; only the taxi Korean,
+   local tip and booking links are blurred (tap → openPro('places')). */
+.places-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #0F3D3A 0%, #1F6E5E 55%, #E5A13A 150%); color: #FFF8EC; border-radius: 22px; padding: 15px 15px 13px; box-shadow: var(--shadow); }
+.places-hero-kicker { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .09em; color: #FFE08A; }
+.places-hero-title { margin-top: 4px; font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.places-hero-sub { margin-top: 5px; font-size: 12.5px; line-height: 1.45; color: rgba(255,248,236,.92); font-weight: 600; }
+.places-hero-stats { display: inline-block; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 11px; font-weight: 800; color: #FFF8EC; line-height: 1.2; }
+#panel-places .pills { margin-top: 8px; }
+.places-data-note { margin: 0 3px 8px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.35; }
+#placesProNote { margin: 0 0 10px; }
+.places-affiliate { margin-top: 16px; }
+
+.place-card { padding: 0; overflow: hidden; }
+.place-card.is-locked { cursor: pointer; background: linear-gradient(180deg, #fff 0%, #FFFBF2 100%); }
+.pc-media { position: relative; aspect-ratio: 16 / 10; background: #E9E1D2; overflow: hidden; }
+.pc-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pc-rank { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; background: rgba(15,24,40,.84); color: #FFF4E8; font-size: 12px; font-weight: 800; letter-spacing: .02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.pc-region { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 4px; max-width: calc(100% - 20px); padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.93); color: #15243F; font-size: 11px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-sample { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; background: #2EAF86; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; line-height: 1; }
+.pc-pro { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 3px; padding: 5px 9px; border-radius: 999px; background: linear-gradient(135deg, #FFE9B8, #FFD37A); color: #7A4B05; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; line-height: 1; }
+.pc-body { padding: 13px 14px 14px; }
+.pc-ko { font-size: 21px; font-weight: 800; line-height: 1.24; letter-spacing: -.025em; }
+.pc-en { margin-top: 2px; font-size: 13px; font-weight: 800; color: var(--coral-d); line-height: 1.3; }
+.pc-tagline { margin-top: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.42; }
+.pc-best { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px 7px; align-items: baseline; font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.45; }
+.pc-best-tag { flex: none; font-size: 10.5px; font-weight: 800; color: var(--sand-ink); background: var(--sand); padding: 3px 7px; border-radius: 999px; line-height: 1.2; white-space: nowrap; }
+
+.pc-transit { margin-top: 11px; background: #F2F8F5; border: 1px solid #CDE6DC; border-radius: 16px; padding: 11px 11px 10px; }
+.pc-sec-tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: #0F7A57; background: #E4F3EC; padding: 3px 8px; border-radius: 999px; line-height: 1.2; }
+.pc-ko-line { margin-top: 7px; font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; color: var(--ink); }
+.pc-rom { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: #0F7A57; line-height: 1.35; }
+.pc-transit-en { margin-top: 3px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.4; }
+.pc-tts-row { margin-top: 9px; }
+.pc-tts { flex: 0 1 auto; min-width: 104px; padding: 10px 14px; }
+.pc-tip { margin-top: 9px; }
+
+.pc-links { display: flex; gap: 7px; margin-top: 11px; }
+.pc-link { flex: 1 1 0; min-width: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 9px 8px; border-radius: 13px; font-size: 12px; font-weight: 800; text-decoration: none; line-height: 1.15; text-align: center; overflow-wrap: anywhere; transition: transform .12s, border-color .15s; }
+.pc-link:active { transform: scale(.97); }
+.pc-link-map { background: #fff; border: 1.5px solid var(--line); color: var(--ink); }
+.pc-link-klook { background: var(--coral-btn); border: 1.5px solid var(--coral-btn); color: #fff; box-shadow: 0 8px 16px -10px rgba(196,59,38,.9); }
+
+/* Pro-locked place cards (16) — taxi Korean · local tip · booking links blurred, tap → Pro */
+.pc-locked { margin-top: 11px; display: flex; flex-direction: column; gap: 8px; }
+.pc-locked-block { background: #F7F4EC; border: 1px dashed var(--line); border-radius: 14px; padding: 9px 10px; min-width: 0; overflow: hidden; }
+.pc-locked-block .pc-sec-tag { opacity: .85; }
+.pc-blur { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.4; filter: blur(5px); opacity: .55; user-select: none; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-blur.hangul { font-size: 16px; }
+.pc-blur-rom { color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.pc-locked-links { display: flex; gap: 7px; filter: blur(3px); opacity: .6; pointer-events: none; user-select: none; }
+.pc-locked-links .pc-link { border: 1.5px dashed var(--line); }
+.pc-lock { margin-top: 2px; }
+
+@media (max-width: 359px) {
+  .places-hero { padding: 12px 12px 11px; border-radius: 18px; }
+  .places-hero-title { font-size: 18px; }
+  .places-hero-sub { font-size: 11.5px; }
+  .pc-body { padding: 11px 11px 12px; }
+  .pc-ko { font-size: 19px; }
+  .pc-tts { min-width: 0; }
+  .pc-link { font-size: 11px; }
+}
+@media (min-width: 900px) {
+  .places-hero { padding: 20px 22px 17px; border-radius: 24px; }
+  .places-hero-title { font-size: 25px; }
+  .places-hero-sub { font-size: 13.5px; max-width: 760px; }
+  .pc-body { padding: 16px 18px 17px; }
+  .pc-ko { font-size: 24px; }
+  .pc-en { font-size: 14px; }
+  .pc-tagline { font-size: 14.5px; }
+  .pc-best { font-size: 12.5px; }
+  .pc-links .pc-link { font-size: 12.5px; }
+}

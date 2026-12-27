@@ -2516,6 +2516,26 @@
     Object.keys(TONE_I18N[code]).forEach(function (key) { I18N[code][key] = TONE_I18N[code][key]; });
   });
 
+  /* ───────── 🗺️ Korea Top 20 Must-See Places — i18n (10 learner languages) ─────────
+     UI labels are localized for all 10 learner languages; place names, taglines, best_time_en, transit_* and
+     local_tip_en in data-places-20.js carry lang="ko"/lang="en" + translate="no" in the DOM. */
+  var PLACES_I18N = {
+    "en": {"tabPlaces": "🗺️ Places (20)", "placesHeroKicker": "🗺️ KOREA TOP 20 · MUST-SEE PLACES", "placesHeroTitle": "Korea's Top 20 must-see places", "placesHeroSub": "20 places across Seoul, Busan, Jeju, Gyeongju and day trips — with the exact Korean to tell a taxi driver, the best time to go and a local tip.", "placesHeroStats": "20 places · 5 regions · 4 free samples", "placesCountTpl": "{n} places", "placesMetaHint": "4 places open to try · 16 more with Pro", "placesMetaPro": "All 20 places unlocked with Pro", "placesDataNote": "Place names, tips and taxi phrases are shown in English.", "placesProNoteT": "Unlock the other 16 places with Pro", "placesProNoteS": "4 must-see places are open to try — 16 more across Busan, Jeju, Gyeongju and day trips.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Unlock with MalPop Pro", "placesLockAria": "Unlock this place and 15 more with MalPop Pro", "placesBestTag": "🗓️ Best time", "placesTransitTag": "🚕 Say this to the driver", "placesTipTag": "💡 Local tip", "placesNaver": "📍 Naver Map", "placesEmpty": "No places match that filter.", "proNotePlaces": "Korea Top 20 Places: 4 places are a free sample — the other 16 unlock with Pro.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Day Trips"},
+    "ja": {"tabPlaces": "🗺️ 名所 (20)", "placesHeroKicker": "🗺️ 韓国 TOP 20 · 必見スポット", "placesHeroTitle": "韓国 必見トップ20スポット", "placesHeroSub": "ソウル・釜山・済州・慶州・日帰り旅行の20スポット — タクシー運転手にそのまま伝わる韓国語、おすすめの時間、ローカルのコツ付き。", "placesHeroStats": "20スポット · 5地域 · 4つ無料お試し", "placesCountTpl": "{n} スポット", "placesMetaHint": "4スポットお試し可 · 残り16はProで解放", "placesMetaPro": "Proですべての20スポットが解放済み", "placesDataNote": "スポット名・コツ・タクシー表現は英語で表示されます。", "placesProNoteT": "残り16スポットをProで解放", "placesProNoteS": "必見4スポットがお試し開放 — 残り16は釜山・済州・慶州・日帰り。", "placesSample": "SAMPLE", "placesUnlock": "🔒 MalPop Proで解放", "placesLockAria": "このスポットと残り15をMalPop Proで解放", "placesBestTag": "🗓️ おすすめ時間", "placesTransitTag": "🚕 運転手さんにこの一言", "placesTipTag": "💡 ローカルのコツ", "placesNaver": "📍 Naver Map", "placesEmpty": "条件に合うスポットがありません。", "proNotePlaces": "韓国名所トップ20：4スポットは無料お試し — 残り16はProで解放されます。", "placesRegion_seoul": "ソウル", "placesRegion_busan": "釜山", "placesRegion_jeju": "済州", "placesRegion_gyeongju": "慶州", "placesRegion_daytrip": "日帰り旅行"},
+    "zh": {"tabPlaces": "🗺️ 景點 (20)", "placesHeroKicker": "🗺️ 韓國 TOP 20 · 必訪景點", "placesHeroTitle": "韓國必訪景點 Top 20", "placesHeroSub": "首爾、釜山、濟州、慶州與一日遊的 20 個景點 — 附上可直接跟計程車司機說的韓語、最佳時間與在地訣竅。", "placesHeroStats": "20 個景點 · 5 個地區 · 4 個免費試看", "placesCountTpl": "{n} 個景點", "placesMetaHint": "4 個景點可試看 · 其餘 16 個以 Pro 解鎖", "placesMetaPro": "Pro 已解鎖全部 20 個景點", "placesDataNote": "景點名稱、訣竅與計程車句子以英文顯示。", "placesProNoteT": "以 Pro 解鎖其餘 16 個景點", "placesProNoteS": "4 個必訪景點開放試看 — 其餘 16 個在釜山、濟州、慶州與一日遊。", "placesSample": "SAMPLE", "placesUnlock": "🔒 以 MalPop Pro 解鎖", "placesLockAria": "以 MalPop Pro 解鎖這個景點與其餘 15 個", "placesBestTag": "🗓️ 最佳時間", "placesTransitTag": "🚕 對司機說這句", "placesTipTag": "💡 在地訣竅", "placesNaver": "📍 Naver Map", "placesEmpty": "沒有符合篩選條件的景點。", "proNotePlaces": "韓國景點 Top 20：4 個景點為免費試看 — 其餘 16 個以 Pro 解鎖。", "placesRegion_seoul": "首爾", "placesRegion_busan": "釜山", "placesRegion_jeju": "濟州", "placesRegion_gyeongju": "慶州", "placesRegion_daytrip": "一日遊"},
+    "es": {"tabPlaces": "🗺️ Lugares (20)", "placesHeroKicker": "🗺️ COREA TOP 20 · LUGARES IMPRESCINDIBLES", "placesHeroTitle": "Los 20 lugares imprescindibles de Corea", "placesHeroSub": "20 lugares en Seúl, Busan, Jeju, Gyeongju y excursiones — con el coreano exacto para decirle al taxista, la mejor hora y un consejo local.", "placesHeroStats": "20 lugares · 5 regiones · 4 muestras gratis", "placesCountTpl": "{n} lugares", "placesMetaHint": "4 lugares de prueba · 16 más con Pro", "placesMetaPro": "Los 20 lugares desbloqueados con Pro", "placesDataNote": "Los nombres, consejos y frases de taxi se muestran en inglés.", "placesProNoteT": "Desbloquea los otros 16 lugares con Pro", "placesProNoteS": "4 lugares imprescindibles están abiertos para probar — 16 más en Busan, Jeju, Gyeongju y excursiones.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Desbloquea con MalPop Pro", "placesLockAria": "Desbloquea este lugar y 15 más con MalPop Pro", "placesBestTag": "🗓️ Mejor momento", "placesTransitTag": "🚕 Dile esto al conductor", "placesTipTag": "💡 Consejo local", "placesNaver": "📍 Naver Map", "placesEmpty": "Ningún lugar coincide con ese filtro.", "proNotePlaces": "Top 20 lugares de Corea: 4 lugares son una muestra gratuita — los otros 16 se desbloquean con Pro.", "placesRegion_seoul": "Seúl", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Excursiones de un día"},
+    "id": {"tabPlaces": "🗺️ Tempat (20)", "placesHeroKicker": "🗺️ KOREA TOP 20 · TEMPAT WAJIB KUNJUNGI", "placesHeroTitle": "20 tempat wajib dikunjungi di Korea", "placesHeroSub": "20 tempat di Seoul, Busan, Jeju, Gyeongju, dan perjalanan sehari — lengkap dengan bahasa Korea untuk sopir taksi, waktu terbaik, dan tips lokal.", "placesHeroStats": "20 tempat · 5 wilayah · 4 contoh gratis", "placesCountTpl": "{n} tempat", "placesMetaHint": "4 tempat bisa dicoba · 16 lagi dengan Pro", "placesMetaPro": "Semua 20 tempat terbuka dengan Pro", "placesDataNote": "Nama tempat, tips, dan kalimat taksi ditampilkan dalam bahasa Inggris.", "placesProNoteT": "Buka 16 tempat lainnya dengan Pro", "placesProNoteS": "4 tempat wajib terbuka untuk dicoba — 16 lagi di Busan, Jeju, Gyeongju, dan perjalanan sehari.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Buka dengan MalPop Pro", "placesLockAria": "Buka tempat ini dan 15 lainnya dengan MalPop Pro", "placesBestTag": "🗓️ Waktu terbaik", "placesTransitTag": "🚕 Katakan ini ke sopir", "placesTipTag": "💡 Tips lokal", "placesNaver": "📍 Naver Map", "placesEmpty": "Tidak ada tempat yang cocok dengan filter itu.", "proNotePlaces": "Top 20 Tempat Korea: 4 tempat adalah contoh gratis — 16 lainnya terbuka dengan Pro.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Perjalanan Sehari"},
+    "vi": {"tabPlaces": "🗺️ Địa điểm (20)", "placesHeroKicker": "🗺️ HÀN QUỐC TOP 20 · ĐỊA ĐIỂM PHẢI GHÉ", "placesHeroTitle": "20 địa điểm phải ghé ở Hàn Quốc", "placesHeroSub": "20 địa điểm ở Seoul, Busan, Jeju, Gyeongju và tour trong ngày — kèm câu tiếng Hàn nói với tài xế taxi, thời điểm đẹp nhất và mẹo bản địa.", "placesHeroStats": "20 địa điểm · 5 vùng · 4 mẫu miễn phí", "placesCountTpl": "{n} địa điểm", "placesMetaHint": "4 địa điểm xem thử · 16 địa điểm còn lại với Pro", "placesMetaPro": "Đã mở khóa cả 20 địa điểm với Pro", "placesDataNote": "Tên địa điểm, mẹo và câu taxi được hiển thị bằng tiếng Anh.", "placesProNoteT": "Mở khóa 16 địa điểm còn lại với Pro", "placesProNoteS": "4 địa điểm phải ghé đang mở để xem thử — 16 địa điểm nữa ở Busan, Jeju, Gyeongju và tour trong ngày.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Mở khóa với MalPop Pro", "placesLockAria": "Mở khóa địa điểm này và 15 địa điểm nữa với MalPop Pro", "placesBestTag": "🗓️ Thời điểm đẹp nhất", "placesTransitTag": "🚕 Nói câu này với tài xế", "placesTipTag": "💡 Mẹo bản địa", "placesNaver": "📍 Naver Map", "placesEmpty": "Không có địa điểm nào khớp bộ lọc.", "proNotePlaces": "Top 20 địa điểm Hàn Quốc: 4 địa điểm là mẫu miễn phí — 16 địa điểm còn lại mở khóa với Pro.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Tour trong ngày"},
+    "th": {"tabPlaces": "🗺️ สถานที่ (20)", "placesHeroKicker": "🗺️ เกาหลี TOP 20 · สถานที่ห้ามพลาด", "placesHeroTitle": "20 สถานที่ห้ามพลาดในเกาหลี", "placesHeroSub": "20 สถานที่ในโซล ปูซาน เชจู คย็องจู และเที่ยววันเดียว — พร้อมประโยคเกาหลีบอกคนขับแท็กซี่ เวลาที่ดีที่สุด และทิปจากคนท้องถิ่น", "placesHeroStats": "20 สถานที่ · 5 ภูมิภาค · 4 ตัวอย่างฟรี", "placesCountTpl": "{n} สถานที่", "placesMetaHint": "4 สถานที่ทดลองได้ · อีก 16 ปลดล็อกด้วย Pro", "placesMetaPro": "ปลดล็อกครบทั้ง 20 สถานที่ด้วย Pro", "placesDataNote": "ชื่อสถานที่ ทิป และประโยคแท็กซี่แสดงเป็นภาษาอังกฤษ", "placesProNoteT": "ปลดล็อกอีก 16 สถานที่ด้วย Pro", "placesProNoteS": "4 สถานที่ห้ามพลาดเปิดให้ทดลอง — อีก 16 แห่งอยู่ในปูซาน เชจู คย็องจู และเที่ยววันเดียว", "placesSample": "SAMPLE", "placesUnlock": "🔒 ปลดล็อกด้วย MalPop Pro", "placesLockAria": "ปลดล็อกสถานที่นี้และอีก 15 แห่งด้วย MalPop Pro", "placesBestTag": "🗓️ เวลาที่ดีที่สุด", "placesTransitTag": "🚕 พูดประโยคนี้กับคนขับ", "placesTipTag": "💡 ทิปจากคนท้องถิ่น", "placesNaver": "📍 Naver Map", "placesEmpty": "ไม่มีสถานที่ที่ตรงกับตัวกรองนี้", "proNotePlaces": "20 สถานที่ห้ามพลาดในเกาหลี: 4 แห่งเป็นตัวอย่างฟรี — อีก 16 แห่งปลดล็อกด้วย Pro", "placesRegion_seoul": "โซล", "placesRegion_busan": "ปูซาน", "placesRegion_jeju": "เชจู", "placesRegion_gyeongju": "คย็องจู", "placesRegion_daytrip": "เที่ยววันเดียว"},
+    "pt": {"tabPlaces": "🗺️ Lugares (20)", "placesHeroKicker": "🗺️ COREIA TOP 20 · LUGARES IMPERDÍVEIS", "placesHeroTitle": "Os 20 lugares imperdíveis da Coreia", "placesHeroSub": "20 lugares em Seul, Busan, Jeju, Gyeongju e bate-voltas — com o coreano exato para dizer ao taxista, o melhor horário e uma dica local.", "placesHeroStats": "20 lugares · 5 regiões · 4 amostras grátis", "placesCountTpl": "{n} lugares", "placesMetaHint": "4 lugares abertos para testar · 16 mais com Pro", "placesMetaPro": "Todos os 20 lugares liberados com Pro", "placesDataNote": "Os nomes, dicas e frases de táxi são exibidos em inglês.", "placesProNoteT": "Desbloqueie os outros 16 lugares com Pro", "placesProNoteS": "4 lugares imperdíveis estão abertos para testar — 16 mais em Busan, Jeju, Gyeongju e bate-voltas.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Desbloqueie com MalPop Pro", "placesLockAria": "Desbloqueie este lugar e mais 15 com MalPop Pro", "placesBestTag": "🗓️ Melhor época", "placesTransitTag": "🚕 Diga isto ao motorista", "placesTipTag": "💡 Dica local", "placesNaver": "📍 Naver Map", "placesEmpty": "Nenhum lugar corresponde a esse filtro.", "proNotePlaces": "Top 20 lugares da Coreia: 4 lugares são uma amostra grátis — os outros 16 são liberados com Pro.", "placesRegion_seoul": "Seul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Bate-voltas"},
+    "fr": {"tabPlaces": "🗺️ Lieux (20)", "placesHeroKicker": "🗺️ CORÉE TOP 20 · LIEUX INCONTOURNABLES", "placesHeroTitle": "Les 20 lieux incontournables de Corée", "placesHeroSub": "20 lieux à Séoul, Busan, Jeju, Gyeongju et en excursion à la journée — avec la phrase coréenne exacte pour le taxi, le meilleur moment et une astuce locale.", "placesHeroStats": "20 lieux · 5 régions · 4 aperçus gratuits", "placesCountTpl": "{n} lieux", "placesMetaHint": "4 lieux à essayer · 16 de plus avec Pro", "placesMetaPro": "Les 20 lieux débloqués avec Pro", "placesDataNote": "Les noms, astuces et phrases de taxi sont affichés en anglais.", "placesProNoteT": "Débloquez les 16 autres lieux avec Pro", "placesProNoteS": "4 lieux incontournables sont ouverts à l'essai — 16 de plus à Busan, Jeju, Gyeongju et en excursion.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Débloquez avec MalPop Pro", "placesLockAria": "Débloquez ce lieu et 15 autres avec MalPop Pro", "placesBestTag": "🗓️ Meilleur moment", "placesTransitTag": "🚕 Dites ceci au chauffeur", "placesTipTag": "💡 Astuce locale", "placesNaver": "📍 Naver Map", "placesEmpty": "Aucun lieu ne correspond à ce filtre.", "proNotePlaces": "Top 20 des lieux de Corée : 4 lieux sont un aperçu gratuit — les 16 autres se débloquent avec Pro.", "placesRegion_seoul": "Séoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Excursions à la journée"},
+    "de": {"tabPlaces": "🗺️ Orte (20)", "placesHeroKicker": "🗺️ KOREA TOP 20 · SEHENSWÜRDIGKEITEN", "placesHeroTitle": "Koreas Top 20 Sehenswürdigkeiten", "placesHeroSub": "20 Orte in Seoul, Busan, Jeju, Gyeongju und Tagesausflügen — mit dem genauen Koreanisch für den Taxifahrer, der besten Zeit und einem lokalen Tipp.", "placesHeroStats": "20 Orte · 5 Regionen · 4 kostenlose Proben", "placesCountTpl": "{n} Orte", "placesMetaHint": "4 Orte zum Ausprobieren · 16 weitere mit Pro", "placesMetaPro": "Alle 20 Orte mit Pro freigeschaltet", "placesDataNote": "Ortsnamen, Tipps und Taxisätze werden auf Englisch angezeigt.", "placesProNoteT": "Die anderen 16 Orte mit Pro freischalten", "placesProNoteS": "4 Sehenswürdigkeiten sind offen zum Ausprobieren — 16 weitere in Busan, Jeju, Gyeongju und Tagesausflügen.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Mit MalPop Pro freischalten", "placesLockAria": "Diesen Ort und 15 weitere mit MalPop Pro freischalten", "placesBestTag": "🗓️ Beste Zeit", "placesTransitTag": "🚕 Sag das zum Fahrer", "placesTipTag": "💡 Lokaler Tipp", "placesNaver": "📍 Naver Map", "placesEmpty": "Keine Orte passen zu diesem Filter.", "proNotePlaces": "Korea Top 20 Orte: 4 Orte sind eine kostenlose Probe — die anderen 16 werden mit Pro freigeschaltet.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Tagesausflüge"}
+  };
+  Object.keys(PLACES_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(PLACES_I18N[code]).forEach(function (key) { I18N[code][key] = PLACES_I18N[code][key]; });
+  });
+
   /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
   var KIT_GROUPS = [
     { id: 'maps', emoji: '🗺️', key: 'kitGroupMaps', sub: 'kitGroupMapsSub' },
@@ -4776,9 +4796,162 @@
     if (card) paintToneCard(card, it, level);
   }
 
+  /* ───────── 🗺️ Korea Top 20 Must-See Places (20 places · 5 regions) — Seoul 9 · Busan 4 · Jeju 3 · Gyeongju 2 · Day Trips 2 ─────────
+     Data: data-places-20.js (window.MALPOP_KR_PLACES, ~19 KB) is lazy-loaded the first time the 🗺️ Places tab opens
+     (ensurePlaces) — never on initial load. 4 SAMPLE places (kp-01 경복궁 · kp-10 광안리 · kp-14 성산일출봉 · kp-17 불국사)
+     are open to try; the other 16 unlock with MalPop Pro (photo + name + region + tagline stay visible, only the taxi
+     Korean, local tip and booking links are blurred). Images: assets/places/*.webp, loading="lazy".
+     Audio: no MP3 — every taxi phrase speaks through the app's TTS chain (Web Speech ko-KR), so 0 audio requests.
+     Booking links: 📍 Naver Map (map.naver.com/p/search/<map_query>) and 🎟️ Klook (Adpick affiliate
+     https://saleinfo.co.kr/rO5HgH, rel="noopener noreferrer sponsored", data-affiliate="klook"), disclosed with the
+     localized kitAffiliate notice at the bottom of #panel-places. */
+  var PL = null;                    /* window.MALPOP_KR_PLACES */
+  var placesReady = false, placesLoading = false, placesWaiters = [];
+  var PLACE_REGIONS = ['seoul', 'busan', 'jeju', 'gyeongju', 'daytrip'];
+  var PLACE_REGION_ICONS = { seoul: '🏙️', busan: '🌊', jeju: '🏝️', gyeongju: '🏯', daytrip: '🚄' };
+  var PLACE_KLOOK_URL = 'https://saleinfo.co.kr/rO5HgH';
+  var placesFilter = 'all';
+
+  function placesList() { return (PL && PL.places) ? PL.places : []; }
+  function placeUnlocked(it) { return !!(it && (it.access === 'sample' || isPro())); }
+  function placeRegionLabel(rid) { return (PLACE_REGION_ICONS[rid] || '📍') + ' ' + t('placesRegion_' + rid); }
+  function placesCountText(n) { return String(t('placesCountTpl') || '{n}').replace('{n}', n); }
+
+  function initPlacesData() {
+    if (placesReady || !PL) return;
+    placesReady = true;
+  }
+  function ensurePlaces(cb) {
+    if (placesReady) { if (cb) cb(); return; }
+    if (cb) placesWaiters.push(cb);
+    if (placesLoading) return;
+    placesLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-places-20.js';
+    sc.async = true;
+    sc.onload = function () {
+      placesLoading = false;
+      PL = window.MALPOP_KR_PLACES;
+      initPlacesData();
+      var ws = placesWaiters; placesWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[places]', e); } });
+      document.dispatchEvent(new Event('malpop:places-ready'));
+    };
+    sc.onerror = function () { placesLoading = false; console.error('MalPop Korean: data-places-20.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  function placesFiltered() {
+    return placesList().filter(function (it) { return placesFilter === 'all' || it.region === placesFilter; });
+  }
+  function placesPillsHTML() {
+    var list = placesList();
+    var html = '<button class="pill' + (placesFilter === 'all' ? ' is-active' : '') + '" type="button" data-place-region="all">' + esc(t('all')) + ' · ' + list.length + '</button>';
+    PLACE_REGIONS.forEach(function (rid) {
+      var n = 0;
+      for (var i = 0; i < list.length; i++) if (list[i].region === rid) n++;
+      html += '<button class="pill' + (placesFilter === rid ? ' is-active' : '') + '" type="button" data-place-region="' + rid + '">' + esc(placeRegionLabel(rid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function placeNaverUrl(it) {
+    return 'https://map.naver.com/p/search/' + encodeURIComponent(it.map_query || it.name_ko || '');
+  }
+  function placeCardHTML(it) {
+    var unlocked = placeUnlocked(it);
+    var num = '#' + String(parseInt(it.rank, 10) || 0).padStart(2, '0');
+    var topBadge = unlocked
+      ? (it.access === 'sample' && !isPro() ? '<span class="pc-sample">' + esc(t('placesSample')) + '</span>' : '')
+      : '<span class="pc-pro">👑 PRO</span>';
+    var media = '<div class="pc-media">' +
+        '<img class="pc-img" src="' + esc(it.image) + '" alt="' + esc(it.name_ko + ' — ' + it.name_en) + '" width="960" height="600" loading="lazy" decoding="async">' +
+        '<span class="pc-rank">' + num + '</span>' +
+        topBadge +
+        '<span class="pc-region">' + esc(placeRegionLabel(it.region)) + '</span>' +
+      '</div>';
+    var head = '<div class="pc-body">' +
+      '<h3 class="pc-ko hangul notranslate" lang="ko" translate="no">' + esc(it.name_ko) + '</h3>' +
+      '<p class="pc-en" lang="en" translate="no">' + esc(it.name_en) + '</p>' +
+      '<p class="pc-tagline" lang="en" translate="no">' + esc(it.tagline_en || '') + '</p>' +
+      '<p class="pc-best" lang="en" translate="no"><span class="pc-best-tag">' + esc(t('placesBestTag')) + '</span><span>' + esc(it.best_time_en || '') + '</span></p>';
+    if (!unlocked) {
+      var locked = '<div class="pc-locked" aria-hidden="true">' +
+          '<div class="pc-locked-block"><span class="pc-sec-tag">' + esc(t('placesTransitTag')) + '</span>' +
+            '<p class="pc-blur hangul notranslate" lang="ko" translate="no">' + esc(it.transit_ko || '') + '</p>' +
+            '<p class="pc-blur pc-blur-rom notranslate" translate="no">' + esc(it.transit_rom || '') + '</p>' +
+          '</div>' +
+          '<div class="pc-locked-block"><span class="pc-sec-tag">' + esc(t('placesTipTag')) + '</span>' +
+            '<p class="pc-blur" lang="en" translate="no">' + esc(it.local_tip_en || '') + '</p>' +
+          '</div>' +
+          '<div class="pc-locked-links">' +
+            '<span class="pc-link pc-link-map">' + esc(t('placesNaver')) + '</span>' +
+            '<span class="pc-link pc-link-klook">🎟️ ' + esc(t('kitKlookBook')) + ' ↗</span>' +
+          '</div>' +
+        '</div>' +
+        '<button class="lock-row pc-lock" type="button" data-pro-open="places"><span>' + esc(t('placesUnlock')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+        '</div>';
+      return '<article class="card place-card is-locked" data-place-id="' + esc(it.id) + '" data-pro-open="places" role="button" tabindex="0" aria-label="' + esc(it.name_en + ' — ' + t('placesLockAria')) + '">' +
+        media + head + locked +
+      '</article>';
+    }
+    var klookCta = it.klook_cta_en || (t('kitKlookBook') + ' ↗');
+    var body = '<div class="pc-transit">' +
+        '<span class="pc-sec-tag">' + esc(t('placesTransitTag')) + '</span>' +
+        '<p class="pc-ko-line hangul notranslate" lang="ko" translate="no">' + esc(it.transit_ko || '') + '</p>' +
+        '<p class="pc-rom notranslate" translate="no">' + esc(it.transit_rom || '') + '</p>' +
+        '<p class="pc-transit-en" lang="en" translate="no">' + esc(it.transit_en || '') + '</p>' +
+        '<div class="actions pc-tts-row">' +
+          '<button class="act act-primary pc-tts" type="button" data-speak="' + esc(it.transit_ko || '') + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.transit_ko || '') + '">▶ 1.0x</button>' +
+          '<button class="act act-soft pc-tts" type="button" data-speak="' + esc(it.transit_ko || '') + '" data-rate="0.75" aria-label="' + esc(t('actSlow')) + ': ' + esc(it.transit_ko || '') + '">🐢 0.75x</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tip-box pc-tip"><span class="tip-tag">' + esc(t('placesTipTag')) + '</span><p lang="en" translate="no">' + esc(it.local_tip_en || '') + '</p></div>' +
+      '<div class="pc-links">' +
+        '<a class="pc-link pc-link-map" href="' + esc(placeNaverUrl(it)) + '" target="_blank" rel="noopener noreferrer" data-map-query="' + esc(it.map_query || '') + '">' + esc(t('placesNaver')) + ' ↗</a>' +
+        '<a class="pc-link pc-link-klook" href="' + esc(it.klook_url || PLACE_KLOOK_URL) + '" target="_blank" rel="noopener noreferrer sponsored" data-affiliate="klook" data-klook-cta="' + esc(it.klook_cta_en || '') + '" title="' + esc(klookCta) + '" aria-label="' + esc(klookCta) + '">🎟️ ' + esc(t('kitKlookBook')) + ' ↗</a>' +
+      '</div>' +
+      '</div>';
+    return '<article class="card place-card" data-place-id="' + esc(it.id) + '" data-region="' + esc(it.region) + '">' +
+      media + head + body +
+    '</article>';
+  }
+  function renderPlacesPills() {
+    if (!placesReady) return;
+    var host = $('#placesPills');
+    if (host) host.innerHTML = placesPillsHTML();
+  }
+  function renderPlaces() {
+    if (!placesReady) return;
+    var items = placesFiltered();
+    var list = $('#placesList');
+    if (!list) return;
+    renderPlacesPills();
+    var cnt = $('#placesCount');
+    if (cnt) cnt.textContent = placesCountText(items.length);
+    var hint = $('#placesMetaHint');
+    if (hint) hint.textContent = isPro() ? t('placesMetaPro') : t('placesMetaHint');
+    var dn = $('#placesDataNote');
+    if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#placesProNote');
+    if (pn) {
+      if (isPro()) { pn.hidden = true; pn.innerHTML = ''; }
+      else {
+        pn.hidden = false;
+        pn.innerHTML = '<button class="tone-pro-btn" type="button" data-pro-open="places">' +
+          '<span class="tpb-ico" aria-hidden="true">👑</span>' +
+          '<span class="tpb-txt"><b>' + esc(t('placesProNoteT')) + '</b><small>' + esc(t('placesProNoteS')) + '</small></span>' +
+          '<span class="lock-arrow" aria-hidden="true">›</span>' +
+        '</button>';
+      }
+    }
+    list.innerHTML = items.map(placeCardHTML).join('');
+    var em = $('#placesEmpty');
+    if (em) em.hidden = items.length > 0;
+  }
+
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 600) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'kit'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
@@ -4804,6 +4977,7 @@
     if (tab === 'vocab') ensureVocab(function () { renderVocabPills(); renderVocab(); });
     if (tab === 'kpop') ensureKpopAlbum(function () { renderKpopAlbum(); });
     if (tab === 'tone') ensureTone(function () { renderTone(); });
+    if (tab === 'places') ensurePlaces(function () { renderPlaces(); });
     if (tab === 'kit') renderKit();
   }
 
@@ -4826,6 +5000,7 @@
     renderCinema();
     renderKpop();
     if (toneReady) renderTone();
+    if (placesReady) renderPlaces();
     renderKit();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
     if (vsBound) { paintVsTrack(); paintVsButton(); }
@@ -4882,6 +5057,7 @@
     if (patReady) renderPatterns();
     if (vocReady) renderVocab();
     if (toneReady) renderTone();
+    if (placesReady) renderPlaces();
     renderCompare();
     renderKit();
     if (!$('#repeatModal').hidden) renderRepeat();
@@ -5316,7 +5492,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -5553,6 +5729,8 @@
     /* 🎭 Nunchi · Tone Slider (inside #panel-tone) — placed before [data-speak] so row taps select a tone while play taps still speak */
     var toneCatPill = tgt.closest('#tonePills .pill');
     if (toneCatPill) { toneFilter = toneCatPill.getAttribute('data-tone-cat') || 'all'; resetShown('tone'); renderTone(); return; }
+    var placePill = tgt.closest('#placesPills .pill');
+    if (placePill) { placesFilter = placePill.getAttribute('data-place-region') || 'all'; renderPlaces(); return; }
     var toneViewBtn = tgt.closest('.tone-view[data-tone-view]');
     if (toneViewBtn) { toneView = toneViewBtn.getAttribute('data-tone-view') === 'compare' ? 'compare' : 'slider'; renderTone(); return; }
     var toneStop = tgt.closest('.tone-stop[data-tone-set]');
@@ -5640,6 +5818,7 @@
       if (tipLock) { ev.preventDefault(); openPro('tip'); }
       else if (tgt && tgt.closest('.kit-card.is-locked')) { ev.preventDefault(); openPro('kit'); }
       else if (tgt && tgt.closest('.tone-card.is-locked')) { ev.preventDefault(); openPro('tone'); }
+      else if (tgt && tgt.closest('.place-card.is-locked')) { ev.preventDefault(); openPro('places'); }
       else if (tgt && tgt.matches && tgt.matches('[data-vocab-flip]')) { ev.preventDefault(); flipVocabCard(); }
     }
   });
@@ -5746,6 +5925,19 @@
         unlockedCards: document.querySelectorAll('#toneList .tone-card:not(.is-locked)').length, lockedCards: document.querySelectorAll('#toneList .tone-card.is-locked').length,
         sel: Object.assign({}, toneSel), rangeCount: document.querySelectorAll('#toneList .tone-range').length,
         stopCount: document.querySelectorAll('#toneList .tone-stop').length, cmpRows: document.querySelectorAll('#toneList .tone-cmp-row').length
+      };
+    },
+    _places: function () {
+      return {
+        ready: placesReady, filter: placesFilter, pro: isPro(), activeTab: activeTab,
+        total: placesList().length, visibleCards: document.querySelectorAll('#placesList .place-card').length,
+        unlockedCards: document.querySelectorAll('#placesList .place-card:not(.is-locked)').length,
+        lockedCards: document.querySelectorAll('#placesList .place-card.is-locked').length,
+        sampleBadges: document.querySelectorAll('#placesList .pc-sample').length,
+        ttsButtons: document.querySelectorAll('#placesList [data-speak]').length,
+        mapLinks: document.querySelectorAll('#placesList a.pc-link-map').length,
+        klookLinks: document.querySelectorAll('#placesList a[data-affiliate="klook"]').length,
+        images: document.querySelectorAll('#placesList .pc-img').length
       };
     },
     _langs: LANGS,
