@@ -2804,6 +2804,14 @@
     Object.keys(LOVE_I18N[code]).forEach(function (key) { I18N[code][key] = LOVE_I18N[code][key]; });
   });
 
+  /* ───────── 🔗 Glue Words 100 — i18n (10 learner languages · 2026-12-28) ─────────
+     100% original MalPop UI strings. No FREE / 무료 wording. */
+  var CONN_I18N = {"en": {"tabConnectors": "🔗 Glue Words (100)", "srcConnectors": "Glue Words", "seTabConnectors": "Glue Words", "connHeroKicker": "🔗 GLUE WORDS · 100 CONNECTORS, ADVERBS & PARTICLES", "connHeroTitle": "The little words that glue a sentence together", "connHeroSub": "100 glue words — connectors, adverbs, particles, fillers and casual ↔ polite pairs. Every card has a one-line plain meaning and a real example.", "connHeroStats": "100 glue words · 5 categories · 15 sample words", "connCountTpl": "{n} words", "connMetaHint": "15 sample words open to try · 85 more with Pro", "connMetaPro": "All 100 glue words unlocked with Pro", "connDataNote": "One-line meanings and examples are shown in English.", "connProNoteT": "Unlock the other 85 glue words with Pro", "connProNoteS": "15 sample words are open to try — 85 more across 5 categories.", "connLockAria": "Unlock this word and 84 more with MalPop Pro", "connEmpty": "No glue words match that filter.", "connCat_connector": "Connectors", "connCat_adverb": "Adverbs", "connCat_particle": "Particles & Endings", "connCat_filler": "Fillers", "connCat_pair": "Casual ↔ Polite", "connGuideTitle": "🔎 What is it? — plain and simple", "connGuide_connector": "Sentence glue — like 'but', 'so' and 'and' that stick two sentences together.", "connGuide_adverb": "A light touch that decorates an action or feeling — like 'really', 'a bit' or 'slowly'.", "connGuide_particle": "A role tag stuck after a word — 은/는 marks the topic, 이/가 marks who does the action.", "connGuide_filler": "A natural cushion word while you get your words out — like '음…' or '저기요'.", "connGuide_pair": "The same word as casual and polite side by side — 근데 ↔ 그런데요.", "connEasyTag": "💡 In plain words", "connExTag": "🗣️ Example", "connCasualTag": "😎 Casual", "connPoliteTag": "🙇 Polite", "proF13t": "Glue Words 100 — every word", "proF13s": "15 sample words open to try · unlock the other 85", "proNoteConnectors": "Glue Words: 15 sample words are open to try — Pro unlocks the other 85 connectors, adverbs, particles, fillers and pairs."}, "ja": {"tabConnectors": "🔗 つなぎ言葉 (100)", "srcConnectors": "つなぎ言葉", "seTabConnectors": "つなぎ言葉", "connHeroKicker": "🔗 つなぎ言葉 · 接続詞・副詞・助詞 100", "connHeroTitle": "文をつなぐ小さな言葉たち", "connHeroSub": "つなぎ言葉100 — 接続詞・副詞・助詞・つなぎ表現、カジュアル↔丁寧のペアまで。カードごとに一行のやさしい意味と実例つき。", "connHeroStats": "つなぎ言葉 100 · 5カテゴリ · お試し15", "connCountTpl": "{n} 語", "connMetaHint": "お試し15語 · 残り85はProで解放", "connMetaPro": "Proで100語すべて解放済み", "connDataNote": "一行の意味と例文は英語で表示されます。", "connProNoteT": "残り85語をつなぎ言葉をProで解放", "connProNoteS": "お試し15語が開いています — 5カテゴリに85語が追加。", "connLockAria": "この言葉と残り84語をMalPop Proで解放", "connEmpty": "条件に合うつなぎ言葉がありません。", "connCat_connector": "接続詞", "connCat_adverb": "副詞", "connCat_particle": "助詞・語尾", "connCat_filler": "つなぎ表現", "connCat_pair": "カジュアル ↔ 丁寧", "connGuideTitle": "🔎 これなに？ — やさしく一言で", "connGuide_connector": "文と文をつなぐ接着剤 — 「でも」「だから」「そして」のような言葉。", "connGuide_adverb": "動作や気持ちをそっと飾る言葉 — 「本当に」「少し」「ゆっくり」。", "connGuide_particle": "単語の後ろに付く役割ラベル — 은/는は主題、이/가は行動する人の印。", "connGuide_filler": "話し出すときに間を埋めるクッション言葉 — 「음…」「저기요」。", "connGuide_pair": "同じ言葉をカジュアルと丁寧で並べて — 근데 ↔ 그런데요。", "connEasyTag": "💡 やさしい意味", "connExTag": "🗣️ 実例", "connCasualTag": "😎 カジュアル", "connPoliteTag": "🙇 丁寧", "proF13t": "つなぎ言葉 100 — 全語", "proF13s": "お試し15語 · 残り85語を解放", "proNoteConnectors": "つなぎ言葉：お試し15語が開いています — Proで残り85語の接続詞・副詞・助詞・つなぎ表現・ペアが解放。"}, "zh": {"tabConnectors": "🔗 連接詞 (100)", "srcConnectors": "連接詞", "seTabConnectors": "連接詞", "connHeroKicker": "🔗 連接詞 100 · 連接詞・副詞・助詞・語助詞", "connHeroTitle": "把句子黏在一起的小詞", "connHeroSub": "100 個連接詞——連接詞、副詞、助詞、語助詞，還有半語 ↔ 敬語對照。每張卡都有一行白話意思和一個實例。", "connHeroStats": "100 個連接詞 · 5 類 · 15 個試看", "connCountTpl": "{n} 個", "connMetaHint": "15 個試看已開放 · 其餘 85 個以 Pro 解鎖", "connMetaPro": "Pro 已解鎖全部 100 個連接詞", "connDataNote": "一行意思與例句以英文顯示。", "connProNoteT": "以 Pro 解鎖其餘 85 個連接詞", "connProNoteS": "15 個試看已開放 — 其餘 85 個橫跨 5 個分類。", "connLockAria": "以 MalPop Pro 解鎖這個詞與其餘 84 個", "connEmpty": "沒有符合篩選的連接詞。", "connCat_connector": "連接詞", "connCat_adverb": "副詞", "connCat_particle": "助詞・語尾", "connCat_filler": "語助詞", "connCat_pair": "半語 ↔ 敬語", "connGuideTitle": "🔎 這是什麼？——用白話說清楚", "connGuide_connector": "把句子黏在一起的「膠水詞」——像「但是」「所以」「然後」這樣連接兩句的詞。", "connGuide_adverb": "輕輕點綴動作或感覺的「小修飾詞」——像「真的」「一點」「慢慢地」。", "connGuide_particle": "貼在詞後面的「角色標籤」——은/는 標主題，이/가 標做動作的人。", "connGuide_filler": "開口時用來緩衝的「自然墊語」——像「음…」「저기요」。", "connGuide_pair": "同一個詞的半語與敬語並排——근데 ↔ 그런데요。", "connEasyTag": "💡 白話意思", "connExTag": "🗣️ 實際例句", "connCasualTag": "😎 半語", "connPoliteTag": "🙇 敬語", "proF13t": "連接詞 100 — 全部詞條", "proF13s": "15 個試看 · 解鎖其餘 85 個", "proNoteConnectors": "連接詞：15 個試看已開放 — Pro 解鎖其餘 85 個連接詞、副詞、助詞、語助詞與對照。"}, "es": {"tabConnectors": "🔗 Palabras de enlace (100)", "srcConnectors": "Palabras de enlace", "seTabConnectors": "Palabras de enlace", "connHeroKicker": "🔗 PALABRAS DE ENLACE · 100 CONECTORES, ADVERBIOS Y PARTÍCULAS", "connHeroTitle": "Las palabritas que unen la frase", "connHeroSub": "100 palabras de enlace: conectores, adverbios, partículas, muletillas y pares informal ↔ formal. Cada tarjeta trae una explicación sencilla en una línea y un ejemplo real.", "connHeroStats": "100 palabras de enlace · 5 categorías · 15 de muestra", "connCountTpl": "{n} palabras", "connMetaHint": "15 palabras de muestra abiertas para probar · 85 más con Pro", "connMetaPro": "Las 100 palabras de enlace desbloqueadas con Pro", "connDataNote": "Las explicaciones y los ejemplos se muestran en inglés.", "connProNoteT": "Desbloquea las otras 85 palabras de enlace con Pro", "connProNoteS": "15 palabras de muestra abiertas para probar — 85 más en 5 categorías.", "connLockAria": "Desbloquea esta palabra y 84 más con MalPop Pro", "connEmpty": "Ninguna palabra de enlace coincide con ese filtro.", "connCat_connector": "Conectores", "connCat_adverb": "Adverbios", "connCat_particle": "Partículas y terminaciones", "connCat_filler": "Muletillas", "connCat_pair": "Informal ↔ Formal", "connGuideTitle": "🔎 ¿Qué es? — en palabras sencillas", "connGuide_connector": "El pegamento de la frase: palabras como «pero», «so» o «y» que unen dos frases.", "connGuide_adverb": "Un toque ligero que decora una acción o un sentimiento: como «de verdad», «un poco» o «despacio».", "connGuide_particle": "Una etiqueta de papel pegada tras una palabra: 은/는 marca el tema, 이/가 marca quién actúa.", "connGuide_filler": "Una palabra cojín natural mientras empiezas a hablar: como «음…» o «저기요».", "connGuide_pair": "La misma palabra en informal y formal, lado a lado: 근데 ↔ 그런데요.", "connEasyTag": "💡 En palabras sencillas", "connExTag": "🗣️ Ejemplo", "connCasualTag": "😎 Informal", "connPoliteTag": "🙇 Formal", "proF13t": "Palabras de enlace 100 — todas", "proF13s": "15 palabras de muestra · desbloquea las otras 85", "proNoteConnectors": "Palabras de enlace: 15 de muestra abiertas para probar — Pro desbloquea las otras 85: conectores, adverbios, partículas, muletillas y pares."}, "id": {"tabConnectors": "🔗 Kata Sambung (100)", "srcConnectors": "Kata Sambung", "seTabConnectors": "Kata Sambung", "connHeroKicker": "🔗 KATA SAMBUNG · 100 KATA SAMBUNG, KATA KETERANGAN & PARTIKEL", "connHeroTitle": "Kata-kata kecil yang menyambung kalimat", "connHeroSub": "100 kata sambung — kata sambung, kata keterangan, partikel, kata pengisi, dan pasangan santai ↔ sopan. Tiap kartu memberi penjelasan singkat satu baris dan contoh nyata.", "connHeroStats": "100 kata sambung · 5 kategori · 15 contoh", "connCountTpl": "{n} kata", "connMetaHint": "15 kata contoh bisa dicoba · 85 lagi dengan Pro", "connMetaPro": "Semua 100 kata sambung terbuka dengan Pro", "connDataNote": "Penjelasan dan contoh ditampilkan dalam bahasa Inggris.", "connProNoteT": "Buka 85 kata sambung lainnya dengan Pro", "connProNoteS": "15 kata contoh terbuka untuk dicoba — 85 lagi di 5 kategori.", "connLockAria": "Buka kata ini dan 84 lainnya dengan MalPop Pro", "connEmpty": "Tidak ada kata sambung yang cocok dengan filter itu.", "connCat_connector": "Kata Sambung", "connCat_adverb": "Kata Keterangan", "connCat_particle": "Partikel & Akhiran", "connCat_filler": "Kata Pengisi", "connCat_pair": "Santai ↔ Sopan", "connGuideTitle": "🔎 Apa ini? — dijelaskan dengan sederhana", "connGuide_connector": "Perekat kalimat — kata seperti 'tapi', 'jadi', dan 'dan' yang menyambung dua kalimat.", "connGuide_adverb": "Sentuhan ringan yang menghiasi tindakan atau perasaan — seperti 'sangat', 'sedikit', atau 'pelan-pelan'.", "connGuide_particle": "Label peran yang menempel setelah kata — 은/는 menandai topik, 이/가 menandai pelaku.", "connGuide_filler": "Kata bantalan alami saat mulai berbicara — seperti '음…' atau '저기요'.", "connGuide_pair": "Kata yang sama dalam bentuk santai dan sopan berdampingan — 근데 ↔ 그런데요.", "connEasyTag": "💡 Arti sederhana", "connExTag": "🗣️ Contoh", "connCasualTag": "😎 Santai", "connPoliteTag": "🙇 Sopan", "proF13t": "Kata Sambung 100 — semua kata", "proF13s": "15 kata contoh · buka 85 lainnya", "proNoteConnectors": "Kata Sambung: 15 kata contoh terbuka untuk dicoba — Pro membuka 85 lainnya: kata sambung, kata keterangan, partikel, kata pengisi, dan pasangan."}, "vi": {"tabConnectors": "🔗 Từ nối (100)", "srcConnectors": "Từ nối", "seTabConnectors": "Từ nối", "connHeroKicker": "🔗 TỪ NỐI · 100 TỪ NỐI, TRẠNG TỪ & TRỢ TỪ", "connHeroTitle": "Những từ nhỏ nối câu lại với nhau", "connHeroSub": "100 từ nối — từ nối, trạng từ, trợ từ, từ đệm và các cặp thân mật ↔ lịch sự. Mỗi thẻ có một dòng nghĩa bình thường và một ví dụ thực tế.", "connHeroStats": "100 từ nối · 5 nhóm · 15 từ xem thử", "connCountTpl": "{n} từ", "connMetaHint": "15 từ xem thử · 85 từ nữa với Pro", "connMetaPro": "Đã mở khóa cả 100 từ nối với Pro", "connDataNote": "Nghĩa một dòng và ví dụ được hiển thị bằng tiếng Anh.", "connProNoteT": "Mở khóa 85 từ nối còn lại với Pro", "connProNoteS": "15 từ xem thử đang mở — 85 từ nữa thuộc 5 nhóm.", "connLockAria": "Mở khóa từ này và 84 từ nữa với MalPop Pro", "connEmpty": "Không có từ nối nào khớp bộ lọc đó.", "connCat_connector": "Từ nối", "connCat_adverb": "Trạng từ", "connCat_particle": "Trợ từ & đuôi câu", "connCat_filler": "Từ đệm", "connCat_pair": "Thân mật ↔ Lịch sự", "connGuideTitle": "🔎 Đây là gì? — nói thật đơn giản", "connGuide_connector": "Keo dính của câu — những từ như 'nhưng', 'nên' và 'và' nối hai câu lại với nhau.", "connGuide_adverb": "Một nét nhẹ tô điểm cho hành động hay cảm xúc — như 'thật sự', 'một chút' hay 'chậm rãi'.", "connGuide_particle": "Nhãn vai trò dán sau một từ — 은/는 đánh dấu chủ đề, 이/가 đánh dấu người làm.", "connGuide_filler": "Từ đệm tự nhiên khi bạn bắt đầu nói — như '음…' hay '저기요'.", "connGuide_pair": "Cùng một từ ở dạng thân mật và lịch sự đặt cạnh nhau — 근데 ↔ 그런데요.", "connEasyTag": "💡 Nghĩa đơn giản", "connExTag": "🗣️ Ví dụ", "connCasualTag": "😎 Thân mật", "connPoliteTag": "🙇 Lịch sự", "proF13t": "Từ nối 100 — mọi từ", "proF13s": "15 từ xem thử · mở khóa 85 từ còn lại", "proNoteConnectors": "Từ nối: 15 từ xem thử đang mở — Pro mở khóa 85 từ còn lại: từ nối, trạng từ, trợ từ, từ đệm và cặp thân mật ↔ lịch sự."}, "th": {"tabConnectors": "🔗 คำเชื่อม (100)", "srcConnectors": "คำเชื่อม", "seTabConnectors": "คำเชื่อม", "connHeroKicker": "🔗 คำเชื่อม · 100 คำเชื่อม คำวิเศษณ์ และคำช่วย", "connHeroTitle": "คำเล็ก ๆ ที่คอยเชื่อมประโยคเข้าด้วยกัน", "connHeroSub": "100 คำเชื่อม — คำเชื่อม คำวิเศษณ์ คำช่วย คำเติม และคู่กันเอง ↔ สุภาพ แต่ละการ์ดมีคำอธิบายสั้น ๆ หนึ่งบรรทัดและตัวอย่างจริง", "connHeroStats": "100 คำเชื่อม · 5 หมวด · 15 ตัวอย่าง", "connCountTpl": "{n} คำ", "connMetaHint": "15 คำตัวอย่างเปิดให้ลอง · อีก 85 ด้วย Pro", "connMetaPro": "ปลดล็อกครบทั้ง 100 คำเชื่อมด้วย Pro", "connDataNote": "คำอธิบายและตัวอย่างแสดงเป็นภาษาอังกฤษ", "connProNoteT": "ปลดล็อกอีก 85 คำเชื่อมด้วย Pro", "connProNoteS": "15 คำตัวอย่างเปิดให้ลอง — อีก 85 อยู่ใน 5 หมวด", "connLockAria": "ปลดล็อกคำนี้และอีก 84 ด้วย MalPop Pro", "connEmpty": "ไม่มีคำเชื่อมที่ตรงกับตัวกรองนี้", "connCat_connector": "คำเชื่อม", "connCat_adverb": "คำวิเศษณ์", "connCat_particle": "คำช่วย & ลงท้าย", "connCat_filler": "คำเติม", "connCat_pair": "กันเอง ↔ สุภาพ", "connGuideTitle": "🔎 นี่คืออะไร? — อธิบายแบบง่าย ๆ", "connGuide_connector": "กาวเชื่อมประโยค — คำอย่าง 'แต่' 'เลย' และ 'และ' ที่เชื่อมสองประโยคเข้าด้วยกัน", "connGuide_adverb": "คำที่คอยแต่งการกระทำหรือความรู้สึกเบา ๆ — อย่าง 'จริง ๆ' 'นิดหน่อย' หรือ 'ช้า ๆ'", "connGuide_particle": "ป้ายบอกบทบาทที่ต่อท้ายคำ — 은/는 บอกหัวเรื่อง, 이/가 บอกผู้ทำ", "connGuide_filler": "คำถ่วงเวลาธรรมชาติตอนเริ่มพูด — อย่าง '음…' หรือ '저기요'", "connGuide_pair": "คำเดียวกันในแบบกันเองและสุภาพวางเคียงกัน — 근데 ↔ 그런데요", "connEasyTag": "💡 ความหมายแบบง่าย", "connExTag": "🗣️ ตัวอย่าง", "connCasualTag": "😎 กันเอง", "connPoliteTag": "🙇 สุภาพ", "proF13t": "คำเชื่อม 100 — ทุกคำ", "proF13s": "15 คำตัวอย่าง · ปลดล็อกอีก 85", "proNoteConnectors": "คำเชื่อม: 15 คำตัวอย่างเปิดให้ลอง — Pro ปลดล็อกอีก 85 คำเชื่อม คำวิเศษณ์ คำช่วย คำเติม และคู่กันเอง ↔ สุภาพ"}, "pt": {"tabConnectors": "🔗 Conectivos (100)", "srcConnectors": "Conectivos", "seTabConnectors": "Conectivos", "connHeroKicker": "🔗 CONECTIVOS · 100 CONECTIVOS, ADVÉRBIOS E PARTÍCULAS", "connHeroTitle": "As palavrinhas que colam a frase", "connHeroSub": "100 conectivos — conectivos, advérbios, partículas, muletas e pares informal ↔ formal. Cada carta traz uma explicação simples em uma linha e um exemplo real.", "connHeroStats": "100 conectivos · 5 categorias · 15 amostras", "connCountTpl": "{n} palavras", "connMetaHint": "15 palavras de amostra abertas para testar · 85 mais com Pro", "connMetaPro": "As 100 palavras liberadas com Pro", "connDataNote": "As explicações e os exemplos são exibidos em inglês.", "connProNoteT": "Libere os outros 85 conectivos com Pro", "connProNoteS": "15 palavras de amostra abertas para testar — 85 mais em 5 categorias.", "connLockAria": "Libere esta palavra e mais 84 com MalPop Pro", "connEmpty": "Nenhuma palavra corresponde a esse filtro.", "connCat_connector": "Conectivos", "connCat_adverb": "Advérbios", "connCat_particle": "Partículas e terminações", "connCat_filler": "Muletas", "connCat_pair": "Informal ↔ Formal", "connGuideTitle": "🔎 O que é? — em palavras simples", "connGuide_connector": "A cola da frase — palavras como 'mas', 'então' e 'e' que ligam duas frases.", "connGuide_adverb": "Um toque leve que enfeita uma ação ou um sentimento — como 'de verdade', 'um pouco' ou 'devagar'.", "connGuide_particle": "Uma etiqueta de papel colada depois de uma palavra — 은/는 marca o tema, 이/가 marca quem faz.", "connGuide_filler": "Uma palavra-coxim natural quando você começa a falar — como '음…' ou '저기요'.", "connGuide_pair": "A mesma palavra no informal e no formal lado a lado — 근데 ↔ 그런데요.", "connEasyTag": "💡 Em palavras simples", "connExTag": "🗣️ Exemplo", "connCasualTag": "😎 Informal", "connPoliteTag": "🙇 Formal", "proF13t": "Conectivos 100 — todas as palavras", "proF13s": "15 palavras de amostra · libere as outras 85", "proNoteConnectors": "Conectivos: 15 palavras de amostra abertas para testar — o Pro libera as outras 85: conectivos, advérbios, partículas, muletas e pares."}, "fr": {"tabConnectors": "🔗 Mots-liens (100)", "srcConnectors": "Mots-liens", "seTabConnectors": "Mots-liens", "connHeroKicker": "🔗 MOTS-LIENS · 100 CONNECTEURS, ADVERBES ET PARTICULES", "connHeroTitle": "Les petits mots qui collent la phrase", "connHeroSub": "100 mots-liens — connecteurs, adverbes, particules, tics de langage et paires familier ↔ poli. Chaque carte donne une explication simple en une ligne et un exemple réel.", "connHeroStats": "100 mots-liens · 5 catégories · 15 aperçus", "connCountTpl": "{n} mots", "connMetaHint": "15 mots d'aperçu à essayer · 85 de plus avec Pro", "connMetaPro": "Les 100 mots-liens débloqués avec Pro", "connDataNote": "Les explications et les exemples sont affichés en anglais.", "connProNoteT": "Débloquez les 85 autres mots-liens avec Pro", "connProNoteS": "15 mots d'aperçu ouverts à l'essai — 85 de plus dans 5 catégories.", "connLockAria": "Débloquez ce mot et 84 autres avec MalPop Pro", "connEmpty": "Aucun mot ne correspond à ce filtre.", "connCat_connector": "Connecteurs", "connCat_adverb": "Adverbes", "connCat_particle": "Particules et terminaisons", "connCat_filler": "Tics de langage", "connCat_pair": "Familier ↔ Poli", "connGuideTitle": "🔎 C'est quoi ? — en mots simples", "connGuide_connector": "La colle de la phrase — des mots comme « mais », « donc » ou « et » qui relient deux phrases.", "connGuide_adverb": "Une touche légère qui décore une action ou un sentiment — comme « vraiment », « un peu » ou « lentement ».", "connGuide_particle": "Une étiquette de rôle collée après un mot — 은/는 marque le thème, 이/가 marque celui qui agit.", "connGuide_filler": "Un mot coussin naturel quand on commence à parler — comme « 음… » ou « 저기요 ».", "connGuide_pair": "Le même mot en familier et en poli côte à côte — 근데 ↔ 그런데요.", "connEasyTag": "💡 En mots simples", "connExTag": "🗣️ Exemple", "connCasualTag": "😎 Familier", "connPoliteTag": "🙇 Poli", "proF13t": "Mots-liens 100 — tous les mots", "proF13s": "15 mots d'aperçu · débloquez les 85 autres", "proNoteConnectors": "Mots-liens : 15 mots d'aperçu ouverts à l'essai — Pro débloque les 85 autres : connecteurs, adverbes, particules, tics de langage et paires."}, "de": {"tabConnectors": "🔗 Bindewörter (100)", "srcConnectors": "Bindewörter", "seTabConnectors": "Bindewörter", "connHeroKicker": "🔗 BINDEWÖRTER · 100 KONNEKTOREN, ADVERBIEN & PARTIKELN", "connHeroTitle": "Die kleinen Wörter, die einen Satz zusammenkleben", "connHeroSub": "100 Bindewörter — Konnektoren, Adverbien, Partikeln, Füllwörter und Paare Umgang ↔ Höflich. Jede Karte gibt eine einfache Erklärung in einer Zeile und ein echtes Beispiel.", "connHeroStats": "100 Bindewörter · 5 Kategorien · 15 Proben", "connCountTpl": "{n} Wörter", "connMetaHint": "15 Probenwörter zum Ausprobieren · 85 weitere mit Pro", "connMetaPro": "Alle 100 Bindewörter mit Pro freigeschaltet", "connDataNote": "Erklärungen und Beispiele werden auf Englisch angezeigt.", "connProNoteT": "Die anderen 85 Bindewörter mit Pro freischalten", "connProNoteS": "15 Probenwörter sind offen zum Ausprobieren — 85 weitere in 5 Kategorien.", "connLockAria": "Dieses Wort und 84 weitere mit MalPop Pro freischalten", "connEmpty": "Keine Wörter passen zu diesem Filter.", "connCat_connector": "Konnektoren", "connCat_adverb": "Adverbien", "connCat_particle": "Partikeln & Endungen", "connCat_filler": "Füllwörter", "connCat_pair": "Umgang ↔ Höflich", "connGuideTitle": "🔎 Was ist das? — ganz einfach erklärt", "connGuide_connector": "Der Satz-Kleber — Wörter wie „aber“, „also“ und „und“, die zwei Sätze verbinden.", "connGuide_adverb": "Ein leichter Pinselstrich, der eine Handlung oder ein Gefühl schmückt — wie „echt“, „ein bisschen“ oder „langsam“.", "connGuide_particle": "Ein Rollen-Etikett hinter einem Wort — 은/는 markiert das Thema, 이/가 markiert, wer handelt.", "connGuide_filler": "Ein natürliches Polsterwort, wenn du anfängst zu sprechen — wie „음…“ oder „저기요“.", "connGuide_pair": "Dasselbe Wort umgangssprachlich und höflich nebeneinander — 근데 ↔ 그런데요.", "connEasyTag": "💡 Einfach erklärt", "connExTag": "🗣️ Beispiel", "connCasualTag": "😎 Umgang", "connPoliteTag": "🙇 Höflich", "proF13t": "Bindewörter 100 — jedes Wort", "proF13s": "15 Probenwörter · schalte die anderen 85 frei", "proNoteConnectors": "Bindewörter: 15 Probenwörter sind offen zum Ausprobieren — Pro schaltet die anderen 85 frei: Konnektoren, Adverbien, Partikeln, Füllwörter und Paare."}};
+  Object.keys(CONN_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(CONN_I18N[code]).forEach(function (key) { I18N[code][key] = CONN_I18N[code][key]; });
+  });
+
   /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
   var KIT_GROUPS = [
     { id: 'maps', emoji: '🗺️', key: 'kitGroupMaps', sub: 'kitGroupMapsSub' },
@@ -3161,7 +3169,7 @@
   /* ───────── Pagination — render 24 cards first, "Show more (N left)" reveals the next 24 ───────── */
   var PAGE_SIZE = 24;
   var shownCount = { dialects: PAGE_SIZE, survival: PAGE_SIZE, patterns: PAGE_SIZE, compare: PAGE_SIZE, slang: PAGE_SIZE, cinema: PAGE_SIZE, kpop: PAGE_SIZE };
-  function pageSizeFor(key) { return (key === 'business' || key === 'humor' || key === 'literal' || key === 'love') ? PARITY_PAGE : (key === 'tone' ? TONE_PAGE : PAGE_SIZE); }
+  function pageSizeFor(key) { return (key === 'business' || key === 'humor' || key === 'literal' || key === 'love' || key === 'connectors') ? PARITY_PAGE : (key === 'tone' ? TONE_PAGE : PAGE_SIZE); }
   function resetShown(key) { shownCount[key] = pageSizeFor(key); }
   function moreText(key, total) {
     var left = Math.max(0, total - shownCount[key]);
@@ -5886,6 +5894,128 @@
     updateMore('love', items.length);
   }
 
+
+  /* ───────── 🔗 Glue Words 100 (connectors · adverbs · particles · fillers · casual↔polite pairs · 2026-12-28) ─────────
+     Data: data-connectors-100.js (window.MALPOP_KR_CONNECTORS) — lazy-loaded the first time the 🔗 Glue Words tab opens.
+     5 categories × 20 = 100 (15 SAMPLE / 85 PRO). Every card: one-line plain meaning + one real example +
+     🔊 1.0x · 🐢 0.8x · 🔁 3× Loop · 🔖 Bookmark · ＋ Review (SRS 1·3·7·14 · key 'conn:<id>'). TTS only (no MP3).
+     Indexed in 🔍 Global Search (10,330 → 10,430) and queued in 🎧 Hands-Free Radio. */
+  var CN = null;
+  var connReady = false, connLoading = false, connWaiters = [];
+  var CONN_CATS = ['connector', 'adverb', 'particle', 'filler', 'pair'];
+  var CONN_ICONS = { connector: '🔗', adverb: '✨', particle: '🏷️', filler: '🗣️', pair: '⚖️' };
+  var connFilter = 'all';
+  shownCount.connectors = PARITY_PAGE;
+
+  function connList() { return (CN && CN.items) ? CN.items : []; }
+  function connUnlocked(it) { return !!(it && (it.tier === 'sample' || isPro())); }
+  function connCatLabel(cid) { return (CONN_ICONS[cid] || '🔗') + ' ' + t('connCat_' + cid); }
+  function connNum(it) { return '#' + String(parseInt(String(it.id || '').replace(/\D+/g, ''), 10) || 0).padStart(3, '0'); }
+  /* main spoken text: pairs speak the polite form, every other word speaks itself */
+  function connSay(it) { return (it && it.cat === 'pair' && it.polite) ? it.polite : (it ? it.ko : ''); }
+
+  function initConnData() { if (connReady || !CN) return; connReady = true; }
+  function ensureConnectors(cb) {
+    if (connReady) { if (cb) cb(); return; }
+    if (cb) connWaiters.push(cb);
+    if (connLoading) return;
+    connLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-connectors-100.js';
+    sc.async = true;
+    sc.onload = function () {
+      connLoading = false;
+      CN = window.MALPOP_KR_CONNECTORS;
+      initConnData();
+      var ws = connWaiters; connWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[connectors]', e); } });
+      document.dispatchEvent(new Event('malpop:connectors-ready'));
+    };
+    sc.onerror = function () { connLoading = false; console.error('MalPop Korean: data-connectors-100.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  function connFiltered() { return connList().filter(function (it) { return connFilter === 'all' || it.cat === connFilter; }); }
+  function connPillsHTML() {
+    var list = connList();
+    var html = '<button class="pill' + (connFilter === 'all' ? ' is-active' : '') + '" type="button" data-conn-cat="all">' + esc(t('all')) + ' · ' + list.length + '</button>';
+    CONN_CATS.forEach(function (cid) {
+      var n = 0; for (var i = 0; i < list.length; i++) if (list[i].cat === cid) n++;
+      html += '<button class="pill' + (connFilter === cid ? ' is-active' : '') + '" type="button" data-conn-cat="' + cid + '">' + esc(connCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function connGuideHTML() {
+    var html = '<span class="conn-guide-title">' + esc(t('connGuideTitle')) + '</span><ul class="conn-guide-list">';
+    CONN_CATS.forEach(function (cid) {
+      html += '<li><b>' + esc(connCatLabel(cid)) + '</b><span>' + esc(t('connGuide_' + cid)) + '</span></li>';
+    });
+    return html + '</ul>';
+  }
+  function connExHTML(it) {
+    var ex = it.ex || {};
+    return '<div class="hm-box conn-ex"><span class="hm-tag">' + esc(t('connExTag')) + '</span>' +
+      '<p class="conn-ex-ko hangul notranslate" lang="ko" translate="no">' + esc(ex.ko || '') + '</p>' +
+      '<p class="conn-ex-rom phonetic notranslate" translate="no">' + esc(ex.rom || '') + '</p>' +
+      '<p class="conn-ex-en" lang="en" translate="no">' + esc(ex.en || '') + '</p></div>';
+  }
+  function connPairHTML(it, unlocked) {
+    function row(cls, tag, ko, rom) {
+      return '<div class="conn-pair-row ' + cls + '"><span class="conn-pair-tag">' + esc(t(tag)) + '</span>' +
+        '<b class="conn-pair-ko hangul notranslate" lang="ko" translate="no">' + esc(ko) + '</b>' +
+        '<span class="conn-pair-rom phonetic notranslate" translate="no">' + esc(rom) + '</span>' +
+        (unlocked ? '<button class="conn-say" type="button" data-speak="' + esc(ko) + '" data-rate="1" aria-label="' + esc(t('listen') + ': ' + ko) + '">🔊</button>' : '') +
+      '</div>';
+    }
+    return '<div class="conn-pair">' +
+      row('is-casual', 'connCasualTag', it.ko, it.rom) +
+      '<div class="conn-pair-arrow" aria-hidden="true">↔</div>' +
+      row('is-polite', 'connPoliteTag', it.polite, it.politeRom) +
+    '</div>';
+  }
+  function connCardHTML(it) {
+    var unlocked = connUnlocked(it);
+    var say = connSay(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + esc(connNum(it)) + '</span>' +
+      '<span class="chip sit-chip">' + esc(connCatLabel(it.cat)) + '</span>' +
+      (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="pc-sample parity-sample">' + esc(t('pSample')) + '</span>' : '') : '<span class="pro-badge">👑 PRO</span>') +
+    '</div>';
+    var head = it.cat === 'pair'
+      ? connPairHTML(it, unlocked) + '<p class="parity-en conn-en" lang="en" translate="no">' + esc(it.en) + '</p>'
+      : '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+        '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+        '<p class="parity-en conn-en" lang="en" translate="no">' + esc(it.en) + '</p>';
+    var easy = '<div class="hm-box conn-easy' + (unlocked ? '' : ' is-blurred') + '"' + (unlocked ? '' : ' aria-hidden="true"') + '>' +
+      '<span class="hm-tag">' + esc(t('connEasyTag')) + '</span><p lang="en" translate="no">' + esc(it.easy) + '</p></div>';
+    if (!unlocked) {
+      return '<article class="card parity-card conn-card is-locked" data-conn-id="' + esc(it.id) + '" data-pro-open="connectors" role="button" tabindex="0" aria-label="' + esc(say + ' — ' + t('connLockAria')) + '">' +
+        top + head + easy +
+        '<button class="lock-row" type="button" data-pro-open="connectors"><span>' + esc(t('connLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card parity-card conn-card" data-conn-id="' + esc(it.id) + '">' +
+      top + head + easy + connExHTML(it) +
+      parityActsHTML(say, 'conn:' + it.id) +
+    '</article>';
+  }
+  function renderConnPills() { if (!connReady) return; var host = $('#connPills'); if (host) host.innerHTML = connPillsHTML(); }
+  function renderConnectors() {
+    if (!connReady) return;
+    var items = connFiltered();
+    var list = $('#connList'); if (!list) return;
+    renderConnPills();
+    var gd = $('#connGuide'); if (gd) gd.innerHTML = connGuideHTML();
+    var cnt = $('#connCount'); if (cnt) cnt.textContent = parityCount('connCountTpl', items.length);
+    var hint = $('#connMetaHint'); if (hint) hint.textContent = isPro() ? t('connMetaPro') : t('connMetaHint');
+    var dn = $('#connDataNote'); if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#connProNote');
+    if (pn) { if (isPro()) { pn.hidden = true; pn.innerHTML = ''; } else { pn.hidden = false; pn.innerHTML = parityProNoteHTML('connectors', 'connProNoteT', 'connProNoteS'); } }
+    list.innerHTML = items.slice(0, shownCount.connectors).map(connCardHTML).join('');
+    var em = $('#connEmpty'); if (em) em.hidden = items.length > 0;
+    updateMore('connectors', items.length);
+  }
+
   /* ───────── 📱 9:16 Travel Emergency Wallpaper (client-side HTML5 canvas · 1080 × 1920 PNG) ─────────
      Survival tab, right under the 🆘 tel: bar. Draws Korea's official emergency numbers (112 · 119 · 1339 · 1330),
      the chosen allergy / diet phrases (Korean big + English small), an optional hotel address line
@@ -6116,13 +6246,15 @@
     noir: ['🕶️', 'seTabNoir'], kpop: ['🎤', 'seTabKpop'], album: ['🎧', 'seTabAlbum'],
     tone: ['🎭', 'seTabTone'], places: ['🗺️', 'seTabPlaces'], kfood: ['🍜', 'seTabKfood'],
     business: ['💼', 'seTabBusiness'], humor: ['😂', 'seTabHumor'], literal: ['🔄', 'seTabLiteral'],
-    love: ['💘', 'seTabLove']
+    love: ['💘', 'seTabLove'],
+    connectors: ['🔗', 'seTabConnectors']
   };
   var SEARCH_TAB_KEYS = {
     dialects: 'seTabDialects', survival: 'seTabSurvival', patterns: 'seTabPatterns', vocab: 'seTabVocab',
     slang: 'seTabSlang', cinema: 'seTabCinema', kpop: 'seTabKpop', tone: 'seTabTone',
     places: 'seTabPlaces', kfood: 'seTabKfood',
-    business: 'seTabBusiness', humor: 'seTabHumor', literal: 'seTabLiteral', love: 'seTabLove'
+    business: 'seTabBusiness', humor: 'seTabHumor', literal: 'seTabLiteral', love: 'seTabLove',
+    connectors: 'seTabConnectors'
   };
 
   /* Lowercase, strip Latin diacritics, turn punctuation into spaces — Hangul stays composed. */
@@ -6135,7 +6267,7 @@
   }
 
   function searchAllDataReady() {
-    return patReady && vocReady && kpaReady && toneReady && placesReady && kfoodReady && bizReady && humReady && litReady && loveReady;
+    return patReady && vocReady && kpaReady && toneReady && placesReady && kfoodReady && bizReady && humReady && litReady && loveReady && connReady;
   }
   function searchDataArrived() {
     if (!searchIndex) return;
@@ -6153,6 +6285,7 @@
     try { ensureHumor(searchDataArrived); } catch (e) { console.warn('[search]', e); }
     try { ensureLiteral(searchDataArrived); } catch (e) { console.warn('[search]', e); }
     try { ensureLove(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureConnectors(searchDataArrived); } catch (e) { console.warn('[search]', e); }
   }
 
   function buildSearchIndex() {
@@ -6375,6 +6508,23 @@
           sub: '💘 ' + (t('loveCat_' + it.cat) || ''),
           speak: it.ko, clip: null,
           extra: [it.en || '', it.tip || '', t('loveCat_' + it.cat) || ''].join(' ')
+        });
+      });
+    }
+
+    /* ── 🔗 Glue Words 100 (lazy data-connectors-100.js) ── */
+    if (CN && CN.items) {
+      CN.items.forEach(function (it) {
+        var csay = connSay(it);
+        add({
+          kind: 'connectors', tab: 'connectors', badge: 'connectors', id: it.id,
+          ko: it.cat === 'pair' ? (it.ko + ' ↔ ' + it.polite) : it.ko,
+          phon: it.cat === 'pair' ? (it.rom + ' / ' + it.politeRom) : (it.rom || ''),
+          rom: it.cat === 'pair' ? (it.rom + ' ' + it.politeRom) : (it.rom || ''),
+          mean: it.en || '', meanEn: it.en || '',
+          sub: '🔗 ' + (t('connCat_' + it.cat) || ''),
+          speak: csay, clip: null,
+          extra: [it.en || '', it.easy || '', (it.ex && it.ex.ko) || '', (it.ex && it.ex.en) || '', it.polite || '', it.politeRom || '', t('connCat_' + it.cat) || ''].join(' ')
         });
       });
     }
@@ -6728,7 +6878,7 @@
     return out;
   }
   function srsSrcLabel(src) {
-    var map = { dialects: 'srcDialects', survival: 'srcSurvival', patterns: 'srcPatterns', vocab: 'srcVocab', tone: 'srcTone', slang: 'srcSlang', cinema: 'srcCinema', kpop: 'srcKpop', quiz: 'srcQuiz', hangul: 'srcHangul', business: 'srcBusiness', humor: 'srcHumor', literal: 'srcLiteral', love: 'srcLove' };
+    var map = { dialects: 'srcDialects', survival: 'srcSurvival', patterns: 'srcPatterns', vocab: 'srcVocab', tone: 'srcTone', slang: 'srcSlang', cinema: 'srcCinema', kpop: 'srcKpop', quiz: 'srcQuiz', hangul: 'srcHangul', business: 'srcBusiness', humor: 'srcHumor', literal: 'srcLiteral', love: 'srcLove', connectors: 'srcConnectors' };
     return t(map[src] || 'srcQuiz');
   }
   /* resolve a card / example / tone set / pack line into a Review Notebook snapshot */
@@ -6785,6 +6935,13 @@
       for (var li = 0; li < larr.length; li++) if (larr[li].id === p[1]) { lfound = larr[li]; break; }
       if (!lfound) return null;
       return { id: key, ko: lfound.ko || '', rom: lfound.rom || '', meaning: lfound.en || '', src: 'love' };
+    }
+    if (kind === 'conn') {
+      var carr = connList();
+      var cfound = null;
+      for (var ci = 0; ci < carr.length; ci++) if (carr[ci].id === p[1]) { cfound = carr[ci]; break; }
+      if (!cfound) return null;
+      return { id: key, ko: connSay(cfound), rom: cfound.cat === 'pair' ? (cfound.politeRom || '') : (cfound.rom || ''), meaning: cfound.en || '', src: 'connectors' };
     }
     return null;
   }
@@ -7263,7 +7420,7 @@
   var LS_HF_DAY = 'malpop_kr_hf_day_v1';
   var HF_PAUSE_MS = 800;
   var HF_LANG_TTS = { en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', es: 'es-ES', id: 'id-ID', vi: 'vi-VN', th: 'th-TH', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
-  var HF_TAB_KEYS = { dialects: 'tabDialects', survival: 'tabSurvival', patterns: 'tabPatterns', compare: 'tabCompare', vocab: 'vocabBannerTitle', slang: 'tabSlang', cinema: 'tabCinema', kpop: 'tabKpop', tone: 'tabTone', places: 'tabPlaces', kfood: 'tabKfood', business: 'tabBusiness', humor: 'tabHumor', literal: 'tabLiteral', love: 'tabLove' };
+  var HF_TAB_KEYS = { dialects: 'tabDialects', survival: 'tabSurvival', patterns: 'tabPatterns', compare: 'tabCompare', vocab: 'vocabBannerTitle', slang: 'tabSlang', cinema: 'tabCinema', kpop: 'tabKpop', tone: 'tabTone', places: 'tabPlaces', kfood: 'tabKfood', business: 'tabBusiness', humor: 'tabHumor', literal: 'tabLiteral', love: 'tabLove', connectors: 'tabConnectors' };
   var hf = {
     open: false, playing: false, tab: 'dialects', items: [], idx: 0,
     speed: 1, phase: 0, steps: [], timer: null, token: 0,
@@ -7353,6 +7510,8 @@
       litFiltered().forEach(function (it) { push(it.ko, it.en, it.id); });
     } else if (tab === 'love') {
       loveFiltered().forEach(function (it) { push(it.ko, it.en, it.id); });
+    } else if (tab === 'connectors') {
+      connFiltered().forEach(function (it) { push(connSay(it), it.en, it.id); });
     } else {
       /* tabs without sentences (Hangul · Quiz · Survival Kit) → Dialects */
       eff = 'dialects';
@@ -7372,6 +7531,7 @@
     if (tab === 'humor') { if (humReady) return cb(); ensureHumor(cb); return; }
     if (tab === 'literal') { if (litReady) return cb(); ensureLiteral(cb); return; }
     if (tab === 'love') { if (loveReady) return cb(); ensureLove(cb); return; }
+    if (tab === 'connectors') { if (connReady) return cb(); ensureConnectors(cb); return; }
     cb();
   }
 
@@ -7635,7 +7795,7 @@
 
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 630) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'love', 'kit'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'love', 'connectors', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
@@ -7669,6 +7829,7 @@
     if (tab === 'humor') ensureHumor(function () { renderHumor(); });
     if (tab === 'literal') ensureLiteral(function () { renderLiteral(); });
     if (tab === 'love') ensureLove(function () { renderLove(); });
+    if (tab === 'connectors') ensureConnectors(function () { renderConnectors(); });
     if (tab === 'kit') renderKit();
   }
 
@@ -7698,6 +7859,7 @@
     if (humReady) renderHumor();
     if (litReady) renderLiteral();
     if (loveReady) renderLove();
+    if (connReady) renderConnectors();
     renderKit();
     refreshBmButtons();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
@@ -7768,6 +7930,7 @@
     if (humReady) renderHumor();
     if (litReady) renderLiteral();
     if (loveReady) renderLove();
+    if (connReady) renderConnectors();
     renderCinema();
     renderCompare();
     renderKit();
@@ -8221,7 +8384,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS', love: 'loveProNoteS', handsfree: 'proNoteHandsFree' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS', love: 'loveProNoteS', connectors: 'proNoteConnectors', handsfree: 'proNoteHandsFree' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -8475,6 +8638,7 @@
         else if (moreKey === 'humor') renderHumor();
         else if (moreKey === 'literal') renderLiteral();
         else if (moreKey === 'love') renderLove();
+        else if (moreKey === 'connectors') renderConnectors();
       }
       return;
     }
@@ -8518,6 +8682,9 @@
     /* 💘 Love & Rizz 200 — category pills */
     var loveCatPill = tgt.closest('#lovePills .pill');
     if (loveCatPill) { loveFilter = loveCatPill.getAttribute('data-love-cat') || 'all'; resetShown('love'); renderLove(); return; }
+    /* 🔗 Glue Words 100 — category pills */
+    var connCatPill = tgt.closest('#connPills .pill');
+    if (connCatPill) { connFilter = connCatPill.getAttribute('data-conn-cat') || 'all'; resetShown('connectors'); renderConnectors(); return; }
     /* 📱 9:16 emergency wallpaper — download + share */
     if (tgt.closest('#wgDownload')) { wgDownload(); return; }
     if (tgt.closest('#wgShare')) { wgShare(); return; }
@@ -8817,6 +8984,25 @@
         srsButtons: document.querySelectorAll('#loveList [data-srs-add]').length,
         pills: document.querySelectorAll('#lovePills .pill').length,
         shown: shownCount.love
+      };
+    },
+    _connectors: function () {
+      return {
+        ready: connReady, filter: connFilter, pro: isPro(), activeTab: activeTab,
+        total: connList().length, visible: document.querySelectorAll('#connList .conn-card').length,
+        unlocked: document.querySelectorAll('#connList .conn-card:not(.is-locked)').length,
+        locked: document.querySelectorAll('#connList .conn-card.is-locked').length,
+        samples: document.querySelectorAll('#connList .parity-sample').length,
+        rows: document.querySelectorAll('#connList .parity-acts').length,
+        loopButtons: document.querySelectorAll('#connList [data-loop-speak]').length,
+        bmButtons: document.querySelectorAll('#connList [data-bm]').length,
+        srsButtons: document.querySelectorAll('#connList [data-srs-add]').length,
+        pairCards: document.querySelectorAll('#connList .conn-pair').length,
+        easyBoxes: document.querySelectorAll('#connList .conn-easy').length,
+        exBoxes: document.querySelectorAll('#connList .conn-ex').length,
+        pills: document.querySelectorAll('#connPills .pill').length,
+        guideRows: document.querySelectorAll('#connGuide .conn-guide-list li').length,
+        shown: shownCount.connectors
       };
     },
     _hf: function () {

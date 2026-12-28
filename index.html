@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 3,000 essential Korean words across 15 topics (card list + 1-tap flashcard), Free 3-minute Hangul reading cheat sheet, 3,000 core Korean patterns with 4,000 examples, 1,000 regional dialects, 800 survival phrases across 16 everyday categories, 200 regional comparisons across 5 regions, a Nunchi · Tone Slider (100 situations × casual 반말 / polite 해요체 / formal 합쇼체 with TTS), plus Slang (500), K-Cinema (630 — Romance · Drama · Comfort · 🕶️ K-Noir 30 original lines, 3 SAMPLE / 27 PRO), K-Pop Fan & Concert Korean (100) with 620 bundled audio clips and TTS, a 100-song original K-Pop Mini-Album (Vol. 1, Vol. 2 &amp; Vol. 3), the Pro Bonus Korea Survival Kit (12 must-have Korea apps + 1330 / 119 / 112 emergency numbers), and Korea Top 30 Must-See Places (Seoul · Busan · Jeju · Gyeongju · Day Trips — with taxi Korean, Naver Map &amp; Klook links), K-Food 30 Must-Eat Korean Dishes (how to order in Korean, spice level, price range, allergens &amp; Klook links), Love &amp; Rizz 200 (PG-rated compliments · crush · flirting · confessions · couple lines with when-to-say tips), and a Hands-Free Radio for eyes-free continuous listening — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
+<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 3,000 essential Korean words across 15 topics (card list + 1-tap flashcard), Free 3-minute Hangul reading cheat sheet, 3,000 core Korean patterns with 4,000 examples, 1,000 regional dialects, 800 survival phrases across 16 everyday categories, 200 regional comparisons across 5 regions, a Nunchi · Tone Slider (100 situations × casual 반말 / polite 해요체 / formal 합쇼체 with TTS), plus Slang (500), K-Cinema (630 — Romance · Drama · Comfort · 🕶️ K-Noir 30 original lines, 3 SAMPLE / 27 PRO), K-Pop Fan & Concert Korean (100) with 620 bundled audio clips and TTS, a 100-song original K-Pop Mini-Album (Vol. 1, Vol. 2 &amp; Vol. 3), the Pro Bonus Korea Survival Kit (12 must-have Korea apps + 1330 / 119 / 112 emergency numbers), and Korea Top 30 Must-See Places (Seoul · Busan · Jeju · Gyeongju · Day Trips — with taxi Korean, Naver Map &amp; Klook links), K-Food 30 Must-Eat Korean Dishes (how to order in Korean, spice level, price range, allergens &amp; Klook links), Love &amp; Rizz 200 (PG-rated compliments · crush · flirting · confessions · couple lines with when-to-say tips), Glue Words 100 (connectors · adverbs · particles · fillers · casual ↔ polite pairs with plain meanings &amp; examples), and a Hands-Free Radio for eyes-free continuous listening — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
 <title>MalPop Korean — Learn Real Korean &amp; Regional Dialects</title>
 <link rel="canonical" href="https://korean.malpop.com/">
 <meta name="naver-site-verification" content="595590c019b4dd6a0d170fb44a1024c927a3abca" />
@@ -153,6 +153,7 @@
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="humor" id="tab-humor" data-i18n="tabHumor">😂 Humor (300)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="literal" id="tab-literal" data-i18n="tabLiteral">🔄 Natural (200)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="love" id="tab-love" data-i18n="tabLove">💘 Love &amp; Rizz (200)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="connectors" id="tab-connectors" data-i18n="tabConnectors">🔗 Glue Words (100)</button>
     </nav>
   </div>
 
@@ -801,6 +802,28 @@
       <div class="empty" id="loveEmpty" hidden data-i18n="loveEmpty">No lines match that filter.</div>
     </section>
 
+    <!-- 🔗 Glue Words 100 (connectors · adverbs · particles · fillers · casual↔polite pairs · 5 categories × 20) — 15 SAMPLE free / 85 Pro · data-connectors-100.js lazy-loaded on first open -->
+    <section class="panel" id="panel-connectors" role="tabpanel" aria-labelledby="tab-connectors" hidden>
+      <h2 class="sr-only" data-i18n="tabConnectors">🔗 Glue Words (100)</h2>
+      <header class="places-hero parity-hero conn-hero">
+        <span class="places-hero-kicker" data-i18n="connHeroKicker">🔗 GLUE WORDS · 100 CONNECTORS, ADVERBS &amp; PARTICLES</span>
+        <h3 class="places-hero-title" data-i18n="connHeroTitle">The little words that glue a sentence together</h3>
+        <p class="places-hero-sub" data-i18n="connHeroSub">100 glue words — connectors, adverbs, particles, fillers and casual ↔ polite pairs. Every card has a one-line plain meaning and a real example.</p>
+        <span class="places-hero-stats" id="connHeroStats" data-i18n="connHeroStats">100 glue words · 5 categories · 15 sample words</span>
+      </header>
+      <div class="conn-guide" id="connGuide"></div>
+      <div class="pills places-pills" id="connPills" aria-label="Category filter"></div>
+      <div class="list-meta">
+        <span class="count" id="connCount">100 words</span>
+        <span id="connMetaHint" data-i18n="connMetaHint">15 sample words open to try · 85 more with Pro</span>
+      </div>
+      <p class="places-data-note" id="connDataNote" hidden data-i18n="connDataNote">One-line meanings and examples are shown in English.</p>
+      <div id="connProNote" hidden></div>
+      <div class="card-list places-list parity-list" id="connList"></div>
+      <div class="more-row"><button class="more-btn" type="button" id="connectorsMore" data-more="connectors" hidden></button></div>
+      <div class="empty" id="connEmpty" hidden data-i18n="connEmpty">No glue words match that filter.</div>
+    </section>
+
     <p class="foot"><span>MalPop Korean</span> · <a href="privacy.html" target="_blank" rel="noopener" data-i18n="footPrivacy">Privacy Policy</a> · <a href="mailto:onviatrading365@gmail.com">onviatrading365@gmail.com</a> · <a href="https://malpop.com/" translate="no">malpop.com</a></p>
   </main>
 </div>
@@ -876,6 +899,7 @@
     <ul class="pro-features">
       <li><span>🎧</span><div><b data-i18n="proF11t">Hands-Free Radio — endless listening</b><small data-i18n="proF11s">3 lines a day to preview · unlimited continuous play with Pro</small></div></li>
       <li><span>💘</span><div><b data-i18n="proF12t">Love &amp; Rizz 200 — every line</b><small data-i18n="proF12s">20 sample lines open to try · unlock the other 180</small></div></li>
+      <li><span>🔗</span><div><b data-i18n="proF13t">Glue Words 100 — every word</b><small data-i18n="proF13s">15 sample words open to try · unlock the other 85</small></div></li>
       <li><span>🧩</span><div><b data-i18n="proF0t">Core Patterns 3,000 (2,990 unlocked)</b><small data-i18n="proF0s">1st pattern in each of the 10 categories free · unlock the other 2,990</small></div></li>
       <li><span>📚</span><div><b data-i18n="proF6t">Essential Korean Vocabulary 3,000</b><small data-i18n="proF6s">First 20 words in every topic free (300 free) · unlock the other 2,700</small></div></li>
       <li><span>👑</span><div><b data-i18n="proF7t">Korea Survival Kit (Pro Bonus)</b><small data-i18n="proF7s">12 must-have Korea apps with download links + setup tips · emergency numbers always visible</small></div></li>
