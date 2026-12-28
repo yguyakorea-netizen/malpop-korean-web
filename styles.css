@@ -1239,6 +1239,10 @@ body.kit-open .hero, body.kit-open .quiz-entry, body.kit-open .wb-entry, body.ki
 .quest-act:active { transform: scale(.98); }
 .quest-act-tone { background: var(--ink); color: #FFF4E8; }
 .quest-act-srs { background: var(--sand); color: var(--sand-ink); border: 1px solid var(--sand-line); }
+.quest-act-hf { grid-column: 1 / -1; flex-direction: row; gap: 8px; background: linear-gradient(135deg, #FF7A5C 0%, #FF5E1A 100%); color: #FFFDF8; min-height: 48px; padding: 9px 12px; box-shadow: 0 10px 20px -14px rgba(255,94,26,.9); }
+.quest-act-hf .qah-main { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.quest-act-hf .qah-sub { font-size: 11px; font-weight: 700; opacity: .94; line-height: 1.2; }
+.quest-act-hf.is-pro { background: linear-gradient(135deg, #1E3358 0%, #15243F 100%); color: #FFF4E8; box-shadow: 0 10px 20px -14px rgba(21,36,63,.9); }
 .quest-srs-badge { font-size: 10px; font-weight: 800; opacity: .85; }
 .quest-srs-badge.is-on { background: var(--coral-btn); color: #fff; padding: 1px 7px; border-radius: 999px; opacity: 1; }
 .quest-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 9px; }
@@ -1252,6 +1256,38 @@ body.kit-open .hero, body.kit-open .quiz-entry, body.kit-open .wb-entry, body.ki
 .quest-day.is-future { opacity: .5; }
 .quest-done { margin-top: 8px; text-align: center; font-size: 12px; font-weight: 800; color: var(--mint-ink); line-height: 1.4; }
 body.quiz-open .quest, body.vocab-open .quest, body.kit-open .quest { display: none; }
+
+/* ═════════ 🎧 Hands-Free Radio — fixed bottom mini player (2026-12-28) ═════════ */
+.hf-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; pointer-events: none; }
+.hf-bar[hidden] { display: none !important; }
+.hf-inner { pointer-events: auto; max-width: 430px; margin: 0 auto; background: #FFFDF8; border: 1px solid var(--line); border-bottom: 0; border-radius: 22px 22px 0 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -14px 34px -18px rgba(21,36,63,.45); }
+.hf-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hf-kicker { flex: 1 1 auto; min-width: 0; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; color: var(--coral-d); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hf-phase { flex: none; font-size: 10.5px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.hf-count { flex: none; font-size: 11px; font-weight: 800; color: var(--ink-2); background: var(--bg-2); border-radius: 999px; padding: 2px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hf-close { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #F3ECDE; color: var(--ink-2); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.hf-now { margin-top: 4px; min-height: 42px; }
+.hf-ko { font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hf-mean { margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--ink-2); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hf-prog { height: 4px; border-radius: 999px; background: var(--bg-2); overflow: hidden; margin-top: 6px; }
+.hf-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FF8A5C, #FF5E1A); border-radius: 999px; transition: width .25s; }
+.hf-ctrls { display: flex; align-items: stretch; gap: 6px; margin-top: 8px; }
+.hf-btn { flex: 1 1 0; min-width: 0; min-height: 42px; border-radius: 13px; background: var(--bg-2); color: var(--ink); font-size: 12px; font-weight: 800; padding: 6px 3px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; line-height: 1.1; transition: transform .12s; }
+.hf-btn:active { transform: scale(.97); }
+.hf-play { flex: 1.35 1 0; background: var(--coral-btn); color: #fff; box-shadow: 0 8px 16px -10px rgba(196,59,38,.9); }
+.hf-speed { flex: .8 1 0; background: var(--sand); color: var(--sand-ink); border: 1px solid var(--sand-line); font-variant-numeric: tabular-nums; }
+.hf-quota { margin-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--ink-3); text-align: center; line-height: 1.3; }
+.hf-quota.is-limit { color: var(--coral-d); }
+body.hf-open .app { padding-bottom: 210px; }
+body.hf-open .toast { bottom: 196px; }
+@media (max-width: 340px) {
+  .hf-btn { font-size: 11px; }
+  .hf-ko { font-size: 15.5px; }
+}
+body.admob-on.hf-open .toast { bottom: 240px; }
+.vc-hf-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin-top: 10px; padding: 9px 12px; border-radius: 15px; background: linear-gradient(135deg, #FF7A5C 0%, #FF5E1A 100%); color: #FFFDF8; font-size: 13px; font-weight: 800; box-shadow: 0 10px 20px -14px rgba(255,94,26,.9); }
+.vc-hf-btn small { font-size: 11px; font-weight: 700; opacity: .94; }
+.vc-hf-btn:active { transform: scale(.985); }
 
 /* "+ Review" add buttons on cards */
 .act-srs { background: var(--sand); color: var(--sand-ink); }
@@ -1361,18 +1397,20 @@ body.quiz-open .quest, body.vocab-open .quest, body.kit-open .quest { display: n
 
 /* ═════════ 2026-12-28 kr급 빈틈 3종 (💼 Business 140 · 😂 Humor 300 · 🔄 Literal 200) + 🆘 Emergency tel: bar + 📱 9:16 wallpaper ═════════ */
 
-/* 14 tabs — mobile 4-col: … tone · places · kfood(2) | business · humor · literal(2)  /  desktop 6-col: business · humor · literal each span 2 */
+/* 15 tabs — mobile 4-col × 4 rows: … tone · places · kfood(2) | business · humor · literal · love  /  desktop 6-col: business · humor · literal span 2 · love spans the full row */
 .mode-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.mode-tab[data-tab="literal"] { grid-column: span 2; }
+.mode-tab[data-tab="literal"], .mode-tab[data-tab="love"] { grid-column: span 1; }
 @media (min-width: 900px) {
   .mode-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .mode-tab[data-tab="business"], .mode-tab[data-tab="humor"], .mode-tab[data-tab="literal"] { grid-column: span 2; }
+  .mode-tab[data-tab="love"] { grid-column: span 6; }
 }
 
 /* ── parity hero gradients ── */
 .biz-hero { background: linear-gradient(135deg, #16294D 0%, #2E5590 55%, #FF6B57 150%); }
 .hum-hero { background: linear-gradient(135deg, #32164A 0%, #7A3E8E 55%, #E5A13A 150%); }
 .lit-hero { background: linear-gradient(135deg, #0E3B3A 0%, #1E7A70 55%, #FF6B57 150%); }
+.love-hero { background: linear-gradient(135deg, #7A1E4B 0%, #E0457B 55%, #FFB38A 140%); }
 
 /* ── parity cards (Business · Humor · Literal) ── */
 .parity-card { padding: 13px 14px 14px; }

@@ -2766,6 +2766,44 @@
     Object.keys(PARITY_I18N[code]).forEach(function (key) { I18N[code][key] = PARITY_I18N[code][key]; });
   });
 
+  /* ───────── 🎧 Hands-Free Radio — i18n (10 learner languages · 2026-12-28) ─────────
+     100% original MalPop UI strings. No FREE / 무료 wording (only the feature name Hands-Free). */
+  var HANDSFREE_I18N = {
+    "en": {"hfBtn": "Hands-Free", "hfBtnSub": "Tap to listen · 3-line preview", "hfBtnPro": "Endless listening", "hfAria": "Hands-Free Radio — listen to this tab with your eyes closed", "hfKicker": "🎧 HANDS-FREE", "hfPrev": "Prev", "hfNext": "Next", "hfPlay": "Play", "hfPause": "Pause", "hfSpeed": "Speed", "hfSpeedAria": "Speed {s} — tap to switch to {n}", "hfClose": "Close", "hfPhaseMeaning": "💬 Meaning", "hfPhaseSlow": "🐢 Slow 0.8x", "hfPhasePaused": "⏸ Paused", "hfPhaseReady": "▶ Tap play", "hfQuota": "Preview {n} / {max} lines today", "hfQuotaPro": "👑 Pro · endless listening", "hfLimitNote": "Today's 3-line preview is done — Pro keeps the radio playing.", "hfEmpty": "No lines to play in this tab.", "proNoteHandsFree": "Hands-Free Radio: 3 lines a day are open to preview — Pro unlocks endless continuous listening across every tab.", "proF11t": "Hands-Free Radio — endless listening", "proF11s": "3 lines a day to preview · unlimited continuous play with Pro"},
+    "ja": {"hfBtn": "ハンズフリー", "hfBtnSub": "タップで再生 · お試し3文", "hfBtnPro": "エンドレス連続再生", "hfAria": "ハンズフリー・ラジオ — 目を閉じてこのタブを連続再生", "hfKicker": "🎧 ハンズフリー", "hfPrev": "前へ", "hfNext": "次へ", "hfPlay": "再生", "hfPause": "一時停止", "hfSpeed": "速度", "hfSpeedAria": "速度 {s} — タップで {n} に切替", "hfClose": "閉じる", "hfPhaseMeaning": "💬 意味", "hfPhaseSlow": "🐢 ゆっくり 0.8x", "hfPhasePaused": "⏸ 一時停止中", "hfPhaseReady": "▶ 再生をタップ", "hfQuota": "今日のお試し {n} / {max} 文", "hfQuotaPro": "👑 Pro · エンドレス連続再生", "hfLimitNote": "今日のお試し3文が終わりました — Proなら連続再生が続きます。", "hfEmpty": "このタブで再生できる文がありません。", "proNoteHandsFree": "ハンズフリー・ラジオ：1日3文までお試しできます — Proなら全タブでエンドレス連続再生。", "proF11t": "ハンズフリー・ラジオ — エンドレス連続再生", "proF11s": "1日3文のお試し · Proで無制限の連続再生"},
+    "zh": {"hfBtn": "免提", "hfBtnSub": "点击收听 · 试听 3 句", "hfBtnPro": "无限连听", "hfAria": "免提电台 — 闭上眼睛连续收听本标签页", "hfKicker": "🎧 免提", "hfPrev": "上一句", "hfNext": "下一句", "hfPlay": "播放", "hfPause": "暂停", "hfSpeed": "速度", "hfSpeedAria": "速度 {s} — 点击切换到 {n}", "hfClose": "关闭", "hfPhaseMeaning": "💬 释义", "hfPhaseSlow": "🐢 慢速 0.8x", "hfPhasePaused": "⏸ 已暂停", "hfPhaseReady": "▶ 点击播放", "hfQuota": "今日试听 {n} / {max} 句", "hfQuotaPro": "👑 Pro · 无限连听", "hfLimitNote": "今天的 3 句试听已用完 — 升级 Pro 可继续连续播放。", "hfEmpty": "此标签页没有可播放的句子。", "proNoteHandsFree": "免提电台：每天可试听 3 句 — Pro 解锁所有标签页的无限连听。", "proF11t": "免提电台 — 无限连听", "proF11s": "每天试听 3 句 · Pro 无限连听"},
+    "es": {"hfBtn": "Manos libres", "hfBtnSub": "Toca para escuchar · 3 frases de vista previa", "hfBtnPro": "Escucha sin fin", "hfAria": "Radio manos libres: escucha esta pestaña con los ojos cerrados", "hfKicker": "🎧 MANOS LIBRES", "hfPrev": "Anterior", "hfNext": "Siguiente", "hfPlay": "Reproducir", "hfPause": "Pausa", "hfSpeed": "Velocidad", "hfSpeedAria": "Velocidad {s}: toca para cambiar a {n}", "hfClose": "Cerrar", "hfPhaseMeaning": "💬 Significado", "hfPhaseSlow": "🐢 Lento 0.8x", "hfPhasePaused": "⏸ En pausa", "hfPhaseReady": "▶ Toca reproducir", "hfQuota": "Vista previa de hoy: {n} / {max} frases", "hfQuotaPro": "👑 Pro · escucha sin fin", "hfLimitNote": "Ya escuchaste las 3 frases de hoy — con Pro la radio sigue sonando.", "hfEmpty": "No hay frases para reproducir en esta pestaña.", "proNoteHandsFree": "Radio manos libres: cada día puedes probar 3 frases — Pro desbloquea la escucha continua sin fin en todas las pestañas.", "proF11t": "Radio manos libres — escucha sin fin", "proF11s": "3 frases al día de vista previa · reproducción continua ilimitada con Pro"},
+    "id": {"hfBtn": "Bebas tangan", "hfBtnSub": "Ketuk untuk dengar · pratinjau 3 kalimat", "hfBtnPro": "Dengar tanpa henti", "hfAria": "Radio bebas tangan — dengarkan tab ini dengan mata terpejam", "hfKicker": "🎧 BEBAS TANGAN", "hfPrev": "Sebelumnya", "hfNext": "Berikutnya", "hfPlay": "Putar", "hfPause": "Jeda", "hfSpeed": "Kecepatan", "hfSpeedAria": "Kecepatan {s} — ketuk untuk ganti ke {n}", "hfClose": "Tutup", "hfPhaseMeaning": "💬 Arti", "hfPhaseSlow": "🐢 Pelan 0.8x", "hfPhasePaused": "⏸ Dijeda", "hfPhaseReady": "▶ Ketuk putar", "hfQuota": "Pratinjau hari ini: {n} / {max} kalimat", "hfQuotaPro": "👑 Pro · dengar tanpa henti", "hfLimitNote": "Pratinjau 3 kalimat hari ini sudah habis — Pro melanjutkan radio tanpa henti.", "hfEmpty": "Tidak ada kalimat untuk diputar di tab ini.", "proNoteHandsFree": "Radio bebas tangan: 3 kalimat sehari untuk pratinjau — Pro membuka dengaran terus-menerus tanpa henti di semua tab.", "proF11t": "Radio bebas tangan — dengar tanpa henti", "proF11s": "3 kalimat sehari untuk pratinjau · putar terus tanpa batas dengan Pro"},
+    "vi": {"hfBtn": "Rảnh tay", "hfBtnSub": "Chạm để nghe · xem trước 3 câu", "hfBtnPro": "Nghe liên tục", "hfAria": "Đài rảnh tay — nghe liên tục tab này mà không cần nhìn", "hfKicker": "🎧 RẢNH TAY", "hfPrev": "Trước", "hfNext": "Tiếp", "hfPlay": "Phát", "hfPause": "Tạm dừng", "hfSpeed": "Tốc độ", "hfSpeedAria": "Tốc độ {s} — chạm để chuyển sang {n}", "hfClose": "Đóng", "hfPhaseMeaning": "💬 Nghĩa", "hfPhaseSlow": "🐢 Chậm 0.8x", "hfPhasePaused": "⏸ Đã tạm dừng", "hfPhaseReady": "▶ Chạm phát", "hfQuota": "Xem trước hôm nay: {n} / {max} câu", "hfQuotaPro": "👑 Pro · nghe liên tục", "hfLimitNote": "Hôm nay đã nghe hết 3 câu xem trước — Pro sẽ phát tiếp liên tục.", "hfEmpty": "Tab này không có câu nào để phát.", "proNoteHandsFree": "Đài rảnh tay: mỗi ngày được nghe thử 3 câu — Pro mở khóa nghe liên tục ở mọi tab.", "proF11t": "Đài rảnh tay — nghe liên tục", "proF11s": "3 câu mỗi ngày để xem trước · phát liên tục không giới hạn với Pro"},
+    "th": {"hfBtn": "มือว่าง", "hfBtnSub": "แตะเพื่อฟัง · ตัวอย่าง 3 ประโยค", "hfBtnPro": "ฟังต่อเนื่องไม่จบ", "hfAria": "วิทยุมือว่าง — ฟังแท็บนี้ต่อเนื่องโดยไม่ต้องมองจอ", "hfKicker": "🎧 มือว่าง", "hfPrev": "ก่อนหน้า", "hfNext": "ถัดไป", "hfPlay": "เล่น", "hfPause": "หยุดชั่วคราว", "hfSpeed": "ความเร็ว", "hfSpeedAria": "ความเร็ว {s} — แตะเพื่อเปลี่ยนเป็น {n}", "hfClose": "ปิด", "hfPhaseMeaning": "💬 ความหมาย", "hfPhaseSlow": "🐢 ช้า 0.8x", "hfPhasePaused": "⏸ หยุดชั่วคราว", "hfPhaseReady": "▶ แตะเล่น", "hfQuota": "ตัวอย่างวันนี้: {n} / {max} ประโยค", "hfQuotaPro": "👑 Pro · ฟังต่อเนื่องไม่จบ", "hfLimitNote": "ตัวอย่าง 3 ประโยคของวันนี้ครบแล้ว — Pro ฟังต่อเนื่องได้ไม่จบ", "hfEmpty": "แท็บนี้ไม่มีประโยคให้เล่น", "proNoteHandsFree": "วิทยุมือว่าง: ฟังตัวอย่างได้วันละ 3 ประโยค — Pro ปลดล็อกการฟังต่อเนื่องไม่จบในทุกแท็บ", "proF11t": "วิทยุมือว่าง — ฟังต่อเนื่องไม่จบ", "proF11s": "ตัวอย่างวันละ 3 ประโยค · เล่นต่อเนื่องไม่จำกัดด้วย Pro"},
+    "pt": {"hfBtn": "Mãos livres", "hfBtnSub": "Toque para ouvir · prévia de 3 frases", "hfBtnPro": "Escuta sem fim", "hfAria": "Rádio mãos livres — ouça esta aba com os olhos fechados", "hfKicker": "🎧 MÃOS LIVRES", "hfPrev": "Anterior", "hfNext": "Próxima", "hfPlay": "Reproduzir", "hfPause": "Pausar", "hfSpeed": "Velocidade", "hfSpeedAria": "Velocidade {s} — toque para mudar para {n}", "hfClose": "Fechar", "hfPhaseMeaning": "💬 Significado", "hfPhaseSlow": "🐢 Lento 0.8x", "hfPhasePaused": "⏸ Pausado", "hfPhaseReady": "▶ Toque reproduzir", "hfQuota": "Prévia de hoje: {n} / {max} frases", "hfQuotaPro": "👑 Pro · escuta sem fim", "hfLimitNote": "A prévia de 3 frases de hoje acabou — com o Pro o rádio continua tocando.", "hfEmpty": "Não há frases para tocar nesta aba.", "proNoteHandsFree": "Rádio mãos livres: 3 frases por dia para experimentar — o Pro libera a escuta contínua sem fim em todas as abas.", "proF11t": "Rádio mãos livres — escuta sem fim", "proF11s": "3 frases por dia para prévia · reprodução contínua ilimitada com Pro"},
+    "fr": {"hfBtn": "Mains libres", "hfBtnSub": "Appuie pour écouter · aperçu de 3 phrases", "hfBtnPro": "Écoute sans fin", "hfAria": "Radio mains libres — écoute cet onglet les yeux fermés", "hfKicker": "🎧 MAINS LIBRES", "hfPrev": "Précédent", "hfNext": "Suivant", "hfPlay": "Lire", "hfPause": "Pause", "hfSpeed": "Vitesse", "hfSpeedAria": "Vitesse {s} — appuie pour passer à {n}", "hfClose": "Fermer", "hfPhaseMeaning": "💬 Sens", "hfPhaseSlow": "🐢 Lent 0.8x", "hfPhasePaused": "⏸ En pause", "hfPhaseReady": "▶ Appuie sur lire", "hfQuota": "Aperçu du jour : {n} / {max} phrases", "hfQuotaPro": "👑 Pro · écoute sans fin", "hfLimitNote": "L'aperçu de 3 phrases du jour est terminé — avec Pro, la radio continue.", "hfEmpty": "Aucune phrase à lire dans cet onglet.", "proNoteHandsFree": "Radio mains libres : 3 phrases par jour à essayer — Pro débloque l'écoute continue sans fin dans tous les onglets.", "proF11t": "Radio mains libres — écoute sans fin", "proF11s": "3 phrases par jour en aperçu · lecture continue illimitée avec Pro"},
+    "de": {"hfBtn": "Freisprechen", "hfBtnSub": "Tippen zum Hören · 3 Sätze Vorschau", "hfBtnPro": "Endlos zuhören", "hfAria": "Freisprech-Radio — hör dir diesen Tab mit geschlossenen Augen an", "hfKicker": "🎧 FREISPRECHEN", "hfPrev": "Zurück", "hfNext": "Weiter", "hfPlay": "Abspielen", "hfPause": "Pause", "hfSpeed": "Tempo", "hfSpeedAria": "Tempo {s} — tippen für {n}", "hfClose": "Schließen", "hfPhaseMeaning": "💬 Bedeutung", "hfPhaseSlow": "🐢 Langsam 0.8x", "hfPhasePaused": "⏸ Pausiert", "hfPhaseReady": "▶ Tippe auf Abspielen", "hfQuota": "Vorschau heute: {n} / {max} Sätze", "hfQuotaPro": "👑 Pro · Endlos zuhören", "hfLimitNote": "Die 3 Vorschau-Sätze von heute sind gehört — mit Pro läuft das Radio weiter.", "hfEmpty": "In diesem Tab gibt es keine Sätze zum Abspielen.", "proNoteHandsFree": "Freisprech-Radio: 3 Sätze pro Tag zum Ausprobieren — mit Pro läuft die Wiedergabe endlos in jedem Tab weiter.", "proF11t": "Freisprech-Radio — Endlos zuhören", "proF11s": "3 Sätze pro Tag als Vorschau · unbegrenzte Wiedergabe mit Pro"}
+  };
+  Object.keys(HANDSFREE_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(HANDSFREE_I18N[code]).forEach(function (key) { I18N[code][key] = HANDSFREE_I18N[code][key]; });
+  });
+
+  /* ───────── 💘 Love & Rizz 200 — i18n (10 learner languages · 2026-12-28) ─────────
+     100% original MalPop UI strings. No FREE / 무료 wording. */
+  var LOVE_I18N = {
+    "en": {"tabLove": "💘 Love & Rizz (200)", "srcLove": "Love & Rizz", "seTabLove": "Love & Rizz", "loveHeroKicker": "💘 LOVE & RIZZ · 200 LINES", "loveHeroTitle": "Sweet Korean for crushes, dates and couples", "loveHeroSub": "200 PG-rated lines — cute compliments, crush butterflies, flirting, confessions and couple talk, with when and to whom to say each one.", "loveHeroStats": "200 lines · 5 categories · 20 sample lines", "loveCountTpl": "{n} lines", "loveMetaHint": "20 sample lines open to try · 180 more with Pro", "loveMetaPro": "All 200 lines unlocked with Pro", "loveDataNote": "Usage tips are shown in English.", "loveProNoteT": "Unlock the other 180 lines with Pro", "loveProNoteS": "20 sample lines are open to try — 180 more across 5 love categories.", "loveLockAria": "Unlock this line and 179 more with MalPop Pro", "loveTipTag": "💡 When to say it", "loveEmpty": "No lines match that filter.", "loveCat_cute": "Cute Compliments", "loveCat_crush": "Crush & Butterflies", "loveCat_flirting": "Flirting", "loveCat_confess": "Confession & Sincerity", "loveCat_couple": "Date & Couple", "proF12t": "Love & Rizz 200 — every line", "proF12s": "20 sample lines open to try · unlock the other 180"},
+    "ja": {"tabLove": "💘 ラブ＆リズ (200)", "srcLove": "ラブ＆リズ", "seTabLove": "ラブ＆リズ", "loveHeroKicker": "💘 ラブ＆リズ · 200フレーズ", "loveHeroTitle": "ときめき・デート・カップルのための甘い韓国語", "loveHeroSub": "健全な200フレーズ — かわいい褒め言葉、片思いのときめき、フリート、告白、カップルの会話。いつ誰に言うかも解説。", "loveHeroStats": "200フレーズ · 5カテゴリ · お試し20", "loveCountTpl": "{n} フレーズ", "loveMetaHint": "お試し20フレーズ · 残り180はProで解放", "loveMetaPro": "Proですべての200フレーズが解放済み", "loveDataNote": "使い方のヒントは英語で表示されます。", "loveProNoteT": "残り180フレーズをProで解放", "loveProNoteS": "お試し20フレーズを開放 — 残り180は5つの恋カテゴリ。", "loveLockAria": "このフレーズと残り179をMalPop Proで解放", "loveTipTag": "💡 使うタイミング", "loveEmpty": "条件に合うフレーズがありません。", "loveCat_cute": "かわいい褒め言葉", "loveCat_crush": "片思い・ときめき", "loveCat_flirting": "フリート", "loveCat_confess": "告白・本気", "loveCat_couple": "デート・カップル", "proF12t": "ラブ＆リズ 200 — 全フレーズ", "proF12s": "お試し20フレーズ · 残り180を解放"},
+    "zh": {"tabLove": "💘 戀愛說話術 (200)", "srcLove": "戀愛說話術", "seTabLove": "戀愛說話術", "loveHeroKicker": "💘 LOVE & RIZZ · 200句", "loveHeroTitle": "給心動、約會和情侶的甜韓語", "loveHeroSub": "200 句健康得體的句子 — 可愛誇獎、暗戀心動、撩人、告白真心和情侶日常，還說明何時對誰說。", "loveHeroStats": "200句 · 5類 · 20句試看", "loveCountTpl": "{n} 句", "loveMetaHint": "20句可試看 · 其餘180句以 Pro 解鎖", "loveMetaPro": "Pro 已解鎖全部 200 句", "loveDataNote": "用法提示以英文顯示。", "loveProNoteT": "以 Pro 解鎖其餘 180 句", "loveProNoteS": "20句試看已開放 — 其餘180句橫跨 5 個戀愛分類。", "loveLockAria": "以 MalPop Pro 解鎖這句與其餘 179 句", "loveTipTag": "💡 什麼時候說", "loveEmpty": "沒有符合篩選的句子。", "loveCat_cute": "可愛誇獎", "loveCat_crush": "暗戀・心動", "loveCat_flirting": "撩人", "loveCat_confess": "告白・真心", "loveCat_couple": "約會・情侶", "proF12t": "Love & Rizz 200 — 全部句子", "proF12s": "20句試看 · 解鎖其餘 180 句"},
+    "es": {"tabLove": "💘 Amor y Encanto (200)", "srcLove": "Amor y Encanto", "seTabLove": "Amor y Encanto", "loveHeroKicker": "💘 AMOR Y ENCANTO · 200 FRASES", "loveHeroTitle": "Coreano dulce para flechazos, citas y parejas", "loveHeroSub": "200 frases aptas para todo público: cumplidos tiernos, mariposas de un flechazo, coqueteo, confesiones y vida de pareja, con cuándo y a quién decirlas.", "loveHeroStats": "200 frases · 5 categorías · 20 de muestra", "loveCountTpl": "{n} frases", "loveMetaHint": "20 frases de muestra abiertas para probar · 180 más con Pro", "loveMetaPro": "Las 200 frases desbloqueadas con Pro", "loveDataNote": "Los consejos de uso se muestran en inglés.", "loveProNoteT": "Desbloquea las otras 180 frases con Pro", "loveProNoteS": "20 frases de muestra abiertas para probar — 180 más en 5 categorías de amor.", "loveLockAria": "Desbloquea esta frase y 179 más con MalPop Pro", "loveTipTag": "💡 Cuándo decirlo", "loveEmpty": "Ninguna frase coincide con ese filtro.", "loveCat_cute": "Cumplidos tiernos", "loveCat_crush": "Flechazo y mariposas", "loveCat_flirting": "Coqueteo", "loveCat_confess": "Confesión y sinceridad", "loveCat_couple": "Cita y pareja", "proF12t": "Amor y Encanto 200 — todas las frases", "proF12s": "20 frases de muestra · desbloquea las otras 180"},
+    "id": {"tabLove": "💘 Cinta & Pesona (200)", "srcLove": "Cinta & Pesona", "seTabLove": "Cinta & Pesona", "loveHeroKicker": "💘 CINTA & PESONA · 200 KALIMAT", "loveHeroTitle": "Bahasa Korea manis untuk gebetan, kencan, dan pasangan", "loveHeroSub": "200 kalimat ramah segala usia — pujian manis, rasa deg-degan, rayuan, pengakuan, dan obrolan pasangan, lengkap dengan kapan dan ke siapa.", "loveHeroStats": "200 kalimat · 5 kategori · 20 contoh", "loveCountTpl": "{n} kalimat", "loveMetaHint": "20 kalimat contoh bisa dicoba · 180 lagi dengan Pro", "loveMetaPro": "Semua 200 kalimat terbuka dengan Pro", "loveDataNote": "Tips penggunaan ditampilkan dalam bahasa Inggris.", "loveProNoteT": "Buka 180 kalimat lainnya dengan Pro", "loveProNoteS": "20 kalimat contoh terbuka untuk dicoba — 180 lagi di 5 kategori cinta.", "loveLockAria": "Buka kalimat ini dan 179 lainnya dengan MalPop Pro", "loveTipTag": "💡 Kapan diucapkan", "loveEmpty": "Tidak ada kalimat yang cocok dengan filter itu.", "loveCat_cute": "Pujian Manis", "loveCat_crush": "Gebetan & Deg-degan", "loveCat_flirting": "Rayuan", "loveCat_confess": "Pengakuan & Ketulusan", "loveCat_couple": "Kencan & Pasangan", "proF12t": "Cinta & Pesona 200 — semua kalimat", "proF12s": "20 kalimat contoh · buka 180 lainnya"},
+    "vi": {"tabLove": "💘 Tình yêu & Sức hút (200)", "srcLove": "Tình yêu & Sức hút", "seTabLove": "Tình yêu & Sức hút", "loveHeroKicker": "💘 TÌNH YÊU & SỨC HÚT · 200 CÂU", "loveHeroTitle": "Tiếng Hàn ngọt ngào cho crush, hẹn hò và cặp đôi", "loveHeroSub": "200 câu trong sáng — lời khen dễ thương, rung rinh, thả thính, tỏ tình và chuyện cặp đôi, kèm khi nào nói với ai.", "loveHeroStats": "200 câu · 5 nhóm · 20 câu xem thử", "loveCountTpl": "{n} câu", "loveMetaHint": "20 câu xem thử · 180 câu nữa với Pro", "loveMetaPro": "Đã mở khóa cả 200 câu với Pro", "loveDataNote": "Mẹo sử dụng được hiển thị bằng tiếng Anh.", "loveProNoteT": "Mở khóa 180 câu còn lại với Pro", "loveProNoteS": "20 câu xem thử đang mở — 180 câu nữa thuộc 5 nhóm tình yêu.", "loveLockAria": "Mở khóa câu này và 179 câu nữa với MalPop Pro", "loveTipTag": "💡 Khi nào nên nói", "loveEmpty": "Không có câu nào khớp bộ lọc đó.", "loveCat_cute": "Lời khen dễ thương", "loveCat_crush": "Crush & Rung rinh", "loveCat_flirting": "Thả thính", "loveCat_confess": "Tỏ tình & Chân thành", "loveCat_couple": "Hẹn hò & Cặp đôi", "proF12t": "Tình yêu & Sức hút 200 — mọi câu", "proF12s": "20 câu xem thử · mở khóa 180 câu còn lại"},
+    "th": {"tabLove": "💘 ความรัก & เสน่ห์ (200)", "srcLove": "ความรัก & เสน่ห์", "seTabLove": "ความรัก & เสน่ห์", "loveHeroKicker": "💘 ความรัก & เสน่ห์ · 200 ประโยค", "loveHeroTitle": "เกาหลีหวาน ๆ สำหรับคนที่แอบชอบ เดต และคู่รัก", "loveHeroSub": "200 ประโยคสุภาพเหมาะสม — คำชมน่ารัก ความรู้สึกหวั่นไหว การจีบ คำสารภาพ และชีวิตคู่ พร้อมบอกว่าเมื่อไรควรพูดกับใคร", "loveHeroStats": "200 ประโยค · 5 หมวด · ตัวอย่าง 20", "loveCountTpl": "{n} ประโยค", "loveMetaHint": "ตัวอย่าง 20 ประโยคให้ลอง · อีก 180 ประโยคด้วย Pro", "loveMetaPro": "ปลดล็อกครบ 200 ประโยคแล้วด้วย Pro", "loveDataNote": "เคล็ดลับการใช้งานแสดงเป็นภาษาอังกฤษ", "loveProNoteT": "ปลดล็อกอีก 180 ประโยคด้วย Pro", "loveProNoteS": "ตัวอย่าง 20 ประโยคเปิดให้ลอง — อีก 180 ประโยคใน 5 หมวดความรัก", "loveLockAria": "ปลดล็อกประโยคนี้และอีก 179 ประโยคด้วย MalPop Pro", "loveTipTag": "💡 ควรพูดเมื่อไร", "loveEmpty": "ไม่มีประโยคที่ตรงกับตัวกรองนั้น", "loveCat_cute": "คำชมน่ารัก", "loveCat_crush": "แอบชอบ & หวั่นไหว", "loveCat_flirting": "จีบ", "loveCat_confess": "สารภาพ & จริงใจ", "loveCat_couple": "เดต & คู่รัก", "proF12t": "ความรัก & เสน่ห์ 200 — ทุกประโยค", "proF12s": "ตัวอย่าง 20 ประโยค · ปลดล็อกอีก 180"},
+    "pt": {"tabLove": "💘 Amor & Charme (200)", "srcLove": "Amor & Charme", "seTabLove": "Amor & Charme", "loveHeroKicker": "💘 AMOR & CHARME · 200 FRASES", "loveHeroTitle": "Coreano doce para crushes, encontros e casais", "loveHeroSub": "200 frases para toda a família — elogios fofos, borboletas no estômago, flerte, declarações e rotina de casal, com quando e para quem dizer.", "loveHeroStats": "200 frases · 5 categorias · 20 de prévia", "loveCountTpl": "{n} frases", "loveMetaHint": "20 frases de prévia abertas para testar · 180 mais com Pro", "loveMetaPro": "As 200 frases liberadas com Pro", "loveDataNote": "As dicas de uso são mostradas em inglês.", "loveProNoteT": "Desbloqueie as outras 180 frases com Pro", "loveProNoteS": "20 frases de prévia abertas para testar — 180 mais em 5 categorias de amor.", "loveLockAria": "Desbloqueie esta frase e 179 mais com MalPop Pro", "loveTipTag": "💡 Quando dizer", "loveEmpty": "Nenhuma frase corresponde a esse filtro.", "loveCat_cute": "Elogios fofos", "loveCat_crush": "Crush e borboletas", "loveCat_flirting": "Flerte", "loveCat_confess": "Declaração e sinceridade", "loveCat_couple": "Encontro e casal", "proF12t": "Amor & Charme 200 — todas as frases", "proF12s": "20 frases de prévia · desbloqueie as outras 180"},
+    "fr": {"tabLove": "💘 Amour & Charme (200)", "srcLove": "Amour & Charme", "seTabLove": "Amour & Charme", "loveHeroKicker": "💘 AMOUR & CHARME · 200 PHRASES", "loveHeroTitle": "Du coréen tout doux pour les crushs, les rendez-vous et les couples", "loveHeroSub": "200 phrases tout public — compliments mignons, papillons dans le ventre, drague, déclarations et vie de couple, avec quand et à qui les dire.", "loveHeroStats": "200 phrases · 5 catégories · 20 en aperçu", "loveCountTpl": "{n} phrases", "loveMetaHint": "20 phrases d'aperçu à essayer · 180 de plus avec Pro", "loveMetaPro": "Les 200 phrases débloquées avec Pro", "loveDataNote": "Les conseils d'utilisation sont affichés en anglais.", "loveProNoteT": "Débloque les 180 autres phrases avec Pro", "loveProNoteS": "20 phrases d'aperçu ouvertes à l'essai — 180 de plus dans 5 catégories d'amour.", "loveLockAria": "Débloque cette phrase et 179 autres avec MalPop Pro", "loveTipTag": "💡 Quand la dire", "loveEmpty": "Aucune phrase ne correspond à ce filtre.", "loveCat_cute": "Compliments mignons", "loveCat_crush": "Crush et papillons", "loveCat_flirting": "Drague", "loveCat_confess": "Déclaration et sincérité", "loveCat_couple": "Rendez-vous et couple", "proF12t": "Amour & Charme 200 — toutes les phrases", "proF12s": "20 phrases d'aperçu · débloque les 180 autres"},
+    "de": {"tabLove": "💘 Liebe & Charme (200)", "srcLove": "Liebe & Charme", "seTabLove": "Liebe & Charme", "loveHeroKicker": "💘 LIEBE & CHARME · 200 SÄTZE", "loveHeroTitle": "Süßes Koreanisch für Crushs, Dates und Paare", "loveHeroSub": "200 jugendfreie Sätze — süße Komplimente, Schmetterlinge im Bauch, Flirten, Geständnisse und Paar-Alltag, mit wann und zu wem.", "loveHeroStats": "200 Sätze · 5 Kategorien · 20 Vorschau", "loveCountTpl": "{n} Sätze", "loveMetaHint": "20 Vorschau-Sätze zum Ausprobieren · 180 weitere mit Pro", "loveMetaPro": "Alle 200 Sätze mit Pro freigeschaltet", "loveDataNote": "Die Anwendungstipps werden auf Englisch angezeigt.", "loveProNoteT": "Schalte die anderen 180 Sätze mit Pro frei", "loveProNoteS": "20 Vorschau-Sätze sind offen — 180 weitere in 5 Liebes-Kategorien.", "loveLockAria": "Schalte diesen Satz und 179 weitere mit MalPop Pro frei", "loveTipTag": "💡 Wann man es sagt", "loveEmpty": "Keine Sätze passen zu diesem Filter.", "loveCat_cute": "Süße Komplimente", "loveCat_crush": "Crush & Schmetterlinge", "loveCat_flirting": "Flirten", "loveCat_confess": "Geständnis & Ehrlichkeit", "loveCat_couple": "Date & Paar", "proF12t": "Liebe & Charme 200 — alle Sätze", "proF12s": "20 Vorschau-Sätze · schalte die anderen 180 frei"}
+  };
+  Object.keys(LOVE_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(LOVE_I18N[code]).forEach(function (key) { I18N[code][key] = LOVE_I18N[code][key]; });
+  });
+
   /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
   var KIT_GROUPS = [
     { id: 'maps', emoji: '🗺️', key: 'kitGroupMaps', sub: 'kitGroupMapsSub' },
@@ -3123,7 +3161,7 @@
   /* ───────── Pagination — render 24 cards first, "Show more (N left)" reveals the next 24 ───────── */
   var PAGE_SIZE = 24;
   var shownCount = { dialects: PAGE_SIZE, survival: PAGE_SIZE, patterns: PAGE_SIZE, compare: PAGE_SIZE, slang: PAGE_SIZE, cinema: PAGE_SIZE, kpop: PAGE_SIZE };
-  function pageSizeFor(key) { return (key === 'business' || key === 'humor' || key === 'literal') ? PARITY_PAGE : (key === 'tone' ? TONE_PAGE : PAGE_SIZE); }
+  function pageSizeFor(key) { return (key === 'business' || key === 'humor' || key === 'literal' || key === 'love') ? PARITY_PAGE : (key === 'tone' ? TONE_PAGE : PAGE_SIZE); }
   function resetShown(key) { shownCount[key] = pageSizeFor(key); }
   function moreText(key, total) {
     var left = Math.max(0, total - shownCount[key]);
@@ -5757,6 +5795,97 @@
     updateMore('literal', items.length);
   }
 
+  /* ───────── 💘 Love & Rizz 200 (PG-rated · 5 categories × 40 · 2026-12-28) ─────────
+     Data: data-love-200.js (window.MALPOP_KR_LOVE) — lazy-loaded the first time the 💘 Love tab opens.
+     cute 40 · crush 40 · flirting 40 · confess 40 · couple 40 — 100% original, PG, unique lines.
+     SAMPLE: first 4 lines of every category (20) · the other 180 unlock with MalPop Pro.
+     Each card: 🔊 1.0x · 🐢 0.8x · 🔁 3× Loop · 🔖 Bookmark · ＋ Review (SRS 1·3·7·14 · key 'love:<id>')
+     + 💡 When to say it tip. No MP3 — TTS only (Web Speech ko-KR). Also indexed in 🔍 Global Search
+     (9,130 → 9,330) and queued in 🎧 Hands-Free Radio. */
+  var LV = null;
+  var loveReady = false, loveLoading = false, loveWaiters = [];
+  var LOVE_CATS = ['cute', 'crush', 'flirting', 'confess', 'couple'];
+  var LOVE_ICONS = { cute: '🥰', crush: '💓', flirting: '😉', confess: '💌', couple: '💑' };
+  var loveFilter = 'all';
+  shownCount.love = PARITY_PAGE;
+
+  function loveList() { return (LV && LV.items) ? LV.items : []; }
+  function loveUnlocked(it) { return !!(it && (it.tier === 'sample' || isPro())); }
+  function loveCatLabel(cid) { return (LOVE_ICONS[cid] || '💘') + ' ' + t('loveCat_' + cid); }
+  function loveNum(it) { return '#' + String(parseInt(String(it.id || '').replace(/\D+/g, ''), 10) || 0).padStart(3, '0'); }
+
+  function initLoveData() { if (loveReady || !LV) return; loveReady = true; }
+  function ensureLove(cb) {
+    if (loveReady) { if (cb) cb(); return; }
+    if (cb) loveWaiters.push(cb);
+    if (loveLoading) return;
+    loveLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-love-200.js';
+    sc.async = true;
+    sc.onload = function () {
+      loveLoading = false;
+      LV = window.MALPOP_KR_LOVE;
+      initLoveData();
+      var ws = loveWaiters; loveWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[love]', e); } });
+      document.dispatchEvent(new Event('malpop:love-ready'));
+    };
+    sc.onerror = function () { loveLoading = false; console.error('MalPop Korean: data-love-200.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  function loveFiltered() { return loveList().filter(function (it) { return loveFilter === 'all' || it.cat === loveFilter; }); }
+  function lovePillsHTML() {
+    var list = loveList();
+    var html = '<button class="pill' + (loveFilter === 'all' ? ' is-active' : '') + '" type="button" data-love-cat="all">' + esc(t('all')) + ' · ' + list.length + '</button>';
+    LOVE_CATS.forEach(function (cid) {
+      var n = 0; for (var i = 0; i < list.length; i++) if (list[i].cat === cid) n++;
+      html += '<button class="pill' + (loveFilter === cid ? ' is-active' : '') + '" type="button" data-love-cat="' + cid + '">' + esc(loveCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function loveCardHTML(it) {
+    var unlocked = loveUnlocked(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + esc(loveNum(it)) + '</span>' +
+      '<span class="chip sit-chip">' + esc(loveCatLabel(it.cat)) + '</span>' +
+      (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="pc-sample parity-sample">' + esc(t('pSample')) + '</span>' : '') : '<span class="pro-badge">👑 PRO</span>') +
+    '</div>';
+    if (!unlocked) {
+      return '<article class="card parity-card love-card is-locked" data-love-id="' + esc(it.id) + '" data-pro-open="love" role="button" tabindex="0" aria-label="' + esc(it.ko + ' — ' + t('loveLockAria')) + '">' +
+        top +
+        '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+        '<p class="parity-rom phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(it.rom) + '</p>' +
+        '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
+        '<button class="lock-row" type="button" data-pro-open="love"><span>' + esc(t('loveLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card parity-card love-card" data-love-id="' + esc(it.id) + '">' +
+      top +
+      '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+      '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
+      '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('loveTipTag')) + '</span><p lang="en" translate="no">' + esc(it.tip) + '</p></div>' +
+      parityActsHTML(it.ko, 'love:' + it.id) +
+    '</article>';
+  }
+  function renderLovePills() { if (!loveReady) return; var host = $('#lovePills'); if (host) host.innerHTML = lovePillsHTML(); }
+  function renderLove() {
+    if (!loveReady) return;
+    var items = loveFiltered();
+    var list = $('#loveList'); if (!list) return;
+    renderLovePills();
+    var cnt = $('#loveCount'); if (cnt) cnt.textContent = parityCount('loveCountTpl', items.length);
+    var hint = $('#loveMetaHint'); if (hint) hint.textContent = isPro() ? t('loveMetaPro') : t('loveMetaHint');
+    var dn = $('#loveDataNote'); if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#loveProNote');
+    if (pn) { if (isPro()) { pn.hidden = true; pn.innerHTML = ''; } else { pn.hidden = false; pn.innerHTML = parityProNoteHTML('love', 'loveProNoteT', 'loveProNoteS'); } }
+    list.innerHTML = items.slice(0, shownCount.love).map(loveCardHTML).join('');
+    var em = $('#loveEmpty'); if (em) em.hidden = items.length > 0;
+    updateMore('love', items.length);
+  }
+
   /* ───────── 📱 9:16 Travel Emergency Wallpaper (client-side HTML5 canvas · 1080 × 1920 PNG) ─────────
      Survival tab, right under the 🆘 tel: bar. Draws Korea's official emergency numbers (112 · 119 · 1339 · 1330),
      the chosen allergy / diet phrases (Korean big + English small), an optional hotel address line
@@ -5986,13 +6115,14 @@
     vocab: ['📚', 'seTabVocab'], slang: ['😎', 'seTabSlang'], cinema: ['🎬', 'seTabCinema'],
     noir: ['🕶️', 'seTabNoir'], kpop: ['🎤', 'seTabKpop'], album: ['🎧', 'seTabAlbum'],
     tone: ['🎭', 'seTabTone'], places: ['🗺️', 'seTabPlaces'], kfood: ['🍜', 'seTabKfood'],
-    business: ['💼', 'seTabBusiness'], humor: ['😂', 'seTabHumor'], literal: ['🔄', 'seTabLiteral']
+    business: ['💼', 'seTabBusiness'], humor: ['😂', 'seTabHumor'], literal: ['🔄', 'seTabLiteral'],
+    love: ['💘', 'seTabLove']
   };
   var SEARCH_TAB_KEYS = {
     dialects: 'seTabDialects', survival: 'seTabSurvival', patterns: 'seTabPatterns', vocab: 'seTabVocab',
     slang: 'seTabSlang', cinema: 'seTabCinema', kpop: 'seTabKpop', tone: 'seTabTone',
     places: 'seTabPlaces', kfood: 'seTabKfood',
-    business: 'seTabBusiness', humor: 'seTabHumor', literal: 'seTabLiteral'
+    business: 'seTabBusiness', humor: 'seTabHumor', literal: 'seTabLiteral', love: 'seTabLove'
   };
 
   /* Lowercase, strip Latin diacritics, turn punctuation into spaces — Hangul stays composed. */
@@ -6005,7 +6135,7 @@
   }
 
   function searchAllDataReady() {
-    return patReady && vocReady && kpaReady && toneReady && placesReady && kfoodReady && bizReady && humReady && litReady;
+    return patReady && vocReady && kpaReady && toneReady && placesReady && kfoodReady && bizReady && humReady && litReady && loveReady;
   }
   function searchDataArrived() {
     if (!searchIndex) return;
@@ -6022,6 +6152,7 @@
     try { ensureBusiness(searchDataArrived); } catch (e) { console.warn('[search]', e); }
     try { ensureHumor(searchDataArrived); } catch (e) { console.warn('[search]', e); }
     try { ensureLiteral(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureLove(searchDataArrived); } catch (e) { console.warn('[search]', e); }
   }
 
   function buildSearchIndex() {
@@ -6229,6 +6360,21 @@
           sub: '🔄 ' + (t('litCat_' + it.cat) || ''),
           speak: it.ko, clip: null,
           extra: [it.wrong || '', it.wrongRom || '', it.en || '', it.why || '', t('litCat_' + it.cat) || ''].join(' ')
+        });
+      });
+    }
+
+    /* ── 💘 Love & Rizz 200 (lazy data-love-200.js) ── */
+    if (LV && LV.items) {
+      LV.items.forEach(function (it) {
+        add({
+          kind: 'love', tab: 'love', badge: 'love', id: it.id,
+          ko: it.ko, phon: it.rom || '',
+          rom: it.rom || '',
+          mean: it.en || '', meanEn: it.en || '',
+          sub: '💘 ' + (t('loveCat_' + it.cat) || ''),
+          speak: it.ko, clip: null,
+          extra: [it.en || '', it.tip || '', t('loveCat_' + it.cat) || ''].join(' ')
         });
       });
     }
@@ -6535,6 +6681,10 @@
         questStepHTML('🎮', t('questQuiz'), q.quiz >= 1 ? '1/1' : '0/1', q.quiz >= 1, 'quiz') +
       '</div>' +
       '<div class="quest-actions">' +
+        '<button class="quest-act quest-act-hf' + (isPro() ? ' is-pro' : '') + '" type="button" data-hf-open="1" aria-label="' + esc(t('hfAria')) + '">' +
+          '<span class="qah-main">🎧 ' + esc(t('hfBtn')) + '</span>' +
+          '<span class="qah-sub">' + esc(isPro() ? t('hfBtnPro') : t('hfBtnSub')) + '</span>' +
+        '</button>' +
         '<button class="quest-act quest-act-tone" type="button" data-open-tonequiz="1">' + esc(t('questToneBtn')) + '</button>' +
         '<button class="quest-act quest-act-srs" type="button" data-open-srs="1">' + esc(t('questSrsBtn')) +
           '<span class="quest-srs-badge' + (dueN ? ' is-on' : '') + '" id="questSrsBadge">' + esc(dueTxt) + '</span></button>' +
@@ -6578,7 +6728,7 @@
     return out;
   }
   function srsSrcLabel(src) {
-    var map = { dialects: 'srcDialects', survival: 'srcSurvival', patterns: 'srcPatterns', vocab: 'srcVocab', tone: 'srcTone', slang: 'srcSlang', cinema: 'srcCinema', kpop: 'srcKpop', quiz: 'srcQuiz', hangul: 'srcHangul', business: 'srcBusiness', humor: 'srcHumor', literal: 'srcLiteral' };
+    var map = { dialects: 'srcDialects', survival: 'srcSurvival', patterns: 'srcPatterns', vocab: 'srcVocab', tone: 'srcTone', slang: 'srcSlang', cinema: 'srcCinema', kpop: 'srcKpop', quiz: 'srcQuiz', hangul: 'srcHangul', business: 'srcBusiness', humor: 'srcHumor', literal: 'srcLiteral', love: 'srcLove' };
     return t(map[src] || 'srcQuiz');
   }
   /* resolve a card / example / tone set / pack line into a Review Notebook snapshot */
@@ -6628,6 +6778,13 @@
       if (!found) return null;
       return { id: key, ko: found.ko || '', rom: found.rom || '', meaning: found.en || '',
         src: kind === 'biz' ? 'business' : kind === 'hum' ? 'humor' : 'literal' };
+    }
+    if (kind === 'love') {
+      var larr = loveList();
+      var lfound = null;
+      for (var li = 0; li < larr.length; li++) if (larr[li].id === p[1]) { lfound = larr[li]; break; }
+      if (!lfound) return null;
+      return { id: key, ko: lfound.ko || '', rom: lfound.rom || '', meaning: lfound.en || '', src: 'love' };
     }
     return null;
   }
@@ -7092,14 +7249,399 @@
     return '<button class="' + (cls || 'act act-srs') + ' srs-add' + (on ? ' is-added' : '') + '" type="button" data-srs-add="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t('srsAddAria')) + '">' + esc(on ? t('srsAdded') : t('srsAdd')) + '</button>';
   }
 
+  /* ═════════════ 🎧 Hands-Free Radio — eyes-free continuous listening (2026-12-28) ═════════════
+     Zero running cost: the whole player rides on the existing TTS chain (Web Speech ko-KR / native TTS) — no MP3, no API.
+     Entry: the 🎧 Hands-Free button in the 🔥 Daily 3-Min Quest bar (renderQuest → [data-hf-open]).
+     Queue: the ACTIVE tab's sentences in its current filter order (Dialects · Survival · Patterns · Compare · Vocab ·
+     Slang · Cinema · K-Pop · Tone · Places · K-Food · Business · Humor · Natural · 💘 Love & Rizz); tabs without sentences
+     (Hangul · Quiz · Survival Kit) fall back to Dialects. Loops back to the first line after the last one.
+     Flow per line: Korean at base speed (1.0x) → 0.8s pause → meaning in the UI language (only when a TTS voice for
+     that language exists) → 0.8s pause → Korean slow 0.8x → next line automatically.
+     Non-Pro: 3 lines a day to preview (localStorage malpop_kr_hf_day_v1) → Pro modal (reason 'handsfree').
+     Pro: endless continuous listening. Any other audio (card 🔊, song, tab/language switch) pauses Hands-Free first. */
+  var HF_FREE_LINES_PER_DAY = 3;
+  var LS_HF_DAY = 'malpop_kr_hf_day_v1';
+  var HF_PAUSE_MS = 800;
+  var HF_LANG_TTS = { en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', es: 'es-ES', id: 'id-ID', vi: 'vi-VN', th: 'th-TH', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
+  var HF_TAB_KEYS = { dialects: 'tabDialects', survival: 'tabSurvival', patterns: 'tabPatterns', compare: 'tabCompare', vocab: 'vocabBannerTitle', slang: 'tabSlang', cinema: 'tabCinema', kpop: 'tabKpop', tone: 'tabTone', places: 'tabPlaces', kfood: 'tabKfood', business: 'tabBusiness', humor: 'tabHumor', literal: 'tabLiteral', love: 'tabLove' };
+  var hf = {
+    open: false, playing: false, tab: 'dialects', items: [], idx: 0,
+    speed: 1, phase: 0, steps: [], timer: null, token: 0,
+    started: false, curCounted: false, limitHit: false,
+    activeKind: 'ready', meaningSkipped: false
+  };
+  var hfGuard = false;   /* true while Hands-Free itself calls the TTS chain / stopAudio() — keeps stopAudio() from pausing it */
+
+  function hfUsedToday() {
+    var d = null;
+    try { d = JSON.parse(store.get(LS_HF_DAY) || 'null'); } catch (e) { d = null; }
+    if (!d || d.date !== todayStr()) return 0;
+    var n = Number(d.count) || 0;
+    return n < 0 ? 0 : n;
+  }
+  function hfLeftToday() { return Math.max(0, HF_FREE_LINES_PER_DAY - hfUsedToday()); }
+  function hfBumpToday() { store.set(LS_HF_DAY, JSON.stringify({ date: todayStr(), count: hfUsedToday() + 1 })); }
+
+  /* voice lookup by primary subtag — e.g. 'ja-JP' matches a voice whose lang is 'ja_JP' / 'ja-JP' / 'ja' */
+  function hfVoiceFor(langCode) {
+    var want = String(langCode || 'ko-KR').toLowerCase().replace('_', '-');
+    var base = want.split('-')[0];
+    var vs = getVoices();
+    var loose = null;
+    for (var i = 0; i < vs.length; i++) {
+      var vl = String(vs[i].lang || '').toLowerCase().replace('_', '-');
+      if (vl === want) return vs[i];
+      if (!loose && vl.indexOf(base) === 0) loose = vs[i];
+    }
+    return loose;
+  }
+  /* the meaning step exists only when a TTS voice can actually speak the learner's UI language */
+  function hfMeaningSupported() {
+    if (isNativeApp() && ttsPlugin()) return true;
+    if (!hasWebSpeech()) return false;
+    return !!hfVoiceFor(HF_LANG_TTS[lang] || 'en-US');
+  }
+
+  function hfTabLabel(tab) {
+    var k = HF_TAB_KEYS[tab];
+    var s = k ? String(t(k) || '') : '';
+    s = s.replace(/\s*\([^)]*\)\s*$/, '');
+    try { s = s.replace(new RegExp('^[^\\p{L}\\p{N}]+', 'u'), ''); }
+    catch (e) { s = s.replace(/^[^A-Za-z0-9\u00C0-\u024F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]+/, ''); }
+    return s.trim();
+  }
+
+  /* Build the sentence queue for a tab in its current filter order → { tab, items:[{ko, meaning, id}] } */
+  function hfCollect(tab) {
+    var out = [];
+    function push(ko, meaning, id) {
+      ko = (ko == null ? '' : String(ko)).trim();
+      meaning = (meaning == null ? '' : String(meaning)).replace(/\s+/g, ' ').trim();
+      if (ko) out.push({ ko: ko, meaning: meaning, id: id || '' });
+    }
+    var eff = tab;
+    if (tab === 'dialects') {
+      dialectFiltered().forEach(function (it) { push(it.ko, dMeaning(it), it.id); });
+    } else if (tab === 'survival') {
+      S.items.filter(function (it) { return it.category === catFilter; }).forEach(function (it) { push(it.hangul, sMeaning(it), it.id); });
+    } else if (tab === 'patterns') {
+      if (patReady && P) P.items.filter(function (it) { return it.category === patCatFilter; }).forEach(function (it) { push(it.pattern, patMeaning(it), it.id); });
+    } else if (tab === 'compare') {
+      D.sets.forEach(function (s) { push(s.standard, setMeaning(s), 'set' + s.setId); });
+    } else if (tab === 'vocab') {
+      vocFiltered().forEach(function (it) { if (it.ex_ko) push(it.ex_ko, vocExMeaning(it), it.id); else push(it.ko, vocMeaning(it), it.id); });
+    } else if (tab === 'slang') {
+      CAT_SLANG.filter(function (it) { return slangFilter === 'all' || it.cat === slangFilter; }).forEach(function (it) { push(it.ko, packMeaning(it), it.id); });
+    } else if (tab === 'cinema') {
+      CAT_CINEMA.filter(function (it) { return cinemaFilter === 'all' || it.cat === cinemaFilter; }).forEach(function (it) { push(it.ko, packMeaning(it), it.id); });
+    } else if (tab === 'kpop') {
+      CAT_KPOP.filter(function (it) { return kpopFilter === 'all' || it.cat === kpopFilter; }).forEach(function (it) { push(it.ko, packMeaning(it), it.id); });
+    } else if (tab === 'tone') {
+      toneFiltered().forEach(function (it) {
+        var part = it[TONE_LEVELS[toneLevelOf(it)]] || {};
+        push(part.ko, part.en, it.id);
+      });
+    } else if (tab === 'places') {
+      placesFiltered().forEach(function (it) { push(it.transit_ko, it.transit_en, it.id); });
+    } else if (tab === 'kfood') {
+      kfoodFiltered().forEach(function (it) { push(it.order_ko, it.order_en, String(it.id)); });
+    } else if (tab === 'business') {
+      bizFiltered().forEach(function (it) { push(it.ko, it.en, it.id); });
+    } else if (tab === 'humor') {
+      humFiltered().forEach(function (it) { push(it.ko, it.en, it.id); });
+    } else if (tab === 'literal') {
+      litFiltered().forEach(function (it) { push(it.ko, it.en, it.id); });
+    } else if (tab === 'love') {
+      loveFiltered().forEach(function (it) { push(it.ko, it.en, it.id); });
+    } else {
+      /* tabs without sentences (Hangul · Quiz · Survival Kit) → Dialects */
+      eff = 'dialects';
+      D.regions.forEach(function (r) { r.items.forEach(function (it) { push(it.ko, dMeaning(it), it.id); }); });
+    }
+    return { tab: eff, items: out };
+  }
+
+  function hfEnsureData(tab, cb) {
+    if (tab === 'patterns') { if (patReady) return cb(); ensurePatterns(cb); return; }
+    if (tab === 'vocab') { if (vocReady) return cb(); ensureVocab(cb); return; }
+    if (tab === 'kpop') { ensureKpopAlbum(cb); return; }
+    if (tab === 'tone') { if (toneReady) return cb(); ensureTone(cb); return; }
+    if (tab === 'places') { if (placesReady) return cb(); ensurePlaces(cb); return; }
+    if (tab === 'kfood') { if (kfoodReady) return cb(); ensureKfood(cb); return; }
+    if (tab === 'business') { if (bizReady) return cb(); ensureBusiness(cb); return; }
+    if (tab === 'humor') { if (humReady) return cb(); ensureHumor(cb); return; }
+    if (tab === 'literal') { if (litReady) return cb(); ensureLiteral(cb); return; }
+    if (tab === 'love') { if (loveReady) return cb(); ensureLove(cb); return; }
+    cb();
+  }
+
+  /* Steps for one line: Korean@speed → 0.8s → meaning (when supported) → 0.8s → Korean@0.8x */
+  function hfStepsFor(i) {
+    var it = hf.items[i];
+    if (!it) return [];
+    var steps = [{ kind: 'ko', rate: hf.speed, lang: 'ko-KR', text: it.ko, slow: false }];
+    var useMeaning = !!it.meaning && hfMeaningSupported();
+    hf.meaningSkipped = !!it.meaning && !useMeaning;
+    steps.push({ kind: 'pause', ms: HF_PAUSE_MS });
+    if (useMeaning) {
+      steps.push({ kind: 'meaning', rate: 1, lang: HF_LANG_TTS[lang] || 'en-US', text: it.meaning });
+      steps.push({ kind: 'pause', ms: HF_PAUSE_MS });
+    }
+    steps.push({ kind: 'ko', rate: 0.8, lang: 'ko-KR', text: it.ko, slow: true });
+    return steps;
+  }
+
+  function hfStopTimer() {
+    hf.token++;
+    if (hf.timer) { try { window.clearTimeout(hf.timer); } catch (e) {} hf.timer = null; }
+  }
+  function hfSilenceAudio() {
+    hfGuard = true;
+    try { stopAudio(); } catch (e) {}
+    hfGuard = false;
+  }
+
+  function hfOpen() {
+    if (hf.open) { if (!hf.playing) hfPlay(); return; }
+    var srcTab = HF_TAB_KEYS[activeTab] ? activeTab : 'dialects';
+    hfEnsureData(srcTab, function () {
+      var got = hfCollect(srcTab);
+      if (!got.items.length) { showToast(t('hfEmpty')); return; }
+      hf.tab = got.tab;
+      hf.items = got.items;
+      hf.idx = 0;
+      hf.playing = false;
+      hf.open = true;
+      hf.started = false;
+      hf.curCounted = false;
+      hf.limitHit = false;
+      hf.phase = 0;
+      hf.activeKind = 'ready';
+      hf.steps = hfStepsFor(0);
+      hfStopTimer();
+      hfSilenceAudio();
+      renderHf();
+      hfPlay();
+    });
+  }
+
+  function hfPlay() {
+    if (!hf.open || hf.playing) return;
+    if (!hf.items.length) { showToast(t('hfEmpty')); return; }
+    if (!hf.curCounted) {
+      if (!isPro() && hfUsedToday() >= HF_FREE_LINES_PER_DAY) { hfGate(); return; }
+      if (!isPro()) hfBumpToday();
+      hf.curCounted = true;
+    }
+    hf.limitHit = false;
+    hf.started = true;
+    hf.playing = true;
+    hfStopTimer();
+    hfSilenceAudio();
+    hf.steps = hfStepsFor(hf.idx);
+    if (hf.phase >= hf.steps.length) hf.phase = 0;
+    renderHf();
+    hfRunStep();
+  }
+
+  function hfRunStep() {
+    if (!hf.playing) return;
+    var steps = hf.steps;
+    if (hf.phase >= steps.length) { hfSentenceDone(); return; }
+    var st = steps[hf.phase];
+    var my = ++hf.token;
+    if (st.kind === 'pause') {
+      hf.timer = window.setTimeout(function () {
+        hf.timer = null;
+        if (my !== hf.token || !hf.playing) return;
+        hf.phase++;
+        hfRunStep();
+      }, st.ms);
+      return;
+    }
+    hf.activeKind = st.kind === 'meaning' ? 'meaning' : (st.slow ? 'slow' : 'listen');
+    renderHf();
+    hfGuard = true;
+    speakPhrase({ text: st.text, rate: st.rate, lang: st.lang, clip: null }, function (result) {
+      hfGuard = false;
+      if (my !== hf.token || !hf.playing) return;
+      if (result !== 'done') {
+        hf.playing = false;
+        hfStopTimer();
+        hf.activeKind = 'ready';
+        renderHf();
+        showToast(t('toastNoAudio'));
+        return;
+      }
+      hf.phase++;
+      hfRunStep();
+    });
+    hfGuard = false;
+  }
+
+  function hfSentenceDone() {
+    hf.curCounted = false;
+    hf.playing = false;
+    if (!isPro() && hfUsedToday() >= HF_FREE_LINES_PER_DAY) { hfGate(); return; }
+    hf.idx = (hf.idx + 1) % hf.items.length;
+    hf.phase = 0;
+    hf.steps = hfStepsFor(hf.idx);
+    hfPlay();
+  }
+
+  function hfGate() {
+    hf.playing = false;
+    hf.started = true;
+    hfStopTimer();
+    hf.curCounted = false;
+    hf.limitHit = true;
+    hf.activeKind = 'limit';
+    hfSilenceAudio();
+    renderHf();
+    openPro('handsfree');
+  }
+
+  function hfPause() {
+    if (!hf.playing) return;
+    hf.playing = false;
+    hfStopTimer();
+    hf.activeKind = 'paused';
+    hfSilenceAudio();
+    renderHf();
+  }
+
+  function hfToggle() { if (hf.playing) hfPause(); else hfPlay(); }
+
+  function hfStep(delta) {
+    if (!hf.open || !hf.items.length) return;
+    var wasPlaying = hf.playing;
+    hf.playing = false;
+    hfStopTimer();
+    hfSilenceAudio();
+    hf.idx = (hf.idx + delta + hf.items.length) % hf.items.length;
+    hf.phase = 0;
+    hf.curCounted = false;
+    hf.limitHit = false;
+    hf.steps = hfStepsFor(hf.idx);
+    hf.activeKind = wasPlaying ? 'listen' : 'ready';
+    renderHf();
+    if (wasPlaying) hfPlay();
+  }
+
+  function hfToggleSpeed() {
+    if (!hf.open) return;
+    hf.speed = (hf.speed === 1) ? 0.8 : 1;
+    var wasPlaying = hf.playing;
+    hf.playing = false;
+    hfStopTimer();
+    hfSilenceAudio();
+    hf.phase = 0;
+    hf.steps = hfStepsFor(hf.idx);
+    renderHf();
+    if (wasPlaying) hfPlay();   /* curCounted is still true → no extra preview line is spent */
+  }
+
+  function hfClose() {
+    if (!hf.open) return;
+    hf.playing = false;
+    hfStopTimer();
+    hfSilenceAudio();
+    hf.open = false;
+    hf.limitHit = false;
+    hf.curCounted = false;
+    hf.activeKind = 'ready';
+    renderHf();
+  }
+
+  /* language switched while the bar is open → re-collect meanings in the new UI language, keep the line */
+  function hfOnLangChange() {
+    if (!hf.open) return;
+    hf.playing = false;
+    hfStopTimer();
+    hfSilenceAudio();
+    var got = hfCollect(hf.tab);
+    if (got.items.length) hf.items = got.items;
+    if (hf.idx >= hf.items.length) hf.idx = 0;
+    hf.phase = 0;
+    hf.curCounted = false;
+    hf.activeKind = 'ready';
+    hf.limitHit = (!isPro() && hfUsedToday() >= HF_FREE_LINES_PER_DAY);
+    hf.steps = hfStepsFor(hf.idx);
+    renderHf();
+  }
+
+  function hfSpeedTxt(v) { return v === 1 ? '1.0x' : '0.8x'; }
+
+  function renderHf() {
+    var bar = $('#hfBar');
+    if (!bar) return;
+    bar.hidden = !hf.open;
+    document.body.classList.toggle('hf-open', hf.open);
+    var vq = document.querySelector('.vc-hf-btn small');
+    if (vq) vq.textContent = isPro() ? t('hfBtnPro') : t('hfBtnSub');
+    if (!hf.open) return;
+    var total = hf.items.length;
+    var it = hf.items[hf.idx] || null;
+    bar.setAttribute('aria-label', t('hfAria'));
+    var kick = $('#hfKicker'); if (kick) kick.textContent = t('hfKicker') + ' · ' + hfTabLabel(hf.tab);
+    var cnt = $('#hfCount'); if (cnt) cnt.textContent = total ? ((hf.idx + 1) + ' / ' + total) : '0 / 0';
+    var ko = $('#hfKo'); if (ko) ko.textContent = it ? it.ko : '';
+    var mn = $('#hfMean'); if (mn) { mn.textContent = it ? (it.meaning || '') : ''; mn.hidden = !(it && it.meaning); }
+    var ph = $('#hfPhase');
+    if (ph) {
+      if (hf.playing) {
+        if (hf.activeKind === 'meaning') ph.textContent = t('hfPhaseMeaning');
+        else if (hf.activeKind === 'slow') ph.textContent = t('hfPhaseSlow');
+        else if (hf.activeKind === 'listen') ph.textContent = '🔊 ' + hfSpeedTxt(hf.speed);
+        else ph.textContent = '';
+      } else if (hf.limitHit) {
+        ph.textContent = '🔒';
+      } else if (hf.activeKind === 'paused') {
+        ph.textContent = t('hfPhasePaused');
+      } else {
+        ph.textContent = t('hfPhaseReady');
+      }
+    }
+    var pp = $('#hfProgFill');
+    if (pp) pp.style.width = total ? (((hf.idx + (hf.playing ? 0.5 : 0)) / total) * 100).toFixed(2) + '%' : '0%';
+    var play = $('#hfPlay');
+    var ico = $('#hfPlayIco'); var ptxt = $('#hfPlayTxt');
+    if (play) play.setAttribute('aria-label', hf.playing ? t('hfPause') : t('hfPlay'));
+    if (ico) ico.textContent = hf.playing ? '⏸' : '▶';
+    if (ptxt) ptxt.textContent = hf.playing ? t('hfPause') : t('hfPlay');
+    var pv = $('#hfPrev'); if (pv) pv.setAttribute('aria-label', t('hfPrev'));
+    var pt = $('#hfPrevTxt'); if (pt) pt.textContent = t('hfPrev');
+    var nx = $('#hfNext'); if (nx) nx.setAttribute('aria-label', t('hfNext'));
+    var nt = $('#hfNextTxt'); if (nt) nt.textContent = t('hfNext');
+    var cl = $('#hfClose'); if (cl) { cl.setAttribute('aria-label', t('hfClose')); cl.title = t('hfClose'); }
+    var sp = $('#hfSpeed');
+    if (sp) {
+      sp.textContent = hfSpeedTxt(hf.speed);
+      sp.setAttribute('aria-label', fmt(t('hfSpeedAria'), { s: hfSpeedTxt(hf.speed), n: hfSpeedTxt(hf.speed === 1 ? 0.8 : 1) }));
+      sp.title = t('hfSpeed');
+    }
+    var q = $('#hfQuota');
+    if (q) {
+      if (isPro()) { q.textContent = t('hfQuotaPro'); q.classList.remove('is-limit'); }
+      else if (hf.limitHit || hfUsedToday() >= HF_FREE_LINES_PER_DAY) {
+        if (hf.limitHit) { q.textContent = t('hfLimitNote'); q.classList.add('is-limit'); }
+        else { q.textContent = fmt(t('hfQuota'), { n: hfUsedToday(), max: HF_FREE_LINES_PER_DAY }); q.classList.remove('is-limit'); }
+      } else {
+        q.textContent = fmt(t('hfQuota'), { n: hfUsedToday(), max: HF_FREE_LINES_PER_DAY });
+        q.classList.remove('is-limit');
+      }
+    }
+  }
+
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 630) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'kit'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'love', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
     if (tab === 'vocab' && activeTab !== 'vocab') vocReturnTab = activeTab || 'dialects';
     if (tab === 'kit' && activeTab !== 'kit') kitReturnTab = activeTab || 'dialects';
+    if (hf.open && tab !== activeTab) hfClose();   /* 🎧 Hands-Free belongs to the tab it was opened on */
     stopAudio();
     stopPackAudio();
     stopSong();
@@ -7126,6 +7668,7 @@
     if (tab === 'business') ensureBusiness(function () { renderBusiness(); });
     if (tab === 'humor') ensureHumor(function () { renderHumor(); });
     if (tab === 'literal') ensureLiteral(function () { renderLiteral(); });
+    if (tab === 'love') ensureLove(function () { renderLove(); });
     if (tab === 'kit') renderKit();
   }
 
@@ -7154,6 +7697,7 @@
     if (bizReady) renderBusiness();
     if (humReady) renderHumor();
     if (litReady) renderLiteral();
+    if (loveReady) renderLove();
     renderKit();
     refreshBmButtons();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
@@ -7168,6 +7712,7 @@
     if (!$('#proModal').hidden) updateProView();
     if (!$('#srsModal').hidden) renderSrs();
     if (!$('#toneQuizModal').hidden) renderTq();
+    if (hf.open) hfOnLangChange(); else renderHf();   /* re-collect the queue in the new UI language · keep the ⚡ Vocab Hands-Free button label current */
   }
 
   /* ───────── Streak ───────── */
@@ -7222,6 +7767,7 @@
     if (bizReady) renderBusiness();
     if (humReady) renderHumor();
     if (litReady) renderLiteral();
+    if (loveReady) renderLove();
     renderCinema();
     renderCompare();
     renderKit();
@@ -7231,6 +7777,8 @@
     if (!$('#toneQuizModal').hidden) renderTq();
     refreshSrsButtons();
     renderQuest();
+    if (hf.open) hf.limitHit = (!isPro() && hfUsedToday() >= HF_FREE_LINES_PER_DAY);
+    renderHf();
   }
 
   /* ───────── Audio: bundled MP3 clips → native TTS → Web Speech → honest fallback ─────────
@@ -7282,6 +7830,9 @@
   var playingAudio = null;
 
   function stopAudio() {
+    /* any other audio (card 🔊, song, tab / language switch, sheet) pauses the 🎧 Hands-Free Radio first —
+       unless Hands-Free itself is the caller (hfGuard). hfPause() flips hf.playing off before it stops audio. */
+    if (typeof hf !== 'undefined' && hf && hf.playing && !hfGuard) hfPause();
     audioSeq++;
     stopPackAudio();
     stopVocabSong();
@@ -7316,33 +7867,39 @@
     } catch (e) { done('error'); }
   }
 
-  function playNativeTts(text, rate, done) {
+  function playNativeTts(text, rate, done, langCode) {
     var tp = ttsPlugin();
     if (!tp || !tp.speak) { done('unavailable'); return; }
     var fin = false;
     function end(r) { if (fin) return; fin = true; done(r); }
     try {
-      Promise.resolve(tp.speak({ text: text, lang: 'ko-KR', rate: rate, pitch: 1.0, volume: 1.0, queueStrategy: 0 }))
+      Promise.resolve(tp.speak({ text: text, lang: langCode || 'ko-KR', rate: rate, pitch: 1.0, volume: 1.0, queueStrategy: 0 }))
         .then(function () { end('done'); })
         .catch(function (err) { console.warn('[TTS]', err); end('unavailable'); });
     } catch (e) { end('unavailable'); }
     window.setTimeout(function () { end('done'); }, 15000);
   }
 
-  function playWebSpeech(text, rate, done) {
+  function playWebSpeech(text, rate, done, langCode) {
     if (!hasWebSpeech()) { done('unavailable'); return; }
     var fin = false;
     function end(r) { if (fin) return; fin = true; done(r); }
     try {
       window.speechSynthesis.cancel();
+      var want = String(langCode || 'ko-KR');
+      var base = want.toLowerCase().split('-')[0];
       var u = new window.SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR';
+      u.lang = want;
       u.rate = rate;
       u.pitch = 1;
       var voices = getVoices();
+      var loose = null;
       for (var i = 0; i < voices.length; i++) {
-        if ((voices[i].lang || '').toLowerCase().indexOf('ko') === 0) { u.voice = voices[i]; break; }
+        var vl = String(voices[i].lang || '').toLowerCase().replace('_', '-');
+        if (vl === want.toLowerCase()) { u.voice = voices[i]; break; }
+        if (!loose && vl.indexOf(base) === 0) loose = voices[i];
       }
+      if (!u.voice && loose) u.voice = loose;
       u.onend = function () { end('done'); };
       u.onerror = function (ev) {
         var code = ev && ev.error;
@@ -7361,19 +7918,20 @@
     var my = audioSeq;
     function done(result) { if (my !== audioSeq) return; cb && cb(result); }
     var rate = opts.rate || 1;
+    var langCode = opts.lang || 'ko-KR';   /* ko-KR for Korean lines · the learner's UI language for a meaning (🎧 Hands-Free) */
     var engine = engineFor(opts.clip);
     if (engine === 'clip') {
       playClip(opts.clip, rate, function (r) {
         if (r === 'done') return done('done');
         var fallback = (isNativeApp() && ttsPlugin()) ? 'native' : (hasWebSpeech() && getVoices().length > 0 ? 'web' : null);
-        if (fallback === 'native') return playNativeTts(opts.text, rate, done);
-        if (fallback === 'web') return playWebSpeech(opts.text, rate, done);
+        if (fallback === 'native') return playNativeTts(opts.text, rate, done, langCode);
+        if (fallback === 'web') return playWebSpeech(opts.text, rate, done, langCode);
         done('unavailable');
       });
       return;
     }
-    if (engine === 'native') return playNativeTts(opts.text, rate, done);
-    if (engine === 'web') return playWebSpeech(opts.text, rate, done);
+    if (engine === 'native') return playNativeTts(opts.text, rate, done, langCode);
+    if (engine === 'web') return playWebSpeech(opts.text, rate, done, langCode);
     done('unavailable');
   }
 
@@ -7400,7 +7958,7 @@
       o = o || {};
       return new Promise(function (resolve) {
         try {
-          speakPhrase({ text: String(o.text || ''), rate: Number(o.rate) || 1, clip: null }, function (result) {
+          speakPhrase({ text: String(o.text || ''), rate: Number(o.rate) || 1, lang: o.lang || 'ko-KR', clip: null }, function (result) {
             if (result !== 'done') { try { showToast(t('toastNoAudio')); } catch (e) {} }
             resolve(result);
           });
@@ -7663,7 +8221,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS', love: 'loveProNoteS', handsfree: 'proNoteHandsFree' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -7815,6 +8373,13 @@
     if (qGo) { setTab(qGo.getAttribute('data-quest-go')); return; }
     if (tgt.closest('[data-open-srs]')) { openSrs(); return; }
     if (tgt.closest('[data-open-tonequiz]') || tgt.closest('#toneLabBtn')) { openToneQuiz(); return; }
+    /* 🎧 Hands-Free Radio — quest-bar entry + mini-player controls */
+    if (tgt.closest('[data-hf-open]')) { hfOpen(); return; }
+    if (tgt.closest('#hfClose')) { hfClose(); return; }
+    if (tgt.closest('#hfPlay')) { hfToggle(); return; }
+    if (tgt.closest('#hfNext')) { hfStep(1); return; }
+    if (tgt.closest('#hfPrev')) { hfStep(-1); return; }
+    if (tgt.closest('#hfSpeed')) { hfToggleSpeed(); return; }
     var srsAddBtn = tgt.closest('[data-srs-add]');
     if (srsAddBtn) { srsAddFromKey(srsAddBtn.getAttribute('data-srs-add')); return; }
     if (tgt.closest('[data-srs-show]')) { if (srsSession) { srsSession.revealed = true; renderSrs(); } return; }
@@ -7909,6 +8474,7 @@
         else if (moreKey === 'business') renderBusiness();
         else if (moreKey === 'humor') renderHumor();
         else if (moreKey === 'literal') renderLiteral();
+        else if (moreKey === 'love') renderLove();
       }
       return;
     }
@@ -7949,6 +8515,9 @@
     if (humCatPill) { humFilter = humCatPill.getAttribute('data-hum-cat') || 'all'; resetShown('humor'); renderHumor(); return; }
     var litCatPill = tgt.closest('#litPills .pill');
     if (litCatPill) { litFilter = litCatPill.getAttribute('data-lit-cat') || 'all'; resetShown('literal'); renderLiteral(); return; }
+    /* 💘 Love & Rizz 200 — category pills */
+    var loveCatPill = tgt.closest('#lovePills .pill');
+    if (loveCatPill) { loveFilter = loveCatPill.getAttribute('data-love-cat') || 'all'; resetShown('love'); renderLove(); return; }
     /* 📱 9:16 emergency wallpaper — download + share */
     if (tgt.closest('#wgDownload')) { wgDownload(); return; }
     if (tgt.closest('#wgShare')) { wgShare(); return; }
@@ -8058,6 +8627,7 @@
       else if (!$('#proModal').hidden) closeModal('proModal');
       else if (!$('#srsModal').hidden) closeModal('srsModal');
       else if (!$('#toneQuizModal').hidden) closeModal('toneQuizModal');
+      else if (hf.open) hfClose();
       return;
     }
     if (ev.key === 'Enter' || ev.key === ' ') {
@@ -8234,6 +8804,35 @@
         shown: { business: shownCount.business, humor: shownCount.humor, literal: shownCount.literal }
       };
     },
+    _love: function () {
+      return {
+        ready: loveReady, filter: loveFilter, pro: isPro(), activeTab: activeTab,
+        total: loveList().length, visible: document.querySelectorAll('#loveList .love-card').length,
+        unlocked: document.querySelectorAll('#loveList .love-card:not(.is-locked)').length,
+        locked: document.querySelectorAll('#loveList .love-card.is-locked').length,
+        samples: document.querySelectorAll('#loveList .parity-sample').length,
+        rows: document.querySelectorAll('#loveList .parity-acts').length,
+        loopButtons: document.querySelectorAll('#loveList [data-loop-speak]').length,
+        bmButtons: document.querySelectorAll('#loveList [data-bm]').length,
+        srsButtons: document.querySelectorAll('#loveList [data-srs-add]').length,
+        pills: document.querySelectorAll('#lovePills .pill').length,
+        shown: shownCount.love
+      };
+    },
+    _hf: function () {
+      return {
+        open: hf.open, playing: hf.playing, tab: hf.tab, idx: hf.idx, total: hf.items.length,
+        speed: hf.speed, phase: hf.phase, steps: hf.steps.length, activeKind: hf.activeKind,
+        started: hf.started, curCounted: hf.curCounted, limitHit: hf.limitHit,
+        usedToday: hfUsedToday(), leftToday: hfLeftToday(), maxPerDay: HF_FREE_LINES_PER_DAY,
+        meaningSupported: hfMeaningSupported(), meaningSkipped: hf.meaningSkipped,
+        stepList: hf.steps.map(function (s) { return { kind: s.kind, rate: s.rate || 0, lang: s.lang || '', text: s.text || '', ms: s.ms || 0 }; }),
+        cur: hf.items[hf.idx] ? { ko: hf.items[hf.idx].ko, meaning: hf.items[hf.idx].meaning, id: hf.items[hf.idx].id } : null,
+        barHidden: $('#hfBar') ? $('#hfBar').hidden : true,
+        barText: ($('#hfBar') && !$('#hfBar').hidden) ? $('#hfBar').innerText : ''
+      };
+    },
+    _hfOpen: hfOpen, _hfClose: hfClose, _hfPlay: hfPlay, _hfPause: hfPause, _hfToggleSpeed: hfToggleSpeed,
     _bookmarks: function () { return Object.keys(readBookmarks()); },
     _loop: function () { return loopState ? { active: true, i: loopState.i, text: loopState.btn ? loopState.btn.getAttribute('data-loop-speak') : '' } : { active: false }; },
     _pLoop: playLoop,

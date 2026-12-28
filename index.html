@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 2,000 essential Korean words across 10 topics (card list + 1-tap flashcard), Free 3-minute Hangul reading cheat sheet, 3,000 core Korean patterns with 4,000 examples, 1,000 regional dialects, 800 survival phrases across 16 everyday categories, 200 regional comparisons across 5 regions, a Nunchi · Tone Slider (100 situations × casual 반말 / polite 해요체 / formal 합쇼체 with TTS), plus Slang (500), K-Cinema (630 — Romance · Drama · Comfort · 🕶️ K-Noir 30 original lines, 3 SAMPLE / 27 PRO), K-Pop Fan & Concert Korean (100) with 620 bundled audio clips and TTS, a 100-song original K-Pop Mini-Album (Vol. 1, Vol. 2 &amp; Vol. 3), the Pro Bonus Korea Survival Kit (12 must-have Korea apps + 1330 / 119 / 112 emergency numbers), and Korea Top 30 Must-See Places (Seoul · Busan · Jeju · Gyeongju · Day Trips — with taxi Korean, Naver Map &amp; Klook links), and K-Food 30 Must-Eat Korean Dishes (how to order in Korean, spice level, price range, allergens &amp; Klook links) — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
+<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 2,000 essential Korean words across 10 topics (card list + 1-tap flashcard), Free 3-minute Hangul reading cheat sheet, 3,000 core Korean patterns with 4,000 examples, 1,000 regional dialects, 800 survival phrases across 16 everyday categories, 200 regional comparisons across 5 regions, a Nunchi · Tone Slider (100 situations × casual 반말 / polite 해요체 / formal 합쇼체 with TTS), plus Slang (500), K-Cinema (630 — Romance · Drama · Comfort · 🕶️ K-Noir 30 original lines, 3 SAMPLE / 27 PRO), K-Pop Fan & Concert Korean (100) with 620 bundled audio clips and TTS, a 100-song original K-Pop Mini-Album (Vol. 1, Vol. 2 &amp; Vol. 3), the Pro Bonus Korea Survival Kit (12 must-have Korea apps + 1330 / 119 / 112 emergency numbers), and Korea Top 30 Must-See Places (Seoul · Busan · Jeju · Gyeongju · Day Trips — with taxi Korean, Naver Map &amp; Klook links), K-Food 30 Must-Eat Korean Dishes (how to order in Korean, spice level, price range, allergens &amp; Klook links), Love &amp; Rizz 200 (PG-rated compliments · crush · flirting · confessions · couple lines with when-to-say tips), and a Hands-Free Radio for eyes-free continuous listening — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
 <title>MalPop Korean — Learn Real Korean &amp; Regional Dialects</title>
 <link rel="canonical" href="https://korean.malpop.com/">
 <meta name="naver-site-verification" content="595590c019b4dd6a0d170fb44a1024c927a3abca" />
@@ -152,6 +152,7 @@
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="business" id="tab-business" data-i18n="tabBusiness">💼 Business (140)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="humor" id="tab-humor" data-i18n="tabHumor">😂 Humor (300)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="literal" id="tab-literal" data-i18n="tabLiteral">🔄 Natural (200)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="love" id="tab-love" data-i18n="tabLove">💘 Love &amp; Rizz (200)</button>
     </nav>
   </div>
 
@@ -276,6 +277,8 @@
           <b id="vocabTitle" data-i18n="vocabTitle">Essential Korean Vocabulary 2,000</b>
           <small id="vocabIntro" data-i18n="vocabIntro">10 topics × 200 everyday words · 50 free · 1,950 Pro</small>
         </div>
+        <!-- 🎧 Hands-Free Radio entry inside the Vocab panel (the quest bar is hidden while Vocab is open) -->
+        <button class="vc-hf-btn" type="button" data-hf-open="1" data-i18n-aria="hfAria" aria-label="Hands-Free Radio — listen to this tab with your eyes closed"><span aria-hidden="true">🎧</span> <span data-i18n="hfBtn">Hands-Free</span><small data-i18n="hfBtnSub">Tap to listen · 3-line preview</small></button>
 
         <!-- 🎵 10-track Vocabulary Song playlist (audio/vocab-songs/vocab-01..10.mp3 · ~30s each · 100% original) -->
         <section class="song-card vcs-card" id="vocabSong" aria-labelledby="vsTitle">
@@ -777,6 +780,27 @@
       <div class="empty" id="litEmpty" hidden data-i18n="litEmpty">No pairs match that filter.</div>
     </section>
 
+    <!-- 💘 Love & Rizz 200 (PG · 5 categories × 40 · cute 40 · crush 40 · flirting 40 · confess 40 · couple 40) — 20 SAMPLE free / 180 Pro · data-love-200.js lazy-loaded on first open -->
+    <section class="panel" id="panel-love" role="tabpanel" aria-labelledby="tab-love" hidden>
+      <h2 class="sr-only" data-i18n="tabLove">💘 Love &amp; Rizz (200)</h2>
+      <header class="places-hero parity-hero love-hero">
+        <span class="places-hero-kicker" data-i18n="loveHeroKicker">💘 LOVE &amp; RIZZ · 200 LINES</span>
+        <h3 class="places-hero-title" data-i18n="loveHeroTitle">Sweet Korean for crushes, dates and couples</h3>
+        <p class="places-hero-sub" data-i18n="loveHeroSub">200 PG-rated lines — cute compliments, crush butterflies, flirting, confessions and couple talk, with when and to whom to say each one.</p>
+        <span class="places-hero-stats" id="loveHeroStats" data-i18n="loveHeroStats">200 lines · 5 categories · 20 sample lines</span>
+      </header>
+      <div class="pills places-pills" id="lovePills" aria-label="Category filter"></div>
+      <div class="list-meta">
+        <span class="count" id="loveCount">200 lines</span>
+        <span id="loveMetaHint" data-i18n="loveMetaHint">20 sample lines open to try · 180 more with Pro</span>
+      </div>
+      <p class="places-data-note" id="loveDataNote" hidden data-i18n="loveDataNote">Usage tips are shown in English.</p>
+      <div id="loveProNote" hidden></div>
+      <div class="card-list places-list parity-list" id="loveList"></div>
+      <div class="more-row"><button class="more-btn" type="button" id="loveMore" data-more="love" hidden></button></div>
+      <div class="empty" id="loveEmpty" hidden data-i18n="loveEmpty">No lines match that filter.</div>
+    </section>
+
     <p class="foot"><span>MalPop Korean</span> · <a href="privacy.html" target="_blank" rel="noopener" data-i18n="footPrivacy">Privacy Policy</a> · <a href="mailto:onviatrading365@gmail.com">onviatrading365@gmail.com</a> · <a href="https://malpop.com/" translate="no">malpop.com</a></p>
   </main>
 </div>
@@ -850,6 +874,8 @@
     </div>
     <p class="pro-note" id="proNote" hidden></p>
     <ul class="pro-features">
+      <li><span>🎧</span><div><b data-i18n="proF11t">Hands-Free Radio — endless listening</b><small data-i18n="proF11s">3 lines a day to preview · unlimited continuous play with Pro</small></div></li>
+      <li><span>💘</span><div><b data-i18n="proF12t">Love &amp; Rizz 200 — every line</b><small data-i18n="proF12s">20 sample lines open to try · unlock the other 180</small></div></li>
       <li><span>🧩</span><div><b data-i18n="proF0t">Core Patterns 3,000 (2,990 unlocked)</b><small data-i18n="proF0s">1st pattern in each of the 10 categories free · unlock the other 2,990</small></div></li>
       <li><span>📚</span><div><b data-i18n="proF6t">Essential Korean Vocabulary 2,000</b><small data-i18n="proF6s">First 5 words in every topic free (50 free) · unlock the other 1,950</small></div></li>
       <li><span>👑</span><div><b data-i18n="proF7t">Korea Survival Kit (Pro Bonus)</b><small data-i18n="proF7s">12 must-have Korea apps with download links + setup tips · emergency numbers always visible</small></div></li>
@@ -915,6 +941,30 @@
     </div>
     <div class="srch-list" id="searchResults" role="list" aria-label="Search results"></div>
     <div class="empty srch-empty" id="searchEmpty" hidden data-i18n="searchEmpty">No matches. Try another word.</div>
+  </div>
+</div>
+
+<!-- ───────── 🎧 Hands-Free Radio — eyes-free continuous listening (fixed bottom mini player) ───────── -->
+<div class="hf-bar" id="hfBar" hidden role="region" aria-label="Hands-Free Radio">
+  <div class="hf-inner">
+    <div class="hf-head">
+      <span class="hf-kicker" id="hfKicker">🎧 Hands-Free</span>
+      <span class="hf-phase" id="hfPhase"></span>
+      <span class="hf-count" id="hfCount">0 / 0</span>
+      <button class="hf-close" type="button" id="hfClose" aria-label="Close">✕</button>
+    </div>
+    <div class="hf-now">
+      <p class="hf-ko notranslate" id="hfKo" lang="ko" translate="no"></p>
+      <p class="hf-mean notranslate" id="hfMean" translate="no"></p>
+    </div>
+    <div class="hf-prog" aria-hidden="true"><i id="hfProgFill"></i></div>
+    <div class="hf-ctrls">
+      <button class="hf-btn hf-prev" type="button" id="hfPrev" aria-label="Previous"><span aria-hidden="true">◀</span> <span id="hfPrevTxt">Prev</span></button>
+      <button class="hf-btn hf-play" type="button" id="hfPlay" aria-label="Play"><span id="hfPlayIco" aria-hidden="true">▶</span> <span id="hfPlayTxt">Play</span></button>
+      <button class="hf-btn hf-next" type="button" id="hfNext" aria-label="Next"><span id="hfNextTxt">Next</span> <span aria-hidden="true">▶</span></button>
+      <button class="hf-btn hf-speed" type="button" id="hfSpeed" aria-label="Speed">1.0x</button>
+    </div>
+    <p class="hf-quota" id="hfQuota"></p>
   </div>
 </div>
 
