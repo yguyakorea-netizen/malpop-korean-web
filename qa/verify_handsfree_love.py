@@ -543,7 +543,7 @@ def main():
         pg.wait_for_function("() => window.__malpopKr._hf().idx >= 1", timeout=8000)
         pg.wait_for_timeout(80)
         tl = pg.evaluate("() => window.__tts")
-        check('Love Hands-Free flow: Korean 1.0x → 800ms → English meaning → 800ms → Korean 0.8x → next Love line (밥 한번 먹자.→ wait: next cute line 웃는 얼굴이 제일 예뻐요.)',
+        check('Love Hands-Free flow: Korean 1.0x → 800ms → English meaning → 800ms → Korean 0.8x → next Love line (웃는 얼굴이 제일 예뻐요.) auto-plays',
               len(tl) >= 4 and tl[0]['text'] == '너 오늘 진짜 귀여워요.' and tl[1]['text'] == "You're really cute today." and tl[1]['lang'] == 'en-US' and tl[2]['rate'] == 0.8 and tl[3]['text'] == '웃는 얼굴이 제일 예뻐요.' and tl[3]['rate'] == 1,
               [(c['text'][:24], c['lang'], c['rate']) for c in tl[:4]])
 
@@ -647,7 +647,7 @@ def main():
           return out;
         }""", NEW_KEYS)
         bi = [(k, BANNED_RE.search(v).group(0)) for k, v in banned_i18n if BANNED_RE.search(v)]
-        check('0 banned FREE / 무료 / gratis / 무료 / 無料 / 免費 wording in the 46 new strings (Hands-Free name excluded)',
+        check('0 banned FREE / 무료 / gratis / 無料 / 免費 wording in the 46 new strings (Hands-Free name excluded)',
               len(bi) == 0, bi[:5])
 
         lang_fail, banned_hits, undef_hits, lang_samples = [], [], [], []
