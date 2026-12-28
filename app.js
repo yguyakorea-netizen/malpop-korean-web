@@ -3,8 +3,8 @@
          data-survival.js (800 survival expressions, 16 categories, 3 free + 47 pro each)
          data-patterns.js (1,000 core patterns × 2 examples = 2,000, 10 categories, 1 free + 99 pro each) + data-patterns-ext2k.js (+2,000 patterns, categories #101–#300, 1 example each → 3,000 patterns / 4,000 examples total)
          — loaded lazily on first open of the Patterns tab (v1.9) so startup stays instant
-         data-vocab.js (2,000 essential words × 1 example = 2,000, 10 topics, 5 free + 195 pro each · card list + flashcard)
-         — loaded lazily on first open of the 📚 Vocab (2,000) banner (v2.1)
+         data-vocab.js (3,000 essential words × 1 example = 3,000, 15 topics, 20 free + 180 pro each · card list + flashcard)
+         — loaded lazily on first open of the 📚 Vocab (3,000) banner (v2.1)
          data-hangul.js (3-min Hangul reading cheat sheet, v1.6, 100% free)
          catalog-data.js — WEB PREVIEW ONLY (korean.malpop.com): 500 viral slang + 630 original
          K-cinema lines (romance · drama · comfort · K-Noir 30 — 3 SAMPLE / 27 PRO) + 100 K-Pop fan
@@ -150,20 +150,20 @@
       proF5t: 'Unlimited 1-Min Quiz retries',
       proF5s: 'Daily 5-question quiz is always free · Pro adds unlimited fresh practice rounds',
       proLater: 'Maybe later',
-      vocabBannerTitle: "Essential Vocab 2,000",
-      vocabBannerBadge: "50 free",
-      vocabBannerSub: "10 topics × 200 words · 10 languages · flashcards",
-      vocabBrandSub: "Vocab 2,000",
-      vocabTitle: "Essential Korean Vocabulary 2,000",
-      vocabIntro: "10 topics × 200 everyday words · 50 free · 1,950 Pro",
+      vocabBannerTitle: "Essential Vocab 3,000",
+      vocabBannerBadge: "300 free",
+      vocabBannerSub: "15 topics × 200 words · 10 languages · flashcards",
+      vocabBrandSub: "Vocab 3,000",
+      vocabTitle: "Essential Korean Vocabulary 3,000",
+      vocabIntro: "15 topics × 200 everyday words · 300 free · 2,700 Pro",
       vocabModeList: "📇 Card list",
       vocabModeFlash: "🃏 Flashcard",
-      metaHintVocab: "First 5 words in every topic are free",
-      catFreeVocab: "5 free · 195 pro",
+      metaHintVocab: "First 20 words in every topic are free",
+      catFreeVocab: "20 free · 180 pro",
       lockVocabRow: "🔒 Unlock this word with MalPop Pro",
-      proNoteVocab: "Essential Korean Vocabulary: the first 5 words in each of the 10 topics are free (50 free) — the other 1,950 are Pro.",
-      proF6t: "Essential Korean Vocabulary 2,000",
-      proF6s: "First 5 words in every topic free (50 free) · unlock the other 1,950",
+      proNoteVocab: "Essential Korean Vocabulary: the first 20 words in each of the 15 topics are free (300 free) — the other 2,700 are Pro.",
+      proF6t: "Essential Korean Vocabulary 3,000",
+      proF6s: "First 20 words in every topic free (300 free) · unlock the other 2,700",
       countVocab: function (n) { return n + (n === 1 ? ' word' : ' words'); },
       vocabShowMore: "Show more",
       vocabFlipHint: "Tap to flip",
@@ -292,20 +292,20 @@
       proF5t: '1分クイズの再挑戦が無制限',
       proF5s: '毎日の5問は常に無料 · Proで新しい練習ラウンドが無制限',
       proLater: 'あとで',
-      vocabBannerTitle: "必須単語 2,000",
-      vocabBannerBadge: "50語無料",
-      vocabBannerSub: "10テーマ × 200語 · 10言語 · 単語カード",
-      vocabBrandSub: "単語2,000",
-      vocabTitle: "韓国語 必須単語 2,000",
-      vocabIntro: "10テーマ × 200語の日常単語 · 50語無料 · 1,950語 Pro",
+      vocabBannerTitle: "必須単語 3,000",
+      vocabBannerBadge: "300語無料",
+      vocabBannerSub: "15テーマ × 200語 · 10言語 · 単語カード",
+      vocabBrandSub: "単語3,000",
+      vocabTitle: "韓国語 必須単語 3,000",
+      vocabIntro: "15テーマ × 200語の日常単語 · 300語無料 · 2,700語 Pro",
       vocabModeList: "📇 カード一覧",
       vocabModeFlash: "🃏 フラッシュカード",
-      metaHintVocab: "各テーマの最初の5語は無料",
-      catFreeVocab: "5語無料 · 195語 Pro",
+      metaHintVocab: "各テーマの最初の20語は無料",
+      catFreeVocab: "20語無料 · 180語 Pro",
       lockVocabRow: "🔒 この単語は MalPop Pro で解放",
-      proNoteVocab: "必須単語2,000：10テーマそれぞれの最初の5語（計50語）は無料、残りの1,950語は Pro です。",
-      proF6t: "韓国語 必須単語 2,000",
-      proF6s: "各テーマの最初の5語が無料（50語）· 残り1,950語を解放",
+      proNoteVocab: "必須単語3,000：15テーマそれぞれの最初の20語（計300語）は無料、残りの2,700語は Pro です。",
+      proF6t: "韓国語 必須単語 3,000",
+      proF6s: "各テーマの最初の20語が無料（300語）· 残り2,700語を解放",
       countVocab: function (n) { return n + '語'; },
       vocabShowMore: "もっと見る",
       vocabFlipHint: "タップでめくる",
@@ -434,20 +434,20 @@
       proF5t: '1 分鐘測驗無限重新挑戰',
       proF5s: '每日 5 題永遠免費 · Pro 可無限練習全新回合',
       proLater: '再看看',
-      vocabBannerTitle: "必備單字 2,000",
-      vocabBannerBadge: "50 個免費",
-      vocabBannerSub: "10 主題 × 200 字 · 10 語言 · 單字卡",
-      vocabBrandSub: "單字 2,000",
-      vocabTitle: "韓語必備單字 2,000",
-      vocabIntro: "10 主題 × 200 個日常單字 · 50 個免費 · 1,950 個 Pro",
+      vocabBannerTitle: "必備單字 3,000",
+      vocabBannerBadge: "300 個免費",
+      vocabBannerSub: "15 主題 × 200 字 · 10 語言 · 單字卡",
+      vocabBrandSub: "單字 3,000",
+      vocabTitle: "韓語必備單字 3,000",
+      vocabIntro: "15 主題 × 200 個日常單字 · 300 個免費 · 2,700 個 Pro",
       vocabModeList: "📇 卡片清單",
       vocabModeFlash: "🃏 單字卡",
-      metaHintVocab: "每個主題前 5 個單字免費",
-      catFreeVocab: "5 個免費 · 195 個 Pro",
+      metaHintVocab: "每個主題前 20 個單字免費",
+      catFreeVocab: "20 個免費 · 180 個 Pro",
       lockVocabRow: "🔒 用 MalPop Pro 解鎖這個單字",
-      proNoteVocab: "必備單字 2,000：10 個主題各前 5 個字（共 50 個）免費，其餘 1,950 個為 Pro。",
-      proF6t: "韓語必備單字 2,000",
-      proF6s: "每個主題前 5 個單字免費（50 個）· 解鎖其餘 1,950 個",
+      proNoteVocab: "必備單字 3,000：15 個主題各前 20 個字（共 300 個）免費，其餘 2,700 個為 Pro。",
+      proF6t: "韓語必備單字 3,000",
+      proF6s: "每個主題前 20 個單字免費（300 個）· 解鎖其餘 2,700 個",
       countVocab: function (n) { return n + ' 個單字'; },
       vocabShowMore: "載入更多",
       vocabFlipHint: "點一下翻面",
@@ -577,20 +577,20 @@
       proF5t: "Reintentos ilimitados del quiz de 1 minuto",
       proF5s: "El quiz diario de 5 preguntas siempre es gratis · Pro añade rondas de práctica ilimitadas",
       proLater: "Quizás más tarde",
-      vocabBannerTitle: "Vocabulario esencial 2,000",
-      vocabBannerBadge: "50 gratis",
-      vocabBannerSub: "10 temas × 200 palabras · 10 idiomas · tarjetas didácticas",
-      vocabBrandSub: "vocabulario 2,000",
-      vocabTitle: "Vocabulario coreano esencial 2,000",
-      vocabIntro: "10 temas × 200 palabras cotidianas · 50 gratis · 1,950 Pro",
+      vocabBannerTitle: "Vocabulario esencial 3,000",
+      vocabBannerBadge: "300 gratis",
+      vocabBannerSub: "15 temas × 200 palabras · 10 idiomas · tarjetas didácticas",
+      vocabBrandSub: "vocabulario 3,000",
+      vocabTitle: "Vocabulario coreano esencial 3,000",
+      vocabIntro: "15 temas × 200 palabras cotidianas · 300 gratis · 2,700 Pro",
       vocabModeList: "📇 Lista de tarjetas",
       vocabModeFlash: "🃏 Tarjeta didáctica",
-      metaHintVocab: "Las primeras 5 palabras de cada tema son gratuitas.",
-      catFreeVocab: "5 gratis · 195 pro",
+      metaHintVocab: "Las primeras 20 palabras de cada tema son gratuitas.",
+      catFreeVocab: "20 gratis · 180 pro",
       lockVocabRow: "🔒 Desbloquea esta palabra con MalPop Pro",
-      proNoteVocab: "Vocabulario coreano esencial: las primeras 5 palabras de cada uno de los 10 temas son gratuitas (50 gratis); las otras 1,950 son Pro.",
-      proF6t: "Vocabulario coreano esencial 2,000",
-      proF6s: "Las primeras 5 palabras de cada tema gratis (50 gratis) · desbloquea las otras 1,950",
+      proNoteVocab: "Vocabulario coreano esencial: las primeras 20 palabras de cada uno de los 15 temas son gratuitas (300 gratis); las otras 2,700 son Pro.",
+      proF6t: "Vocabulario coreano esencial 3,000",
+      proF6s: "Las primeras 20 palabras de cada tema gratis (300 gratis) · desbloquea las otras 2,700",
       countVocab: function (n) { return fmt({one:"{n} palabra",other:"{n} palabras"}, { n: n }); },
       vocabShowMore: "Mostrar más",
       vocabFlipHint: "Toque para voltear",
@@ -719,20 +719,20 @@
       proF5t: "Ulang kuis 1 menit tanpa batas",
       proF5s: "Kuis harian 5 soal selalu gratis · Pro menambah ronde latihan tanpa batas",
       proLater: "Nanti saja",
-      vocabBannerTitle: "Kosakata Penting 2,000",
-      vocabBannerBadge: "50 gratis",
-      vocabBannerSub: "10 topik × 200 kata · 10 bahasa · kartu flash",
-      vocabBrandSub: "Kosakata 2,000",
-      vocabTitle: "Kosakata Penting Bahasa Korea 2,000",
-      vocabIntro: "10 topik × 200 kata sehari-hari · 50 gratis · 1,950 Pro",
+      vocabBannerTitle: "Kosakata Penting 3,000",
+      vocabBannerBadge: "300 gratis",
+      vocabBannerSub: "15 topik × 200 kata · 10 bahasa · kartu flash",
+      vocabBrandSub: "Kosakata 3,000",
+      vocabTitle: "Kosakata Penting Bahasa Korea 3,000",
+      vocabIntro: "15 topik × 200 kata sehari-hari · 300 gratis · 2,700 Pro",
       vocabModeList: "📇 Daftar kartu",
       vocabModeFlash: "🃏 Kartu Flash",
-      metaHintVocab: "5 kata pertama di setiap topik gratis",
-      catFreeVocab: "5 gratis · 195 pro",
+      metaHintVocab: "20 kata pertama di setiap topik gratis",
+      catFreeVocab: "20 gratis · 180 pro",
       lockVocabRow: "🔒 Buka kunci kata ini dengan MalPop Pro",
-      proNoteVocab: "Kosakata Penting Bahasa Korea: 5 kata pertama di masing-masing 10 topik gratis (50 gratis) — 1,950 kata lainnya adalah Pro.",
-      proF6t: "Kosakata Penting Bahasa Korea 2,000",
-      proF6s: "5 kata pertama di setiap topik gratis (50 gratis) · buka 1,950 kata lainnya",
+      proNoteVocab: "Kosakata Penting Bahasa Korea: 20 kata pertama di masing-masing 15 topik gratis (300 gratis) — 2,700 kata lainnya adalah Pro.",
+      proF6t: "Kosakata Penting Bahasa Korea 3,000",
+      proF6s: "20 kata pertama di setiap topik gratis (300 gratis) · buka 2,700 kata lainnya",
       countVocab: function (n) { return fmt({one:"{n} kata",other:"{n} kata"}, { n: n }); },
       vocabShowMore: "Tampilkan lebih banyak",
       vocabFlipHint: "Ketuk untuk membalik",
@@ -861,20 +861,20 @@
       proF5t: "Làm lại quiz 1 phút không giới hạn",
       proF5s: "Quiz 5 câu hằng ngày luôn miễn phí · Pro mở thêm vòng luyện không giới hạn",
       proLater: "Để sau",
-      vocabBannerTitle: "Từ Vựng Thiết Yếu 2,000",
-      vocabBannerBadge: "50 miễn phí",
-      vocabBannerSub: "10 chủ đề × 200 từ · 10 ngôn ngữ · flashcards",
-      vocabBrandSub: "Từ vựng 2,000",
-      vocabTitle: "Từ Vựng Tiếng Hàn Cần Thiết 2,000",
-      vocabIntro: "10 chủ đề × 200 từ ngữ thường ngày · 50 miễn phí · 1,950 Pro",
+      vocabBannerTitle: "Từ Vựng Thiết Yếu 3,000",
+      vocabBannerBadge: "300 miễn phí",
+      vocabBannerSub: "15 chủ đề × 200 từ · 10 ngôn ngữ · flashcards",
+      vocabBrandSub: "Từ vựng 3,000",
+      vocabTitle: "Từ Vựng Tiếng Hàn Cần Thiết 3,000",
+      vocabIntro: "15 chủ đề × 200 từ ngữ thường ngày · 300 miễn phí · 2,700 Pro",
       vocabModeList: "📇 Danh sách thẻ",
       vocabModeFlash: "🃏 Thẻ nhớ",
-      metaHintVocab: "5 từ đầu tiên trong mỗi chủ đề là miễn phí",
-      catFreeVocab: "5 miễn phí · 195 Pro",
+      metaHintVocab: "20 từ đầu tiên trong mỗi chủ đề là miễn phí",
+      catFreeVocab: "20 miễn phí · 180 Pro",
       lockVocabRow: "🔒 Mở khóa từ này với MalPop Pro",
-      proNoteVocab: "Từ vựng tiếng Hàn thiết yếu: 5 từ đầu tiên trong mỗi chủ đề trong số 10 chủ đề là miễn phí (50 từ miễn phí) — 1,950 từ còn lại là Pro.",
-      proF6t: "Từ Vựng Tiếng Hàn Cần Thiết 2,000",
-      proF6s: "5 từ đầu tiên trong mỗi chủ đề miễn phí (50 miễn phí) · mở khóa 1,950 từ còn lại",
+      proNoteVocab: "Từ vựng tiếng Hàn thiết yếu: 20 từ đầu tiên trong mỗi chủ đề trong số 15 chủ đề là miễn phí (300 từ miễn phí) — 2,700 từ còn lại là Pro.",
+      proF6t: "Từ Vựng Tiếng Hàn Cần Thiết 3,000",
+      proF6s: "20 từ đầu tiên trong mỗi chủ đề miễn phí (300 miễn phí) · mở khóa 2,700 từ còn lại",
       countVocab: function (n) { return fmt({one:"{n} từ",other:"{n} từ"}, { n: n }); },
       vocabShowMore: "Hiển thị thêm",
       vocabFlipHint: "Nhấn để lật",
@@ -1003,20 +1003,20 @@
       proF5t: "เล่นควิซ 1 นาทีซ้ำได้ไม่จำกัด",
       proF5s: "ควิซวันละ 5 ข้อฟรีเสมอ · Pro เพิ่มรอบฝึกใหม่ไม่จำกัด",
       proLater: "ไว้ทีหลัง",
-      vocabBannerTitle: "คำศัพท์สำคัญ 2,000",
-      vocabBannerBadge: "ฟรี 50",
-      vocabBannerSub: "10 หัวข้อ × 200 คำ · 10 ภาษา · บัตรคำศัพท์",
-      vocabBrandSub: "คำศัพท์ 2,000",
-      vocabTitle: "คำศัพท์ภาษาเกาหลีที่จำเป็น 2,000",
-      vocabIntro: "10 หัวข้อ × 200 คำศัพท์ในชีวิตประจำวัน · ฟรี 50 รายการ · 1,950 Pro",
+      vocabBannerTitle: "คำศัพท์สำคัญ 3,000",
+      vocabBannerBadge: "ฟรี 300",
+      vocabBannerSub: "15 หัวข้อ × 200 คำ · 10 ภาษา · บัตรคำศัพท์",
+      vocabBrandSub: "คำศัพท์ 3,000",
+      vocabTitle: "คำศัพท์ภาษาเกาหลีที่จำเป็น 3,000",
+      vocabIntro: "15 หัวข้อ × 200 คำศัพท์ในชีวิตประจำวัน · ฟรี 300 รายการ · 2,700 Pro",
       vocabModeList: "📇 รายการการ์ด",
       vocabModeFlash: "🃏 แฟลชการ์ด",
-      metaHintVocab: "5 คำแรกในทุกหัวข้อฟรี",
-      catFreeVocab: "ฟรี 5 รายการ · 195 โปร",
+      metaHintVocab: "20 คำแรกในทุกหัวข้อฟรี",
+      catFreeVocab: "ฟรี 20 รายการ · 180 โปร",
       lockVocabRow: "🔒 ปลดล็อคคำนี้ด้วย MalPop Pro",
-      proNoteVocab: "คำศัพท์ภาษาเกาหลีที่จำเป็น: 5 คำแรกในแต่ละหัวข้อจาก 10 หัวข้อนั้นฟรี (ฟรี 50 หัวข้อ) — อีก 1,950 คำที่เหลือเป็นระดับ Pro",
-      proF6t: "คำศัพท์ภาษาเกาหลีที่จำเป็น 2,000",
-      proF6s: "5 คำแรกทุกหัวข้อฟรี (50 ฟรี) · ปลดล็อคที่เหลือ 1,950",
+      proNoteVocab: "คำศัพท์ภาษาเกาหลีที่จำเป็น: 20 คำแรกในแต่ละหัวข้อจาก 15 หัวข้อนั้นฟรี (ฟรี 300 คำ) — อีก 2,700 คำเป็น Pro",
+      proF6t: "คำศัพท์ภาษาเกาหลีที่จำเป็น 3,000",
+      proF6s: "20 คำแรกทุกหัวข้อฟรี (ฟรี 300) · ปลดล็อคที่เหลือ 2,700",
       countVocab: function (n) { return fmt({one:"{n} คำ",other:"{n} คำ"}, { n: n }); },
       vocabShowMore: "แสดงเพิ่มเติม",
       vocabFlipHint: "แตะเพื่อพลิก",
@@ -1145,20 +1145,20 @@
       proF5t: "Refazer o quiz de 1 minuto sem limite",
       proF5s: "O quiz diário de 5 perguntas é sempre grátis · Pro adiciona rodadas de prática ilimitadas",
       proLater: "Talvez depois",
-      vocabBannerTitle: "Vocabulário Essencial 2,000",
-      vocabBannerBadge: "50 grátis",
-      vocabBannerSub: "10 tópicos × 200 palavras · 10 idiomas · flashcards",
-      vocabBrandSub: "Vocabulário 2,000",
-      vocabTitle: "Vocabulário Coreano Essencial 2,000",
-      vocabIntro: "10 tópicos × 200 palavras do dia a dia · 50 grátis · 1,950 Pro",
+      vocabBannerTitle: "Vocabulário Essencial 3,000",
+      vocabBannerBadge: "300 grátis",
+      vocabBannerSub: "15 tópicos × 200 palavras · 10 idiomas · flashcards",
+      vocabBrandSub: "Vocabulário 3,000",
+      vocabTitle: "Vocabulário Coreano Essencial 3,000",
+      vocabIntro: "15 tópicos × 200 palavras do dia a dia · 300 grátis · 2,700 Pro",
       vocabModeList: "📇 Lista de cartões",
       vocabModeFlash: "🃏 Cartão Flash",
-      metaHintVocab: "As primeiras 5 palavras em cada tópico são gratuitas",
-      catFreeVocab: "5 grátis · 195 profissionais",
+      metaHintVocab: "As primeiras 20 palavras em cada tópico são gratuitas",
+      catFreeVocab: "20 grátis · 180 profissionais",
       lockVocabRow: "🔒 Desbloqueie esta palavra com MalPop Pro",
-      proNoteVocab: "Vocabulário Coreano Essencial: as primeiras 5 palavras em cada um dos 10 tópicos são gratuitas (50 gratuitas) — as outras 1,950 são Pro.",
-      proF6t: "Vocabulário Coreano Essencial 2,000",
-      proF6s: "As primeiras 5 palavras em cada tópico são gratuitas (50 gratuitas) · desbloqueie as outras 1,950",
+      proNoteVocab: "Vocabulário Coreano Essencial: as primeiras 20 palavras em cada um dos 15 tópicos são gratuitas (300 gratuitas) — as outras 2,700 são Pro.",
+      proF6t: "Vocabulário Coreano Essencial 3,000",
+      proF6s: "As primeiras 20 palavras em cada tópico são gratuitas (300 gratuitas) · desbloqueie as outras 2,700",
       countVocab: function (n) { return fmt({one:"{n} palavra",other:"{n} palavras"}, { n: n }); },
       vocabShowMore: "Mostrar mais",
       vocabFlipHint: "Toque para virar",
@@ -1287,20 +1287,20 @@
       proF5t: "Rejouer le quiz d'1 minute sans limite",
       proF5s: "Le quiz quotidien de 5 questions est toujours gratuit · Pro ajoute des manches illimitées",
       proLater: "Plus tard",
-      vocabBannerTitle: "Vocabulaire essentiel 2,000",
-      vocabBannerBadge: "50 gratuits",
-      vocabBannerSub: "10 sujets × 200 mots · 10 langues · flashcards",
-      vocabBrandSub: "Vocabulaire 2,000",
-      vocabTitle: "Vocabulaire coréen essentiel 2,000",
-      vocabIntro: "10 sujets × 200 mots de tous les jours · 50 gratuits · 1,950 Pro",
+      vocabBannerTitle: "Vocabulaire essentiel 3,000",
+      vocabBannerBadge: "300 gratuits",
+      vocabBannerSub: "15 sujets × 200 mots · 10 langues · flashcards",
+      vocabBrandSub: "Vocabulaire 3,000",
+      vocabTitle: "Vocabulaire coréen essentiel 3,000",
+      vocabIntro: "15 sujets × 200 mots de tous les jours · 300 gratuits · 2,700 Pro",
       vocabModeList: "📇 Liste des cartes",
       vocabModeFlash: "🃏 Flashcard",
-      metaHintVocab: "Les 5 premiers mots de chaque sujet sont gratuits",
-      catFreeVocab: "5 gratuits · 195 pro",
+      metaHintVocab: "Les 20 premiers mots de chaque sujet sont gratuits",
+      catFreeVocab: "20 gratuits · 180 pro",
       lockVocabRow: "🔒 Débloquez ce mot avec MalPop Pro",
-      proNoteVocab: "Vocabulaire coréen essentiel : les 5 premiers mots de chacun des 10 sujets sont gratuits (50 gratuits) — les 1,950 autres sont Pro.",
-      proF6t: "Vocabulaire coréen essentiel 2,000",
-      proF6s: "5 premiers mots dans chaque sujet gratuits (50 gratuits) · débloquez les 1,950 autres",
+      proNoteVocab: "Vocabulaire coréen essentiel : les 20 premiers mots de chacun des 15 sujets sont gratuits (300 gratuits) — les 2,700 autres sont Pro.",
+      proF6t: "Vocabulaire coréen essentiel 3,000",
+      proF6s: "20 premiers mots dans chaque sujet gratuits (300 gratuits) · débloquez les 2,700 autres",
       countVocab: function (n) { return fmt({one:"{n} mot",other:"{n} mots"}, { n: n }); },
       vocabShowMore: "Afficher plus",
       vocabFlipHint: "Appuyez pour retourner",
@@ -1429,20 +1429,20 @@
       proF5t: "Unbegrenzt 1-Minuten-Quiz wiederholen",
       proF5s: "Das tägliche 5-Fragen-Quiz ist immer gratis · Pro schaltet unbegrenzte Übungsrunden frei",
       proLater: "Vielleicht später",
-      vocabBannerTitle: "Grundlegender Wortschatz 2,000",
-      vocabBannerBadge: "50 gratis",
-      vocabBannerSub: "10 Themen × 200 Wörter · 10 Sprachen · Lernkarten",
-      vocabBrandSub: "Vokabeln 2,000",
-      vocabTitle: "Grundlegender koreanischer Wortschatz 2,000",
-      vocabIntro: "10 Themen × 200 alltägliche Wörter · 50 kostenlos · 1,950 Pro",
+      vocabBannerTitle: "Grundlegender Wortschatz 3,000",
+      vocabBannerBadge: "300 gratis",
+      vocabBannerSub: "15 Themen × 200 Wörter · 10 Sprachen · Lernkarten",
+      vocabBrandSub: "Vokabeln 3,000",
+      vocabTitle: "Grundlegender koreanischer Wortschatz 3,000",
+      vocabIntro: "15 Themen × 200 alltägliche Wörter · 300 kostenlos · 2,700 Pro",
       vocabModeList: "📇 Kartenliste",
       vocabModeFlash: "🃏 Karteikarte",
-      metaHintVocab: "Die ersten 5 Wörter in jedem Thema sind kostenlos",
-      catFreeVocab: "5 kostenlos · 195 pro",
+      metaHintVocab: "Die ersten 20 Wörter in jedem Thema sind kostenlos",
+      catFreeVocab: "20 kostenlos · 180 pro",
       lockVocabRow: "🔒 Schalten Sie dieses Wort mit MalPop Pro frei",
-      proNoteVocab: "Grundlegender koreanischer Wortschatz: Die ersten 5 Wörter in jedem der 10 Themen sind kostenlos (50 kostenlos) – die anderen 1,950 sind Pro.",
-      proF6t: "Grundlegender koreanischer Wortschatz 2,000",
-      proF6s: "Die ersten 5 Wörter in jedem Thema kostenlos (50 kostenlos) · die anderen 1,950 freischalten",
+      proNoteVocab: "Grundlegender koreanischer Wortschatz: Die ersten 20 Wörter in jedem der 15 Themen sind kostenlos (300 kostenlos) – die anderen 2,700 sind Pro.",
+      proF6t: "Grundlegender koreanischer Wortschatz 3,000",
+      proF6s: "Die ersten 20 Wörter in jedem Thema kostenlos (300 kostenlos) · die anderen 2,700 freischalten",
       countVocab: function (n) { return fmt({one:"{n} Wort",other:"{n} Wörter"}, { n: n }); },
       vocabShowMore: "Mehr anzeigen",
       vocabFlipHint: "Zum Umdrehen tippen",
@@ -1870,12 +1870,12 @@
     Object.keys(KPOP_I18N[code]).forEach(function (key) { I18N[code][key] = KPOP_I18N[code][key]; });
   });
 
-  /* ───────── 🎵 Vocabulary 1,000 · 10-track vocab song playlist — i18n (10 learner languages) ───────── */
+  /* ───────── 🎵 Vocabulary songs · 10-track vocab song playlist (first 10 topics) — i18n (10 learner languages) ───────── */
   var VOCSONG_I18N = {
     "en": {
       "vsKicker": "🎵 VOCAB SONGS · 10 TRACKS",
       "vsTitle": "Vocab Song Playlist",
-      "vsSub": "10 short original songs — one for each vocab topic. Sing along while you browse!",
+      "vsSub": "10 short original songs — one for each of the first 10 vocab topics. Sing along while you browse!",
       "vsNote": "10 songs · 100% original · made for MalPop",
       "vsPrev": "Previous song",
       "vsNext": "Next song",
@@ -1886,7 +1886,7 @@
     "ja": {
       "vsKicker": "🎵 単語ソング · 10曲",
       "vsTitle": "単語ソング プレイリスト",
-      "vsSub": "各テーマの単語で作ったオリジナル短曲10曲。カードを見ながら一緒に歌おう！",
+      "vsSub": "最初の10テーマの単語で作ったオリジナル短曲10曲。カードを見ながら一緒に歌おう！",
       "vsNote": "10曲 · 100%オリジナル · MalPopのために制作",
       "vsPrev": "前の曲",
       "vsNext": "次の曲",
@@ -1897,7 +1897,7 @@
     "zh": {
       "vsKicker": "🎵 單字歌 · 10 首",
       "vsTitle": "單字歌播放清單",
-      "vsSub": "10 首原創短歌，每個單字主題一首。邊看卡片邊唱吧！",
+      "vsSub": "10 首原創短歌，前 10 個單字主題各一首。邊看卡片邊唱吧！",
       "vsNote": "10 首歌 · 100% 原創 · 為 MalPop 製作",
       "vsPrev": "上一首",
       "vsNext": "下一首",
@@ -1908,7 +1908,7 @@
     "es": {
       "vsKicker": "🎵 CANCIONES DE VOCABULARIO · 10 PISTAS",
       "vsTitle": "Lista de canciones de vocabulario",
-      "vsSub": "10 canciones originales cortas, una por cada tema. ¡Canta mientras estudias!",
+      "vsSub": "10 canciones originales cortas, una por cada uno de los 10 primeros temas. ¡Canta mientras estudias!",
       "vsNote": "10 canciones · 100 % originales · hechas para MalPop",
       "vsPrev": "Canción anterior",
       "vsNext": "Canción siguiente",
@@ -1919,7 +1919,7 @@
     "id": {
       "vsKicker": "🎵 LAGU KOSAKATA · 10 LAGU",
       "vsTitle": "Playlist Lagu Kosakata",
-      "vsSub": "10 lagu orisinal pendek — satu untuk setiap topik kosakata. Nyanyi sambil belajar!",
+      "vsSub": "10 lagu orisinal pendek — satu untuk setiap 10 topik kosakata pertama. Nyanyi sambil belajar!",
       "vsNote": "10 lagu · 100% orisinal · dibuat untuk MalPop",
       "vsPrev": "Lagu sebelumnya",
       "vsNext": "Lagu berikutnya",
@@ -1930,7 +1930,7 @@
     "vi": {
       "vsKicker": "🎵 BÀI HÁT TỪ VỰNG · 10 BÀI",
       "vsTitle": "Danh sách bài hát từ vựng",
-      "vsSub": "10 bài hát ngắn nguyên bản — mỗi chủ đề một bài. Vừa học vừa hát nhé!",
+      "vsSub": "10 bài hát ngắn nguyên bản — mỗi chủ đề trong 10 chủ đề đầu một bài. Vừa học vừa hát nhé!",
       "vsNote": "10 bài hát · 100% nguyên bản · làm cho MalPop",
       "vsPrev": "Bài trước",
       "vsNext": "Bài sau",
@@ -1941,7 +1941,7 @@
     "th": {
       "vsKicker": "🎵 เพลงคำศัพท์ · 10 เพลง",
       "vsTitle": "เพลย์ลิสต์เพลงคำศัพท์",
-      "vsSub": "เพลงสั้นออริจินัล 10 เพลง หนึ่งเพลงต่อหนึ่งหัวข้อ ร้องตามได้ระหว่างท่อง!",
+      "vsSub": "เพลงสั้นออริจินัล 10 เพลง หนึ่งเพลงต่อหนึ่งใน 10 หัวข้อแรก ร้องตามได้ระหว่างท่อง!",
       "vsNote": "10 เพลง · ออริจินัล 100% · ทำเพื่อ MalPop",
       "vsPrev": "เพลงก่อนหน้า",
       "vsNext": "เพลงถัดไป",
@@ -1952,7 +1952,7 @@
     "pt": {
       "vsKicker": "🎵 MÚSICAS DE VOCABULÁRIO · 10 FAIXAS",
       "vsTitle": "Playlist de músicas de vocabulário",
-      "vsSub": "10 músicas originais e curtas — uma para cada tópico. Cante enquanto estuda!",
+      "vsSub": "10 músicas originais e curtas — uma para cada um dos 10 primeiros tópicos. Cante enquanto estuda!",
       "vsNote": "10 músicas · 100% originais · feitas para o MalPop",
       "vsPrev": "Música anterior",
       "vsNext": "Próxima música",
@@ -1963,7 +1963,7 @@
     "fr": {
       "vsKicker": "🎵 CHANSONS DE VOCABULAIRE · 10 PISTES",
       "vsTitle": "Playlist des chansons de vocabulaire",
-      "vsSub": "10 courtes chansons originales — une par thème de vocabulaire. Chantez en révisant !",
+      "vsSub": "10 courtes chansons originales — une pour chacun des 10 premiers thèmes de vocabulaire. Chantez en révisant !",
       "vsNote": "10 chansons · 100 % originales · créées pour MalPop",
       "vsPrev": "Chanson précédente",
       "vsNext": "Chanson suivante",
@@ -1974,7 +1974,7 @@
     "de": {
       "vsKicker": "🎵 VOKABEL-SONGS · 10 TRACKS",
       "vsTitle": "Vokabel-Song-Playlist",
-      "vsSub": "10 kurze Originalsongs — einer pro Vokabelthema. Singe mit, während du lernst!",
+      "vsSub": "10 kurze Originalsongs — einer für jedes der ersten 10 Vokabelthemen. Singe mit, während du lernst!",
       "vsNote": "10 Songs · 100 % originell · für MalPop gemacht",
       "vsPrev": "Vorheriger Song",
       "vsNext": "Nächster Song",
@@ -3102,8 +3102,8 @@
     sc.onerror = function () { patLoading = false; console.error('MalPop Korean: data-patterns.js failed to load'); };
     document.head.appendChild(sc);
   }
-  /* v2.1 — data-vocab.js (2,000 essential words / 2,000 examples / 10 languages, ~2 MB) loads on demand
-     the first time the 📚 Vocab (2,000) banner opens, so app start stays light. */
+  /* v2.1 — data-vocab.js (3,000 essential words / 3,000 examples / 15 topics / 10 languages, ~3.5 MB) loads on demand
+     the first time the 📚 Vocab (3,000) banner opens, so app start stays light. */
   var V = null;
   var vocCatById = {}, vocById = {};
   var vocReady = false, vocLoading = false, vocWaiters = [];
@@ -3144,7 +3144,7 @@
   var patCatFilter = 'greet';
   var PAT_PAGE = 20; /* v1.9 — first batch + each 'Show more' step (100 cards per category) */
   var patLimit = PAT_PAGE;
-  var VOC_PAGE = 24; /* v2.1 — first batch + each 'Show more' step in the 2,000-word vocabulary list */
+  var VOC_PAGE = 24; /* v2.1 — first batch + each 'Show more' step in the 3,000-word vocabulary list */
   var LS_VOCAB_SAVED = 'malpop_kr_vocab_saved_v1';
   var vocFilter = 'all';
   var vocLimit = VOC_PAGE;
@@ -3545,13 +3545,13 @@
     $('#patternCount').textContent = tFn('countPatterns', items.length);
   }
 
-  /* ───────── 📚 Essential Korean Vocabulary 2,000 (10 topics × 200 words · v2.1) ─────────
-     Honest free rule: the first 5 words in each of the 10 topics are free — 50 free, 1,950 Pro.
+  /* ───────── 📚 Essential Korean Vocabulary 3,000 (15 topics × 200 words · v2.1) ─────────
+     Honest free rule: the first 20 words in each of the 15 topics are free — 300 SAMPLE, 2,700 Pro.
      Data lazy-loads via ensureVocab(); the card list renders 24 at a time with Show more.
      Two views: Card List and 1-Tap Flashcard flip. Bookmarks persist in localStorage. */
   function vocUnlocked(it) { return !!it.free || isPro(); }
-  /* 🎨 50 free-word illustrations — assets/vocab-free/<id>.webp (400×400 WebP, ~5 KB each, no text inside the art).
-     Only the 50 free words (first 5 of each topic, it.free) carry a picture: Pro words never request a missing image. */
+  /* 🎨 50 illustrated sample words — assets/vocab-free/<id>.webp (400×400 WebP, ~5 KB each, no text inside the art).
+     Only those 50 original free words (voc-<cat>-01..05 of the first 10 topics) carry a picture: other words never request a missing image. */
   var FREE_VOCAB_IMG = (function () {
     var cats = 'greet numbers food shop travel verbs adjs feelings body klife'.split(' '), o = {};
     for (var i = 0; i < cats.length; i++) for (var n = 1; n <= 5; n++) o['voc-' + cats[i] + '-0' + n] = true;
@@ -5801,7 +5801,7 @@
      SAMPLE: first 4 lines of every category (20) · the other 180 unlock with MalPop Pro.
      Each card: 🔊 1.0x · 🐢 0.8x · 🔁 3× Loop · 🔖 Bookmark · ＋ Review (SRS 1·3·7·14 · key 'love:<id>')
      + 💡 When to say it tip. No MP3 — TTS only (Web Speech ko-KR). Also indexed in 🔍 Global Search
-     (9,130 → 9,330) and queued in 🎧 Hands-Free Radio. */
+     (9,130 → 9,330; Global Search now 10,330 with Vocab 3,000) and queued in 🎧 Hands-Free Radio. */
   var LV = null;
   var loveReady = false, loveLoading = false, loveWaiters = [];
   var LOVE_CATS = ['cute', 'crush', 'flirting', 'confess', 'couple'];
@@ -6101,7 +6101,7 @@
      Tapping the top-bar 🔍 Search opens a sheet that searches EVERY tab at once by Hangul,
      romanization (roman / easy phonetic / kana / zh phonetics) or the current + English meaning.
      A normalized index is lazily built on first open (and rebuilt whenever a lazy dataset such as
-     Vocab 2,000 · Patterns 1,000 · Tone 100 · Places · K-Food · K-Pop Mini-Album finishes loading),
+     Vocab 3,000 · Patterns 3,000 · Tone 100 · Places · K-Food · K-Pop Mini-Album finishes loading),
      so startup stays untouched. Results are ranked by match quality and capped at SEARCH_MAX. */
   var SEARCH_MAX = 40;
   var searchIndex = null;
@@ -6216,7 +6216,7 @@
       });
     }
 
-    /* ── Essential Vocab (2,000 — lazy data-vocab.js) ── */
+    /* ── Essential Vocab (3,000 — lazy data-vocab.js, 15 topics) ── */
     if (V && V.items) {
       V.items.forEach(function (it) {
         var tp = vocCatById[it.cat];
@@ -8415,7 +8415,7 @@
     if (tgt.closest('#quizBanner')) { setTab('quiz'); return; }
     if (tgt.closest('#quizBackBtn')) { setTab(quizReturnTab || 'dialects'); return; }
 
-    /* 📚 Essential Korean Vocabulary 2,000 (v2.1) */
+    /* 📚 Essential Korean Vocabulary 3,000 (v2.1) */
     if (tgt.closest('#vocabBanner')) { setTab('vocab'); return; }
     if (tgt.closest('#vocabBackBtn')) { setTab(vocReturnTab || 'dialects'); return; }
     if (tgt.closest('#vocabProPill')) { openPro('vocab'); return; }
