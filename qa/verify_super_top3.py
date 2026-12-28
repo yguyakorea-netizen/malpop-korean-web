@@ -151,7 +151,7 @@ def main():
             check('icon HTTP 200 ' + u.split('/')[-1], rr.status == 200 and len(rr.body()) > 500, rr.status)
         check('Naver meta intact', head['naver'] == '595590c019b4dd6a0d170fb44a1024c927a3abca', head['naver'])
         check('Gumroad workbook banner intact', head['wb'] == 'https://malpopkorean.gumroad.com/l/2027-real-korean-workbook', head['wb'])
-        check('11 mode tabs + 10 language chips', head['tabs'] == 11 and head['langBtns'] == 10, (head['tabs'], head['langBtns']))
+        check('14 mode tabs + 10 language chips', head['tabs'] == 14 and head['langBtns'] == 10, (head['tabs'], head['langBtns']))
 
         # Quest widget initial
         s0 = st(pg)
@@ -518,9 +518,9 @@ def main():
         pat_n = pg.evaluate("() => { try { return document.querySelectorAll('#patternList .pattern-card').length; } catch(e){ return -1; } }")
         check('Patterns tab still loads (3,000 patterns · 20 cards rendered)', '3,000' in pat['n'] and pat_n == 20, (pat['n'], pat_n))
         pg.evaluate("() => window.__malpopKr.openSearch()")
-        pg.wait_for_function("() => { var s = window.__malpopKr._search(); return s.ready && s.indexed >= 8490; }", timeout=40000)
+        pg.wait_for_function("() => { var s = window.__malpopKr._search(); return s.ready && s.indexed >= 9130; }", timeout=40000)
         srch = pg.evaluate("() => window.__malpopKr._search()")
-        check('Global Search index 8,490 entries (+20 new Places/K-Food)', srch['indexed'] == 8490, srch['indexed'])
+        check('Global Search index 9,130 entries (+640 Business/Humor/Literal)', srch['indexed'] == 9130, srch['indexed'])
         q = pg.evaluate("() => window.__malpopKr._searchQuery('아메리카노')")
         check('Search query works (아메리카노 > 0)', q['total'] > 0, q['total'])
         q2 = pg.evaluate("() => window.__malpopKr._searchQuery('곱창')")

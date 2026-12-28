@@ -149,6 +149,9 @@
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="tone" id="tab-tone" data-i18n="tabTone">🎭 Tone (100)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="places" id="tab-places" data-i18n="tabPlaces">🗺️ Places (30)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="kfood" id="tab-kfood" data-i18n="tabKfood">🍜 K-Food (30)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="business" id="tab-business" data-i18n="tabBusiness">💼 Business (140)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="humor" id="tab-humor" data-i18n="tabHumor">😂 Humor (300)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="literal" id="tab-literal" data-i18n="tabLiteral">🔄 Natural (200)</button>
     </nav>
   </div>
 
@@ -168,6 +171,71 @@
 
     <section class="panel" id="panel-survival" role="tabpanel" aria-labelledby="tab-survival" hidden>
       <h2 class="sr-only" data-i18n="tabSurvival">Survival (800)</h2>
+      <!-- 🆘 Emergency numbers — one-tap tel: bar (official Korean emergency lines: 112 · 119 · 1339 · 1330 · 114) -->
+      <section class="emg-bar" id="emgBar" aria-labelledby="emgTitle">
+        <span class="emg-kicker" data-i18n="emgKicker">🆘 EMERGENCY NUMBERS · TAP TO CALL</span>
+        <h3 class="emg-title" id="emgTitle" data-i18n="emgTitle">Emergency numbers that work in Korea</h3>
+        <p class="emg-sub" data-i18n="emgSub">Tap a number to open your phone dialer — works on any phone in Korea.</p>
+        <div class="emg-grid">
+          <a class="emg-btn emg-112" href="tel:112" data-emg="112">
+            <span class="emg-ico" aria-hidden="true">🚓</span>
+            <span class="emg-txt"><b class="emg-num" translate="no">112</b><span class="emg-name" data-i18n="emgPolice">Police</span><small class="emg-desc" data-i18n="emgPoliceSub">Crime, lost phone, emergencies</small></span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+          <a class="emg-btn emg-119" href="tel:119" data-emg="119">
+            <span class="emg-ico" aria-hidden="true">🚑</span>
+            <span class="emg-txt"><b class="emg-num" translate="no">119</b><span class="emg-name" data-i18n="emgFire">Fire &amp; Ambulance</span><small class="emg-desc" data-i18n="emgFireSub">Fire, rescue, ambulance</small></span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+          <a class="emg-btn emg-1339" href="tel:1339" data-emg="1339">
+            <span class="emg-ico" aria-hidden="true">🏥</span>
+            <span class="emg-txt"><b class="emg-num" translate="no">1339</b><span class="emg-name" data-i18n="emgMedical">Disease &amp; Medical Advice</span><small class="emg-desc" data-i18n="emgMedicalSub">24h medical &amp; infectious-disease advice</small></span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+          <a class="emg-btn emg-1330" href="tel:1330" data-emg="1330">
+            <span class="emg-ico" aria-hidden="true">🧭</span>
+            <span class="emg-txt"><b class="emg-num" translate="no">1330</b><span class="emg-name" data-i18n="emgTravel">Korea Travel Hotline · 24h</span><small class="emg-desc" data-i18n="emgTravelSub">Interpretation &amp; travel help, 24h</small><small class="emg-abroad" data-i18n="emgTravelAbroad">From abroad: +82-2-1330</small></span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+          <a class="emg-btn emg-114" href="tel:114" data-emg="114">
+            <span class="emg-ico" aria-hidden="true">☎️</span>
+            <span class="emg-txt"><b class="emg-num" translate="no">114</b><span class="emg-name" data-i18n="emgDirectory">Local Directory Assistance</span><small class="emg-desc" data-i18n="emgDirectorySub">Local phone numbers</small></span>
+            <span class="emg-call" aria-hidden="true">📞</span>
+          </a>
+        </div>
+        <p class="emg-note" data-i18n="emgLanNote">1330 answers 24 hours in Korean, English, Japanese, Chinese, Russian, Vietnamese, Thai and Malay — and can connect you to 119 or the tourist police.</p>
+      </section>
+
+      <!-- 📱 9:16 Travel Emergency Wallpaper — client-side HTML5 canvas (1080×1920 PNG), top 28% kept clear for the lock-screen clock -->
+      <section class="wg-card" id="wgCard" aria-labelledby="wgTitle">
+        <span class="wg-kicker" data-i18n="wgKicker">📱 TRAVEL EMERGENCY WALLPAPER · 9:16</span>
+        <h3 class="wg-title" id="wgTitle" data-i18n="wgTitle">Your Korea emergency lock screen</h3>
+        <p class="wg-sub" data-i18n="wgSub">Make a 1080 × 1920 lock-screen image with Korea's emergency numbers and the phrases you need — the top is kept clear for the clock.</p>
+        <div class="wg-body">
+          <div class="wg-controls">
+            <p class="wg-label" data-i18n="wgOptLabel">Phrases to show on your wallpaper</p>
+            <div class="wg-opts" id="wgOpts" role="group" aria-label="Wallpaper phrases">
+              <label class="wg-opt"><input type="checkbox" data-wg-opt="peanut" checked><span data-i18n="wgOptPeanut">🥜 No peanuts</span></label>
+              <label class="wg-opt"><input type="checkbox" data-wg-opt="pork" checked><span data-i18n="wgOptPork">🐷 No pork</span></label>
+              <label class="wg-opt"><input type="checkbox" data-wg-opt="seafood" checked><span data-i18n="wgOptSeafood">🦐 No seafood</span></label>
+              <label class="wg-opt"><input type="checkbox" data-wg-opt="mild"><span data-i18n="wgOptMild">🌶️ Not spicy</span></label>
+              <label class="wg-opt"><input type="checkbox" data-wg-opt="veg"><span data-i18n="wgOptVeg">🥗 Vegetarian (no meat or fish)</span></label>
+            </div>
+            <label class="wg-addr-label" for="wgAddr" data-i18n="wgAddrLabel">Address or hotel name (optional)</label>
+            <input class="wg-addr" id="wgAddr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="e.g. 123 Sejong-daero, Jung-gu, Seoul" data-i18n-ph="wgAddrPh">
+            <p class="wg-addr-hint" data-i18n="wgAddrHint">Shown with '이 주소로 가 주세요' (Please take me to this address). Leave it empty to skip.</p>
+            <div class="wg-actions">
+              <button class="wg-download" type="button" id="wgDownload" data-i18n="wgDownload">📱 Download 9:16 Lock-Screen Wallpaper</button>
+              <button class="wg-share" type="button" id="wgShare" data-i18n="wgShare">📤 Share with a travel buddy</button>
+            </div>
+            <p class="wg-status" id="wgStatus" role="status" aria-live="polite"></p>
+          </div>
+          <div class="wg-prev-wrap">
+            <canvas id="wgPreview" class="wg-prev" width="270" height="480" role="img" data-i18n-aria="wgPreviewAlt"></canvas>
+            <p class="wg-hint" data-i18n="wgHint">1080 × 1920 PNG · made right here on your device, nothing is uploaded.</p>
+          </div>
+        </div>
+      </section>
       <div class="pills" id="catPills" aria-label="Category filter"></div>
       <div class="cat-banner" id="catBanner"></div>
       <div class="list-meta">
@@ -644,6 +712,69 @@
       <div class="card-list places-list" id="kfoodList"></div>
       <div class="empty" id="kfoodEmpty" hidden data-i18n="kfoodEmpty">No dishes match that filter.</div>
       <p class="kit-affiliate places-affiliate" id="kfoodAffiliate" data-i18n="kitAffiliate">Some travel links (such as Klook) are affiliate links — we may earn a small commission at no extra cost to you.</p>
+    </section>
+
+    <!-- 💼 Business Korean 140 (5 categories × 28) — 20 SAMPLE free / 120 Pro · data-business-140.js lazy-loaded on first open -->
+    <section class="panel" id="panel-business" role="tabpanel" aria-labelledby="tab-business" hidden>
+      <h2 class="sr-only" data-i18n="tabBusiness">💼 Business (140)</h2>
+      <header class="places-hero parity-hero biz-hero">
+        <span class="places-hero-kicker" data-i18n="bizHeroKicker">💼 BUSINESS KOREAN · 140 LINES</span>
+        <h3 class="places-hero-title" data-i18n="bizHeroTitle">Business Korean that sounds right at work</h3>
+        <p class="places-hero-sub" data-i18n="bizHeroSub">140 workplace lines — emails &amp; messengers, meetings &amp; reports, schedules &amp; refusals, negotiation &amp; requests, titles &amp; honorifics.</p>
+        <span class="places-hero-stats" data-i18n="bizHeroStats">140 lines · 5 categories · 20 sample lines</span>
+      </header>
+      <div class="pills places-pills" id="bizPills" aria-label="Category filter"></div>
+      <div class="list-meta">
+        <span class="count" id="bizCount">140 lines</span>
+        <span id="bizMetaHint" data-i18n="bizMetaHint">20 sample lines open to try · 120 more with Pro</span>
+      </div>
+      <p class="places-data-note" id="bizDataNote" hidden data-i18n="bizDataNote">Usage tips are shown in English.</p>
+      <div id="bizProNote" hidden></div>
+      <div class="card-list places-list parity-list" id="bizList"></div>
+      <div class="more-row"><button class="more-btn" type="button" id="businessMore" data-more="business" hidden></button></div>
+      <div class="empty" id="bizEmpty" hidden data-i18n="bizEmpty">No lines match that filter.</div>
+    </section>
+
+    <!-- 😂 Humor & Hidden Meaning 300 (6 categories × 50) — 30 SAMPLE free / 270 Pro · data-humor-300.js lazy-loaded on first open -->
+    <section class="panel" id="panel-humor" role="tabpanel" aria-labelledby="tab-humor" hidden>
+      <h2 class="sr-only" data-i18n="tabHumor">😂 Humor (300)</h2>
+      <header class="places-hero parity-hero hum-hero">
+        <span class="places-hero-kicker" data-i18n="humHeroKicker">😂 HUMOR &amp; HIDDEN MEANING · 300 LINES</span>
+        <h3 class="places-hero-title" data-i18n="humHeroTitle">What Koreans really mean</h3>
+        <p class="places-hero-sub" data-i18n="humHeroSub">300 lines of nunchi, irony, banter and soft refusals — the surface meaning and the real one, side by side.</p>
+        <span class="places-hero-stats" data-i18n="humHeroStats">300 lines · 6 categories · 30 sample lines</span>
+      </header>
+      <div class="pills places-pills" id="humPills" aria-label="Category filter"></div>
+      <div class="list-meta">
+        <span class="count" id="humCount">300 lines</span>
+        <span id="humMetaHint" data-i18n="humMetaHint">30 sample lines open to try · 270 more with Pro</span>
+      </div>
+      <p class="places-data-note" id="humDataNote" hidden data-i18n="humDataNote">Surface meanings, hidden meanings and nunchi points are shown in English.</p>
+      <div id="humProNote" hidden></div>
+      <div class="card-list places-list parity-list" id="humList"></div>
+      <div class="more-row"><button class="more-btn" type="button" id="humorMore" data-more="humor" hidden></button></div>
+      <div class="empty" id="humEmpty" hidden data-i18n="humEmpty">No lines match that filter.</div>
+    </section>
+
+    <!-- 🔄 Literal vs Natural 200 (5 categories × 40) — 20 SAMPLE free / 180 Pro · data-literal-200.js lazy-loaded on first open -->
+    <section class="panel" id="panel-literal" role="tabpanel" aria-labelledby="tab-literal" hidden>
+      <h2 class="sr-only" data-i18n="tabLiteral">🔄 Natural (200)</h2>
+      <header class="places-hero parity-hero lit-hero">
+        <span class="places-hero-kicker" data-i18n="litHeroKicker">🔄 LITERAL vs NATURAL · 200 PAIRS</span>
+        <h3 class="places-hero-title" data-i18n="litHeroTitle">Don't translate word for word</h3>
+        <p class="places-hero-sub" data-i18n="litHeroSub">200 pairs — the awkward literal Korean and the natural Korean, with one line on why.</p>
+        <span class="places-hero-stats" data-i18n="litHeroStats">200 pairs · 5 categories · 20 sample pairs</span>
+      </header>
+      <div class="pills places-pills" id="litPills" aria-label="Category filter"></div>
+      <div class="list-meta">
+        <span class="count" id="litCount">200 pairs</span>
+        <span id="litMetaHint" data-i18n="litMetaHint">20 sample pairs open to try · 180 more with Pro</span>
+      </div>
+      <p class="places-data-note" id="litDataNote" hidden data-i18n="litDataNote">Explanations are shown in English.</p>
+      <div id="litProNote" hidden></div>
+      <div class="card-list places-list parity-list" id="litList"></div>
+      <div class="more-row"><button class="more-btn" type="button" id="literalMore" data-more="literal" hidden></button></div>
+      <div class="empty" id="litEmpty" hidden data-i18n="litEmpty">No pairs match that filter.</div>
     </section>
 
     <p class="foot"><span>MalPop Korean</span> · <a href="privacy.html" target="_blank" rel="noopener" data-i18n="footPrivacy">Privacy Policy</a> · <a href="mailto:onviatrading365@gmail.com">onviatrading365@gmail.com</a> · <a href="https://malpop.com/" translate="no">malpop.com</a></p>

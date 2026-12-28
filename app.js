@@ -2745,6 +2745,27 @@
   });
 
 
+
+  /* ───────── 💼 Business 140 · 😂 Humor 300 · 🔄 Literal 200 · 🆘 Emergency tel: bar · 📱 9:16 Emergency Wallpaper — i18n (10 learner languages) ─────────
+     UI labels are localized for all 10 learner languages (en · ja · zh · es · id · vi · th · pt · fr · de); the Korean lines,
+     romanizations and English explanations/tips carry lang="ko"/lang="en" + translate="no" in the DOM. */
+  var PARITY_I18N = {
+    "en": {"tabBusiness":"💼 Business (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Natural (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 3× Loop","pLoopAria":"Play 3 times in a row","pBmAdd":"🔖 Bookmark","pBmOn":"🔖 Bookmarked","pBmAria":"Bookmark this line","pBmToast":"Bookmarked — saved in this browser.","pBmToastOff":"Bookmark removed.","pSample":"SAMPLE","srcBusiness":"Business","srcHumor":"Humor","srcLiteral":"Natural","bizHeroKicker":"💼 BUSINESS KOREAN · 140 LINES","bizHeroTitle":"Business Korean that sounds right at work","bizHeroSub":"140 workplace lines — emails & messengers, meetings & reports, schedules & refusals, negotiation & requests, titles & honorifics.","bizHeroStats":"140 lines · 5 categories · 20 sample lines","bizCountTpl":"{n} lines","bizMetaHint":"20 sample lines open to try · 120 more with Pro","bizMetaPro":"All 140 lines unlocked with Pro","bizDataNote":"Usage tips are shown in English.","bizProNoteT":"Unlock the other 120 lines with Pro","bizProNoteS":"20 sample lines are open to try — 120 more across 5 workplace categories.","bizLockAria":"Unlock this line and 119 more with MalPop Pro","bizTipTag":"💡 How to use it","bizEmpty":"No lines match that filter.","bizCat_email":"Email & Messenger","bizCat_meeting":"Meetings & Reports","bizCat_schedule":"Schedules & Refusals","bizCat_negotiation":"Negotiation & Requests","bizCat_titles":"Titles & Honorifics","humHeroKicker":"😂 HUMOR & HIDDEN MEANING · 300 LINES","humHeroTitle":"What Koreans really mean","humHeroSub":"300 lines of nunchi, irony, banter and soft refusals — the surface meaning and the real one, side by side.","humHeroStats":"300 lines · 6 categories · 30 sample lines","humCountTpl":"{n} lines","humMetaHint":"30 sample lines open to try · 270 more with Pro","humMetaPro":"All 300 lines unlocked with Pro","humDataNote":"Surface meanings, hidden meanings and nunchi points are shown in English.","humProNoteT":"Unlock the other 270 lines with Pro","humProNoteS":"30 sample lines are open to try — 270 more across 6 categories.","humLockAria":"Unlock this line and 269 more with MalPop Pro","humSurfaceTag":"👀 Surface meaning","humRealTag":"💡 What they really mean","humNunchiTag":"👃 Nunchi point","humEmpty":"No lines match that filter.","humCat_nunchi":"Nunchi","humCat_irony":"Irony","humCat_banter":"Banter & Drip","humCat_softno":"Soft refusal","humCat_idiom":"Idioms","humCat_social":"Social life","litHeroKicker":"🔄 LITERAL vs NATURAL · 200 PAIRS","litHeroTitle":"Don't translate word for word","litHeroSub":"200 pairs — the awkward literal Korean and the natural Korean, with one line on why.","litHeroStats":"200 pairs · 5 categories · 20 sample pairs","litCountTpl":"{n} pairs","litMetaHint":"20 sample pairs open to try · 180 more with Pro","litMetaPro":"All 200 pairs unlocked with Pro","litDataNote":"Explanations are shown in English.","litProNoteT":"Unlock the other 180 pairs with Pro","litProNoteS":"20 sample pairs are open to try — 180 more across 5 categories.","litLockAria":"Unlock this pair and 179 more with MalPop Pro","litWrongTag":"❌ Literal (sounds off)","litRightTag":"✅ Natural Korean","litWhyTag":"💡 Why","litEmpty":"No pairs match that filter.","litCat_grammar":"Particles & Grammar","litCat_honorific":"Honorifics","litCat_wordorder":"Word Order & Omission","litCat_vocab":"Word Choice","litCat_idiom":"Natural Phrasing","emgKicker":"🆘 EMERGENCY NUMBERS · TAP TO CALL","emgTitle":"Emergency numbers that work in Korea","emgSub":"Tap a number to open your phone dialer — works on any phone in Korea.","emgPolice":"Police","emgPoliceSub":"Crime, lost phone, emergencies","emgFire":"Fire & Ambulance","emgFireSub":"Fire, rescue, ambulance","emgMedical":"Disease & Medical Advice","emgMedicalSub":"24h medical & infectious-disease advice","emgTravel":"Korea Travel Hotline · 24h","emgTravelSub":"Interpretation & travel help, 24h","emgTravelAbroad":"From abroad: +82-2-1330","emgDirectory":"Local Directory Assistance","emgDirectorySub":"Local phone numbers","emgLanNote":"1330 answers 24 hours in Korean, English, Japanese, Chinese, Russian, Vietnamese, Thai and Malay — and can connect you to 119 or the tourist police.","emgTap":"Tap to call","wgKicker":"📱 TRAVEL EMERGENCY WALLPAPER · 9:16","wgTitle":"Your Korea emergency lock screen","wgSub":"Make a 1080 × 1920 lock-screen image with Korea's emergency numbers and the phrases you need — the top is kept clear for the clock.","wgOptLabel":"Phrases to show on your wallpaper","wgOptPeanut":"🥜 No peanuts","wgOptPork":"🐷 No pork","wgOptSeafood":"🦐 No seafood","wgOptMild":"🌶️ Not spicy","wgOptVeg":"🥗 Vegetarian (no meat or fish)","wgAddrLabel":"Address or hotel name (optional)","wgAddrPh":"e.g. 123 Sejong-daero, Jung-gu, Seoul","wgAddrHint":"Shown with '이 주소로 가 주세요' (Please take me to this address). Leave it empty to skip.","wgDownload":"📱 Download 9:16 Lock-Screen Wallpaper","wgShare":"📤 Share with a travel buddy","wgShareTitle":"MalPop Korea Emergency Wallpaper","wgShareText":"Korea emergency numbers + allergy phrases for your lock screen — korean.malpop.com","wgPreviewAlt":"Preview of the 9:16 Korea emergency lock-screen wallpaper","wgHint":"1080 × 1920 PNG · made right here on your device, nothing is uploaded.","wgSaved":"Wallpaper saved as malpop-korea-emergency-wallpaper.png","wgShared":"Wallpaper ready — choose who to send it to.","wgShareFallback":"Sharing isn't available on this device, so the PNG was saved instead.","wgFail":"Couldn't create the image on this device. Try another browser.","seTabBusiness":"Business","seTabHumor":"Humor","seTabLiteral":"Natural"},
+    "ja": {"tabBusiness":"💼 ビジネス (140)","tabHumor":"😂 ユーモア (300)","tabLiteral":"🔄 自然な韓国語 (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 3回ループ","pLoopAria":"3回続けて再生","pBmAdd":"🔖 ブックマーク","pBmOn":"🔖 保存済み","pBmAria":"この一言をブックマーク","pBmToast":"ブックマークしました — このブラウザに保存されます。","pBmToastOff":"ブックマークを外しました。","pSample":"お試し","srcBusiness":"ビジネス","srcHumor":"ユーモア","srcLiteral":"自然な韓国語","bizHeroKicker":"💼 ビジネス韓国語 · 140フレーズ","bizHeroTitle":"職場でそのまま使えるビジネス韓国語","bizHeroSub":"メール・メッセンジャー、会議・報告、日程・断り、交渉・依頼、肩書き・敬語まで140フレーズ。","bizHeroStats":"140フレーズ · 5カテゴリ · お試し20","bizCountTpl":"{n} フレーズ","bizMetaHint":"お試し20フレーズ · 残り120はProで解放","bizMetaPro":"Proですべての140フレーズが解放済み","bizDataNote":"使い方のヒントは英語で表示されます。","bizProNoteT":"残り120フレーズをProで解放","bizProNoteS":"お試し20フレーズを開放 — 残り120は5つの職場カテゴリ。","bizLockAria":"このフレーズと残り119をMalPop Proで解放","bizTipTag":"💡 使い方","bizEmpty":"条件に合うフレーズがありません。","bizCat_email":"メール・メッセンジャー","bizCat_meeting":"会議・報告","bizCat_schedule":"日程・断り","bizCat_negotiation":"交渉・依頼","bizCat_titles":"肩書き・敬語","humHeroKicker":"😂 ユーモア・本音 · 300フレーズ","humHeroTitle":"韓国人が本当に言いたいこと","humHeroSub":"ヌンチ・皮肉・ジョーク・やんわり断る言い方まで300フレーズ — 表面の意味と本音を並べて。","humHeroStats":"300フレーズ · 6カテゴリ · お試し30","humCountTpl":"{n} フレーズ","humMetaHint":"お試し30フレーズ · 残り270はProで解放","humMetaPro":"Proですべての300フレーズが解放済み","humDataNote":"表面の意味・本音・ヌンチのポイントは英語で表示されます。","humProNoteT":"残り270フレーズをProで解放","humProNoteS":"お試し30フレーズを開放 — 残り270は6カテゴリ。","humLockAria":"このフレーズと残り269をMalPop Proで解放","humSurfaceTag":"👀 表面の意味","humRealTag":"💡 本当の意味","humNunchiTag":"👃 ヌンチのポイント","humEmpty":"条件に合うフレーズがありません。","humCat_nunchi":"ヌンチ","humCat_irony":"皮肉・反語","humCat_banter":"ジョーク・冗談","humCat_softno":"やんわり断る","humCat_idiom":"慣用句・ことわざ","humCat_social":"飲み会・社会生活","litHeroKicker":"🔄 直訳 vs 自然な韓国語 · 200組","litHeroTitle":"そのまま訳すと、ちょっと変","litHeroSub":"不自然な直訳韓国語と自然な韓国語を200組 — なぜ変なのかを一行で解説。","litHeroStats":"200組 · 5カテゴリ · お試し20","litCountTpl":"{n} 組","litMetaHint":"お試し20組 · 残り180はProで解放","litMetaPro":"Proですべての200組が解放済み","litDataNote":"解説は英語で表示されます。","litProNoteT":"残り180組をProで解放","litProNoteS":"お試し20組を開放 — 残り180は5カテゴリ。","litLockAria":"この組と残り179をMalPop Proで解放","litWrongTag":"❌ 直訳（不自然）","litRightTag":"✅ 自然な韓国語","litWhyTag":"💡 なぜ","litEmpty":"条件に合う組がありません。","litCat_grammar":"助詞・文法","litCat_honorific":"敬語・敬称","litCat_wordorder":"語順・省略","litCat_vocab":"単語選び","litCat_idiom":"自然な言い回し","emgKicker":"🆘 緊急電話番号 · タップで発信","emgTitle":"韓国でつながる緊急電話","emgSub":"番号をタップすると電話アプリが開きます — 韓国のどの電話からも使えます。","emgPolice":"警察","emgPoliceSub":"犯罪・携帯紛失・緊急時","emgFire":"消防・救急","emgFireSub":"火事・救助・救急車","emgMedical":"疾病・医療相談","emgMedicalSub":"医療・感染症相談 24時間","emgTravel":"韓国観光ホットライン · 24時間","emgTravelSub":"通訳・観光案内 24時間","emgTravelAbroad":"海外からは +82-2-1330","emgDirectory":"地域電話番号案内","emgDirectorySub":"地域の電話番号案内","emgLanNote":"1330は韓国語・英語・日本語・中国語・ロシア語・ベトナム語・タイ語・マレー語で24時間対応 — 119や観光警察にもつないでもらえます。","emgTap":"タップで発信","wgKicker":"📱 旅行用 緊急壁紙 · 9:16","wgTitle":"韓国旅行の緊急ロック画面","wgSub":"韓国の緊急番号と使えるフレーズを入れた1080×1920のロック画面画像を作成 — 上部は時計用に空けてあります。","wgOptLabel":"壁紙に入れるフレーズ","wgOptPeanut":"🥜 ピーナッツ抜き","wgOptPork":"🐷 豚肉抜き","wgOptSeafood":"🦐 魚介類抜き","wgOptMild":"🌶️ 辛くしないで","wgOptVeg":"🥗 ベジタリアン（肉・魚抜き）","wgAddrLabel":"住所・ホテル名（任意）","wgAddrPh":"例：ソウル市チュン区世宗大路123","wgAddrHint":"「이 주소로 가 주세요（この住所までお願いします）」と一緒に表示されます。空欄なら省略。","wgDownload":"📱 9:16 ロック画面をダウンロード","wgShare":"📤 旅の友だちにシェア","wgShareTitle":"MalPop 韓国 緊急壁紙","wgShareText":"韓国の緊急番号とアレルギーフレーズをロック画面に — korean.malpop.com","wgPreviewAlt":"9:16 韓国緊急ロック画面のプレビュー","wgHint":"1080 × 1920 PNG · 端末内で作成、アップロードはありません。","wgSaved":"malpop-korea-emergency-wallpaper.png として保存しました。","wgShared":"壁紙の準備ができました — 送る相手を選んでください。","wgShareFallback":"この端末では共有できないため、PNGを保存しました。","wgFail":"この端末では画像を作成できませんでした。別のブラウザをお試しください。","seTabBusiness":"ビジネス","seTabHumor":"ユーモア","seTabLiteral":"自然な韓国語"},
+    "zh": {"tabBusiness":"💼 商務 (140)","tabHumor":"😂 幽默 (300)","tabLiteral":"🔄 道地韓語 (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 3次循環","pLoopAria":"連續播放3次","pBmAdd":"🔖 收藏","pBmOn":"🔖 已收藏","pBmAria":"收藏這句","pBmToast":"已收藏 — 存在這個瀏覽器中。","pBmToastOff":"已取消收藏。","pSample":"試看","srcBusiness":"商務","srcHumor":"幽默","srcLiteral":"道地韓語","bizHeroKicker":"💼 商務韓語 · 140句","bizHeroTitle":"在職場說得自然的商務韓語","bizHeroSub":"郵件與訊息、會議與報告、行程與婉拒、協商與請求、職稱與敬語，共140句。","bizHeroStats":"140句 · 5類 · 20句試看","bizCountTpl":"{n} 句","bizMetaHint":"20句可試看 · 其餘120句以 Pro 解鎖","bizMetaPro":"Pro 已解鎖全部 140 句","bizDataNote":"用法提示以英文顯示。","bizProNoteT":"以 Pro 解鎖其餘 120 句","bizProNoteS":"20句試看已開放 — 其餘120句橫跨 5 個職場分類。","bizLockAria":"以 MalPop Pro 解鎖這句與其餘 119 句","bizTipTag":"💡 用法","bizEmpty":"沒有符合篩選的句子。","bizCat_email":"郵件與訊息","bizCat_meeting":"會議與報告","bizCat_schedule":"行程與婉拒","bizCat_negotiation":"協商與請求","bizCat_titles":"職稱與敬語","humHeroKicker":"😂 幽默與潛台詞 · 300句","humHeroTitle":"韓國人真正想說的意思","humHeroSub":"讀空氣、反話、玩笑、婉拒，共300句 — 表面意思與真正含義並排看。","humHeroStats":"300句 · 6類 · 30句試看","humCountTpl":"{n} 句","humMetaHint":"30句可試看 · 其餘270句以 Pro 解鎖","humMetaPro":"Pro 已解鎖全部 300 句","humDataNote":"表面意思、真正含義與讀空氣要點以英文顯示。","humProNoteT":"以 Pro 解鎖其餘 270 句","humProNoteS":"30句試看已開放 — 其餘270句橫跨 6 個分類。","humLockAria":"以 MalPop Pro 解鎖這句與其餘 269 句","humSurfaceTag":"👀 表面意思","humRealTag":"💡 真正含義","humNunchiTag":"👃 讀空氣要點","humEmpty":"沒有符合篩選的句子。","humCat_nunchi":"讀空氣","humCat_irony":"反話・諷刺","humCat_banter":"玩笑・嘴砲","humCat_softno":"婉拒","humCat_idiom":"慣用語・俗諺","humCat_social":"聚會・社交","litHeroKicker":"🔄 直譯 vs 道地韓語 · 200組","litHeroTitle":"逐字翻譯，聽起來就是怪","litHeroSub":"200組不自然的直譯韓語與道地韓語 — 每組附一行原因說明。","litHeroStats":"200組 · 5類 · 20組試看","litCountTpl":"{n} 組","litMetaHint":"20組可試看 · 其餘180組以 Pro 解鎖","litMetaPro":"Pro 已解鎖全部 200 組","litDataNote":"解說以英文顯示。","litProNoteT":"以 Pro 解鎖其餘 180 組","litProNoteS":"20組試看已開放 — 其餘180組橫跨 5 個分類。","litLockAria":"以 MalPop Pro 解鎖這組與其餘 179 組","litWrongTag":"❌ 直譯（不自然）","litRightTag":"✅ 道地韓語","litWhyTag":"💡 原因","litEmpty":"沒有符合篩選的組別。","litCat_grammar":"助詞與文法","litCat_honorific":"敬語與尊稱","litCat_wordorder":"語序與省略","litCat_vocab":"用詞選擇","litCat_idiom":"自然說法","emgKicker":"🆘 緊急電話 · 點擊撥打","emgTitle":"在韓國能打通的緊急電話","emgSub":"點擊號碼即可開啟電話 — 韓國任何電話都能撥打。","emgPolice":"警察","emgPoliceSub":"犯罪、手機遺失、緊急狀況","emgFire":"消防與救護車","emgFireSub":"火災、救援、救護車","emgMedical":"疾病與醫療諮詢","emgMedicalSub":"醫療與傳染病諮詢 24小時","emgTravel":"韓國旅遊熱線 · 24小時","emgTravelSub":"翻譯與旅遊協助 24小時","emgTravelAbroad":"海外請撥 +82-2-1330","emgDirectory":"地區電話號碼查詢","emgDirectorySub":"查詢地區電話號碼","emgLanNote":"1330 提供韓語、英語、日語、中文、俄語、越南語、泰語與馬來語 24 小時服務 — 也能幫你轉接 119 或旅遊警察。","emgTap":"點擊撥打","wgKicker":"📱 旅行緊急桌布 · 9:16","wgTitle":"你的韓國緊急鎖屏畫面","wgSub":"製作一張 1080×1920 的鎖屏圖片，放上韓國緊急電話與必用句型 — 上方留空給時鐘。","wgOptLabel":"要放在桌布上的句子","wgOptPeanut":"🥜 不要花生","wgOptPork":"🐷 不要豬肉","wgOptSeafood":"🦐 不要海鮮","wgOptMild":"🌶️ 不要辣","wgOptVeg":"🥗 素食（不要肉與魚）","wgAddrLabel":"地址或飯店名稱（選填）","wgAddrPh":"例如：首爾市中區世宗大路123","wgAddrHint":"會與「이 주소로 가 주세요（請載我到這個地址）」一起顯示。留空則省略。","wgDownload":"📱 下載 9:16 鎖屏桌布","wgShare":"📤 分享給旅伴","wgShareTitle":"MalPop 韓國緊急桌布","wgShareText":"韓國緊急電話與過敏句型放在鎖屏上 — korean.malpop.com","wgPreviewAlt":"9:16 韓國緊急鎖屏桌布預覽","wgHint":"1080 × 1920 PNG · 在你的裝置上製作，不會上傳任何資料。","wgSaved":"已存成 malpop-korea-emergency-wallpaper.png","wgShared":"桌布已準備好 — 選擇要傳送的對象。","wgShareFallback":"此裝置不支援分享，已改為儲存 PNG。","wgFail":"此裝置無法產生圖片，請換一個瀏覽器試試。","seTabBusiness":"商務","seTabHumor":"幽默","seTabLiteral":"道地韓語"},
+    "es": {"tabBusiness":"💼 Negocios (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Natural (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 Bucle ×3","pLoopAria":"Reproducir 3 veces seguidas","pBmAdd":"🔖 Guardar","pBmOn":"🔖 Guardado","pBmAria":"Guardar esta frase en marcadores","pBmToast":"Guardado en marcadores — se guarda en este navegador.","pBmToastOff":"Marcador eliminado.","pSample":"MUESTRA","srcBusiness":"Negocios","srcHumor":"Humor","srcLiteral":"Natural","bizHeroKicker":"💼 COREANO DE NEGOCIOS · 140 FRASES","bizHeroTitle":"Coreano de trabajo que suena natural","bizHeroSub":"140 frases de oficina: correos y mensajería, reuniones e informes, agendas y negativas, negociación y peticiones, cargos y tratamientos.","bizHeroStats":"140 frases · 5 categorías · 20 de muestra","bizCountTpl":"{n} frases","bizMetaHint":"20 frases de muestra abiertas para probar · 120 más con Pro","bizMetaPro":"Las 140 frases desbloqueadas con Pro","bizDataNote":"Los consejos de uso se muestran en inglés.","bizProNoteT":"Desbloquea las otras 120 frases con Pro","bizProNoteS":"20 frases de muestra abiertas para probar — 120 más en 5 categorías de oficina.","bizLockAria":"Desbloquea esta frase y 119 más con MalPop Pro","bizTipTag":"💡 Cómo usarla","bizEmpty":"Ninguna frase coincide con ese filtro.","bizCat_email":"Correo y mensajería","bizCat_meeting":"Reuniones e informes","bizCat_schedule":"Agendas y negativas","bizCat_negotiation":"Negociación y peticiones","bizCat_titles":"Cargos y tratamientos","humHeroKicker":"😂 HUMOR Y SIGNIFICADO OCULTO · 300 FRASES","humHeroTitle":"Lo que los coreanos realmente quieren decir","humHeroSub":"300 frases de nunchi, ironía, bromas y negativas suaves: el significado superficial y el real, lado a lado.","humHeroStats":"300 frases · 6 categorías · 30 de muestra","humCountTpl":"{n} frases","humMetaHint":"30 frases de muestra abiertas para probar · 270 más con Pro","humMetaPro":"Las 300 frases desbloqueadas con Pro","humDataNote":"Los significados superficiales, el real y las notas de nunchi se muestran en inglés.","humProNoteT":"Desbloquea las otras 270 frases con Pro","humProNoteS":"30 frases de muestra abiertas para probar — 270 más en 6 categorías.","humLockAria":"Desbloquea esta frase y 269 más con MalPop Pro","humSurfaceTag":"👀 Significado superficial","humRealTag":"💡 Lo que realmente dicen","humNunchiTag":"👃 Punto de nunchi","humEmpty":"Ninguna frase coincide con ese filtro.","humCat_nunchi":"Nunchi","humCat_irony":"Ironía","humCat_banter":"Bromas y chistes","humCat_softno":"Negativa suave","humCat_idiom":"Modismos","humCat_social":"Vida social","litHeroKicker":"🔄 LITERAL vs NATURAL · 200 PARES","litHeroTitle":"No traduzcas palabra por palabra","litHeroSub":"200 pares: el coreano literal que suena raro y el coreano natural, con una línea de por qué.","litHeroStats":"200 pares · 5 categorías · 20 de muestra","litCountTpl":"{n} pares","litMetaHint":"20 pares de muestra abiertos para probar · 180 más con Pro","litMetaPro":"Los 200 pares desbloqueados con Pro","litDataNote":"Las explicaciones se muestran en inglés.","litProNoteT":"Desbloquea los otros 180 pares con Pro","litProNoteS":"20 pares de muestra abiertos para probar — 180 más en 5 categorías.","litLockAria":"Desbloquea este par y 179 más con MalPop Pro","litWrongTag":"❌ Literal (suena raro)","litRightTag":"✅ Coreano natural","litWhyTag":"💡 Por qué","litEmpty":"Ningún par coincide con ese filtro.","litCat_grammar":"Partículas y gramática","litCat_honorific":"Honoríficos","litCat_wordorder":"Orden y omisión","litCat_vocab":"Elección de palabra","litCat_idiom":"Expresión natural","emgKicker":"🆘 TELÉFONOS DE EMERGENCIA · TOCA PARA LLAMAR","emgTitle":"Teléfonos de emergencia que funcionan en Corea","emgSub":"Toca un número para abrir el marcador — funciona desde cualquier teléfono en Corea.","emgPolice":"Policía","emgPoliceSub":"Delitos, móvil perdido, emergencias","emgFire":"Bomberos y ambulancia","emgFireSub":"Incendios, rescate, ambulancia","emgMedical":"Enfermedades y consulta médica","emgMedicalSub":"Consulta médica e infecciosa 24 h","emgTravel":"Línea turística de Corea · 24 h","emgTravelSub":"Interpretación y ayuda al viajero 24 h","emgTravelAbroad":"Desde el extranjero: +82-2-1330","emgDirectory":"Información de teléfonos locales","emgDirectorySub":"Números telefónicos locales","emgLanNote":"1330 atiende 24 horas en coreano, inglés, japonés, chino, ruso, vietnamita, tailandés y malayo — y te conecta con 119 o la policía turística.","emgTap":"Toca para llamar","wgKicker":"📱 FONDO DE EMERGENCIA PARA VIAJAR · 9:16","wgTitle":"Tu pantalla de bloqueo de emergencia para Corea","wgSub":"Crea una imagen de bloqueo de 1080 × 1920 con los teléfonos de emergencia de Corea y las frases que necesitas — la parte superior queda libre para el reloj.","wgOptLabel":"Frases para mostrar en tu fondo","wgOptPeanut":"🥜 Sin cacahuetes","wgOptPork":"🐷 Sin cerdo","wgOptSeafood":"🦐 Sin mariscos","wgOptMild":"🌶️ No picante","wgOptVeg":"🥗 Vegetariano (sin carne ni pescado)","wgAddrLabel":"Dirección o nombre del hotel (opcional)","wgAddrPh":"p. ej. 123 Sejong-daero, Jung-gu, Seúl","wgAddrHint":"Se muestra con '이 주소로 가 주세요' (Lléveme a esta dirección). Déjalo vacío para omitir.","wgDownload":"📱 Descargar fondo de bloqueo 9:16","wgShare":"📤 Compartir con tu compañero de viaje","wgShareTitle":"Fondo de emergencia de MalPop Corea","wgShareText":"Teléfonos de emergencia de Corea + frases de alergia en tu bloqueo — korean.malpop.com","wgPreviewAlt":"Vista previa del fondo de bloqueo 9:16 de emergencia de Corea","wgHint":"PNG 1080 × 1920 · creado en tu dispositivo, no se sube nada.","wgSaved":"Fondo guardado como malpop-korea-emergency-wallpaper.png","wgShared":"Fondo listo — elige a quién enviárselo.","wgShareFallback":"Compartir no está disponible en este dispositivo, así que se guardó el PNG.","wgFail":"No se pudo crear la imagen en este dispositivo. Prueba con otro navegador.","seTabBusiness":"Negocios","seTabHumor":"Humor","seTabLiteral":"Natural"},
+    "id": {"tabBusiness":"💼 Bisnis (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Alami (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 Ulang ×3","pLoopAria":"Putar 3 kali berturut-turut","pBmAdd":"🔖 Simpan","pBmOn":"🔖 Tersimpan","pBmAria":"Simpan kalimat ini ke penanda","pBmToast":"Tersimpan di penanda — disimpan di browser ini.","pBmToastOff":"Penanda dihapus.","pSample":"CONTOH","srcBusiness":"Bisnis","srcHumor":"Humor","srcLiteral":"Alami","bizHeroKicker":"💼 BAHASA KOREA BISNIS · 140 KALIMAT","bizHeroTitle":"Bahasa Korea bisnis yang terdengar pas di kantor","bizHeroSub":"140 kalimat kerja — email & pesan, rapat & laporan, jadwal & penolakan, negosiasi & permintaan, jabatan & sapaan hormat.","bizHeroStats":"140 kalimat · 5 kategori · 20 contoh","bizCountTpl":"{n} kalimat","bizMetaHint":"20 kalimat contoh bisa dicoba · 120 lagi dengan Pro","bizMetaPro":"Semua 140 kalimat terbuka dengan Pro","bizDataNote":"Tips penggunaan ditampilkan dalam bahasa Inggris.","bizProNoteT":"Buka 120 kalimat lainnya dengan Pro","bizProNoteS":"20 kalimat contoh terbuka untuk dicoba — 120 lagi di 5 kategori kerja.","bizLockAria":"Buka kalimat ini dan 119 lainnya dengan MalPop Pro","bizTipTag":"💡 Cara pakai","bizEmpty":"Tidak ada kalimat yang cocok dengan filter itu.","bizCat_email":"Email & Pesan","bizCat_meeting":"Rapat & Laporan","bizCat_schedule":"Jadwal & Penolakan","bizCat_negotiation":"Negosiasi & Permintaan","bizCat_titles":"Jabatan & Sapaan Hormat","humHeroKicker":"😂 HUMOR & MAKNA TERSEMBUNYI · 300 KALIMAT","humHeroTitle":"Apa yang sebenarnya dimaksud orang Korea","humHeroSub":"300 kalimat berisi nunchi, ironi, candaan, dan penolakan halus — makna permukaan dan makna asli berdampingan.","humHeroStats":"300 kalimat · 6 kategori · 30 contoh","humCountTpl":"{n} kalimat","humMetaHint":"30 kalimat contoh bisa dicoba · 270 lagi dengan Pro","humMetaPro":"Semua 300 kalimat terbuka dengan Pro","humDataNote":"Makna permukaan, makna asli, dan poin nunchi ditampilkan dalam bahasa Inggris.","humProNoteT":"Buka 270 kalimat lainnya dengan Pro","humProNoteS":"30 kalimat contoh terbuka untuk dicoba — 270 lagi di 6 kategori.","humLockAria":"Buka kalimat ini dan 269 lainnya dengan MalPop Pro","humSurfaceTag":"👀 Makna permukaan","humRealTag":"💡 Maksud sebenarnya","humNunchiTag":"👃 Poin nunchi","humEmpty":"Tidak ada kalimat yang cocok dengan filter itu.","humCat_nunchi":"Nunchi","humCat_irony":"Ironi","humCat_banter":"Candaan & Godaan","humCat_softno":"Penolakan halus","humCat_idiom":"Idiom","humCat_social":"Kehidupan sosial","litHeroKicker":"🔄 HARFIAH vs ALAMI · 200 PASANG","litHeroTitle":"Jangan terjemahkan kata per kata","litHeroSub":"200 pasang — bahasa Korea harfiah yang canggung dan bahasa Korea alami, dengan satu baris alasannya.","litHeroStats":"200 pasang · 5 kategori · 20 contoh","litCountTpl":"{n} pasang","litMetaHint":"20 pasang contoh bisa dicoba · 180 lagi dengan Pro","litMetaPro":"Semua 200 pasang terbuka dengan Pro","litDataNote":"Penjelasan ditampilkan dalam bahasa Inggris.","litProNoteT":"Buka 180 pasang lainnya dengan Pro","litProNoteS":"20 pasang contoh terbuka untuk dicoba — 180 lagi di 5 kategori.","litLockAria":"Buka pasangan ini dan 179 lainnya dengan MalPop Pro","litWrongTag":"❌ Harfiah (terdengar aneh)","litRightTag":"✅ Bahasa Korea alami","litWhyTag":"💡 Kenapa","litEmpty":"Tidak ada pasangan yang cocok dengan filter itu.","litCat_grammar":"Partikel & Tata Bahasa","litCat_honorific":"Bentuk Hormat","litCat_wordorder":"Urutan & Penghilangan","litCat_vocab":"Pilihan Kata","litCat_idiom":"Ungkapan Alami","emgKicker":"🆘 NOMOR DARURAT · KETUK UNTUK MENELPON","emgTitle":"Nomor darurat yang berfungsi di Korea","emgSub":"Ketuk nomor untuk membuka panggilan telepon — berfungsi dari ponsel apa pun di Korea.","emgPolice":"Polisi","emgPoliceSub":"Kejahatan, ponsel hilang, darurat","emgFire":"Pemadam Kebakaran & Ambulans","emgFireSub":"Kebakaran, penyelamatan, ambulans","emgMedical":"Penyakit & Konsultasi Medis","emgMedicalSub":"Konsultasi medis & infeksi 24 jam","emgTravel":"Hotline Wisata Korea · 24 jam","emgTravelSub":"Penerjemahan & bantuan wisata 24 jam","emgTravelAbroad":"Dari luar negeri: +82-2-1330","emgDirectory":"Informasi Nomor Lokal","emgDirectorySub":"Nomor telepon lokal","emgLanNote":"1330 melayani 24 jam dalam bahasa Korea, Inggris, Jepang, Mandarin, Rusia, Vietnam, Thailand, dan Melayu — dan bisa menyambungkanmu ke 119 atau polisi wisata.","emgTap":"Ketuk untuk menelpon","wgKicker":"📱 WALLPAPER DARURAT PERJALANAN · 9:16","wgTitle":"Layar kunci darurat Korea-mu","wgSub":"Buat gambar layar kunci 1080 × 1920 berisi nomor darurat Korea dan kalimat yang kamu butuhkan — bagian atas dibiarkan kosong untuk jam.","wgOptLabel":"Kalimat yang ditampilkan di wallpaper","wgOptPeanut":"🥜 Tanpa kacang","wgOptPork":"🐷 Tanpa babi","wgOptSeafood":"🦐 Tanpa makanan laut","wgOptMild":"🌶️ Jangan pedas","wgOptVeg":"🥗 Vegetarian (tanpa daging & ikan)","wgAddrLabel":"Alamat atau nama hotel (opsional)","wgAddrPh":"mis. 123 Sejong-daero, Jung-gu, Seoul","wgAddrHint":"Ditampilkan bersama '이 주소로 가 주세요' (Antar saya ke alamat ini). Kosongkan untuk melewati.","wgDownload":"📱 Unduh Wallpaper Layar Kunci 9:16","wgShare":"📤 Bagikan ke teman perjalanan","wgShareTitle":"Wallpaper Darurat MalPop Korea","wgShareText":"Nomor darurat Korea + kalimat alergi untuk layar kuncimu — korean.malpop.com","wgPreviewAlt":"Pratinjau wallpaper layar kunci darurat Korea 9:16","wgHint":"PNG 1080 × 1920 · dibuat di perangkatmu, tidak ada yang diunggah.","wgSaved":"Wallpaper disimpan sebagai malpop-korea-emergency-wallpaper.png","wgShared":"Wallpaper siap — pilih siapa yang mau dikirimi.","wgShareFallback":"Berbagi tidak tersedia di perangkat ini, jadi PNG disimpan sebagai gantinya.","wgFail":"Tidak bisa membuat gambar di perangkat ini. Coba browser lain.","seTabBusiness":"Bisnis","seTabHumor":"Humor","seTabLiteral":"Alami"},
+    "vi": {"tabBusiness":"💼 Công sở (140)","tabHumor":"😂 Hài hước (300)","tabLiteral":"🔄 Tự nhiên (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 Lặp ×3","pLoopAria":"Phát 3 lần liên tiếp","pBmAdd":"🔖 Lưu","pBmOn":"🔖 Đã lưu","pBmAria":"Lưu câu này vào dấu trang","pBmToast":"Đã lưu vào dấu trang — lưu trong trình duyệt này.","pBmToastOff":"Đã bỏ dấu trang.","pSample":"XEM THỬ","srcBusiness":"Công sở","srcHumor":"Hài hước","srcLiteral":"Tự nhiên","bizHeroKicker":"💼 TIẾNG HÀN CÔNG SỞ · 140 CÂU","bizHeroTitle":"Tiếng Hàn công sở nghe tự nhiên nơi làm việc","bizHeroSub":"140 câu công sở — email & tin nhắn, họp & báo cáo, lịch & từ chối, đàm phán & nhờ vả, chức danh & kính ngữ.","bizHeroStats":"140 câu · 5 nhóm · 20 câu xem thử","bizCountTpl":"{n} câu","bizMetaHint":"20 câu xem thử · 120 câu nữa với Pro","bizMetaPro":"Đã mở khóa cả 140 câu với Pro","bizDataNote":"Mẹo sử dụng được hiển thị bằng tiếng Anh.","bizProNoteT":"Mở khóa 120 câu còn lại với Pro","bizProNoteS":"20 câu xem thử đang mở — 120 câu nữa thuộc 5 nhóm công sở.","bizLockAria":"Mở khóa câu này và 119 câu nữa với MalPop Pro","bizTipTag":"💡 Cách dùng","bizEmpty":"Không có câu nào khớp bộ lọc đó.","bizCat_email":"Email & Tin nhắn","bizCat_meeting":"Họp & Báo cáo","bizCat_schedule":"Lịch & Từ chối","bizCat_negotiation":"Đàm phán & Nhờ vả","bizCat_titles":"Chức danh & Kính ngữ","humHeroKicker":"😂 HÀI HƯỚC & ẨN Ý · 300 CÂU","humHeroTitle":"Người Hàn thực sự muốn nói gì","humHeroSub":"300 câu về nunchi, nói ngược, đùa giỡn và từ chối khéo — nghĩa bề mặt và nghĩa thật đặt cạnh nhau.","humHeroStats":"300 câu · 6 nhóm · 30 câu xem thử","humCountTpl":"{n} câu","humMetaHint":"30 câu xem thử · 270 câu nữa với Pro","humMetaPro":"Đã mở khóa cả 300 câu với Pro","humDataNote":"Nghĩa bề mặt, nghĩa thật và điểm nunchi được hiển thị bằng tiếng Anh.","humProNoteT":"Mở khóa 270 câu còn lại với Pro","humProNoteS":"30 câu xem thử đang mở — 270 câu nữa thuộc 6 nhóm.","humLockAria":"Mở khóa câu này và 269 câu nữa với MalPop Pro","humSurfaceTag":"👀 Nghĩa bề mặt","humRealTag":"💡 Ý thật sự","humNunchiTag":"👃 Điểm nunchi","humEmpty":"Không có câu nào khớp bộ lọc đó.","humCat_nunchi":"Nunchi","humCat_irony":"Nói ngược","humCat_banter":"Đùa giỡn","humCat_softno":"Từ chối khéo","humCat_idiom":"Thành ngữ","humCat_social":"Đời sống xã hội","litHeroKicker":"🔄 DỊCH SÁT vs TỰ NHIÊN · 200 CẶP","litHeroTitle":"Đừng dịch từng chữ","litHeroSub":"200 cặp — tiếng Hàn dịch sát nghe gượng và tiếng Hàn tự nhiên, kèm một dòng lý do.","litHeroStats":"200 cặp · 5 nhóm · 20 cặp xem thử","litCountTpl":"{n} cặp","litMetaHint":"20 cặp xem thử · 180 cặp nữa với Pro","litMetaPro":"Đã mở khóa cả 200 cặp với Pro","litDataNote":"Giải thích được hiển thị bằng tiếng Anh.","litProNoteT":"Mở khóa 180 cặp còn lại với Pro","litProNoteS":"20 cặp xem thử đang mở — 180 cặp nữa thuộc 5 nhóm.","litLockAria":"Mở khóa cặp này và 179 cặp nữa với MalPop Pro","litWrongTag":"❌ Dịch sát (nghe gượng)","litRightTag":"✅ Tiếng Hàn tự nhiên","litWhyTag":"💡 Vì sao","litEmpty":"Không có cặp nào khớp bộ lọc đó.","litCat_grammar":"Tiểu từ & Ngữ pháp","litCat_honorific":"Kính ngữ","litCat_wordorder":"Trật tự & Lược bỏ","litCat_vocab":"Chọn từ","litCat_idiom":"Cách nói tự nhiên","emgKicker":"🆘 SỐ KHẨN CẤP · CHẠM ĐỂ GỌI","emgTitle":"Số khẩn cấp gọi được tại Hàn Quốc","emgSub":"Chạm vào số để mở bàn phím điện thoại — dùng được trên mọi điện thoại tại Hàn Quốc.","emgPolice":"Cảnh sát","emgPoliceSub":"Tội phạm, mất điện thoại, khẩn cấp","emgFire":"Cứu hỏa & Cấp cứu","emgFireSub":"Hỏa hoạn, cứu hộ, xe cấp cứu","emgMedical":"Bệnh & Tư vấn Y tế","emgMedicalSub":"Tư vấn y tế & bệnh truyền nhiễm 24h","emgTravel":"Đường dây du lịch Hàn Quốc · 24h","emgTravelSub":"Phiên dịch & hỗ trợ du lịch 24h","emgTravelAbroad":"Từ nước ngoài: +82-2-1330","emgDirectory":"Tra cứu số điện thoại địa phương","emgDirectorySub":"Số điện thoại địa phương","emgLanNote":"1330 trực 24h bằng tiếng Hàn, Anh, Nhật, Trung, Nga, Việt, Thái và Mã Lai — và có thể kết nối bạn với 119 hoặc cảnh sát du lịch.","emgTap":"Chạm để gọi","wgKicker":"📱 HÌNH NỀN KHẨN CẤP KHI ĐI DU LỊCH · 9:16","wgTitle":"Màn hình khóa khẩn cấp cho Hàn Quốc","wgSub":"Tạo ảnh màn hình khóa 1080 × 1920 với số khẩn cấp Hàn Quốc và những câu bạn cần — phần trên để trống cho đồng hồ.","wgOptLabel":"Câu hiển thị trên hình nền","wgOptPeanut":"🥜 Không đậu phộng","wgOptPork":"🐷 Không thịt heo","wgOptSeafood":"🦐 Không hải sản","wgOptMild":"🌶️ Không cay","wgOptVeg":"🥗 Ăn chay (không thịt, không cá)","wgAddrLabel":"Địa chỉ hoặc tên khách sạn (tùy chọn)","wgAddrPh":"vd. 123 Sejong-daero, Jung-gu, Seoul","wgAddrHint":"Hiển thị cùng '이 주소로 가 주세요' (Làm ơn đưa tôi đến địa chỉ này). Để trống để bỏ qua.","wgDownload":"📱 Tải hình nền khóa màn hình 9:16","wgShare":"📤 Chia sẻ với bạn đồng hành","wgShareTitle":"Hình nền khẩn cấp MalPop Hàn Quốc","wgShareText":"Số khẩn cấp Hàn Quốc + câu dị ứng cho màn hình khóa — korean.malpop.com","wgPreviewAlt":"Xem trước hình nền khóa màn hình khẩn cấp Hàn Quốc 9:16","wgHint":"PNG 1080 × 1920 · tạo ngay trên thiết bị, không tải gì lên.","wgSaved":"Đã lưu hình nền thành malpop-korea-emergency-wallpaper.png","wgShared":"Hình nền đã sẵn sàng — chọn người muốn gửi.","wgShareFallback":"Thiết bị này không hỗ trợ chia sẻ, nên PNG đã được lưu thay thế.","wgFail":"Không thể tạo ảnh trên thiết bị này. Hãy thử trình duyệt khác.","seTabBusiness":"Công sở","seTabHumor":"Hài hước","seTabLiteral":"Tự nhiên"},
+    "th": {"tabBusiness":"💼 ธุรกิจ (140)","tabHumor":"😂 อารมณ์ขัน (300)","tabLiteral":"🔄 เป็นธรรมชาติ (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 เล่นซ้ำ ×3","pLoopAria":"เล่นต่อเนื่อง 3 ครั้ง","pBmAdd":"🔖 บันทึก","pBmOn":"🔖 บันทึกแล้ว","pBmAria":"บันทึกประโยคนี้","pBmToast":"บันทึกแล้ว — เก็บไว้ในเบราว์เซอร์นี้","pBmToastOff":"ลบบุ๊กมาร์กแล้ว","pSample":"ตัวอย่าง","srcBusiness":"ธุรกิจ","srcHumor":"อารมณ์ขัน","srcLiteral":"เป็นธรรมชาติ","bizHeroKicker":"💼 ภาษาเกาหลีธุรกิจ · 140 ประโยค","bizHeroTitle":"ภาษาเกาหลีธุรกิจที่ฟังดูเป็นธรรมชาติในที่ทำงาน","bizHeroSub":"140 ประโยคในที่ทำงาน — อีเมลและแชต การประชุมและรายงาน ตารางเวลาและการปฏิเสธ การเจรจาและการขอร้อง ตำแหน่งและคำสุภาพ","bizHeroStats":"140 ประโยค · 5 หมวด · 20 ตัวอย่าง","bizCountTpl":"{n} ประโยค","bizMetaHint":"20 ประโยคทดลองได้ · อีก 120 ด้วย Pro","bizMetaPro":"ปลดล็อกครบทั้ง 140 ประโยคด้วย Pro","bizDataNote":"เคล็ดลับการใช้แสดงเป็นภาษาอังกฤษ","bizProNoteT":"ปลดล็อกอีก 120 ประโยคด้วย Pro","bizProNoteS":"20 ประโยคตัวอย่างเปิดให้ทดลอง — อีก 120 อยู่ใน 5 หมวดที่ทำงาน","bizLockAria":"ปลดล็อกประโยคนี้และอีก 119 ด้วย MalPop Pro","bizTipTag":"💡 วิธีใช้","bizEmpty":"ไม่มีประโยคที่ตรงกับตัวกรองนี้","bizCat_email":"อีเมลและแชต","bizCat_meeting":"การประชุมและรายงาน","bizCat_schedule":"ตารางเวลาและการปฏิเสธ","bizCat_negotiation":"การเจรจาและการขอร้อง","bizCat_titles":"ตำแหน่งและคำสุภาพ","humHeroKicker":"😂 อารมณ์ขันและความหมายแฝง · 300 ประโยค","humHeroTitle":"สิ่งที่คนเกาหลีหมายถึงจริง ๆ","humHeroSub":"300 ประโยคทั้งนุนชิ การพูดประชด การเล่นมุก และการปฏิเสธแบบนุ่มนวล — ความหมายผิวเผินกับความหมายจริงวางคู่กัน","humHeroStats":"300 ประโยค · 6 หมวด · 30 ตัวอย่าง","humCountTpl":"{n} ประโยค","humMetaHint":"30 ประโยคทดลองได้ · อีก 270 ด้วย Pro","humMetaPro":"ปลดล็อกครบทั้ง 300 ประโยคด้วย Pro","humDataNote":"ความหมายผิวเผิน ความหมายจริง และจุดนุนชิแสดงเป็นภาษาอังกฤษ","humProNoteT":"ปลดล็อกอีก 270 ประโยคด้วย Pro","humProNoteS":"30 ประโยคตัวอย่างเปิดให้ทดลอง — อีก 270 อยู่ใน 6 หมวด","humLockAria":"ปลดล็อกประโยคนี้และอีก 269 ด้วย MalPop Pro","humSurfaceTag":"👀 ความหมายผิวเผิน","humRealTag":"💡 ความหมายจริง","humNunchiTag":"👃 จุดนุนชิ","humEmpty":"ไม่มีประโยคที่ตรงกับตัวกรองนี้","humCat_nunchi":"นุนชิ","humCat_irony":"พูดประชด","humCat_banter":"มุกขำ ๆ","humCat_softno":"ปฏิเสธแบบนุ่มนวล","humCat_idiom":"สำนวน","humCat_social":"ชีวิตสังคมนัดหมาย","litHeroKicker":"🔄 แปลตรงตัว vs เป็นธรรมชาติ · 200 คู่","litHeroTitle":"อย่าแปลทีละคำ","litHeroSub":"200 คู่ — ภาษาเกาหลีแปลตรงตัวที่ฟังดูไม่เป็นธรรมชาติ กับภาษาเกาหลีที่เป็นธรรมชาติ พร้อมเหตุผลหนึ่งบรรทัด","litHeroStats":"200 คู่ · 5 หมวด · 20 ตัวอย่าง","litCountTpl":"{n} คู่","litMetaHint":"20 คู่ทดลองได้ · อีก 180 ด้วย Pro","litMetaPro":"ปลดล็อกครบทั้ง 200 คู่ด้วย Pro","litDataNote":"คำอธิบายแสดงเป็นภาษาอังกฤษ","litProNoteT":"ปลดล็อกอีก 180 คู่ด้วย Pro","litProNoteS":"20 คู่ตัวอย่างเปิดให้ทดลอง — อีก 180 อยู่ใน 5 หมวด","litLockAria":"ปลดล็อกคู่นี้และอีก 179 ด้วย MalPop Pro","litWrongTag":"❌ แปลตรงตัว (ฟังดูแปลก)","litRightTag":"✅ ภาษาเกาหลีเป็นธรรมชาติ","litWhyTag":"💡 เพราะอะไร","litEmpty":"ไม่มีคู่ที่ตรงกับตัวกรองนี้","litCat_grammar":"คำช่วยและไวยากรณ์","litCat_honorific":"คำสุภาพ","litCat_wordorder":"ลำดับคำและการละคำ","litCat_vocab":"การเลือกคำ","litCat_idiom":"สำนวนที่เป็นธรรมชาติ","emgKicker":"🆘 เบอร์ฉุกเฉิน · แตะเพื่อโทร","emgTitle":"เบอร์ฉุกเฉินที่ใช้ได้ในเกาหลี","emgSub":"แตะที่เบอร์เพื่อเปิดแป้นโทรศัพท์ — ใช้ได้จากโทรศัพท์ทุกเครื่องในเกาหลี","emgPolice":"ตำรวจ","emgPoliceSub":"อาชญากรรม โทรศัพท์หาย ฉุกเฉิน","emgFire":"ดับเพลิงและรถพยาบาล","emgFireSub":"ไฟไหม้ กู้ภัย รถพยาบาล","emgMedical":"โรคและคำปรึกษาทางการแพทย์","emgMedicalSub":"ปรึกษาการแพทย์และโรคติดเชื้อ 24 ชม.","emgTravel":"สายด่วนท่องเที่ยวเกาหลี · 24 ชม.","emgTravelSub":"ล่ามและช่วยเหลือนักท่องเที่ยว 24 ชม.","emgTravelAbroad":"จากต่างประเทศ: +82-2-1330","emgDirectory":"สอบถามเบอร์โทรในพื้นที่","emgDirectorySub":"เบอร์โทรในพื้นที่","emgLanNote":"1330 ให้บริการ 24 ชม. เป็นภาษาเกาหลี อังกฤษ ญี่ปุ่น จีน รัสเซีย เวียดนาม ไทย และมาเลย์ — และต่อสายถึง 119 หรือตำรวจท่องเที่ยวได้","emgTap":"แตะเพื่อโทร","wgKicker":"📱 วอลเปเปอร์ฉุกเฉินสำหรับเดินทาง · 9:16","wgTitle":"หน้าจอล็อกฉุกเฉินเกาหลีของคุณ","wgSub":"สร้างภาพหน้าจอล็อก 1080 × 1920 พร้อมเบอร์ฉุกเฉินเกาหลีและประโยคที่ต้องใช้ — ส่วนบนเว้นว่างไว้ให้นาฬิกา","wgOptLabel":"ประโยคที่จะแสดงบนวอลเปเปอร์","wgOptPeanut":"🥜 ไม่ใส่ถั่วลิสง","wgOptPork":"🐷 ไม่ใส่หมู","wgOptSeafood":"🦐 ไม่ใส่อาหารทะเล","wgOptMild":"🌶️ ไม่เผ็ด","wgOptVeg":"🥗 มังสวิรัติ (ไม่เนื้อ ไม่ปลา)","wgAddrLabel":"ที่อยู่หรือชื่อโรงแรม (ไม่บังคับ)","wgAddrPh":"เช่น 123 Sejong-daero, Jung-gu, Seoul","wgAddrHint":"จะแสดงพร้อม '이 주소로 가 주세요' (พาไปที่อยู่นี้ครับ/ค่ะ) เว้นว่างเพื่อข้าม","wgDownload":"📱 ดาวน์โหลดวอลเปเปอร์ล็อกหน้าจอ 9:16","wgShare":"📤 แชร์ให้เพื่อนร่วมทาง","wgShareTitle":"วอลเปเปอร์ฉุกเฉิน MalPop เกาหลี","wgShareText":"เบอร์ฉุกเฉินเกาหลี + ประโยคแพ้อาหารสำหรับหน้าจอล็อก — korean.malpop.com","wgPreviewAlt":"ตัวอย่างวอลเปเปอร์หน้าจอล็อกฉุกเฉินเกาหลี 9:16","wgHint":"PNG 1080 × 1920 · สร้างบนอุปกรณ์ของคุณ ไม่มีการอัปโหลด","wgSaved":"บันทึกวอลเปเปอร์เป็น malpop-korea-emergency-wallpaper.png แล้ว","wgShared":"วอลเปเปอร์พร้อมแล้ว — เลือกคนที่จะส่งให้","wgShareFallback":"อุปกรณ์นี้ไม่รองรับการแชร์ จึงบันทึกเป็น PNG แทน","wgFail":"สร้างภาพบนอุปกรณ์นี้ไม่ได้ ลองใช้เบราว์เซอร์อื่น","seTabBusiness":"ธุรกิจ","seTabHumor":"อารมณ์ขัน","seTabLiteral":"เป็นธรรมชาติ"},
+    "pt": {"tabBusiness":"💼 Negócios (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Natural (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 Repetir ×3","pLoopAria":"Tocar 3 vezes seguidas","pBmAdd":"🔖 Salvar","pBmOn":"🔖 Salvo","pBmAria":"Salvar esta frase nos favoritos","pBmToast":"Salvo nos favoritos — guardado neste navegador.","pBmToastOff":"Removido dos favoritos.","pSample":"AMOSTRA","srcBusiness":"Negócios","srcHumor":"Humor","srcLiteral":"Natural","bizHeroKicker":"💼 COREANO DE NEGÓCIOS · 140 FRASES","bizHeroTitle":"Coreano de trabalho que soa natural","bizHeroSub":"140 frases de trabalho — e-mails e mensagens, reuniões e relatórios, agenda e recusas, negociação e pedidos, cargos e tratamentos.","bizHeroStats":"140 frases · 5 categorias · 20 amostras","bizCountTpl":"{n} frases","bizMetaHint":"20 frases de amostra abertas para testar · 120 mais com Pro","bizMetaPro":"As 140 frases liberadas com Pro","bizDataNote":"As dicas de uso são exibidas em inglês.","bizProNoteT":"Libere as outras 120 frases com Pro","bizProNoteS":"20 frases de amostra abertas para testar — 120 mais em 5 categorias de trabalho.","bizLockAria":"Libere esta frase e mais 119 com MalPop Pro","bizTipTag":"💡 Como usar","bizEmpty":"Nenhuma frase corresponde a esse filtro.","bizCat_email":"E-mail e mensagens","bizCat_meeting":"Reuniões e relatórios","bizCat_schedule":"Agenda e recusas","bizCat_negotiation":"Negociação e pedidos","bizCat_titles":"Cargos e tratamentos","humHeroKicker":"😂 HUMOR E SIGNIFICADO OCULTO · 300 FRASES","humHeroTitle":"O que os coreanos realmente querem dizer","humHeroSub":"300 frases de nunchi, ironia, brincadeiras e recusas sutis — o significado de superfície e o real, lado a lado.","humHeroStats":"300 frases · 6 categorias · 30 amostras","humCountTpl":"{n} frases","humMetaHint":"30 frases de amostra abertas para testar · 270 mais com Pro","humMetaPro":"As 300 frases liberadas com Pro","humDataNote":"Significados de superfície, o significado real e as notas de nunchi são exibidos em inglês.","humProNoteT":"Libere as outras 270 frases com Pro","humProNoteS":"30 frases de amostra abertas para testar — 270 mais em 6 categorias.","humLockAria":"Libere esta frase e mais 269 com MalPop Pro","humSurfaceTag":"👀 Significado de superfície","humRealTag":"💡 O que realmente querem dizer","humNunchiTag":"👃 Ponto de nunchi","humEmpty":"Nenhuma frase corresponde a esse filtro.","humCat_nunchi":"Nunchi","humCat_irony":"Ironia","humCat_banter":"Brincadeiras e piadas","humCat_softno":"Recusa sutil","humCat_idiom":"Expressões","humCat_social":"Vida social","litHeroKicker":"🔄 LITERAL vs NATURAL · 200 PARES","litHeroTitle":"Não traduza palavra por palavra","litHeroSub":"200 pares — o coreano literal que soa estranho e o coreano natural, com uma linha explicando por quê.","litHeroStats":"200 pares · 5 categorias · 20 amostras","litCountTpl":"{n} pares","litMetaHint":"20 pares de amostra abertos para testar · 180 mais com Pro","litMetaPro":"Os 200 pares liberados com Pro","litDataNote":"As explicações são exibidas em inglês.","litProNoteT":"Libere os outros 180 pares com Pro","litProNoteS":"20 pares de amostra abertos para testar — 180 mais em 5 categorias.","litLockAria":"Libere este par e mais 179 com MalPop Pro","litWrongTag":"❌ Literal (soa estranho)","litRightTag":"✅ Coreano natural","litWhyTag":"💡 Por quê","litEmpty":"Nenhum par corresponde a esse filtro.","litCat_grammar":"Partículas e gramática","litCat_honorific":"Tratamentos honoríficos","litCat_wordorder":"Ordem e omissão","litCat_vocab":"Escolha de palavra","litCat_idiom":"Fraseado natural","emgKicker":"🆘 TELEFONES DE EMERGÊNCIA · TOQUE PARA LIGAR","emgTitle":"Telefones de emergência que funcionam na Coreia","emgSub":"Toque em um número para abrir o discador — funciona em qualquer telefone na Coreia.","emgPolice":"Polícia","emgPoliceSub":"Crimes, celular perdido, emergências","emgFire":"Bombeiros e ambulância","emgFireSub":"Incêndio, resgate, ambulância","emgMedical":"Doenças e orientação médica","emgMedicalSub":"Orientação médica e infecciosa 24 h","emgTravel":"Linha turística da Coreia · 24 h","emgTravelSub":"Interpretação e ajuda ao viajante 24 h","emgTravelAbroad":"Do exterior: +82-2-1330","emgDirectory":"Informação de telefones locais","emgDirectorySub":"Números de telefone locais","emgLanNote":"O 1330 atende 24 horas em coreano, inglês, japonês, chinês, russo, vietnamita, tailandês e malaio — e pode conectar você ao 119 ou à polícia turística.","emgTap":"Toque para ligar","wgKicker":"📱 PAPEL DE PAREDE DE EMERGÊNCIA · 9:16","wgTitle":"Sua tela de bloqueio de emergência para a Coreia","wgSub":"Crie uma imagem de bloqueio 1080 × 1920 com os telefones de emergência da Coreia e as frases que você precisa — o topo fica livre para o relógio.","wgOptLabel":"Frases para mostrar no papel de parede","wgOptPeanut":"🥜 Sem amendoim","wgOptPork":"🐷 Sem carne de porco","wgOptSeafood":"🦐 Sem frutos do mar","wgOptMild":"🌶️ Não picante","wgOptVeg":"🥗 Vegetariano (sem carne nem peixe)","wgAddrLabel":"Endereço ou nome do hotel (opcional)","wgAddrPh":"ex.: 123 Sejong-daero, Jung-gu, Seul","wgAddrHint":"Aparece com '이 주소로 가 주세요' (Leve-me a este endereço). Deixe vazio para omitir.","wgDownload":"📱 Baixar papel de parede de bloqueio 9:16","wgShare":"📤 Compartilhar com o companheiro de viagem","wgShareTitle":"Papel de parede de emergência MalPop Coreia","wgShareText":"Telefones de emergência da Coreia + frases de alergia para a tela de bloqueio — korean.malpop.com","wgPreviewAlt":"Prévia do papel de parede de bloqueio de emergência 9:16 da Coreia","wgHint":"PNG 1080 × 1920 · feito no seu aparelho, nada é enviado.","wgSaved":"Papel de parede salvo como malpop-korea-emergency-wallpaper.png","wgShared":"Papel de parede pronto — escolha para quem enviar.","wgShareFallback":"O compartilhamento não está disponível neste aparelho, então o PNG foi salvo.","wgFail":"Não foi possível criar a imagem neste aparelho. Tente outro navegador.","seTabBusiness":"Negócios","seTabHumor":"Humor","seTabLiteral":"Natural"},
+    "fr": {"tabBusiness":"💼 Affaires (140)","tabHumor":"😂 Humour (300)","tabLiteral":"🔄 Naturel (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 Boucle ×3","pLoopAria":"Lire 3 fois de suite","pBmAdd":"🔖 Favori","pBmOn":"🔖 Enregistré","pBmAria":"Ajouter cette phrase aux favoris","pBmToast":"Ajouté aux favoris — enregistré dans ce navigateur.","pBmToastOff":"Retiré des favoris.","pSample":"APERÇU","srcBusiness":"Affaires","srcHumor":"Humour","srcLiteral":"Naturel","bizHeroKicker":"💼 CORÉEN DES AFFAIRES · 140 PHRASES","bizHeroTitle":"Un coréen professionnel qui sonne juste au travail","bizHeroSub":"140 phrases de bureau — e-mails et messagerie, réunions et rapports, plannings et refus, négociation et demandes, titres et formules de politesse.","bizHeroStats":"140 phrases · 5 catégories · 20 aperçus","bizCountTpl":"{n} phrases","bizMetaHint":"20 phrases d'aperçu à essayer · 120 de plus avec Pro","bizMetaPro":"Les 140 phrases débloquées avec Pro","bizDataNote":"Les conseils d'usage sont affichés en anglais.","bizProNoteT":"Débloquez les 120 autres phrases avec Pro","bizProNoteS":"20 phrases d'aperçu ouvertes à l'essai — 120 de plus dans 5 catégories de bureau.","bizLockAria":"Débloquez cette phrase et 119 autres avec MalPop Pro","bizTipTag":"💡 Comment l'utiliser","bizEmpty":"Aucune phrase ne correspond à ce filtre.","bizCat_email":"E-mail et messagerie","bizCat_meeting":"Réunions et rapports","bizCat_schedule":"Plannings et refus","bizCat_negotiation":"Négociation et demandes","bizCat_titles":"Titres et formules de politesse","humHeroKicker":"😂 HUMOUR ET SENS CACHÉ · 300 PHRASES","humHeroTitle":"Ce que les Coréens veulent vraiment dire","humHeroSub":"300 phrases de nunchi, d'ironie, de blagues et de refus polis — le sens de surface et le vrai sens, côte à côte.","humHeroStats":"300 phrases · 6 catégories · 30 aperçus","humCountTpl":"{n} phrases","humMetaHint":"30 phrases d'aperçu à essayer · 270 de plus avec Pro","humMetaPro":"Les 300 phrases débloquées avec Pro","humDataNote":"Les sens de surface, le vrai sens et les notes de nunchi sont affichés en anglais.","humProNoteT":"Débloquez les 270 autres phrases avec Pro","humProNoteS":"30 phrases d'aperçu ouvertes à l'essai — 270 de plus dans 6 catégories.","humLockAria":"Débloquez cette phrase et 269 autres avec MalPop Pro","humSurfaceTag":"👀 Sens de surface","humRealTag":"💡 Ce qu'ils veulent vraiment dire","humNunchiTag":"👃 Point de nunchi","humEmpty":"Aucune phrase ne correspond à ce filtre.","humCat_nunchi":"Nunchi","humCat_irony":"Ironie","humCat_banter":"Blagues et taquineries","humCat_softno":"Refus poli","humCat_idiom":"Expressions","humCat_social":"Vie sociale","litHeroKicker":"🔄 LITTÉRAL vs NATUREL · 200 PAIRES","litHeroTitle":"Ne traduisez pas mot à mot","litHeroSub":"200 paires — le coréen littéral qui sonne faux et le coréen naturel, avec une ligne d'explication.","litHeroStats":"200 paires · 5 catégories · 20 aperçus","litCountTpl":"{n} paires","litMetaHint":"20 paires d'aperçu à essayer · 180 de plus avec Pro","litMetaPro":"Les 200 paires débloquées avec Pro","litDataNote":"Les explications sont affichées en anglais.","litProNoteT":"Débloquez les 180 autres paires avec Pro","litProNoteS":"20 paires d'aperçu ouvertes à l'essai — 180 de plus dans 5 catégories.","litLockAria":"Débloquez cette paire et 179 autres avec MalPop Pro","litWrongTag":"❌ Littéral (sonne faux)","litRightTag":"✅ Coréen naturel","litWhyTag":"💡 Pourquoi","litEmpty":"Aucune paire ne correspond à ce filtre.","litCat_grammar":"Particules et grammaire","litCat_honorific":"Formules de politesse","litCat_wordorder":"Ordre et omission","litCat_vocab":"Choix du mot","litCat_idiom":"Tournure naturelle","emgKicker":"🆘 NUMÉROS D'URGENCE · TOUCHEZ POUR APPELER","emgTitle":"Les numéros d'urgence qui marchent en Corée","emgSub":"Touchez un numéro pour ouvrir le clavier téléphonique — fonctionne sur tout téléphone en Corée.","emgPolice":"Police","emgPoliceSub":"Crimes, téléphone perdu, urgences","emgFire":"Pompiers et ambulance","emgFireSub":"Incendie, secours, ambulance","emgMedical":"Maladies et conseil médical","emgMedicalSub":"Conseil médical et maladies infectieuses 24 h","emgTravel":"Ligne touristique de Corée · 24 h","emgTravelSub":"Interprétation et aide aux voyageurs 24 h","emgTravelAbroad":"Depuis l'étranger : +82-2-1330","emgDirectory":"Renseignements téléphoniques locaux","emgDirectorySub":"Numéros de téléphone locaux","emgLanNote":"Le 1330 répond 24 h/24 en coréen, anglais, japonais, chinois, russe, vietnamien, thaï et malais — et peut vous mettre en relation avec le 119 ou la police touristique.","emgTap":"Touchez pour appeler","wgKicker":"📱 FOND D'ÉCRAN D'URGENCE VOYAGE · 9:16","wgTitle":"Votre écran de verrouillage d'urgence pour la Corée","wgSub":"Créez une image de verrouillage 1080 × 1920 avec les numéros d'urgence coréens et les phrases utiles — le haut reste libre pour l'horloge.","wgOptLabel":"Phrases à afficher sur votre fond d'écran","wgOptPeanut":"🥜 Sans arachides","wgOptPork":"🐷 Sans porc","wgOptSeafood":"🦐 Sans fruits de mer","wgOptMild":"🌶️ Pas épicé","wgOptVeg":"🥗 Végétarien (sans viande ni poisson)","wgAddrLabel":"Adresse ou nom de l'hôtel (facultatif)","wgAddrPh":"ex. 123 Sejong-daero, Jung-gu, Séoul","wgAddrHint":"Affiché avec '이 주소로 가 주세요' (Merci de m'emmener à cette adresse). Laissez vide pour l'omettre.","wgDownload":"📱 Télécharger le fond d'écran de verrouillage 9:16","wgShare":"📤 Partager avec un compagnon de voyage","wgShareTitle":"Fond d'écran d'urgence MalPop Corée","wgShareText":"Numéros d'urgence coréens + phrases d'allergie sur votre écran de verrouillage — korean.malpop.com","wgPreviewAlt":"Aperçu du fond d'écran de verrouillage d'urgence 9:16 Corée","wgHint":"PNG 1080 × 1920 · créé sur votre appareil, rien n'est envoyé.","wgSaved":"Fond d'écran enregistré sous malpop-korea-emergency-wallpaper.png","wgShared":"Fond d'écran prêt — choisissez à qui l'envoyer.","wgShareFallback":"Le partage n'est pas disponible sur cet appareil, le PNG a donc été enregistré.","wgFail":"Impossible de créer l'image sur cet appareil. Essayez un autre navigateur.","seTabBusiness":"Affaires","seTabHumor":"Humour","seTabLiteral":"Naturel"},
+    "de": {"tabBusiness":"💼 Business (140)","tabHumor":"😂 Humor (300)","tabLiteral":"🔄 Natürlich (200)","pListen":"🔊 1.0x","pSlow":"🐢 0.8x","pLoop":"🔁 Schleife ×3","pLoopAria":"Dreimal hintereinander abspielen","pBmAdd":"🔖 Merken","pBmOn":"🔖 Gemerkt","pBmAria":"Diese Zeile merken","pBmToast":"Gemerkt — in diesem Browser gespeichert.","pBmToastOff":"Lesezeichen entfernt.","pSample":"PROBE","srcBusiness":"Business","srcHumor":"Humor","srcLiteral":"Natürlich","bizHeroKicker":"💼 BUSINESS-KOREANISCH · 140 SÄTZE","bizHeroTitle":"Business-Koreanisch, das bei der Arbeit richtig klingt","bizHeroSub":"140 Sätze fürs Büro — E-Mails & Messenger, Meetings & Berichte, Termine & Absagen, Verhandeln & Bitten, Titel & Höflichkeitsformen.","bizHeroStats":"140 Sätze · 5 Kategorien · 20 Proben","bizCountTpl":"{n} Sätze","bizMetaHint":"20 Probensätze zum Ausprobieren · 120 weitere mit Pro","bizMetaPro":"Alle 140 Sätze mit Pro freigeschaltet","bizDataNote":"Anwendungstipps werden auf Englisch angezeigt.","bizProNoteT":"Die anderen 120 Sätze mit Pro freischalten","bizProNoteS":"20 Probensätze sind offen zum Ausprobieren — 120 weitere in 5 Büro-Kategorien.","bizLockAria":"Diesen Satz und 119 weitere mit MalPop Pro freischalten","bizTipTag":"💡 So verwendest du es","bizEmpty":"Keine Sätze passen zu diesem Filter.","bizCat_email":"E-Mail & Messenger","bizCat_meeting":"Meetings & Berichte","bizCat_schedule":"Termine & Absagen","bizCat_negotiation":"Verhandeln & Bitten","bizCat_titles":"Titel & Höflichkeitsformen","humHeroKicker":"😂 HUMOR & VERSTECKTE BEDEUTUNG · 300 SÄTZE","humHeroTitle":"Was Koreaner wirklich meinen","humHeroSub":"300 Sätze voller Nunchi, Ironie, Sprüche und sanfter Absagen — wörtliche Bedeutung und eigentliche Bedeutung nebeneinander.","humHeroStats":"300 Sätze · 6 Kategorien · 30 Proben","humCountTpl":"{n} Sätze","humMetaHint":"30 Probensätze zum Ausprobieren · 270 weitere mit Pro","humMetaPro":"Alle 300 Sätze mit Pro freigeschaltet","humDataNote":"Oberflächenbedeutung, eigentliche Bedeutung und Nunchi-Hinweise werden auf Englisch angezeigt.","humProNoteT":"Die anderen 270 Sätze mit Pro freischalten","humProNoteS":"30 Probensätze sind offen zum Ausprobieren — 270 weitere in 6 Kategorien.","humLockAria":"Diesen Satz und 269 weitere mit MalPop Pro freischalten","humSurfaceTag":"👀 Wörtliche Bedeutung","humRealTag":"💡 Was sie wirklich meinen","humNunchiTag":"👃 Nunchi-Hinweis","humEmpty":"Keine Sätze passen zu diesem Filter.","humCat_nunchi":"Nunchi","humCat_irony":"Ironie","humCat_banter":"Sprüche & Neckerei","humCat_softno":"Sanfte Absage","humCat_idiom":"Redewendungen","humCat_social":"Geselliges Leben","litHeroKicker":"🔄 WÖRTLICH vs NATÜRLICH · 200 PAARE","litHeroTitle":"Nicht Wort für Wort übersetzen","litHeroSub":"200 Paare — das holprige wörtliche Koreanisch und das natürliche Koreanisch, mit einer Zeile Begründung.","litHeroStats":"200 Paare · 5 Kategorien · 20 Proben","litCountTpl":"{n} Paare","litMetaHint":"20 Probenpaare zum Ausprobieren · 180 weitere mit Pro","litMetaPro":"Alle 200 Paare mit Pro freigeschaltet","litDataNote":"Erklärungen werden auf Englisch angezeigt.","litProNoteT":"Die anderen 180 Paare mit Pro freischalten","litProNoteS":"20 Probenpaare sind offen zum Ausprobieren — 180 weitere in 5 Kategorien.","litLockAria":"Dieses Paar und 179 weitere mit MalPop Pro freischalten","litWrongTag":"❌ Wörtlich (klingt seltsam)","litRightTag":"✅ Natürliches Koreanisch","litWhyTag":"💡 Warum","litEmpty":"Keine Paare passen zu diesem Filter.","litCat_grammar":"Partikeln & Grammatik","litCat_honorific":"Höflichkeitsformen","litCat_wordorder":"Wortstellung & Weglassen","litCat_vocab":"Wortwahl","litCat_idiom":"Natürliche Formulierung","emgKicker":"🆘 NOTRUFE · TIPPEN ZUM ANRUFEN","emgTitle":"Notrufnummern, die in Korea funktionieren","emgSub":"Tippe auf eine Nummer, um die Wählhilfe zu öffnen — funktioniert von jedem Telefon in Korea.","emgPolice":"Polizei","emgPoliceSub":"Straftaten, verlorenes Handy, Notfälle","emgFire":"Feuerwehr & Rettungswagen","emgFireSub":"Brand, Rettung, Krankenwagen","emgMedical":"Krankheit & medizinische Beratung","emgMedicalSub":"Medizinische & Infektionsberatung 24 h","emgTravel":"Korea-Reisehotline · 24 h","emgTravelSub":"Dolmetschen & Reisehilfe 24 h","emgTravelAbroad":"Aus dem Ausland: +82-2-1330","emgDirectory":"Örtliche Telefonauskunft","emgDirectorySub":"Örtliche Telefonnummern","emgLanNote":"1330 ist rund um die Uhr auf Koreanisch, Englisch, Japanisch, Chinesisch, Russisch, Vietnamesisch, Thai und Malaiisch erreichbar — und verbindet dich mit 119 oder der Touristenpolizei.","emgTap":"Tippen zum Anrufen","wgKicker":"📱 NOTFALL-SPERRBILD FÜR REISEN · 9:16","wgTitle":"Dein Korea-Notfall-Sperrbildschirm","wgSub":"Erstelle ein Sperrbildschirm-Bild in 1080 × 1920 mit Koreas Notrufnummern und den nötigen Sätzen — oben bleibt Platz für die Uhr.","wgOptLabel":"Sätze für dein Hintergrundbild","wgOptPeanut":"🥜 Ohne Erdnüsse","wgOptPork":"🐷 Ohne Schweinefleisch","wgOptSeafood":"🦐 Ohne Meeresfrüchte","wgOptMild":"🌶️ Nicht scharf","wgOptVeg":"🥗 Vegetarisch (ohne Fleisch & Fisch)","wgAddrLabel":"Adresse oder Hotelname (optional)","wgAddrPh":"z. B. 123 Sejong-daero, Jung-gu, Seoul","wgAddrHint":"Wird mit '이 주소로 가 주세요' (Bitte bringen Sie mich zu dieser Adresse) angezeigt. Leer lassen zum Auslassen.","wgDownload":"📱 9:16-Sperrbild herunterladen","wgShare":"📤 Mit deinem Reisebuddy teilen","wgShareTitle":"MalPop Korea Notfall-Hintergrund","wgShareText":"Koreas Notrufnummern + Allergiesätze für deinen Sperrbildschirm — korean.malpop.com","wgPreviewAlt":"Vorschau des 9:16-Notfall-Sperrbildschirms für Korea","wgHint":"1080 × 1920 PNG · direkt auf deinem Gerät erstellt, nichts wird hochgeladen.","wgSaved":"Hintergrund gespeichert als malpop-korea-emergency-wallpaper.png","wgShared":"Hintergrund bereit — wähle aus, wem du es schickst.","wgShareFallback":"Teilen ist auf diesem Gerät nicht verfügbar, daher wurde das PNG gespeichert.","wgFail":"Das Bild konnte auf diesem Gerät nicht erstellt werden. Probiere einen anderen Browser.","seTabBusiness":"Business","seTabHumor":"Humor","seTabLiteral":"Natürlich"}
+  };
+  Object.keys(PARITY_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(PARITY_I18N[code]).forEach(function (key) { I18N[code][key] = PARITY_I18N[code][key]; });
+  });
+
   /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
   var KIT_GROUPS = [
     { id: 'maps', emoji: '🗺️', key: 'kitGroupMaps', sub: 'kitGroupMapsSub' },
@@ -3102,7 +3123,8 @@
   /* ───────── Pagination — render 24 cards first, "Show more (N left)" reveals the next 24 ───────── */
   var PAGE_SIZE = 24;
   var shownCount = { dialects: PAGE_SIZE, survival: PAGE_SIZE, patterns: PAGE_SIZE, compare: PAGE_SIZE, slang: PAGE_SIZE, cinema: PAGE_SIZE, kpop: PAGE_SIZE };
-  function resetShown(key) { shownCount[key] = (key === 'tone' ? TONE_PAGE : PAGE_SIZE); }
+  function pageSizeFor(key) { return (key === 'business' || key === 'humor' || key === 'literal') ? PARITY_PAGE : (key === 'tone' ? TONE_PAGE : PAGE_SIZE); }
+  function resetShown(key) { shownCount[key] = pageSizeFor(key); }
   function moreText(key, total) {
     var left = Math.max(0, total - shownCount[key]);
     return String(t('showMore') || 'Show more ({n} left)').replace('{n}', left);
@@ -3182,6 +3204,14 @@
     $$('[data-i18n-html]').forEach(function (el) {
       var k = el.getAttribute('data-i18n-html');
       if (typeof I18N[lang][k] === 'string') el.innerHTML = I18N[lang][k];
+    });
+    $$('[data-i18n-ph]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-ph');
+      if (typeof I18N[lang][k] === 'string') el.setAttribute('placeholder', I18N[lang][k]);
+    });
+    $$('[data-i18n-aria]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-aria');
+      if (typeof I18N[lang][k] === 'string') el.setAttribute('aria-label', I18N[lang][k]);
     });
     var toggle = $('#phonToggle');
     if (toggle) toggle.setAttribute('aria-label', t('phonTitle'));
@@ -5386,6 +5416,558 @@
     if (em) em.hidden = items.length > 0;
   }
 
+  /* ───────── 💼 Business Korean 140 · 😂 Humor & Hidden Meaning 300 · 🔄 Literal vs Natural 200 (2026-12-28) ─────────
+     kr.malpop.com 3대 카테고리를 korean.malpop.com 의 10개 UI 언어 구조에 맞춰 추가.
+     Data: data-business-140.js (window.MALPOP_KR_BUSINESS) · data-humor-300.js (window.MALPOP_KR_HUMOR) ·
+     data-literal-200.js (window.MALPOP_KR_LITERAL) — lazy-loaded the first time each tab opens. Never on initial load.
+     SAMPLE: first 4 lines of every Business category (20) · first 5 of every Humor category (30) · first 4 of every
+     Literal category (20). The rest unlock with MalPop Pro. Each card: 🔊 1.0x · 🐢 0.8x · 🔁 3× Loop · 🔖 Bookmark ·
+     ＋ Review (SRS 1·3·7·14) · SAMPLE / 👑 PRO. No MP3 — every line speaks through the app's TTS chain (Web Speech ko-KR). */
+  var BZ = null, HM = null, LT = null;
+  var bizReady = false, bizLoading = false, bizWaiters = [];
+  var humReady = false, humLoading = false, humWaiters = [];
+  var litReady = false, litLoading = false, litWaiters = [];
+  var BIZ_CATS = ['email', 'meeting', 'schedule', 'negotiation', 'titles'];
+  var BIZ_ICONS = { email: '✉️', meeting: '📊', schedule: '📅', negotiation: '🤝', titles: '👔' };
+  var HUM_CATS = ['nunchi', 'irony', 'banter', 'softno', 'idiom', 'social'];
+  var HUM_ICONS = { nunchi: '👀', irony: '🙃', banter: '😂', softno: '🙅', idiom: '💬', social: '🍻' };
+  var LIT_CATS = ['grammar', 'honorific', 'wordorder', 'vocab', 'idiom'];
+  var LIT_ICONS = { grammar: '🧩', honorific: '🎩', wordorder: '🔀', vocab: '📝', idiom: '💬' };
+  var bizFilter = 'all', humFilter = 'all', litFilter = 'all';
+  var PARITY_PAGE = 12;
+  var LS_BM = 'malpop_kr_bookmarks_v1';
+  shownCount.business = PARITY_PAGE; shownCount.humor = PARITY_PAGE; shownCount.literal = PARITY_PAGE;
+
+  function bizList() { return (BZ && BZ.items) ? BZ.items : []; }
+  function humList() { return (HM && HM.items) ? HM.items : []; }
+  function litList() { return (LT && LT.items) ? LT.items : []; }
+  function bizUnlocked(it) { return !!(it && (it.tier === 'sample' || isPro())); }
+  function humUnlocked(it) { return !!(it && (it.tier === 'sample' || isPro())); }
+  function litUnlocked(it) { return !!(it && (it.tier === 'sample' || isPro())); }
+  function bizCatLabel(cid) { return (BIZ_ICONS[cid] || '💼') + ' ' + t('bizCat_' + cid); }
+  function humCatLabel(cid) { return (HUM_ICONS[cid] || '😂') + ' ' + t('humCat_' + cid); }
+  function litCatLabel(cid) { return (LIT_ICONS[cid] || '🔄') + ' ' + t('litCat_' + cid); }
+  function parityCount(tplKey, n) { return String(t(tplKey) || '{n}').replace('{n}', n); }
+
+  function initBizData() { if (bizReady || !BZ) return; bizReady = true; }
+  function ensureBusiness(cb) {
+    if (bizReady) { if (cb) cb(); return; }
+    if (cb) bizWaiters.push(cb);
+    if (bizLoading) return;
+    bizLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-business-140.js';
+    sc.async = true;
+    sc.onload = function () {
+      bizLoading = false;
+      BZ = window.MALPOP_KR_BUSINESS;
+      initBizData();
+      var ws = bizWaiters; bizWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[business]', e); } });
+      document.dispatchEvent(new Event('malpop:business-ready'));
+    };
+    sc.onerror = function () { bizLoading = false; console.error('MalPop Korean: data-business-140.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+  function initHumData() { if (humReady || !HM) return; humReady = true; }
+  function ensureHumor(cb) {
+    if (humReady) { if (cb) cb(); return; }
+    if (cb) humWaiters.push(cb);
+    if (humLoading) return;
+    humLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-humor-300.js';
+    sc.async = true;
+    sc.onload = function () {
+      humLoading = false;
+      HM = window.MALPOP_KR_HUMOR;
+      initHumData();
+      var ws = humWaiters; humWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[humor]', e); } });
+      document.dispatchEvent(new Event('malpop:humor-ready'));
+    };
+    sc.onerror = function () { humLoading = false; console.error('MalPop Korean: data-humor-300.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+  function initLitData() { if (litReady || !LT) return; litReady = true; }
+  function ensureLiteral(cb) {
+    if (litReady) { if (cb) cb(); return; }
+    if (cb) litWaiters.push(cb);
+    if (litLoading) return;
+    litLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-literal-200.js';
+    sc.async = true;
+    sc.onload = function () {
+      litLoading = false;
+      LT = window.MALPOP_KR_LITERAL;
+      initLitData();
+      var ws = litWaiters; litWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[literal]', e); } });
+      document.dispatchEvent(new Event('malpop:literal-ready'));
+    };
+    sc.onerror = function () { litLoading = false; console.error('MalPop Korean: data-literal-200.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  /* ── 🔖 Bookmarks (this browser only · localStorage malpop_kr_bookmarks_v1) ── */
+  var bmSet = null;
+  function readBookmarks() {
+    if (bmSet) return bmSet;
+    var arr = [];
+    try { arr = JSON.parse(store.get(LS_BM) || '[]'); } catch (e) { arr = []; }
+    if (!Array.isArray(arr)) arr = [];
+    bmSet = {};
+    arr.forEach(function (k) { if (typeof k === 'string' && k) bmSet[k] = true; });
+    return bmSet;
+  }
+  function saveBookmarks() { store.set(LS_BM, JSON.stringify(Object.keys(readBookmarks()))); }
+  function bmHas(key) { return !!readBookmarks()[key]; }
+  function bmCount() { return Object.keys(readBookmarks()).length; }
+  function refreshBmButtons() {
+    $$('[data-bm]').forEach(function (b) {
+      var on = bmHas(b.getAttribute('data-bm'));
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? t('pBmOn') : t('pBmAdd');
+    });
+  }
+  function toggleBookmark(key) {
+    var s = readBookmarks();
+    if (s[key]) { delete s[key]; saveBookmarks(); refreshBmButtons(); showToast(t('pBmToastOff')); return false; }
+    s[key] = true; saveBookmarks(); refreshBmButtons(); showToast(t('pBmToast')); questStep('save'); return true;
+  }
+
+  /* ── 🔁 3× Loop (speaks the same line 3 times in a row through the TTS chain) ── */
+  var loopState = null;
+  function stopLoop() {
+    if (!loopState) return;
+    var lb = loopState.btn;
+    loopState.cancelled = true; loopState = null;
+    if (lb) { lb.classList.remove('is-playing'); lb.textContent = t('pLoop'); }
+  }
+  function playLoop(btn) {
+    var text = btn.getAttribute('data-loop-speak');
+    if (!text) return;
+    if (loopState && loopState.btn === btn) { stopLoop(); return; }
+    stopLoop();
+    stopPackAudio(); stopAudio();
+    var st = { btn: btn, i: 0, cancelled: false };
+    loopState = st;
+    if (playingBtn) { try { playingBtn.classList.remove('is-playing'); } catch (e) {} playingBtn = null; }
+    btn.classList.add('is-playing');
+    questStep('listen');
+    function step() {
+      if (st.cancelled) return;
+      st.i++;
+      btn.textContent = '🔁 ' + st.i + '/3';
+      speakPhrase({ text: text, rate: 1, clip: null }, function (result) {
+        if (st.cancelled) return;
+        if (result !== 'done') {
+          btn.classList.remove('is-playing'); btn.textContent = t('pLoop'); loopState = null;
+          showToast(t('toastNoAudio')); return;
+        }
+        if (st.i >= 3) {
+          btn.classList.remove('is-playing'); btn.textContent = t('pLoop'); loopState = null; return;
+        }
+        window.setTimeout(step, 320);
+      });
+    }
+    step();
+  }
+
+  /* ── shared action row ── */
+  function parityActsHTML(ko, key) {
+    var on = bmHas(key);
+    return '<div class="actions parity-acts">' +
+      '<button class="act act-primary" type="button" data-speak="' + esc(ko) + '" data-rate="1" aria-label="' + esc(t('listen') + ': ' + ko) + '">' + esc(t('pListen')) + '</button>' +
+      '<button class="act act-soft" type="button" data-speak="' + esc(ko) + '" data-rate="0.8" aria-label="' + esc(t('actSlow') + ': ' + ko) + '">' + esc(t('pSlow')) + '</button>' +
+      '<button class="act act-ink parity-loop" type="button" data-loop-speak="' + esc(ko) + '" aria-label="' + esc(t('pLoopAria') + ': ' + ko) + '">' + esc(t('pLoop')) + '</button>' +
+      '<button class="act parity-bm' + (on ? ' is-on' : '') + '" type="button" data-bm="' + esc(key) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t('pBmAria')) + '">' + esc(on ? t('pBmOn') : t('pBmAdd')) + '</button>' +
+      srsBtnHTML(key) +
+    '</div>';
+  }
+  function parityProNoteHTML(reason, tKey, sKey) {
+    return '<button class="tone-pro-btn" type="button" data-pro-open="' + esc(reason) + '">' +
+      '<span class="tpb-ico" aria-hidden="true">👑</span>' +
+      '<span class="tpb-txt"><b>' + esc(t(tKey)) + '</b><small>' + esc(t(sKey)) + '</small></span>' +
+      '<span class="lock-arrow" aria-hidden="true">›</span>' +
+    '</button>';
+  }
+  function parityNum(it) { return '#' + String(it.id || '').split('-')[1]; }
+
+  /* ── 💼 Business ── */
+  function bizFiltered() { return bizList().filter(function (it) { return bizFilter === 'all' || it.cat === bizFilter; }); }
+  function bizPillsHTML() {
+    var list = bizList();
+    var html = '<button class="pill' + (bizFilter === 'all' ? ' is-active' : '') + '" type="button" data-biz-cat="all">' + esc(t('all')) + ' · ' + list.length + '</button>';
+    BIZ_CATS.forEach(function (cid) {
+      var n = 0; for (var i = 0; i < list.length; i++) if (list[i].cat === cid) n++;
+      html += '<button class="pill' + (bizFilter === cid ? ' is-active' : '') + '" type="button" data-biz-cat="' + cid + '">' + esc(bizCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function bizCardHTML(it) {
+    var unlocked = bizUnlocked(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + esc(parityNum(it)) + '</span>' +
+      '<span class="chip sit-chip">' + esc(bizCatLabel(it.cat)) + '</span>' +
+      (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="pc-sample parity-sample">' + esc(t('pSample')) + '</span>' : '') : '<span class="pro-badge">👑 PRO</span>') +
+    '</div>';
+    if (!unlocked) {
+      return '<article class="card parity-card biz-card is-locked" data-biz-id="' + esc(it.id) + '" data-pro-open="business" role="button" tabindex="0" aria-label="' + esc(it.ko + ' — ' + t('bizLockAria')) + '">' +
+        top +
+        '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+        '<p class="parity-rom phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(it.rom) + '</p>' +
+        '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
+        '<button class="lock-row" type="button" data-pro-open="business"><span>' + esc(t('bizLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card parity-card biz-card" data-biz-id="' + esc(it.id) + '">' +
+      top +
+      '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+      '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
+      '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('bizTipTag')) + '</span><p lang="en" translate="no">' + esc(it.tip) + '</p></div>' +
+      parityActsHTML(it.ko, 'biz:' + it.id) +
+    '</article>';
+  }
+  function renderBizPills() { if (!bizReady) return; var host = $('#bizPills'); if (host) host.innerHTML = bizPillsHTML(); }
+  function renderBusiness() {
+    if (!bizReady) return;
+    var items = bizFiltered();
+    var list = $('#bizList'); if (!list) return;
+    renderBizPills();
+    var cnt = $('#bizCount'); if (cnt) cnt.textContent = parityCount('bizCountTpl', items.length);
+    var hint = $('#bizMetaHint'); if (hint) hint.textContent = isPro() ? t('bizMetaPro') : t('bizMetaHint');
+    var dn = $('#bizDataNote'); if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#bizProNote');
+    if (pn) { if (isPro()) { pn.hidden = true; pn.innerHTML = ''; } else { pn.hidden = false; pn.innerHTML = parityProNoteHTML('business', 'bizProNoteT', 'bizProNoteS'); } }
+    list.innerHTML = items.slice(0, shownCount.business).map(bizCardHTML).join('');
+    var em = $('#bizEmpty'); if (em) em.hidden = items.length > 0;
+    updateMore('business', items.length);
+  }
+
+  /* ── 😂 Humor & Hidden Meaning ── */
+  function humFiltered() { return humList().filter(function (it) { return humFilter === 'all' || it.cat === humFilter; }); }
+  function humPillsHTML() {
+    var list = humList();
+    var html = '<button class="pill' + (humFilter === 'all' ? ' is-active' : '') + '" type="button" data-hum-cat="all">' + esc(t('all')) + ' · ' + list.length + '</button>';
+    HUM_CATS.forEach(function (cid) {
+      var n = 0; for (var i = 0; i < list.length; i++) if (list[i].cat === cid) n++;
+      html += '<button class="pill' + (humFilter === cid ? ' is-active' : '') + '" type="button" data-hum-cat="' + cid + '">' + esc(humCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function humCardHTML(it) {
+    var unlocked = humUnlocked(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + esc(parityNum(it)) + '</span>' +
+      '<span class="chip sit-chip">' + esc(humCatLabel(it.cat)) + '</span>' +
+      (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="pc-sample parity-sample">' + esc(t('pSample')) + '</span>' : '') : '<span class="pro-badge">👑 PRO</span>') +
+    '</div>';
+    var head = '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>';
+    var surface = '<div class="hm-box hm-surface"><span class="hm-tag">' + esc(t('humSurfaceTag')) + '</span><p lang="en" translate="no">' + esc(it.literal) + '</p></div>';
+    if (!unlocked) {
+      return '<article class="card parity-card hum-card is-locked" data-hum-id="' + esc(it.id) + '" data-pro-open="humor" role="button" tabindex="0" aria-label="' + esc(it.ko + ' — ' + t('humLockAria')) + '">' +
+        top + head + surface +
+        '<div class="hm-box hm-real is-blurred" aria-hidden="true"><span class="hm-tag">' + esc(t('humRealTag')) + '</span><p lang="en" translate="no">' + esc(it.en) + '</p></div>' +
+        '<button class="lock-row" type="button" data-pro-open="humor"><span>' + esc(t('humLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card parity-card hum-card" data-hum-id="' + esc(it.id) + '">' +
+      top + head +
+      surface +
+      '<div class="hm-box hm-real"><span class="hm-tag">' + esc(t('humRealTag')) + '</span><p lang="en" translate="no">' + esc(it.en) + '</p></div>' +
+      '<div class="hm-box hm-nunchi"><span class="hm-tag">' + esc(t('humNunchiTag')) + '</span><p lang="en" translate="no">' + esc(it.nunchi) + '</p></div>' +
+      parityActsHTML(it.ko, 'hum:' + it.id) +
+    '</article>';
+  }
+  function renderHumPills() { if (!humReady) return; var host = $('#humPills'); if (host) host.innerHTML = humPillsHTML(); }
+  function renderHumor() {
+    if (!humReady) return;
+    var items = humFiltered();
+    var list = $('#humList'); if (!list) return;
+    renderHumPills();
+    var cnt = $('#humCount'); if (cnt) cnt.textContent = parityCount('humCountTpl', items.length);
+    var hint = $('#humMetaHint'); if (hint) hint.textContent = isPro() ? t('humMetaPro') : t('humMetaHint');
+    var dn = $('#humDataNote'); if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#humProNote');
+    if (pn) { if (isPro()) { pn.hidden = true; pn.innerHTML = ''; } else { pn.hidden = false; pn.innerHTML = parityProNoteHTML('humor', 'humProNoteT', 'humProNoteS'); } }
+    list.innerHTML = items.slice(0, shownCount.humor).map(humCardHTML).join('');
+    var em = $('#humEmpty'); if (em) em.hidden = items.length > 0;
+    updateMore('humor', items.length);
+  }
+
+  /* ── 🔄 Literal vs Natural ── */
+  function litFiltered() { return litList().filter(function (it) { return litFilter === 'all' || it.cat === litFilter; }); }
+  function litPillsHTML() {
+    var list = litList();
+    var html = '<button class="pill' + (litFilter === 'all' ? ' is-active' : '') + '" type="button" data-lit-cat="all">' + esc(t('all')) + ' · ' + list.length + '</button>';
+    LIT_CATS.forEach(function (cid) {
+      var n = 0; for (var i = 0; i < list.length; i++) if (list[i].cat === cid) n++;
+      html += '<button class="pill' + (litFilter === cid ? ' is-active' : '') + '" type="button" data-lit-cat="' + cid + '">' + esc(litCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function litCardHTML(it) {
+    var unlocked = litUnlocked(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + esc(parityNum(it)) + '</span>' +
+      '<span class="chip sit-chip">' + esc(litCatLabel(it.cat)) + '</span>' +
+      (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="pc-sample parity-sample">' + esc(t('pSample')) + '</span>' : '') : '<span class="pro-badge">👑 PRO</span>') +
+    '</div>';
+    var wrong = '<div class="lit-row lit-wrong"><span class="lit-tag">' + esc(t('litWrongTag')) + '</span>' +
+      '<p class="lit-ko hangul notranslate" lang="ko" translate="no">' + esc(it.wrong) + '</p>' +
+      '<p class="lit-rom phonetic notranslate" translate="no">' + esc(it.wrongRom) + '</p></div>';
+    if (!unlocked) {
+      return '<article class="card parity-card lit-card is-locked" data-lit-id="' + esc(it.id) + '" data-pro-open="literal" role="button" tabindex="0" aria-label="' + esc(it.wrong + ' — ' + t('litLockAria')) + '">' +
+        top + wrong +
+        '<div class="lit-row lit-right is-blurred" aria-hidden="true"><span class="lit-tag">' + esc(t('litRightTag')) + '</span>' +
+          '<p class="lit-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</p>' +
+          '<p class="lit-en" lang="en" translate="no">' + esc(it.en) + '</p></div>' +
+        '<button class="lock-row" type="button" data-pro-open="literal"><span>' + esc(t('litLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card parity-card lit-card" data-lit-id="' + esc(it.id) + '">' +
+      top + wrong +
+      '<div class="lit-arrow" aria-hidden="true">↓</div>' +
+      '<div class="lit-row lit-right"><span class="lit-tag">' + esc(t('litRightTag')) + '</span>' +
+        '<p class="lit-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</p>' +
+        '<p class="lit-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+        '<p class="lit-en" lang="en" translate="no">' + esc(it.en) + '</p></div>' +
+      '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('litWhyTag')) + '</span><p lang="en" translate="no">' + esc(it.why) + '</p></div>' +
+      parityActsHTML(it.ko, 'lit:' + it.id) +
+    '</article>';
+  }
+  function renderLitPills() { if (!litReady) return; var host = $('#litPills'); if (host) host.innerHTML = litPillsHTML(); }
+  function renderLiteral() {
+    if (!litReady) return;
+    var items = litFiltered();
+    var list = $('#litList'); if (!list) return;
+    renderLitPills();
+    var cnt = $('#litCount'); if (cnt) cnt.textContent = parityCount('litCountTpl', items.length);
+    var hint = $('#litMetaHint'); if (hint) hint.textContent = isPro() ? t('litMetaPro') : t('litMetaHint');
+    var dn = $('#litDataNote'); if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#litProNote');
+    if (pn) { if (isPro()) { pn.hidden = true; pn.innerHTML = ''; } else { pn.hidden = false; pn.innerHTML = parityProNoteHTML('literal', 'litProNoteT', 'litProNoteS'); } }
+    list.innerHTML = items.slice(0, shownCount.literal).map(litCardHTML).join('');
+    var em = $('#litEmpty'); if (em) em.hidden = items.length > 0;
+    updateMore('literal', items.length);
+  }
+
+  /* ───────── 📱 9:16 Travel Emergency Wallpaper (client-side HTML5 canvas · 1080 × 1920 PNG) ─────────
+     Survival tab, right under the 🆘 tel: bar. Draws Korea's official emergency numbers (112 · 119 · 1339 · 1330),
+     the chosen allergy / diet phrases (Korean big + English small), an optional hotel address line
+     ("이 주소로 가 주세요") and the MalPop watermark. The top 28% stays empty for the lock-screen clock.
+     Nothing leaves the device: toBlob → download (malpop-korea-emergency-wallpaper.png) or navigator.share. */
+  var WG_FONT = "'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','NanumGothic',sans-serif";
+  var WG_PHRASES = {
+    peanut: { ko: '땅콩 빼주세요', en: 'No peanuts' },
+    pork: { ko: '돼지고기 빼주세요', en: 'No pork' },
+    seafood: { ko: '해산물 빼주세요', en: 'No seafood' },
+    mild: { ko: '안 맵게 해주세요', en: 'Not spicy, please' },
+    veg: { ko: '고기·생선 빼주세요', en: 'No meat or fish (vegetarian)' }
+  };
+  var WG_OPTS = ['peanut', 'pork', 'seafood', 'mild', 'veg'];
+  var WG_NUMBERS = [
+    { num: '112', ko: '경찰', en: 'Police' },
+    { num: '119', ko: '소방·구급', en: 'Fire / Ambulance' },
+    { num: '1339', ko: '감염·의료 상담', en: 'Medical advice' },
+    { num: '1330', ko: '관광통역 24h', en: 'Travel hotline' }
+  ];
+  var WG_FILE = 'malpop-korea-emergency-wallpaper.png';
+  var wgCanvas = null, wgPreview = null, wgBlob = null, wgImg = null, wgTriedLogo = false, wgReady = false;
+
+  function wgRound(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+  }
+  function wgOptsSelected() {
+    var out = [];
+    WG_OPTS.forEach(function (id) {
+      var cb = document.querySelector('#wgOpts input[data-wg-opt="' + id + '"]');
+      if (cb && cb.checked) out.push(id);
+    });
+    return out;
+  }
+  function wgAddrText() {
+    var inp = $('#wgAddr');
+    return inp ? String(inp.value || '').replace(/\s+/g, ' ').trim().slice(0, 64) : '';
+  }
+  function wgWrapLines(c, text, maxW) {
+    var words = String(text || '').split(' ');
+    var lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var trial = cur ? (cur + ' ' + words[i]) : words[i];
+      if (c.measureText(trial).width <= maxW || !cur) { cur = trial; }
+      else { lines.push(cur); cur = words[i]; }
+    }
+    if (cur) lines.push(cur);
+    return lines.slice(0, 2);
+  }
+  function wgDraw() {
+    if (!wgCanvas) { wgCanvas = document.createElement('canvas'); wgCanvas.width = 1080; wgCanvas.height = 1920; }
+    wgPreview = wgPreview || $('#wgPreview');
+    var W = 1080, H = 1920, c = wgCanvas.getContext('2d');
+    var cx = W / 2;
+    /* cream canvas — nothing drawn in the top 28% (clock zone) */
+    c.fillStyle = '#FBF5EA'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#FFF3E4'; c.fillRect(0, Math.round(H * 0.28) - 6, W, 6);
+    c.fillStyle = '#FF5E1A'; c.fillRect(0, Math.round(H * 0.28), W, 8);
+
+    var y = Math.round(H * 0.28) + 76;
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.fillStyle = '#FF5E1A'; c.font = '800 38px ' + WG_FONT;
+    c.fillText('KOREA EMERGENCY', cx, y);
+    c.fillStyle = '#1F2A44'; c.font = '900 82px ' + WG_FONT;
+    c.fillText('한국 긴급전화', cx, y + 96);
+    c.fillStyle = '#6B7488'; c.font = '600 32px ' + WG_FONT;
+    c.fillText('Emergency numbers · 24h', cx, y + 148);
+
+    /* 2 × 2 number cards */
+    var gx = 60, gy = y + 196, gap = 26, cw = (W - gx * 2 - gap) / 2, ch = 186;
+    WG_NUMBERS.forEach(function (n, i) {
+      var col = i % 2, row = Math.floor(i / 2);
+      var x = gx + col * (cw + gap), yy = gy + row * (ch + gap);
+      wgRound(c, x, yy, cw, ch, 30);
+      c.fillStyle = '#FFFFFF'; c.fill();
+      c.strokeStyle = '#F0E1C8'; c.lineWidth = 3; c.stroke();
+      c.textAlign = 'left';
+      c.fillStyle = '#FF5E1A'; c.font = '900 78px ' + WG_FONT;
+      c.fillText(n.num, x + 32, yy + 88);
+      c.fillStyle = '#1F2A44'; c.font = '800 36px ' + WG_FONT;
+      c.fillText(n.ko, x + 32, yy + 134);
+      c.fillStyle = '#6B7488'; c.font = '600 25px ' + WG_FONT;
+      c.fillText(n.en, x + 32, yy + 168);
+    });
+
+    /* phrase + address zone */
+    var pzTop = gy + 2 * ch + gap + 44;
+    var addr = wgAddrText();
+    var addrH = addr ? 150 : 0;
+    var pzBottom = (addr ? (1752 - addrH - 26) : 1756);
+    var sel = wgOptsSelected();
+    if (sel.length) {
+      var rowH = Math.min(112, Math.floor((pzBottom - pzTop) / sel.length));
+      var koSize = Math.max(40, Math.min(62, Math.round(rowH * 0.56)));
+      var enSize = Math.max(20, Math.min(29, Math.round(rowH * 0.26)));
+      for (var i = 0; i < sel.length; i++) {
+        var ph = WG_PHRASES[sel[i]];
+        var ry = pzTop + i * rowH;
+        c.textAlign = 'left';
+        c.fillStyle = '#FF5E1A'; c.beginPath();
+        c.arc(76, ry + rowH * 0.42, 9, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#1F2A44'; c.font = '800 ' + koSize + 'px ' + WG_FONT;
+        c.fillText(ph.ko, 106, ry + rowH * 0.5);
+        c.fillStyle = '#6B7488'; c.font = '600 ' + enSize + 'px ' + WG_FONT;
+        c.fillText(ph.en, 106, ry + rowH * 0.84);
+      }
+    }
+    if (addr) {
+      var ax = 60, ay = 1752 - addrH, aw = W - 120;
+      wgRound(c, ax, ay, aw, addrH, 28);
+      c.fillStyle = '#FFFFFF'; c.fill();
+      c.strokeStyle = '#FFD2B8'; c.lineWidth = 3; c.stroke();
+      c.textAlign = 'left';
+      c.fillStyle = '#FF5E1A'; c.font = '800 40px ' + WG_FONT;
+      c.fillText('이 주소로 가 주세요', ax + 32, ay + 56);
+      c.fillStyle = '#1F2A44'; c.font = '700 30px ' + WG_FONT;
+      var lines = wgWrapLines(c, addr, aw - 64);
+      for (var li = 0; li < lines.length; li++) c.fillText(lines[li], ax + 32, ay + 102 + li * 36);
+    }
+
+    /* watermark: 3D mini-Taegeukgi Malpopi logo + domain + share line */
+    var wy = 1806;
+    c.fillStyle = '#F0E1C8'; c.fillRect(60, wy - 46, W - 120, 2);
+    if (wgImg) { try { c.drawImage(wgImg, 60, wy, 78, 78); } catch (e) {} }
+    c.textAlign = 'left';
+    c.fillStyle = '#FF5E1A'; c.font = '900 36px ' + WG_FONT;
+    c.fillText('korean.malpop.com', wgImg ? 156 : 60, wy + 30);
+    c.fillStyle = '#6B7488'; c.font = '600 24px ' + WG_FONT;
+    c.fillText('Share with your travel buddy · korean.malpop.com', wgImg ? 156 : 60, wy + 66);
+
+    if (wgPreview) {
+      var pc = wgPreview.getContext('2d');
+      pc.clearRect(0, 0, wgPreview.width, wgPreview.height);
+      pc.drawImage(wgCanvas, 0, 0, wgPreview.width, wgPreview.height);
+    }
+    wgBlob = null;
+    try {
+      wgCanvas.toBlob(function (b) { wgBlob = b; }, 'image/png');
+    } catch (e) { wgBlob = null; }
+  }
+  function wgEnsureLogo() {
+    if (wgImg || wgTriedLogo) return;
+    wgTriedLogo = true;
+    var im = new Image();
+    im.onload = function () { wgImg = im; wgDraw(); };
+    im.onerror = function () { wgImg = null; };
+    im.src = 'assets/malpop-3d-handflag-korean-256.webp';
+  }
+  function wgStatus(msg) {
+    var el = $('#wgStatus');
+    if (el) el.textContent = msg || '';
+  }
+  function wgFileName() { return WG_FILE; }
+  function wgTriggerDownload(blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = WG_FILE; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    window.setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 3000);
+  }
+  function wgDownload(silent) {
+    if (!wgReady) initWallpaper();
+    wgDraw();
+    if (wgBlob) { wgTriggerDownload(wgBlob); if (!silent) wgStatus(t('wgSaved')); return true; }
+    try {
+      wgCanvas.toBlob(function (b) {
+        if (!b) { wgStatus(t('wgFail')); return; }
+        wgBlob = b; wgTriggerDownload(b); if (!silent) wgStatus(t('wgSaved'));
+      }, 'image/png');
+    } catch (e) { wgStatus(t('wgFail')); }
+    return true;
+  }
+  function wgShare() {
+    if (!wgReady) initWallpaper();
+    wgDraw();
+    var fallback = function () { wgDownload(true); wgStatus(t('wgShareFallback')); };
+    function send(blob) {
+      if (!blob) { wgStatus(t('wgFail')); return; }
+      var file = null;
+      try { file = new File([blob], WG_FILE, { type: 'image/png' }); } catch (e) { file = null; }
+      if (file && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try {
+          var p = navigator.share({ files: [file], title: t('wgShareTitle'), text: t('wgShareText') });
+          if (p && p.then) p.then(function () { wgStatus(t('wgShared')); }).catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            fallback();
+          });
+          return true;
+        } catch (e) { fallback(); return false; }
+      }
+      fallback(); return false;
+    }
+    if (wgBlob) return send(wgBlob);
+    try {
+      wgCanvas.toBlob(function (b) { wgBlob = b; send(b); }, 'image/png');
+      return true;
+    } catch (e) { wgStatus(t('wgFail')); return false; }
+  }
+  function initWallpaper() {
+    var cv = $('#wgPreview');
+    if (!cv) return;
+    wgPreview = cv;
+    wgReady = true;
+    wgEnsureLogo();
+    wgDraw();
+  }
+
   /* ───────── 🔍 Global Instant Search — top-bar 🔍 Search + overlay across every tab ─────────
      Tapping the top-bar 🔍 Search opens a sheet that searches EVERY tab at once by Hangul,
      romanization (roman / easy phonetic / kana / zh phonetics) or the current + English meaning.
@@ -5403,12 +5985,14 @@
     dialects: ['🗣️', 'seTabDialects'], survival: ['🆘', 'seTabSurvival'], patterns: ['🧩', 'seTabPatterns'],
     vocab: ['📚', 'seTabVocab'], slang: ['😎', 'seTabSlang'], cinema: ['🎬', 'seTabCinema'],
     noir: ['🕶️', 'seTabNoir'], kpop: ['🎤', 'seTabKpop'], album: ['🎧', 'seTabAlbum'],
-    tone: ['🎭', 'seTabTone'], places: ['🗺️', 'seTabPlaces'], kfood: ['🍜', 'seTabKfood']
+    tone: ['🎭', 'seTabTone'], places: ['🗺️', 'seTabPlaces'], kfood: ['🍜', 'seTabKfood'],
+    business: ['💼', 'seTabBusiness'], humor: ['😂', 'seTabHumor'], literal: ['🔄', 'seTabLiteral']
   };
   var SEARCH_TAB_KEYS = {
     dialects: 'seTabDialects', survival: 'seTabSurvival', patterns: 'seTabPatterns', vocab: 'seTabVocab',
     slang: 'seTabSlang', cinema: 'seTabCinema', kpop: 'seTabKpop', tone: 'seTabTone',
-    places: 'seTabPlaces', kfood: 'seTabKfood'
+    places: 'seTabPlaces', kfood: 'seTabKfood',
+    business: 'seTabBusiness', humor: 'seTabHumor', literal: 'seTabLiteral'
   };
 
   /* Lowercase, strip Latin diacritics, turn punctuation into spaces — Hangul stays composed. */
@@ -5421,7 +6005,7 @@
   }
 
   function searchAllDataReady() {
-    return patReady && vocReady && kpaReady && toneReady && placesReady && kfoodReady;
+    return patReady && vocReady && kpaReady && toneReady && placesReady && kfoodReady && bizReady && humReady && litReady;
   }
   function searchDataArrived() {
     if (!searchIndex) return;
@@ -5435,6 +6019,9 @@
     try { ensureTone(searchDataArrived); } catch (e) { console.warn('[search]', e); }
     try { ensurePlaces(searchDataArrived); } catch (e) { console.warn('[search]', e); }
     try { ensureKfood(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureBusiness(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureHumor(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureLiteral(searchDataArrived); } catch (e) { console.warn('[search]', e); }
   }
 
   function buildSearchIndex() {
@@ -5597,6 +6184,51 @@
           sub: kfoodCatLabel(d.category),
           speak: d.name_ko, clip: null,
           extra: [d.name_en || '', d.tagline_en || '', d.order_ko || '', d.order_rom || '', d.order_en || '', d.local_tip_en || '', d.allergy_en || ''].join(' ')
+        });
+      });
+    }
+
+    /* ── 💼 Business Korean 140 (lazy data-business-140.js) ── */
+    if (BZ && BZ.items) {
+      BZ.items.forEach(function (it) {
+        add({
+          kind: 'business', tab: 'business', badge: 'business', id: it.id,
+          ko: it.ko, phon: it.rom || '',
+          rom: it.rom || '',
+          mean: it.en || '', meanEn: it.en || '',
+          sub: '💼 ' + (t('bizCat_' + it.cat) || ''),
+          speak: it.ko, clip: null,
+          extra: [it.en || '', it.tip || '', t('bizCat_' + it.cat) || ''].join(' ')
+        });
+      });
+    }
+
+    /* ── 😂 Humor & Hidden Meaning 300 (lazy data-humor-300.js) ── */
+    if (HM && HM.items) {
+      HM.items.forEach(function (it) {
+        add({
+          kind: 'humor', tab: 'humor', badge: 'humor', id: it.id,
+          ko: it.ko, phon: it.rom || '',
+          rom: it.rom || '',
+          mean: it.en || '', meanEn: it.en || '',
+          sub: '😂 ' + (t('humCat_' + it.cat) || ''),
+          speak: it.ko, clip: null,
+          extra: [it.literal || '', it.en || '', it.nunchi || '', t('humCat_' + it.cat) || ''].join(' ')
+        });
+      });
+    }
+
+    /* ── 🔄 Literal vs Natural 200 (lazy data-literal-200.js) ── */
+    if (LT && LT.items) {
+      LT.items.forEach(function (it) {
+        add({
+          kind: 'literal', tab: 'literal', badge: 'literal', id: it.id,
+          ko: it.ko, phon: it.rom || '',
+          rom: it.rom || '',
+          mean: it.en || '', meanEn: it.en || '',
+          sub: '🔄 ' + (t('litCat_' + it.cat) || ''),
+          speak: it.ko, clip: null,
+          extra: [it.wrong || '', it.wrongRom || '', it.en || '', it.why || '', t('litCat_' + it.cat) || ''].join(' ')
         });
       });
     }
@@ -5946,7 +6578,7 @@
     return out;
   }
   function srsSrcLabel(src) {
-    var map = { dialects: 'srcDialects', survival: 'srcSurvival', patterns: 'srcPatterns', vocab: 'srcVocab', tone: 'srcTone', slang: 'srcSlang', cinema: 'srcCinema', kpop: 'srcKpop', quiz: 'srcQuiz', hangul: 'srcHangul' };
+    var map = { dialects: 'srcDialects', survival: 'srcSurvival', patterns: 'srcPatterns', vocab: 'srcVocab', tone: 'srcTone', slang: 'srcSlang', cinema: 'srcCinema', kpop: 'srcKpop', quiz: 'srcQuiz', hangul: 'srcHangul', business: 'srcBusiness', humor: 'srcHumor', literal: 'srcLiteral' };
     return t(map[src] || 'srcQuiz');
   }
   /* resolve a card / example / tone set / pack line into a Review Notebook snapshot */
@@ -5988,6 +6620,14 @@
       if (arr) for (var i = 0; i < arr.length; i++) if (arr[i].id === pid) { pit2 = arr[i]; break; }
       if (!pit2) return null;
       return { id: key, ko: pit2.ko, rom: packPhon(pit2), meaning: packMeaning(pit2), src: pk };
+    }
+    if (kind === 'biz' || kind === 'hum' || kind === 'lit') {
+      var arr2 = kind === 'biz' ? bizList() : kind === 'hum' ? humList() : litList();
+      var found = null;
+      for (var si = 0; si < arr2.length; si++) if (arr2[si].id === p[1]) { found = arr2[si]; break; }
+      if (!found) return null;
+      return { id: key, ko: found.ko || '', rom: found.rom || '', meaning: found.en || '',
+        src: kind === 'biz' ? 'business' : kind === 'hum' ? 'humor' : 'literal' };
     }
     return null;
   }
@@ -6454,7 +7094,7 @@
 
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 630) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'kit'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (tab === 'quiz' && activeTab !== 'quiz') quizReturnTab = activeTab || 'dialects';
@@ -6463,6 +7103,7 @@
     stopAudio();
     stopPackAudio();
     stopSong();
+    stopLoop();
     activeTab = tab;
     document.body.classList.toggle('quiz-open', tab === 'quiz');
     document.body.classList.toggle('vocab-open', tab === 'vocab');
@@ -6482,6 +7123,9 @@
     if (tab === 'tone') ensureTone(function () { renderTone(); });
     if (tab === 'places') ensurePlaces(function () { renderPlaces(); });
     if (tab === 'kfood') ensureKfood(function () { renderKfood(); });
+    if (tab === 'business') ensureBusiness(function () { renderBusiness(); });
+    if (tab === 'humor') ensureHumor(function () { renderHumor(); });
+    if (tab === 'literal') ensureLiteral(function () { renderLiteral(); });
     if (tab === 'kit') renderKit();
   }
 
@@ -6507,7 +7151,11 @@
     if (toneReady) renderTone();
     if (placesReady) renderPlaces();
     if (kfoodReady) renderKfood();
+    if (bizReady) renderBusiness();
+    if (humReady) renderHumor();
+    if (litReady) renderLiteral();
     renderKit();
+    refreshBmButtons();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
     if (vsBound) { paintVsTrack(); paintVsButton(); }
     if (kpaReady) { paintKpaTrack(); paintKpaButton(); paintKpaProgress(); }
@@ -6571,6 +7219,9 @@
     if (toneReady) renderTone();
     if (placesReady) renderPlaces();
     if (kfoodReady) renderKfood();
+    if (bizReady) renderBusiness();
+    if (humReady) renderHumor();
+    if (litReady) renderLiteral();
     renderCinema();
     renderCompare();
     renderKit();
@@ -7012,7 +7663,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -7246,7 +7897,7 @@
     if (moreBtn) {
       var moreKey = moreBtn.getAttribute('data-more');
       if (moreKey && shownCount[moreKey] !== undefined) {
-        shownCount[moreKey] += (moreKey === 'tone' ? TONE_PAGE : PAGE_SIZE);
+        shownCount[moreKey] += pageSizeFor(moreKey);
         if (moreKey === 'dialects') renderDialects();
         else if (moreKey === 'survival') renderSurvival();
         else if (moreKey === 'patterns') renderPatterns();
@@ -7255,6 +7906,9 @@
         else if (moreKey === 'cinema') renderCinema();
         else if (moreKey === 'kpop') renderKpop();
         else if (moreKey === 'tone') renderTone();
+        else if (moreKey === 'business') renderBusiness();
+        else if (moreKey === 'humor') renderHumor();
+        else if (moreKey === 'literal') renderLiteral();
       }
       return;
     }
@@ -7287,6 +7941,22 @@
 
     var packPlayBtn = tgt.closest('.pack-play');
     if (packPlayBtn) { playPack(packPlayBtn); return; }
+
+    /* 💼 Business 140 · 😂 Humor 300 · 🔄 Literal 200 — category pills */
+    var bizCatPill = tgt.closest('#bizPills .pill');
+    if (bizCatPill) { bizFilter = bizCatPill.getAttribute('data-biz-cat') || 'all'; resetShown('business'); renderBusiness(); return; }
+    var humCatPill = tgt.closest('#humPills .pill');
+    if (humCatPill) { humFilter = humCatPill.getAttribute('data-hum-cat') || 'all'; resetShown('humor'); renderHumor(); return; }
+    var litCatPill = tgt.closest('#litPills .pill');
+    if (litCatPill) { litFilter = litCatPill.getAttribute('data-lit-cat') || 'all'; resetShown('literal'); renderLiteral(); return; }
+    /* 📱 9:16 emergency wallpaper — download + share */
+    if (tgt.closest('#wgDownload')) { wgDownload(); return; }
+    if (tgt.closest('#wgShare')) { wgShare(); return; }
+    /* 🔖 Bookmark + 🔁 3× Loop (before [data-speak] so the loop button never triggers a single play) */
+    var bmBtn = tgt.closest('[data-bm]');
+    if (bmBtn) { toggleBookmark(bmBtn.getAttribute('data-bm')); return; }
+    var loopBtn = tgt.closest('[data-loop-speak]');
+    if (loopBtn) { playLoop(loopBtn); return; }
 
     /* 🎭 Nunchi · Tone Slider (inside #panel-tone) — placed before [data-speak] so row taps select a tone while play taps still speak */
     var toneCatPill = tgt.closest('#tonePills .pill');
@@ -7354,7 +8024,7 @@
     if (tgt.closest('#proCtaBtn') || tgt.closest('#restoreBtn') || tgt.closest('#manageBtn')) { showToast(t('soonToast')); return; }
 
     var spk = tgt.closest('[data-speak]');
-    if (spk) { playFromButton(spk); return; }
+    if (spk) { stopLoop(); playFromButton(spk); return; }
 
     /* 📚 Vocab flashcard: flip + prev/next (after [data-speak] so the TTS button inside the card stays a TTS tap) */
     var vFlip = tgt.closest('[data-vocab-flip]');
@@ -7369,6 +8039,12 @@
     var tr = tgt.closest('.tone-range[data-tone-range]');
     if (tr) setToneLevel(tr.getAttribute('data-tone-range'), Number(tr.value));
     if (tgt.id === 'searchInput') onSearchInput();
+    if (tgt.id === 'wgAddr') wgDraw();
+  });
+
+  document.addEventListener('change', function (ev) {
+    var tgt = ev.target instanceof Element ? ev.target : null;
+    if (tgt && tgt.matches && tgt.matches('#wgOpts input[data-wg-opt]')) wgDraw();
   });
 
   document.addEventListener('keydown', function (ev) {
@@ -7391,6 +8067,7 @@
       else if (tgt && tgt.closest('.kit-card.is-locked')) { ev.preventDefault(); openPro('kit'); }
       else if (tgt && tgt.closest('.tone-card.is-locked')) { ev.preventDefault(); openPro('tone'); }
       else if (tgt && tgt.closest('.kfood-card.is-locked')) { ev.preventDefault(); openPro('kfood'); }
+      else if (tgt && tgt.closest('.parity-card.is-locked')) { ev.preventDefault(); openPro(tgt.closest('.parity-card.is-locked').getAttribute('data-pro-open') || 'business'); }
       else if (tgt && tgt.closest('.place-card.is-locked')) { ev.preventDefault(); openPro('places'); }
       else if (tgt && tgt.closest('.pack-card.is-locked')) { ev.preventDefault(); openPro('cinema'); }
       else if (tgt && tgt.matches && tgt.matches('[data-vocab-flip]')) { ev.preventDefault(); flipVocabCard(); }
@@ -7446,6 +8123,7 @@
     renderCinema();
     renderKpop();
     renderKit();
+    initWallpaper();
     initSongPlayer();
     initVocabSongPlayer();
     updateStreakBadge();
@@ -7535,6 +8213,42 @@
         images: document.querySelectorAll('#kfoodList .pc-img').length
       };
     },
+    _parity: function () {
+      return {
+        biz: { ready: bizReady, filter: bizFilter, pro: isPro(), total: bizList().length, visible: document.querySelectorAll('#bizList .biz-card').length,
+          unlocked: document.querySelectorAll('#bizList .biz-card:not(.is-locked)').length, locked: document.querySelectorAll('#bizList .biz-card.is-locked').length,
+          samples: document.querySelectorAll('#bizList .parity-sample').length, rows: document.querySelectorAll('#bizList .parity-acts').length,
+          loopButtons: document.querySelectorAll('#bizList [data-loop-speak]').length, bmButtons: document.querySelectorAll('#bizList [data-bm]').length,
+          srsButtons: document.querySelectorAll('#bizList [data-srs-add]').length },
+        hum: { ready: humReady, filter: humFilter, pro: isPro(), total: humList().length, visible: document.querySelectorAll('#humList .hum-card').length,
+          unlocked: document.querySelectorAll('#humList .hum-card:not(.is-locked)').length, locked: document.querySelectorAll('#humList .hum-card.is-locked').length,
+          samples: document.querySelectorAll('#humList .parity-sample').length, rows: document.querySelectorAll('#humList .parity-acts').length,
+          loopButtons: document.querySelectorAll('#humList [data-loop-speak]').length, bmButtons: document.querySelectorAll('#humList [data-bm]').length,
+          srsButtons: document.querySelectorAll('#humList [data-srs-add]').length },
+        lit: { ready: litReady, filter: litFilter, pro: isPro(), total: litList().length, visible: document.querySelectorAll('#litList .lit-card').length,
+          unlocked: document.querySelectorAll('#litList .lit-card:not(.is-locked)').length, locked: document.querySelectorAll('#litList .lit-card.is-locked').length,
+          samples: document.querySelectorAll('#litList .parity-sample').length, rows: document.querySelectorAll('#litList .parity-acts').length,
+          loopButtons: document.querySelectorAll('#litList [data-loop-speak]').length, bmButtons: document.querySelectorAll('#litList [data-bm]').length,
+          srsButtons: document.querySelectorAll('#litList [data-srs-add]').length },
+        bookmarks: bmCount(), tab: activeTab,
+        shown: { business: shownCount.business, humor: shownCount.humor, literal: shownCount.literal }
+      };
+    },
+    _bookmarks: function () { return Object.keys(readBookmarks()); },
+    _loop: function () { return loopState ? { active: true, i: loopState.i, text: loopState.btn ? loopState.btn.getAttribute('data-loop-speak') : '' } : { active: false }; },
+    _pLoop: playLoop,
+    _wallpaper: function () {
+      var cv = $('#wgPreview');
+      return {
+        ready: wgReady, canvasW: wgCanvas ? wgCanvas.width : 0, canvasH: wgCanvas ? wgCanvas.height : 0,
+        previewW: cv ? cv.width : 0, previewH: cv ? cv.height : 0, blob: !!wgBlob, logo: !!wgImg,
+        opts: wgOptsSelected(), addr: wgAddrText(), status: ($('#wgStatus') && $('#wgStatus').textContent) || '',
+        telLinks: $$('#emgBar a[href^="tel:"]').map(function (a) { return a.getAttribute('href'); })
+      };
+    },
+    _wgDraw: wgDraw,
+    _wgDownload: wgDownload,
+    _wgShare: wgShare,
     _langs: LANGS,
     _i18n: I18N,
     setLang: setLang,

@@ -1358,3 +1358,104 @@ body.quiz-open .quest, body.vocab-open .quest, body.kit-open .quest { display: n
 /* 🍜 K-Food 30 — allergy check line (kf-21–kf-30) */
 .kf-allergy { margin-top: 5px; font-size: 11px; font-weight: 600; color: var(--coral-d); background: var(--coral-soft); border: 1px solid var(--coral-line); border-radius: 10px; padding: 5px 8px; line-height: 1.4; }
 .kf-allergy-tag { font-weight: 800; margin-right: 3px; }
+
+/* ═════════ 2026-12-28 kr급 빈틈 3종 (💼 Business 140 · 😂 Humor 300 · 🔄 Literal 200) + 🆘 Emergency tel: bar + 📱 9:16 wallpaper ═════════ */
+
+/* 14 tabs — mobile 4-col: … tone · places · kfood(2) | business · humor · literal(2)  /  desktop 6-col: business · humor · literal each span 2 */
+.mode-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mode-tab[data-tab="literal"] { grid-column: span 2; }
+@media (min-width: 900px) {
+  .mode-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mode-tab[data-tab="business"], .mode-tab[data-tab="humor"], .mode-tab[data-tab="literal"] { grid-column: span 2; }
+}
+
+/* ── parity hero gradients ── */
+.biz-hero { background: linear-gradient(135deg, #16294D 0%, #2E5590 55%, #FF6B57 150%); }
+.hum-hero { background: linear-gradient(135deg, #32164A 0%, #7A3E8E 55%, #E5A13A 150%); }
+.lit-hero { background: linear-gradient(135deg, #0E3B3A 0%, #1E7A70 55%, #FF6B57 150%); }
+
+/* ── parity cards (Business · Humor · Literal) ── */
+.parity-card { padding: 13px 14px 14px; }
+.parity-card.is-locked { cursor: pointer; background: linear-gradient(180deg, #fff 0%, #FFFBF2 100%); }
+.parity-card.is-locked .locked-phon { filter: blur(4.5px); opacity: .65; user-select: none; pointer-events: none; }
+.parity-sample { position: static; margin-left: auto; background: #2EAF86; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; line-height: 1.1; }
+.parity-ko { margin-top: 9px; font-size: 18px; font-weight: 800; line-height: 1.34; letter-spacing: -.01em; color: var(--ink); }
+.parity-rom { margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--ink-3); line-height: 1.35; }
+.parity-en { margin-top: 3px; font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.4; }
+.parity-tip { margin-top: 9px; }
+.parity-acts { flex-wrap: wrap; gap: 6px; }
+.parity-acts .act { flex: 1 1 calc(32% - 4px); }
+.parity-bm { background: #EAF1FB; color: #1F5FA8; }
+.parity-bm.is-on { background: var(--mint); color: var(--mint-ink); }
+.parity-loop.is-playing { background: var(--coral-btn); color: #fff; }
+
+/* ── Humor boxes ── */
+.hm-box { margin-top: 8px; border-radius: 14px; padding: 8px 11px; }
+.hm-tag { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; }
+.hm-box p { margin-top: 2px; font-size: 13px; line-height: 1.45; font-weight: 600; }
+.hm-surface { background: #F5F1E8; border: 1px solid #EAE1CF; color: var(--ink-2); }
+.hm-surface .hm-tag { color: var(--ink-3); }
+.hm-real { background: #FFF3E4; border: 1px solid #FFD2B8; color: var(--ink); }
+.hm-real .hm-tag { color: var(--coral-d); }
+.hm-nunchi { background: #F1F7F4; border: 1px solid #CFE7DC; color: #174C3B; }
+.hm-nunchi .hm-tag { color: #0F7A57; }
+.hm-real.is-blurred, .lit-row.is-blurred { filter: blur(4.5px); opacity: .6; user-select: none; pointer-events: none; }
+
+/* ── Literal vs Natural rows ── */
+.lit-row { margin-top: 8px; border-radius: 14px; padding: 9px 11px; }
+.lit-tag { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; }
+.lit-wrong { background: #FDECEA; border: 1px solid #F6C9C3; }
+.lit-wrong .lit-tag { color: #B3261E; }
+.lit-wrong .lit-ko { color: #8C2A20; }
+.lit-right { background: #EAF7F0; border: 1px solid #BFE3D0; }
+.lit-right .lit-tag { color: #0F7A57; }
+.lit-ko { margin-top: 3px; font-size: 17px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+.lit-rom { margin-top: 1px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.lit-en { margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.lit-arrow { text-align: center; font-size: 16px; font-weight: 800; color: var(--coral); line-height: 1; margin: 3px 0 -2px; }
+
+/* ── 🆘 Emergency tel: bar (Survival tab top) ── */
+.emg-bar { margin: 0 0 12px; background: linear-gradient(135deg, #FFF3EC 0%, #FFE7DA 100%); border: 1px solid #FFD2B8; border-radius: 20px; padding: 13px 13px 12px; box-shadow: var(--shadow); }
+.emg-kicker { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--coral-d); }
+.emg-title { margin-top: 3px; font-size: 18px; font-weight: 800; line-height: 1.22; letter-spacing: -.02em; color: var(--ink); }
+.emg-sub { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.4; }
+.emg-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 10px; }
+.emg-btn { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 9px 12px; border-radius: 16px; background: #fff; border: 1px solid #F3D7C3; color: var(--ink); text-decoration: none; box-shadow: 0 4px 10px -8px rgba(21,36,63,.35); }
+.emg-btn:active { transform: scale(.985); }
+.emg-ico { flex: none; width: 36px; height: 36px; border-radius: 12px; background: #FFE8E2; display: grid; place-items: center; font-size: 18px; }
+.emg-txt { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.emg-num { font-size: 20px; font-weight: 900; color: var(--coral-d); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.emg-name { font-size: 13px; font-weight: 800; color: var(--ink); }
+.emg-desc { margin-top: 1px; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.emg-abroad { margin-top: 1px; font-size: 11px; font-weight: 800; color: var(--coral-d); }
+.emg-call { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 999px; background: var(--coral-btn); color: #fff; display: grid; place-items: center; font-size: 15px; }
+.emg-note { margin-top: 9px; font-size: 11.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; }
+
+/* ── 📱 9:16 Emergency wallpaper generator ── */
+.wg-card { margin: 0 0 12px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 13px 13px 14px; box-shadow: var(--shadow); }
+.wg-kicker { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--coral-d); }
+.wg-title { margin-top: 3px; font-size: 18px; font-weight: 800; line-height: 1.22; letter-spacing: -.02em; }
+.wg-sub { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.4; }
+.wg-body { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
+.wg-label { font-size: 12px; font-weight: 800; color: var(--ink); }
+.wg-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.wg-opt { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 7px 10px; border-radius: 999px; background: #FBF6EC; border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+.wg-opt input { width: 18px; height: 18px; accent-color: var(--coral-btn); margin: 0; }
+.wg-opt:has(input:checked) { background: #FFE8E2; border-color: #FFC3B5; color: var(--coral-d); }
+.wg-addr-label { display: block; margin-top: 10px; font-size: 12px; font-weight: 800; color: var(--ink); }
+.wg-addr { width: 100%; margin-top: 5px; min-height: 46px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: #FFFDF8; font-size: 16px; font-weight: 600; color: var(--ink); box-sizing: border-box; }
+.wg-addr-hint { margin-top: 4px; font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+.wg-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.wg-download { flex: 1 1 100%; min-height: 50px; padding: 12px 14px; border-radius: 16px; background: var(--coral-btn); color: #fff; font-size: 13.5px; font-weight: 800; box-shadow: 0 10px 18px -12px rgba(196,59,38,.9); line-height: 1.2; }
+.wg-share { flex: 1 1 100%; min-height: 48px; padding: 11px 14px; border-radius: 16px; background: var(--ink); color: #FFF4E8; font-size: 13px; font-weight: 800; line-height: 1.2; }
+.wg-status { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--mint-ink); min-height: 1em; }
+.wg-prev-wrap { text-align: center; }
+.wg-prev { display: block; width: 216px; max-width: 100%; height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 10px 24px -16px rgba(21,36,63,.5); background: #FBF5EA; }
+.wg-hint { margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.4; }
+@media (min-width: 900px) {
+  .wg-body { grid-template-columns: 1.15fr .85fr; align-items: start; }
+  .wg-prev { width: 240px; }
+  .wg-download { flex: 1 1 auto; }
+  .wg-share { flex: 0 1 auto; min-width: 200px; }
+  .emg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
