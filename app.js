@@ -2537,20 +2537,20 @@
     Object.keys(TONE_I18N[code]).forEach(function (key) { I18N[code][key] = TONE_I18N[code][key]; });
   });
 
-  /* ───────── 🗺️ Korea Top 20 Must-See Places — i18n (10 learner languages) ─────────
+  /* ───────── 🗺️ Korea Top 30 Must-See Places — i18n (10 learner languages) ─────────
      UI labels are localized for all 10 learner languages; place names, taglines, best_time_en, transit_* and
      local_tip_en in data-places-20.js carry lang="ko"/lang="en" + translate="no" in the DOM. */
   var PLACES_I18N = {
-    "en": {"tabPlaces": "🗺️ Places (20)", "placesHeroKicker": "🗺️ KOREA TOP 20 · MUST-SEE PLACES", "placesHeroTitle": "Korea's Top 20 must-see places", "placesHeroSub": "20 places across Seoul, Busan, Jeju, Gyeongju and day trips — with the exact Korean to tell a taxi driver, the best time to go and a local tip.", "placesHeroStats": "20 places · 5 regions · 4 free samples", "placesCountTpl": "{n} places", "placesMetaHint": "4 places open to try · 16 more with Pro", "placesMetaPro": "All 20 places unlocked with Pro", "placesDataNote": "Place names, tips and taxi phrases are shown in English.", "placesProNoteT": "Unlock the other 16 places with Pro", "placesProNoteS": "4 must-see places are open to try — 16 more across Busan, Jeju, Gyeongju and day trips.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Unlock with MalPop Pro", "placesLockAria": "Unlock this place and 15 more with MalPop Pro", "placesBestTag": "🗓️ Best time", "placesTransitTag": "🚕 Say this to the driver", "placesTipTag": "💡 Local tip", "placesNaver": "📍 Naver Map", "placesEmpty": "No places match that filter.", "proNotePlaces": "Korea Top 20 Places: 4 places are a free sample — the other 16 unlock with Pro.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Day Trips"},
-    "ja": {"tabPlaces": "🗺️ 名所 (20)", "placesHeroKicker": "🗺️ 韓国 TOP 20 · 必見スポット", "placesHeroTitle": "韓国 必見トップ20スポット", "placesHeroSub": "ソウル・釜山・済州・慶州・日帰り旅行の20スポット — タクシー運転手にそのまま伝わる韓国語、おすすめの時間、ローカルのコツ付き。", "placesHeroStats": "20スポット · 5地域 · 4つ無料お試し", "placesCountTpl": "{n} スポット", "placesMetaHint": "4スポットお試し可 · 残り16はProで解放", "placesMetaPro": "Proですべての20スポットが解放済み", "placesDataNote": "スポット名・コツ・タクシー表現は英語で表示されます。", "placesProNoteT": "残り16スポットをProで解放", "placesProNoteS": "必見4スポットがお試し開放 — 残り16は釜山・済州・慶州・日帰り。", "placesSample": "SAMPLE", "placesUnlock": "🔒 MalPop Proで解放", "placesLockAria": "このスポットと残り15をMalPop Proで解放", "placesBestTag": "🗓️ おすすめ時間", "placesTransitTag": "🚕 運転手さんにこの一言", "placesTipTag": "💡 ローカルのコツ", "placesNaver": "📍 Naver Map", "placesEmpty": "条件に合うスポットがありません。", "proNotePlaces": "韓国名所トップ20：4スポットは無料お試し — 残り16はProで解放されます。", "placesRegion_seoul": "ソウル", "placesRegion_busan": "釜山", "placesRegion_jeju": "済州", "placesRegion_gyeongju": "慶州", "placesRegion_daytrip": "日帰り旅行"},
-    "zh": {"tabPlaces": "🗺️ 景點 (20)", "placesHeroKicker": "🗺️ 韓國 TOP 20 · 必訪景點", "placesHeroTitle": "韓國必訪景點 Top 20", "placesHeroSub": "首爾、釜山、濟州、慶州與一日遊的 20 個景點 — 附上可直接跟計程車司機說的韓語、最佳時間與在地訣竅。", "placesHeroStats": "20 個景點 · 5 個地區 · 4 個免費試看", "placesCountTpl": "{n} 個景點", "placesMetaHint": "4 個景點可試看 · 其餘 16 個以 Pro 解鎖", "placesMetaPro": "Pro 已解鎖全部 20 個景點", "placesDataNote": "景點名稱、訣竅與計程車句子以英文顯示。", "placesProNoteT": "以 Pro 解鎖其餘 16 個景點", "placesProNoteS": "4 個必訪景點開放試看 — 其餘 16 個在釜山、濟州、慶州與一日遊。", "placesSample": "SAMPLE", "placesUnlock": "🔒 以 MalPop Pro 解鎖", "placesLockAria": "以 MalPop Pro 解鎖這個景點與其餘 15 個", "placesBestTag": "🗓️ 最佳時間", "placesTransitTag": "🚕 對司機說這句", "placesTipTag": "💡 在地訣竅", "placesNaver": "📍 Naver Map", "placesEmpty": "沒有符合篩選條件的景點。", "proNotePlaces": "韓國景點 Top 20：4 個景點為免費試看 — 其餘 16 個以 Pro 解鎖。", "placesRegion_seoul": "首爾", "placesRegion_busan": "釜山", "placesRegion_jeju": "濟州", "placesRegion_gyeongju": "慶州", "placesRegion_daytrip": "一日遊"},
-    "es": {"tabPlaces": "🗺️ Lugares (20)", "placesHeroKicker": "🗺️ COREA TOP 20 · LUGARES IMPRESCINDIBLES", "placesHeroTitle": "Los 20 lugares imprescindibles de Corea", "placesHeroSub": "20 lugares en Seúl, Busan, Jeju, Gyeongju y excursiones — con el coreano exacto para decirle al taxista, la mejor hora y un consejo local.", "placesHeroStats": "20 lugares · 5 regiones · 4 muestras gratis", "placesCountTpl": "{n} lugares", "placesMetaHint": "4 lugares de prueba · 16 más con Pro", "placesMetaPro": "Los 20 lugares desbloqueados con Pro", "placesDataNote": "Los nombres, consejos y frases de taxi se muestran en inglés.", "placesProNoteT": "Desbloquea los otros 16 lugares con Pro", "placesProNoteS": "4 lugares imprescindibles están abiertos para probar — 16 más en Busan, Jeju, Gyeongju y excursiones.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Desbloquea con MalPop Pro", "placesLockAria": "Desbloquea este lugar y 15 más con MalPop Pro", "placesBestTag": "🗓️ Mejor momento", "placesTransitTag": "🚕 Dile esto al conductor", "placesTipTag": "💡 Consejo local", "placesNaver": "📍 Naver Map", "placesEmpty": "Ningún lugar coincide con ese filtro.", "proNotePlaces": "Top 20 lugares de Corea: 4 lugares son una muestra gratuita — los otros 16 se desbloquean con Pro.", "placesRegion_seoul": "Seúl", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Excursiones de un día"},
-    "id": {"tabPlaces": "🗺️ Tempat (20)", "placesHeroKicker": "🗺️ KOREA TOP 20 · TEMPAT WAJIB KUNJUNGI", "placesHeroTitle": "20 tempat wajib dikunjungi di Korea", "placesHeroSub": "20 tempat di Seoul, Busan, Jeju, Gyeongju, dan perjalanan sehari — lengkap dengan bahasa Korea untuk sopir taksi, waktu terbaik, dan tips lokal.", "placesHeroStats": "20 tempat · 5 wilayah · 4 contoh gratis", "placesCountTpl": "{n} tempat", "placesMetaHint": "4 tempat bisa dicoba · 16 lagi dengan Pro", "placesMetaPro": "Semua 20 tempat terbuka dengan Pro", "placesDataNote": "Nama tempat, tips, dan kalimat taksi ditampilkan dalam bahasa Inggris.", "placesProNoteT": "Buka 16 tempat lainnya dengan Pro", "placesProNoteS": "4 tempat wajib terbuka untuk dicoba — 16 lagi di Busan, Jeju, Gyeongju, dan perjalanan sehari.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Buka dengan MalPop Pro", "placesLockAria": "Buka tempat ini dan 15 lainnya dengan MalPop Pro", "placesBestTag": "🗓️ Waktu terbaik", "placesTransitTag": "🚕 Katakan ini ke sopir", "placesTipTag": "💡 Tips lokal", "placesNaver": "📍 Naver Map", "placesEmpty": "Tidak ada tempat yang cocok dengan filter itu.", "proNotePlaces": "Top 20 Tempat Korea: 4 tempat adalah contoh gratis — 16 lainnya terbuka dengan Pro.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Perjalanan Sehari"},
-    "vi": {"tabPlaces": "🗺️ Địa điểm (20)", "placesHeroKicker": "🗺️ HÀN QUỐC TOP 20 · ĐỊA ĐIỂM PHẢI GHÉ", "placesHeroTitle": "20 địa điểm phải ghé ở Hàn Quốc", "placesHeroSub": "20 địa điểm ở Seoul, Busan, Jeju, Gyeongju và tour trong ngày — kèm câu tiếng Hàn nói với tài xế taxi, thời điểm đẹp nhất và mẹo bản địa.", "placesHeroStats": "20 địa điểm · 5 vùng · 4 mẫu miễn phí", "placesCountTpl": "{n} địa điểm", "placesMetaHint": "4 địa điểm xem thử · 16 địa điểm còn lại với Pro", "placesMetaPro": "Đã mở khóa cả 20 địa điểm với Pro", "placesDataNote": "Tên địa điểm, mẹo và câu taxi được hiển thị bằng tiếng Anh.", "placesProNoteT": "Mở khóa 16 địa điểm còn lại với Pro", "placesProNoteS": "4 địa điểm phải ghé đang mở để xem thử — 16 địa điểm nữa ở Busan, Jeju, Gyeongju và tour trong ngày.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Mở khóa với MalPop Pro", "placesLockAria": "Mở khóa địa điểm này và 15 địa điểm nữa với MalPop Pro", "placesBestTag": "🗓️ Thời điểm đẹp nhất", "placesTransitTag": "🚕 Nói câu này với tài xế", "placesTipTag": "💡 Mẹo bản địa", "placesNaver": "📍 Naver Map", "placesEmpty": "Không có địa điểm nào khớp bộ lọc.", "proNotePlaces": "Top 20 địa điểm Hàn Quốc: 4 địa điểm là mẫu miễn phí — 16 địa điểm còn lại mở khóa với Pro.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Tour trong ngày"},
-    "th": {"tabPlaces": "🗺️ สถานที่ (20)", "placesHeroKicker": "🗺️ เกาหลี TOP 20 · สถานที่ห้ามพลาด", "placesHeroTitle": "20 สถานที่ห้ามพลาดในเกาหลี", "placesHeroSub": "20 สถานที่ในโซล ปูซาน เชจู คย็องจู และเที่ยววันเดียว — พร้อมประโยคเกาหลีบอกคนขับแท็กซี่ เวลาที่ดีที่สุด และทิปจากคนท้องถิ่น", "placesHeroStats": "20 สถานที่ · 5 ภูมิภาค · 4 ตัวอย่างฟรี", "placesCountTpl": "{n} สถานที่", "placesMetaHint": "4 สถานที่ทดลองได้ · อีก 16 ปลดล็อกด้วย Pro", "placesMetaPro": "ปลดล็อกครบทั้ง 20 สถานที่ด้วย Pro", "placesDataNote": "ชื่อสถานที่ ทิป และประโยคแท็กซี่แสดงเป็นภาษาอังกฤษ", "placesProNoteT": "ปลดล็อกอีก 16 สถานที่ด้วย Pro", "placesProNoteS": "4 สถานที่ห้ามพลาดเปิดให้ทดลอง — อีก 16 แห่งอยู่ในปูซาน เชจู คย็องจู และเที่ยววันเดียว", "placesSample": "SAMPLE", "placesUnlock": "🔒 ปลดล็อกด้วย MalPop Pro", "placesLockAria": "ปลดล็อกสถานที่นี้และอีก 15 แห่งด้วย MalPop Pro", "placesBestTag": "🗓️ เวลาที่ดีที่สุด", "placesTransitTag": "🚕 พูดประโยคนี้กับคนขับ", "placesTipTag": "💡 ทิปจากคนท้องถิ่น", "placesNaver": "📍 Naver Map", "placesEmpty": "ไม่มีสถานที่ที่ตรงกับตัวกรองนี้", "proNotePlaces": "20 สถานที่ห้ามพลาดในเกาหลี: 4 แห่งเป็นตัวอย่างฟรี — อีก 16 แห่งปลดล็อกด้วย Pro", "placesRegion_seoul": "โซล", "placesRegion_busan": "ปูซาน", "placesRegion_jeju": "เชจู", "placesRegion_gyeongju": "คย็องจู", "placesRegion_daytrip": "เที่ยววันเดียว"},
-    "pt": {"tabPlaces": "🗺️ Lugares (20)", "placesHeroKicker": "🗺️ COREIA TOP 20 · LUGARES IMPERDÍVEIS", "placesHeroTitle": "Os 20 lugares imperdíveis da Coreia", "placesHeroSub": "20 lugares em Seul, Busan, Jeju, Gyeongju e bate-voltas — com o coreano exato para dizer ao taxista, o melhor horário e uma dica local.", "placesHeroStats": "20 lugares · 5 regiões · 4 amostras grátis", "placesCountTpl": "{n} lugares", "placesMetaHint": "4 lugares abertos para testar · 16 mais com Pro", "placesMetaPro": "Todos os 20 lugares liberados com Pro", "placesDataNote": "Os nomes, dicas e frases de táxi são exibidos em inglês.", "placesProNoteT": "Desbloqueie os outros 16 lugares com Pro", "placesProNoteS": "4 lugares imperdíveis estão abertos para testar — 16 mais em Busan, Jeju, Gyeongju e bate-voltas.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Desbloqueie com MalPop Pro", "placesLockAria": "Desbloqueie este lugar e mais 15 com MalPop Pro", "placesBestTag": "🗓️ Melhor época", "placesTransitTag": "🚕 Diga isto ao motorista", "placesTipTag": "💡 Dica local", "placesNaver": "📍 Naver Map", "placesEmpty": "Nenhum lugar corresponde a esse filtro.", "proNotePlaces": "Top 20 lugares da Coreia: 4 lugares são uma amostra grátis — os outros 16 são liberados com Pro.", "placesRegion_seoul": "Seul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Bate-voltas"},
-    "fr": {"tabPlaces": "🗺️ Lieux (20)", "placesHeroKicker": "🗺️ CORÉE TOP 20 · LIEUX INCONTOURNABLES", "placesHeroTitle": "Les 20 lieux incontournables de Corée", "placesHeroSub": "20 lieux à Séoul, Busan, Jeju, Gyeongju et en excursion à la journée — avec la phrase coréenne exacte pour le taxi, le meilleur moment et une astuce locale.", "placesHeroStats": "20 lieux · 5 régions · 4 aperçus gratuits", "placesCountTpl": "{n} lieux", "placesMetaHint": "4 lieux à essayer · 16 de plus avec Pro", "placesMetaPro": "Les 20 lieux débloqués avec Pro", "placesDataNote": "Les noms, astuces et phrases de taxi sont affichés en anglais.", "placesProNoteT": "Débloquez les 16 autres lieux avec Pro", "placesProNoteS": "4 lieux incontournables sont ouverts à l'essai — 16 de plus à Busan, Jeju, Gyeongju et en excursion.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Débloquez avec MalPop Pro", "placesLockAria": "Débloquez ce lieu et 15 autres avec MalPop Pro", "placesBestTag": "🗓️ Meilleur moment", "placesTransitTag": "🚕 Dites ceci au chauffeur", "placesTipTag": "💡 Astuce locale", "placesNaver": "📍 Naver Map", "placesEmpty": "Aucun lieu ne correspond à ce filtre.", "proNotePlaces": "Top 20 des lieux de Corée : 4 lieux sont un aperçu gratuit — les 16 autres se débloquent avec Pro.", "placesRegion_seoul": "Séoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Excursions à la journée"},
-    "de": {"tabPlaces": "🗺️ Orte (20)", "placesHeroKicker": "🗺️ KOREA TOP 20 · SEHENSWÜRDIGKEITEN", "placesHeroTitle": "Koreas Top 20 Sehenswürdigkeiten", "placesHeroSub": "20 Orte in Seoul, Busan, Jeju, Gyeongju und Tagesausflügen — mit dem genauen Koreanisch für den Taxifahrer, der besten Zeit und einem lokalen Tipp.", "placesHeroStats": "20 Orte · 5 Regionen · 4 kostenlose Proben", "placesCountTpl": "{n} Orte", "placesMetaHint": "4 Orte zum Ausprobieren · 16 weitere mit Pro", "placesMetaPro": "Alle 20 Orte mit Pro freigeschaltet", "placesDataNote": "Ortsnamen, Tipps und Taxisätze werden auf Englisch angezeigt.", "placesProNoteT": "Die anderen 16 Orte mit Pro freischalten", "placesProNoteS": "4 Sehenswürdigkeiten sind offen zum Ausprobieren — 16 weitere in Busan, Jeju, Gyeongju und Tagesausflügen.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Mit MalPop Pro freischalten", "placesLockAria": "Diesen Ort und 15 weitere mit MalPop Pro freischalten", "placesBestTag": "🗓️ Beste Zeit", "placesTransitTag": "🚕 Sag das zum Fahrer", "placesTipTag": "💡 Lokaler Tipp", "placesNaver": "📍 Naver Map", "placesEmpty": "Keine Orte passen zu diesem Filter.", "proNotePlaces": "Korea Top 20 Orte: 4 Orte sind eine kostenlose Probe — die anderen 16 werden mit Pro freigeschaltet.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Tagesausflüge"}
+    "en": {"tabPlaces": "🗺️ Places (30)", "placesHeroKicker": "🗺️ KOREA TOP 30 · MUST-SEE PLACES", "placesHeroTitle": "Korea's Top 30 must-see places", "placesHeroSub": "30 places across Seoul, Busan, Jeju, Gyeongju and day trips — with the exact Korean to tell a taxi driver, the best time to go and a local tip.", "placesHeroStats": "30 places · 5 regions · 4 free samples", "placesCountTpl": "{n} places", "placesMetaHint": "4 places open to try · 26 more with Pro", "placesMetaPro": "All 30 places unlocked with Pro", "placesDataNote": "Place names, tips and taxi phrases are shown in English.", "placesProNoteT": "Unlock the other 26 places with Pro", "placesProNoteS": "4 must-see places are open to try — 26 more across Busan, Jeju, Gyeongju and day trips.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Unlock with MalPop Pro", "placesLockAria": "Unlock this place and 25 more with MalPop Pro", "placesBestTag": "🗓️ Best time", "placesTransitTag": "🚕 Say this to the driver", "placesTipTag": "💡 Local tip", "placesNaver": "📍 Naver Map", "placesEmpty": "No places match that filter.", "proNotePlaces": "Korea Top 30 Places: 4 places are a free sample — the other 26 unlock with Pro.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Day Trips"},
+    "ja": {"tabPlaces": "🗺️ 名所 (30)", "placesHeroKicker": "🗺️ 韓国 TOP 30 · 必見スポット", "placesHeroTitle": "韓国 必見トップ30スポット", "placesHeroSub": "ソウル・釜山・済州・慶州・日帰り旅行の30スポット — タクシー運転手にそのまま伝わる韓国語、おすすめの時間、ローカルのコツ付き。", "placesHeroStats": "30スポット · 5地域 · 4つ無料お試し", "placesCountTpl": "{n} スポット", "placesMetaHint": "4スポットお試し可 · 残り26はProで解放", "placesMetaPro": "Proですべての30スポットが解放済み", "placesDataNote": "スポット名・コツ・タクシー表現は英語で表示されます。", "placesProNoteT": "残り26スポットをProで解放", "placesProNoteS": "必見4スポットがお試し開放 — 残り26は釜山・済州・慶州・日帰り。", "placesSample": "SAMPLE", "placesUnlock": "🔒 MalPop Proで解放", "placesLockAria": "このスポットと残り25をMalPop Proで解放", "placesBestTag": "🗓️ おすすめ時間", "placesTransitTag": "🚕 運転手さんにこの一言", "placesTipTag": "💡 ローカルのコツ", "placesNaver": "📍 Naver Map", "placesEmpty": "条件に合うスポットがありません。", "proNotePlaces": "韓国名所トップ30：4スポットは無料お試し — 残り26はProで解放されます。", "placesRegion_seoul": "ソウル", "placesRegion_busan": "釜山", "placesRegion_jeju": "済州", "placesRegion_gyeongju": "慶州", "placesRegion_daytrip": "日帰り旅行"},
+    "zh": {"tabPlaces": "🗺️ 景點 (30)", "placesHeroKicker": "🗺️ 韓國 TOP 30 · 必訪景點", "placesHeroTitle": "韓國必訪景點 Top 30", "placesHeroSub": "首爾、釜山、濟州、慶州與一日遊的 30 個景點 — 附上可直接跟計程車司機說的韓語、最佳時間與在地訣竅。", "placesHeroStats": "30 個景點 · 5 個地區 · 4 個免費試看", "placesCountTpl": "{n} 個景點", "placesMetaHint": "4 個景點可試看 · 其餘 26 個以 Pro 解鎖", "placesMetaPro": "Pro 已解鎖全部 30 個景點", "placesDataNote": "景點名稱、訣竅與計程車句子以英文顯示。", "placesProNoteT": "以 Pro 解鎖其餘 26 個景點", "placesProNoteS": "4 個必訪景點開放試看 — 其餘 26 個在釜山、濟州、慶州與一日遊。", "placesSample": "SAMPLE", "placesUnlock": "🔒 以 MalPop Pro 解鎖", "placesLockAria": "以 MalPop Pro 解鎖這個景點與其餘 25 個", "placesBestTag": "🗓️ 最佳時間", "placesTransitTag": "🚕 對司機說這句", "placesTipTag": "💡 在地訣竅", "placesNaver": "📍 Naver Map", "placesEmpty": "沒有符合篩選條件的景點。", "proNotePlaces": "韓國景點 Top 30：4 個景點為免費試看 — 其餘 26 個以 Pro 解鎖。", "placesRegion_seoul": "首爾", "placesRegion_busan": "釜山", "placesRegion_jeju": "濟州", "placesRegion_gyeongju": "慶州", "placesRegion_daytrip": "一日遊"},
+    "es": {"tabPlaces": "🗺️ Lugares (30)", "placesHeroKicker": "🗺️ COREA TOP 30 · LUGARES IMPRESCINDIBLES", "placesHeroTitle": "Los 30 lugares imprescindibles de Corea", "placesHeroSub": "30 lugares en Seúl, Busan, Jeju, Gyeongju y excursiones — con el coreano exacto para decirle al taxista, la mejor hora y un consejo local.", "placesHeroStats": "30 lugares · 5 regiones · 4 muestras gratis", "placesCountTpl": "{n} lugares", "placesMetaHint": "4 lugares de prueba · 26 más con Pro", "placesMetaPro": "Los 30 lugares desbloqueados con Pro", "placesDataNote": "Los nombres, consejos y frases de taxi se muestran en inglés.", "placesProNoteT": "Desbloquea los otros 26 lugares con Pro", "placesProNoteS": "4 lugares imprescindibles están abiertos para probar — 26 más en Busan, Jeju, Gyeongju y excursiones.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Desbloquea con MalPop Pro", "placesLockAria": "Desbloquea este lugar y 25 más con MalPop Pro", "placesBestTag": "🗓️ Mejor momento", "placesTransitTag": "🚕 Dile esto al conductor", "placesTipTag": "💡 Consejo local", "placesNaver": "📍 Naver Map", "placesEmpty": "Ningún lugar coincide con ese filtro.", "proNotePlaces": "Top 30 lugares de Corea: 4 lugares son una muestra gratuita — los otros 26 se desbloquean con Pro.", "placesRegion_seoul": "Seúl", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Excursiones de un día"},
+    "id": {"tabPlaces": "🗺️ Tempat (30)", "placesHeroKicker": "🗺️ KOREA TOP 30 · TEMPAT WAJIB KUNJUNGI", "placesHeroTitle": "30 tempat wajib dikunjungi di Korea", "placesHeroSub": "30 tempat di Seoul, Busan, Jeju, Gyeongju, dan perjalanan sehari — lengkap dengan bahasa Korea untuk sopir taksi, waktu terbaik, dan tips lokal.", "placesHeroStats": "30 tempat · 5 wilayah · 4 contoh gratis", "placesCountTpl": "{n} tempat", "placesMetaHint": "4 tempat bisa dicoba · 26 lagi dengan Pro", "placesMetaPro": "Semua 30 tempat terbuka dengan Pro", "placesDataNote": "Nama tempat, tips, dan kalimat taksi ditampilkan dalam bahasa Inggris.", "placesProNoteT": "Buka 26 tempat lainnya dengan Pro", "placesProNoteS": "4 tempat wajib terbuka untuk dicoba — 26 lagi di Busan, Jeju, Gyeongju, dan perjalanan sehari.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Buka dengan MalPop Pro", "placesLockAria": "Buka tempat ini dan 25 lainnya dengan MalPop Pro", "placesBestTag": "🗓️ Waktu terbaik", "placesTransitTag": "🚕 Katakan ini ke sopir", "placesTipTag": "💡 Tips lokal", "placesNaver": "📍 Naver Map", "placesEmpty": "Tidak ada tempat yang cocok dengan filter itu.", "proNotePlaces": "Top 30 Tempat Korea: 4 tempat adalah contoh gratis — 26 lainnya terbuka dengan Pro.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Perjalanan Sehari"},
+    "vi": {"tabPlaces": "🗺️ Địa điểm (30)", "placesHeroKicker": "🗺️ HÀN QUỐC TOP 30 · ĐỊA ĐIỂM PHẢI GHÉ", "placesHeroTitle": "30 địa điểm phải ghé ở Hàn Quốc", "placesHeroSub": "30 địa điểm ở Seoul, Busan, Jeju, Gyeongju và tour trong ngày — kèm câu tiếng Hàn nói với tài xế taxi, thời điểm đẹp nhất và mẹo bản địa.", "placesHeroStats": "30 địa điểm · 5 vùng · 4 mẫu miễn phí", "placesCountTpl": "{n} địa điểm", "placesMetaHint": "4 địa điểm xem thử · 26 địa điểm còn lại với Pro", "placesMetaPro": "Đã mở khóa cả 30 địa điểm với Pro", "placesDataNote": "Tên địa điểm, mẹo và câu taxi được hiển thị bằng tiếng Anh.", "placesProNoteT": "Mở khóa 26 địa điểm còn lại với Pro", "placesProNoteS": "4 địa điểm phải ghé đang mở để xem thử — 26 địa điểm nữa ở Busan, Jeju, Gyeongju và tour trong ngày.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Mở khóa với MalPop Pro", "placesLockAria": "Mở khóa địa điểm này và 25 địa điểm nữa với MalPop Pro", "placesBestTag": "🗓️ Thời điểm đẹp nhất", "placesTransitTag": "🚕 Nói câu này với tài xế", "placesTipTag": "💡 Mẹo bản địa", "placesNaver": "📍 Naver Map", "placesEmpty": "Không có địa điểm nào khớp bộ lọc.", "proNotePlaces": "Top 30 địa điểm Hàn Quốc: 4 địa điểm là mẫu miễn phí — 26 địa điểm còn lại mở khóa với Pro.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Tour trong ngày"},
+    "th": {"tabPlaces": "🗺️ สถานที่ (30)", "placesHeroKicker": "🗺️ เกาหลี TOP 30 · สถานที่ห้ามพลาด", "placesHeroTitle": "30 สถานที่ห้ามพลาดในเกาหลี", "placesHeroSub": "30 สถานที่ในโซล ปูซาน เชจู คย็องจู และเที่ยววันเดียว — พร้อมประโยคเกาหลีบอกคนขับแท็กซี่ เวลาที่ดีที่สุด และทิปจากคนท้องถิ่น", "placesHeroStats": "30 สถานที่ · 5 ภูมิภาค · 4 ตัวอย่างฟรี", "placesCountTpl": "{n} สถานที่", "placesMetaHint": "4 สถานที่ทดลองได้ · อีก 26 ปลดล็อกด้วย Pro", "placesMetaPro": "ปลดล็อกครบทั้ง 30 สถานที่ด้วย Pro", "placesDataNote": "ชื่อสถานที่ ทิป และประโยคแท็กซี่แสดงเป็นภาษาอังกฤษ", "placesProNoteT": "ปลดล็อกอีก 26 สถานที่ด้วย Pro", "placesProNoteS": "4 สถานที่ห้ามพลาดเปิดให้ทดลอง — อีก 26 แห่งอยู่ในปูซาน เชจู คย็องจู และเที่ยววันเดียว", "placesSample": "SAMPLE", "placesUnlock": "🔒 ปลดล็อกด้วย MalPop Pro", "placesLockAria": "ปลดล็อกสถานที่นี้และอีก 25 แห่งด้วย MalPop Pro", "placesBestTag": "🗓️ เวลาที่ดีที่สุด", "placesTransitTag": "🚕 พูดประโยคนี้กับคนขับ", "placesTipTag": "💡 ทิปจากคนท้องถิ่น", "placesNaver": "📍 Naver Map", "placesEmpty": "ไม่มีสถานที่ที่ตรงกับตัวกรองนี้", "proNotePlaces": "30 สถานที่ห้ามพลาดในเกาหลี: 4 แห่งเป็นตัวอย่างฟรี — อีก 26 แห่งปลดล็อกด้วย Pro", "placesRegion_seoul": "โซล", "placesRegion_busan": "ปูซาน", "placesRegion_jeju": "เชจู", "placesRegion_gyeongju": "คย็องจู", "placesRegion_daytrip": "เที่ยววันเดียว"},
+    "pt": {"tabPlaces": "🗺️ Lugares (30)", "placesHeroKicker": "🗺️ COREIA TOP 30 · LUGARES IMPERDÍVEIS", "placesHeroTitle": "Os 30 lugares imperdíveis da Coreia", "placesHeroSub": "30 lugares em Seul, Busan, Jeju, Gyeongju e bate-voltas — com o coreano exato para dizer ao taxista, o melhor horário e uma dica local.", "placesHeroStats": "30 lugares · 5 regiões · 4 amostras grátis", "placesCountTpl": "{n} lugares", "placesMetaHint": "4 lugares abertos para testar · 26 mais com Pro", "placesMetaPro": "Todos os 30 lugares liberados com Pro", "placesDataNote": "Os nomes, dicas e frases de táxi são exibidos em inglês.", "placesProNoteT": "Desbloqueie os outros 26 lugares com Pro", "placesProNoteS": "4 lugares imperdíveis estão abertos para testar — 26 mais em Busan, Jeju, Gyeongju e bate-voltas.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Desbloqueie com MalPop Pro", "placesLockAria": "Desbloqueie este lugar e mais 25 com MalPop Pro", "placesBestTag": "🗓️ Melhor época", "placesTransitTag": "🚕 Diga isto ao motorista", "placesTipTag": "💡 Dica local", "placesNaver": "📍 Naver Map", "placesEmpty": "Nenhum lugar corresponde a esse filtro.", "proNotePlaces": "Top 30 lugares da Coreia: 4 lugares são uma amostra grátis — os outros 26 são liberados com Pro.", "placesRegion_seoul": "Seul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Bate-voltas"},
+    "fr": {"tabPlaces": "🗺️ Lieux (30)", "placesHeroKicker": "🗺️ CORÉE TOP 30 · LIEUX INCONTOURNABLES", "placesHeroTitle": "Les 30 lieux incontournables de Corée", "placesHeroSub": "30 lieux à Séoul, Busan, Jeju, Gyeongju et en excursion à la journée — avec la phrase coréenne exacte pour le taxi, le meilleur moment et une astuce locale.", "placesHeroStats": "30 lieux · 5 régions · 4 aperçus gratuits", "placesCountTpl": "{n} lieux", "placesMetaHint": "4 lieux à essayer · 26 de plus avec Pro", "placesMetaPro": "Les 30 lieux débloqués avec Pro", "placesDataNote": "Les noms, astuces et phrases de taxi sont affichés en anglais.", "placesProNoteT": "Débloquez les 26 autres lieux avec Pro", "placesProNoteS": "4 lieux incontournables sont ouverts à l'essai — 26 de plus à Busan, Jeju, Gyeongju et en excursion.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Débloquez avec MalPop Pro", "placesLockAria": "Débloquez ce lieu et 25 autres avec MalPop Pro", "placesBestTag": "🗓️ Meilleur moment", "placesTransitTag": "🚕 Dites ceci au chauffeur", "placesTipTag": "💡 Astuce locale", "placesNaver": "📍 Naver Map", "placesEmpty": "Aucun lieu ne correspond à ce filtre.", "proNotePlaces": "Top 30 des lieux de Corée : 4 lieux sont un aperçu gratuit — les 26 autres se débloquent avec Pro.", "placesRegion_seoul": "Séoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Excursions à la journée"},
+    "de": {"tabPlaces": "🗺️ Orte (30)", "placesHeroKicker": "🗺️ KOREA TOP 30 · SEHENSWÜRDIGKEITEN", "placesHeroTitle": "Koreas Top 30 Sehenswürdigkeiten", "placesHeroSub": "30 Orte in Seoul, Busan, Jeju, Gyeongju und Tagesausflügen — mit dem genauen Koreanisch für den Taxifahrer, der besten Zeit und einem lokalen Tipp.", "placesHeroStats": "30 Orte · 5 Regionen · 4 kostenlose Proben", "placesCountTpl": "{n} Orte", "placesMetaHint": "4 Orte zum Ausprobieren · 26 weitere mit Pro", "placesMetaPro": "Alle 30 Orte mit Pro freigeschaltet", "placesDataNote": "Ortsnamen, Tipps und Taxisätze werden auf Englisch angezeigt.", "placesProNoteT": "Die anderen 26 Orte mit Pro freischalten", "placesProNoteS": "4 Sehenswürdigkeiten sind offen zum Ausprobieren — 26 weitere in Busan, Jeju, Gyeongju und Tagesausflügen.", "placesSample": "SAMPLE", "placesUnlock": "🔒 Mit MalPop Pro freischalten", "placesLockAria": "Diesen Ort und 25 weitere mit MalPop Pro freischalten", "placesBestTag": "🗓️ Beste Zeit", "placesTransitTag": "🚕 Sag das zum Fahrer", "placesTipTag": "💡 Lokaler Tipp", "placesNaver": "📍 Naver Map", "placesEmpty": "Keine Orte passen zu diesem Filter.", "proNotePlaces": "Korea Top 30 Orte: 4 Orte sind eine kostenlose Probe — die anderen 26 werden mit Pro freigeschaltet.", "placesRegion_seoul": "Seoul", "placesRegion_busan": "Busan", "placesRegion_jeju": "Jeju", "placesRegion_gyeongju": "Gyeongju", "placesRegion_daytrip": "Tagesausflüge"}
   };
   Object.keys(PLACES_I18N).forEach(function (code) {
     if (!I18N[code]) return;
@@ -2561,16 +2561,16 @@
      UI labels are localized for all 10 learner languages; dish names, taglines, order_*, local_tip_en and
      price_range_en in data-kfood-20.js carry lang="ko"/lang="en" + translate="no" in the DOM. */
   var KFOOD_I18N = {
-    "en": {"tabKfood": "🍜 K-Food (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · MUST-EAT KOREAN DISHES", "kfoodHeroTitle": "20 Korean dishes you must eat — and how to order them", "kfoodHeroSub": "From sizzling samgyeopsal to bingsu — the exact Korean to order each dish, how spicy it is, what it costs and a local tip.", "kfoodHeroStats": "20 dishes · 7 categories · 4 SAMPLE dishes", "kfoodCountTpl": "{n} dishes", "kfoodMetaHint": "4 dishes open to try · 16 more with Pro", "kfoodMetaPro": "All 20 dishes unlocked with Pro", "kfoodDataNote": "Dish names, tips and order phrases are shown in English.", "kfoodProNoteT": "Unlock the other 16 dishes with Pro", "kfoodProNoteS": "4 must-eat dishes are open to try — 16 more across BBQ, soup, street food, noodles and dessert.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Unlock with MalPop Pro", "kfoodLockAria": "Unlock this dish and 15 more with MalPop Pro", "kfoodOrderTag": "🗣️ How to order", "kfoodTipTag": "💡 Local tip", "kfoodSpiceTag": "Spice", "kfoodEmpty": "No dishes match that filter.", "proNoteKfood": "K-Food 20: 4 dishes are a free sample — the other 16 unlock with Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Soup", "kfoodCat_street": "Street", "kfoodCat_rice": "Rice", "kfoodCat_noodle": "Noodle", "kfoodCat_meat": "Meat", "kfoodCat_dessert": "Dessert"},
-    "ja": {"tabKfood": "🍜 Kフード (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · 食べるべき韓国グルメ", "kfoodHeroTitle": "韓国で必ず食べたい20の料理 — 注文の仕方付き", "kfoodHeroSub": "サムギョプサルからピンスまで — 料理ごとにそのまま伝わる韓国語の注文フレーズ、辛さ、値段、ローカルのコツ付き。", "kfoodHeroStats": "20料理 · 7カテゴリ · 4つはお試し", "kfoodCountTpl": "{n} 料理", "kfoodMetaHint": "4料理お試し可 · 残り16はProで解放", "kfoodMetaPro": "Proですべての20料理が解放済み", "kfoodDataNote": "料理名・コツ・注文フレーズは英語で表示されます。", "kfoodProNoteT": "残り16料理をProで解放", "kfoodProNoteS": "必食4料理がお試し開放 — 残り16はBBQ・スープ・屋台・麺・デザート。", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 MalPop Proで解放", "kfoodLockAria": "この料理と残り15をMalPop Proで解放", "kfoodOrderTag": "🗣️ 注文の仕方", "kfoodTipTag": "💡 ローカルのコツ", "kfoodSpiceTag": "辛さ", "kfoodEmpty": "条件に合う料理がありません。", "proNoteKfood": "K-Food 20：4料理は無料お試し — 残り16はProで解放されます。", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "スープ", "kfoodCat_street": "屋台", "kfoodCat_rice": "ごはん", "kfoodCat_noodle": "麺", "kfoodCat_meat": "肉", "kfoodCat_dessert": "デザート"},
-    "zh": {"tabKfood": "🍜 韓食 (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · 必吃韓國美食", "kfoodHeroTitle": "20 道必吃韓國料理 — 附點餐說法", "kfoodHeroSub": "從五花肉到刨冰 — 每道料理都有可直接說出口的韓語點餐句、辣度、價格與在地訣竅。", "kfoodHeroStats": "20 道料理 · 7 個分類 · 4 道免費試看", "kfoodCountTpl": "{n} 道料理", "kfoodMetaHint": "4 道料理可試看 · 其餘 16 道以 Pro 解鎖", "kfoodMetaPro": "Pro 已解鎖全部 20 道料理", "kfoodDataNote": "料理名稱、訣竅與點餐句子以英文顯示。", "kfoodProNoteT": "以 Pro 解鎖其餘 16 道料理", "kfoodProNoteS": "4 道必吃料理開放試看 — 其餘 16 道在燒烤、湯品、街頭小吃、麵食與甜點。", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 以 MalPop Pro 解鎖", "kfoodLockAria": "以 MalPop Pro 解鎖這道料理與其餘 15 道", "kfoodOrderTag": "🗣️ 怎麼點餐", "kfoodTipTag": "💡 在地訣竅", "kfoodSpiceTag": "辣度", "kfoodEmpty": "沒有符合篩選條件的料理。", "proNoteKfood": "K-Food 20：4 道料理為免費試看 — 其餘 16 道以 Pro 解鎖。", "kfoodCat_bbq": "燒烤", "kfoodCat_soup": "湯品", "kfoodCat_street": "街頭小吃", "kfoodCat_rice": "飯食", "kfoodCat_noodle": "麵食", "kfoodCat_meat": "肉類", "kfoodCat_dessert": "甜點"},
-    "es": {"tabKfood": "🍜 Comida K (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · PLATOS COREANOS IMPRESCINDIBLES", "kfoodHeroTitle": "20 platos coreanos que debes probar — y cómo pedirlos", "kfoodHeroSub": "Del samgyeopsal al bingsu: el coreano exacto para pedir cada plato, cuánto pica, cuánto cuesta y un consejo local.", "kfoodHeroStats": "20 platos · 7 categorías · 4 platos de muestra", "kfoodCountTpl": "{n} platos", "kfoodMetaHint": "4 platos de prueba · 16 más con Pro", "kfoodMetaPro": "Los 20 platos desbloqueados con Pro", "kfoodDataNote": "Los nombres, consejos y frases para pedir se muestran en inglés.", "kfoodProNoteT": "Desbloquea los otros 16 platos con Pro", "kfoodProNoteS": "4 platos imprescindibles están abiertos para probar — 16 más de BBQ, sopas, comida callejera, fideos y postres.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Desbloquea con MalPop Pro", "kfoodLockAria": "Desbloquea este plato y 15 más con MalPop Pro", "kfoodOrderTag": "🗣️ Cómo pedir", "kfoodTipTag": "💡 Consejo local", "kfoodSpiceTag": "Picante", "kfoodEmpty": "Ningún plato coincide con ese filtro.", "proNoteKfood": "K-Food 20: 4 platos son una muestra gratuita — los otros 16 se desbloquean con Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Sopas", "kfoodCat_street": "Callejera", "kfoodCat_rice": "Arroz", "kfoodCat_noodle": "Fideos", "kfoodCat_meat": "Carne", "kfoodCat_dessert": "Postre"},
-    "id": {"tabKfood": "🍜 Kuliner K (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · MAKANAN KOREA WAJIB COBA", "kfoodHeroTitle": "20 hidangan Korea yang wajib dicoba — dan cara memesannya", "kfoodHeroSub": "Dari samgyeopsal hingga bingsu — bahasa Korea untuk memesan tiap hidangan, level pedas, harga, dan tips lokal.", "kfoodHeroStats": "20 hidangan · 7 kategori · 4 contoh gratis", "kfoodCountTpl": "{n} hidangan", "kfoodMetaHint": "4 hidangan bisa dicoba · 16 lagi dengan Pro", "kfoodMetaPro": "Semua 20 hidangan terbuka dengan Pro", "kfoodDataNote": "Nama hidangan, tips, dan kalimat pemesanan ditampilkan dalam bahasa Inggris.", "kfoodProNoteT": "Buka 16 hidangan lainnya dengan Pro", "kfoodProNoteS": "4 hidangan wajib terbuka untuk dicoba — 16 lagi dari BBQ, sup, jajanan jalanan, mi, dan pencuci mulut.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Buka dengan MalPop Pro", "kfoodLockAria": "Buka hidangan ini dan 15 lainnya dengan MalPop Pro", "kfoodOrderTag": "🗣️ Cara memesan", "kfoodTipTag": "💡 Tips lokal", "kfoodSpiceTag": "Pedas", "kfoodEmpty": "Tidak ada hidangan yang cocok dengan filter itu.", "proNoteKfood": "K-Food 20: 4 hidangan adalah contoh gratis — 16 lainnya terbuka dengan Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Sup", "kfoodCat_street": "Jajanan", "kfoodCat_rice": "Nasi", "kfoodCat_noodle": "Mi", "kfoodCat_meat": "Daging", "kfoodCat_dessert": "Pencuci Mulut"},
-    "vi": {"tabKfood": "🍜 Ẩm thực Hàn (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · MÓN HÀN QUỐC PHẢI THỬ", "kfoodHeroTitle": "20 món Hàn Quốc phải thử — và cách gọi món", "kfoodHeroSub": "Từ samgyeopsal đến bingsu — câu tiếng Hàn để gọi từng món, độ cay, giá cả và mẹo bản địa.", "kfoodHeroStats": "20 món · 7 nhóm · 4 món mẫu miễn phí", "kfoodCountTpl": "{n} món", "kfoodMetaHint": "4 món xem thử · 16 món còn lại với Pro", "kfoodMetaPro": "Đã mở khóa cả 20 món với Pro", "kfoodDataNote": "Tên món, mẹo và câu gọi món được hiển thị bằng tiếng Anh.", "kfoodProNoteT": "Mở khóa 16 món còn lại với Pro", "kfoodProNoteS": "4 món phải thử đang mở để xem thử — 16 món nữa thuộc BBQ, canh, món đường phố, mì và tráng miệng.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Mở khóa với MalPop Pro", "kfoodLockAria": "Mở khóa món này và 15 món nữa với MalPop Pro", "kfoodOrderTag": "🗣️ Cách gọi món", "kfoodTipTag": "💡 Mẹo bản địa", "kfoodSpiceTag": "Độ cay", "kfoodEmpty": "Không có món nào khớp bộ lọc.", "proNoteKfood": "K-Food 20: 4 món là mẫu miễn phí — 16 món còn lại mở khóa với Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Canh", "kfoodCat_street": "Đường phố", "kfoodCat_rice": "Cơm", "kfoodCat_noodle": "Mì", "kfoodCat_meat": "Thịt", "kfoodCat_dessert": "Tráng miệng"},
-    "th": {"tabKfood": "🍜 อาหารเกาหลี (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · อาหารเกาหลีที่ต้องลอง", "kfoodHeroTitle": "20 เมนูเกาหลีที่ต้องลอง — พร้อมวิธีสั่ง", "kfoodHeroSub": "จากซัมกยอซัลถึงบิงซู — ประโยคเกาหลีสำหรับสั่งแต่ละเมนู ระดับความเผ็ด ราคา และทิปจากคนท้องถิ่น", "kfoodHeroStats": "20 เมนู · 7 หมวด · 4 ตัวอย่างฟรี", "kfoodCountTpl": "{n} เมนู", "kfoodMetaHint": "4 เมนูทดลองได้ · อีก 16 ปลดล็อกด้วย Pro", "kfoodMetaPro": "ปลดล็อกครบทั้ง 20 เมนูด้วย Pro", "kfoodDataNote": "ชื่อเมนู ทิป และประโยคสั่งอาหารแสดงเป็นภาษาอังกฤษ", "kfoodProNoteT": "ปลดล็อกอีก 16 เมนูด้วย Pro", "kfoodProNoteS": "4 เมนูที่ต้องลองเปิดให้ทดลอง — อีก 16 เมนูในหมวดปิ้งย่าง ซุป อาหารข้างทาง เส้น และของหวาน", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 ปลดล็อกด้วย MalPop Pro", "kfoodLockAria": "ปลดล็อกเมนูนี้และอีก 15 เมนูด้วย MalPop Pro", "kfoodOrderTag": "🗣️ วิธีสั่ง", "kfoodTipTag": "💡 ทิปจากคนท้องถิ่น", "kfoodSpiceTag": "ความเผ็ด", "kfoodEmpty": "ไม่มีเมนูที่ตรงกับตัวกรองนี้", "proNoteKfood": "K-Food 20: 4 เมนูเป็นตัวอย่างฟรี — อีก 16 เมนูปลดล็อกด้วย Pro", "kfoodCat_bbq": "ปิ้งย่าง", "kfoodCat_soup": "ซุป", "kfoodCat_street": "ข้างทาง", "kfoodCat_rice": "ข้าว", "kfoodCat_noodle": "เส้น", "kfoodCat_meat": "เนื้อ", "kfoodCat_dessert": "ของหวาน"},
-    "pt": {"tabKfood": "🍜 Comida K (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · PRATOS COREANOS IMPERDÍVEIS", "kfoodHeroTitle": "20 pratos coreanos para provar — e como pedir", "kfoodHeroSub": "Do samgyeopsal ao bingsu — o coreano exato para pedir cada prato, o nível de pimenta, o preço e uma dica local.", "kfoodHeroStats": "20 pratos · 7 categorias · 4 pratos de amostra", "kfoodCountTpl": "{n} pratos", "kfoodMetaHint": "4 pratos abertos para testar · 16 mais com Pro", "kfoodMetaPro": "Todos os 20 pratos liberados com Pro", "kfoodDataNote": "Os nomes, dicas e frases para pedir são exibidos em inglês.", "kfoodProNoteT": "Desbloqueie os outros 16 pratos com Pro", "kfoodProNoteS": "4 pratos imperdíveis estão abertos para testar — 16 mais de churrasco, sopas, comida de rua, macarrão e sobremesa.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Desbloqueie com MalPop Pro", "kfoodLockAria": "Desbloqueie este prato e mais 15 com MalPop Pro", "kfoodOrderTag": "🗣️ Como pedir", "kfoodTipTag": "💡 Dica local", "kfoodSpiceTag": "Picância", "kfoodEmpty": "Nenhum prato corresponde a esse filtro.", "proNoteKfood": "K-Food 20: 4 pratos são uma amostra grátis — os outros 16 são liberados com Pro.", "kfoodCat_bbq": "Churrasco", "kfoodCat_soup": "Sopas", "kfoodCat_street": "Comida de rua", "kfoodCat_rice": "Arroz", "kfoodCat_noodle": "Macarrão", "kfoodCat_meat": "Carnes", "kfoodCat_dessert": "Sobremesa"},
-    "fr": {"tabKfood": "🍜 Cuisine K (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · PLATS CORÉENS INCONTOURNABLES", "kfoodHeroTitle": "20 plats coréens à goûter — et comment commander", "kfoodHeroSub": "Du samgyeopsal au bingsu — la phrase coréenne exacte pour commander chaque plat, le niveau de piquant, le prix et une astuce locale.", "kfoodHeroStats": "20 plats · 7 catégories · 4 aperçus gratuits", "kfoodCountTpl": "{n} plats", "kfoodMetaHint": "4 plats à essayer · 16 de plus avec Pro", "kfoodMetaPro": "Les 20 plats débloqués avec Pro", "kfoodDataNote": "Les noms, astuces et phrases de commande sont affichés en anglais.", "kfoodProNoteT": "Débloquez les 16 autres plats avec Pro", "kfoodProNoteS": "4 plats incontournables sont ouverts à l'essai — 16 de plus en BBQ, soupes, street food, nouilles et dessert.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Débloquez avec MalPop Pro", "kfoodLockAria": "Débloquez ce plat et 15 autres avec MalPop Pro", "kfoodOrderTag": "🗣️ Comment commander", "kfoodTipTag": "💡 Astuce locale", "kfoodSpiceTag": "Piquant", "kfoodEmpty": "Aucun plat ne correspond à ce filtre.", "proNoteKfood": "K-Food 20 : 4 plats sont un aperçu gratuit — les 16 autres se débloquent avec Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Soupes", "kfoodCat_street": "Street food", "kfoodCat_rice": "Riz", "kfoodCat_noodle": "Nouilles", "kfoodCat_meat": "Viandes", "kfoodCat_dessert": "Dessert"},
-    "de": {"tabKfood": "🍜 K-Food (20)", "kfoodHeroKicker": "🍜 K-FOOD 20 · KOREAS MUST-EAT-GERICHTE", "kfoodHeroTitle": "20 koreanische Gerichte, die du probieren musst — und wie du sie bestellst", "kfoodHeroSub": "Vom Samgyeopsal bis zum Bingsu — das genaue Koreanisch zum Bestellen, wie scharf es ist, was es kostet und ein lokaler Tipp.", "kfoodHeroStats": "20 Gerichte · 7 Kategorien · 4 kostenlose Proben", "kfoodCountTpl": "{n} Gerichte", "kfoodMetaHint": "4 Gerichte zum Ausprobieren · 16 weitere mit Pro", "kfoodMetaPro": "Alle 20 Gerichte mit Pro freigeschaltet", "kfoodDataNote": "Gerichtnamen, Tipps und Bestellsätze werden auf Englisch angezeigt.", "kfoodProNoteT": "Die anderen 16 Gerichte mit Pro freischalten", "kfoodProNoteS": "4 Must-eat-Gerichte sind offen zum Ausprobieren — 16 weitere aus BBQ, Suppen, Street Food, Nudeln und Dessert.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Mit MalPop Pro freischalten", "kfoodLockAria": "Dieses Gericht und 15 weitere mit MalPop Pro freischalten", "kfoodOrderTag": "🗣️ So bestellst du", "kfoodTipTag": "💡 Lokaler Tipp", "kfoodSpiceTag": "Schärfe", "kfoodEmpty": "Keine Gerichte passen zu diesem Filter.", "proNoteKfood": "K-Food 20: 4 Gerichte sind eine kostenlose Probe — die anderen 16 werden mit Pro freigeschaltet.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Suppen", "kfoodCat_street": "Street Food", "kfoodCat_rice": "Reis", "kfoodCat_noodle": "Nudeln", "kfoodCat_meat": "Fleisch", "kfoodCat_dessert": "Dessert"}
+    "en": {"tabKfood": "🍜 K-Food (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · MUST-EAT KOREAN DISHES", "kfoodHeroTitle": "30 Korean dishes you must eat — and how to order them", "kfoodHeroSub": "From sizzling samgyeopsal to bingsu — the exact Korean to order each dish, how spicy it is, what it costs and a local tip.", "kfoodHeroStats": "30 dishes · 7 categories · 4 SAMPLE dishes", "kfoodCountTpl": "{n} dishes", "kfoodMetaHint": "4 dishes open to try · 26 more with Pro", "kfoodMetaPro": "All 30 dishes unlocked with Pro", "kfoodDataNote": "Dish names, tips and order phrases are shown in English.", "kfoodProNoteT": "Unlock the other 26 dishes with Pro", "kfoodProNoteS": "4 must-eat dishes are open to try — 26 more across BBQ, soup, street food, noodles and dessert.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Unlock with MalPop Pro", "kfoodLockAria": "Unlock this dish and 25 more with MalPop Pro", "kfoodOrderTag": "🗣️ How to order", "kfoodTipTag": "💡 Local tip", "kfoodSpiceTag": "Spice", "kfoodAllergyTag": "⚠️ Allergens", "kfoodEmpty": "No dishes match that filter.", "proNoteKfood": "K-Food 30: 4 dishes are a free sample — the other 26 unlock with Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Soup", "kfoodCat_street": "Street", "kfoodCat_rice": "Rice", "kfoodCat_noodle": "Noodle", "kfoodCat_meat": "Meat", "kfoodCat_dessert": "Dessert"},
+    "ja": {"tabKfood": "🍜 Kフード (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · 食べるべき韓国グルメ", "kfoodHeroTitle": "韓国で必ず食べたい30の料理 — 注文の仕方付き", "kfoodHeroSub": "サムギョプサルからピンスまで — 料理ごとにそのまま伝わる韓国語の注文フレーズ、辛さ、値段、ローカルのコツ付き。", "kfoodHeroStats": "30料理 · 7カテゴリ · 4つはお試し", "kfoodCountTpl": "{n} 料理", "kfoodMetaHint": "4料理お試し可 · 残り26はProで解放", "kfoodMetaPro": "Proですべての30料理が解放済み", "kfoodDataNote": "料理名・コツ・注文フレーズは英語で表示されます。", "kfoodProNoteT": "残り26料理をProで解放", "kfoodProNoteS": "必食4料理がお試し開放 — 残り26はBBQ・スープ・屋台・麺・デザート。", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 MalPop Proで解放", "kfoodLockAria": "この料理と残り25をMalPop Proで解放", "kfoodOrderTag": "🗣️ 注文の仕方", "kfoodTipTag": "💡 ローカルのコツ", "kfoodSpiceTag": "辛さ", "kfoodAllergyTag": "⚠️ アレルギー", "kfoodEmpty": "条件に合う料理がありません。", "proNoteKfood": "K-Food 30：4料理は無料お試し — 残り26はProで解放されます。", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "スープ", "kfoodCat_street": "屋台", "kfoodCat_rice": "ごはん", "kfoodCat_noodle": "麺", "kfoodCat_meat": "肉", "kfoodCat_dessert": "デザート"},
+    "zh": {"tabKfood": "🍜 韓食 (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · 必吃韓國美食", "kfoodHeroTitle": "30 道必吃韓國料理 — 附點餐說法", "kfoodHeroSub": "從五花肉到刨冰 — 每道料理都有可直接說出口的韓語點餐句、辣度、價格與在地訣竅。", "kfoodHeroStats": "30 道料理 · 7 個分類 · 4 道免費試看", "kfoodCountTpl": "{n} 道料理", "kfoodMetaHint": "4 道料理可試看 · 其餘 26 道以 Pro 解鎖", "kfoodMetaPro": "Pro 已解鎖全部 30 道料理", "kfoodDataNote": "料理名稱、訣竅與點餐句子以英文顯示。", "kfoodProNoteT": "以 Pro 解鎖其餘 26 道料理", "kfoodProNoteS": "4 道必吃料理開放試看 — 其餘 26 道在燒烤、湯品、街頭小吃、麵食與甜點。", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 以 MalPop Pro 解鎖", "kfoodLockAria": "以 MalPop Pro 解鎖這道料理與其餘 25 道", "kfoodOrderTag": "🗣️ 怎麼點餐", "kfoodTipTag": "💡 在地訣竅", "kfoodSpiceTag": "辣度", "kfoodAllergyTag": "⚠️ 過敏原", "kfoodEmpty": "沒有符合篩選條件的料理。", "proNoteKfood": "K-Food 30：4 道料理為免費試看 — 其餘 26 道以 Pro 解鎖。", "kfoodCat_bbq": "燒烤", "kfoodCat_soup": "湯品", "kfoodCat_street": "街頭小吃", "kfoodCat_rice": "飯食", "kfoodCat_noodle": "麵食", "kfoodCat_meat": "肉類", "kfoodCat_dessert": "甜點"},
+    "es": {"tabKfood": "🍜 Comida K (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · PLATOS COREANOS IMPRESCINDIBLES", "kfoodHeroTitle": "30 platos coreanos que debes probar — y cómo pedirlos", "kfoodHeroSub": "Del samgyeopsal al bingsu: el coreano exacto para pedir cada plato, cuánto pica, cuánto cuesta y un consejo local.", "kfoodHeroStats": "30 platos · 7 categorías · 4 platos de muestra", "kfoodCountTpl": "{n} platos", "kfoodMetaHint": "4 platos de prueba · 26 más con Pro", "kfoodMetaPro": "Los 30 platos desbloqueados con Pro", "kfoodDataNote": "Los nombres, consejos y frases para pedir se muestran en inglés.", "kfoodProNoteT": "Desbloquea los otros 26 platos con Pro", "kfoodProNoteS": "4 platos imprescindibles están abiertos para probar — 26 más de BBQ, sopas, comida callejera, fideos y postres.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Desbloquea con MalPop Pro", "kfoodLockAria": "Desbloquea este plato y 25 más con MalPop Pro", "kfoodOrderTag": "🗣️ Cómo pedir", "kfoodTipTag": "💡 Consejo local", "kfoodSpiceTag": "Picante", "kfoodAllergyTag": "⚠️ Alérgenos", "kfoodEmpty": "Ningún plato coincide con ese filtro.", "proNoteKfood": "K-Food 30: 4 platos son una muestra gratuita — los otros 26 se desbloquean con Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Sopas", "kfoodCat_street": "Callejera", "kfoodCat_rice": "Arroz", "kfoodCat_noodle": "Fideos", "kfoodCat_meat": "Carne", "kfoodCat_dessert": "Postre"},
+    "id": {"tabKfood": "🍜 Kuliner K (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · MAKANAN KOREA WAJIB COBA", "kfoodHeroTitle": "30 hidangan Korea yang wajib dicoba — dan cara memesannya", "kfoodHeroSub": "Dari samgyeopsal hingga bingsu — bahasa Korea untuk memesan tiap hidangan, level pedas, harga, dan tips lokal.", "kfoodHeroStats": "30 hidangan · 7 kategori · 4 contoh gratis", "kfoodCountTpl": "{n} hidangan", "kfoodMetaHint": "4 hidangan bisa dicoba · 26 lagi dengan Pro", "kfoodMetaPro": "Semua 30 hidangan terbuka dengan Pro", "kfoodDataNote": "Nama hidangan, tips, dan kalimat pemesanan ditampilkan dalam bahasa Inggris.", "kfoodProNoteT": "Buka 26 hidangan lainnya dengan Pro", "kfoodProNoteS": "4 hidangan wajib terbuka untuk dicoba — 26 lagi dari BBQ, sup, jajanan jalanan, mi, dan pencuci mulut.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Buka dengan MalPop Pro", "kfoodLockAria": "Buka hidangan ini dan 25 lainnya dengan MalPop Pro", "kfoodOrderTag": "🗣️ Cara memesan", "kfoodTipTag": "💡 Tips lokal", "kfoodSpiceTag": "Pedas", "kfoodAllergyTag": "⚠️ Alergen", "kfoodEmpty": "Tidak ada hidangan yang cocok dengan filter itu.", "proNoteKfood": "K-Food 30: 4 hidangan adalah contoh gratis — 26 lainnya terbuka dengan Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Sup", "kfoodCat_street": "Jajanan", "kfoodCat_rice": "Nasi", "kfoodCat_noodle": "Mi", "kfoodCat_meat": "Daging", "kfoodCat_dessert": "Pencuci Mulut"},
+    "vi": {"tabKfood": "🍜 Ẩm thực Hàn (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · MÓN HÀN QUỐC PHẢI THỬ", "kfoodHeroTitle": "30 món Hàn Quốc phải thử — và cách gọi món", "kfoodHeroSub": "Từ samgyeopsal đến bingsu — câu tiếng Hàn để gọi từng món, độ cay, giá cả và mẹo bản địa.", "kfoodHeroStats": "30 món · 7 nhóm · 4 món mẫu miễn phí", "kfoodCountTpl": "{n} món", "kfoodMetaHint": "4 món xem thử · 26 món còn lại với Pro", "kfoodMetaPro": "Đã mở khóa cả 30 món với Pro", "kfoodDataNote": "Tên món, mẹo và câu gọi món được hiển thị bằng tiếng Anh.", "kfoodProNoteT": "Mở khóa 26 món còn lại với Pro", "kfoodProNoteS": "4 món phải thử đang mở để xem thử — 26 món nữa thuộc BBQ, canh, món đường phố, mì và tráng miệng.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Mở khóa với MalPop Pro", "kfoodLockAria": "Mở khóa món này và 25 món nữa với MalPop Pro", "kfoodOrderTag": "🗣️ Cách gọi món", "kfoodTipTag": "💡 Mẹo bản địa", "kfoodSpiceTag": "Độ cay", "kfoodAllergyTag": "⚠️ Dị ứng", "kfoodEmpty": "Không có món nào khớp bộ lọc.", "proNoteKfood": "K-Food 30: 4 món là mẫu miễn phí — 26 món còn lại mở khóa với Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Canh", "kfoodCat_street": "Đường phố", "kfoodCat_rice": "Cơm", "kfoodCat_noodle": "Mì", "kfoodCat_meat": "Thịt", "kfoodCat_dessert": "Tráng miệng"},
+    "th": {"tabKfood": "🍜 อาหารเกาหลี (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · อาหารเกาหลีที่ต้องลอง", "kfoodHeroTitle": "30 เมนูเกาหลีที่ต้องลอง — พร้อมวิธีสั่ง", "kfoodHeroSub": "จากซัมกยอซัลถึงบิงซู — ประโยคเกาหลีสำหรับสั่งแต่ละเมนู ระดับความเผ็ด ราคา และทิปจากคนท้องถิ่น", "kfoodHeroStats": "30 เมนู · 7 หมวด · 4 ตัวอย่างฟรี", "kfoodCountTpl": "{n} เมนู", "kfoodMetaHint": "4 เมนูทดลองได้ · อีก 26 ปลดล็อกด้วย Pro", "kfoodMetaPro": "ปลดล็อกครบทั้ง 30 เมนูด้วย Pro", "kfoodDataNote": "ชื่อเมนู ทิป และประโยคสั่งอาหารแสดงเป็นภาษาอังกฤษ", "kfoodProNoteT": "ปลดล็อกอีก 26 เมนูด้วย Pro", "kfoodProNoteS": "4 เมนูที่ต้องลองเปิดให้ทดลอง — อีก 26 เมนูในหมวดปิ้งย่าง ซุป อาหารข้างทาง เส้น และของหวาน", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 ปลดล็อกด้วย MalPop Pro", "kfoodLockAria": "ปลดล็อกเมนูนี้และอีก 25 เมนูด้วย MalPop Pro", "kfoodOrderTag": "🗣️ วิธีสั่ง", "kfoodTipTag": "💡 ทิปจากคนท้องถิ่น", "kfoodSpiceTag": "ความเผ็ด", "kfoodAllergyTag": "⚠️ สารก่อภูมิแพ้", "kfoodEmpty": "ไม่มีเมนูที่ตรงกับตัวกรองนี้", "proNoteKfood": "K-Food 30: 4 เมนูเป็นตัวอย่างฟรี — อีก 26 เมนูปลดล็อกด้วย Pro", "kfoodCat_bbq": "ปิ้งย่าง", "kfoodCat_soup": "ซุป", "kfoodCat_street": "ข้างทาง", "kfoodCat_rice": "ข้าว", "kfoodCat_noodle": "เส้น", "kfoodCat_meat": "เนื้อ", "kfoodCat_dessert": "ของหวาน"},
+    "pt": {"tabKfood": "🍜 Comida K (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · PRATOS COREANOS IMPERDÍVEIS", "kfoodHeroTitle": "30 pratos coreanos para provar — e como pedir", "kfoodHeroSub": "Do samgyeopsal ao bingsu — o coreano exato para pedir cada prato, o nível de pimenta, o preço e uma dica local.", "kfoodHeroStats": "30 pratos · 7 categorias · 4 pratos de amostra", "kfoodCountTpl": "{n} pratos", "kfoodMetaHint": "4 pratos abertos para testar · 26 mais com Pro", "kfoodMetaPro": "Todos os 30 pratos liberados com Pro", "kfoodDataNote": "Os nomes, dicas e frases para pedir são exibidos em inglês.", "kfoodProNoteT": "Desbloqueie os outros 26 pratos com Pro", "kfoodProNoteS": "4 pratos imperdíveis estão abertos para testar — 26 mais de churrasco, sopas, comida de rua, macarrão e sobremesa.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Desbloqueie com MalPop Pro", "kfoodLockAria": "Desbloqueie este prato e mais 25 com MalPop Pro", "kfoodOrderTag": "🗣️ Como pedir", "kfoodTipTag": "💡 Dica local", "kfoodSpiceTag": "Picância", "kfoodAllergyTag": "⚠️ Alérgenos", "kfoodEmpty": "Nenhum prato corresponde a esse filtro.", "proNoteKfood": "K-Food 30: 4 pratos são uma amostra grátis — os outros 26 são liberados com Pro.", "kfoodCat_bbq": "Churrasco", "kfoodCat_soup": "Sopas", "kfoodCat_street": "Comida de rua", "kfoodCat_rice": "Arroz", "kfoodCat_noodle": "Macarrão", "kfoodCat_meat": "Carnes", "kfoodCat_dessert": "Sobremesa"},
+    "fr": {"tabKfood": "🍜 Cuisine K (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · PLATS CORÉENS INCONTOURNABLES", "kfoodHeroTitle": "30 plats coréens à goûter — et comment commander", "kfoodHeroSub": "Du samgyeopsal au bingsu — la phrase coréenne exacte pour commander chaque plat, le niveau de piquant, le prix et une astuce locale.", "kfoodHeroStats": "30 plats · 7 catégories · 4 aperçus gratuits", "kfoodCountTpl": "{n} plats", "kfoodMetaHint": "4 plats à essayer · 26 de plus avec Pro", "kfoodMetaPro": "Les 30 plats débloqués avec Pro", "kfoodDataNote": "Les noms, astuces et phrases de commande sont affichés en anglais.", "kfoodProNoteT": "Débloquez les 26 autres plats avec Pro", "kfoodProNoteS": "4 plats incontournables sont ouverts à l'essai — 26 de plus en BBQ, soupes, street food, nouilles et dessert.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Débloquez avec MalPop Pro", "kfoodLockAria": "Débloquez ce plat et 25 autres avec MalPop Pro", "kfoodOrderTag": "🗣️ Comment commander", "kfoodTipTag": "💡 Astuce locale", "kfoodSpiceTag": "Piquant", "kfoodAllergyTag": "⚠️ Allergènes", "kfoodEmpty": "Aucun plat ne correspond à ce filtre.", "proNoteKfood": "K-Food 30 : 4 plats sont un aperçu gratuit — les 26 autres se débloquent avec Pro.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Soupes", "kfoodCat_street": "Street food", "kfoodCat_rice": "Riz", "kfoodCat_noodle": "Nouilles", "kfoodCat_meat": "Viandes", "kfoodCat_dessert": "Dessert"},
+    "de": {"tabKfood": "🍜 K-Food (30)", "kfoodHeroKicker": "🍜 K-FOOD 30 · KOREAS MUST-EAT-GERICHTE", "kfoodHeroTitle": "30 koreanische Gerichte, die du probieren musst — und wie du sie bestellst", "kfoodHeroSub": "Vom Samgyeopsal bis zum Bingsu — das genaue Koreanisch zum Bestellen, wie scharf es ist, was es kostet und ein lokaler Tipp.", "kfoodHeroStats": "30 Gerichte · 7 Kategorien · 4 kostenlose Proben", "kfoodCountTpl": "{n} Gerichte", "kfoodMetaHint": "4 Gerichte zum Ausprobieren · 26 weitere mit Pro", "kfoodMetaPro": "Alle 30 Gerichte mit Pro freigeschaltet", "kfoodDataNote": "Gerichtnamen, Tipps und Bestellsätze werden auf Englisch angezeigt.", "kfoodProNoteT": "Die anderen 26 Gerichte mit Pro freischalten", "kfoodProNoteS": "4 Must-eat-Gerichte sind offen zum Ausprobieren — 26 weitere aus BBQ, Suppen, Street Food, Nudeln und Dessert.", "kfoodSample": "SAMPLE", "kfoodUnlock": "🔒 Mit MalPop Pro freischalten", "kfoodLockAria": "Dieses Gericht und 25 weitere mit MalPop Pro freischalten", "kfoodOrderTag": "🗣️ So bestellst du", "kfoodTipTag": "💡 Lokaler Tipp", "kfoodSpiceTag": "Schärfe", "kfoodAllergyTag": "⚠️ Allergene", "kfoodEmpty": "Keine Gerichte passen zu diesem Filter.", "proNoteKfood": "K-Food 30: 4 Gerichte sind eine kostenlose Probe — die anderen 26 werden mit Pro freigeschaltet.", "kfoodCat_bbq": "BBQ", "kfoodCat_soup": "Suppen", "kfoodCat_street": "Street Food", "kfoodCat_rice": "Reis", "kfoodCat_noodle": "Nudeln", "kfoodCat_meat": "Fleisch", "kfoodCat_dessert": "Dessert"}
   };
   Object.keys(KFOOD_I18N).forEach(function (code) {
     if (!I18N[code]) return;
@@ -2724,6 +2724,26 @@
     if (!I18N[code]) return;
     Object.keys(SEARCH_I18N[code]).forEach(function (key) { I18N[code][key] = SEARCH_I18N[code][key]; });
   });
+
+  /* ───────── 🔥 Daily 3-Min Quest + Flame Calendar · 🔁 Review Notebook (SRS 1·3·7·14) · 🌡️ Tone Lab Quiz — i18n (10 learner languages) ─────────
+     100% original MalPop UI strings. No FREE / 무료 wording, no third-party brand names. */
+  var SUPER_I18N = {
+    "en": {"questAria": "Daily 3-Min Quest", "questTitle": "🔥 Today's 3-Min Course", "questProgress": "{n} / 3 done", "questListen": "Listen 3×", "questSave": "Bookmark or review 1", "questQuiz": "Finish 1 quiz", "questDoneMsg": "🎉 Malpopi: today's 3-min course complete! See you tomorrow.", "questStreak": "🔥 {n}-day streak", "questStreakZero": "🔥 Start today", "questFreezeTitle": "Weekly streak freeze — refills every Monday, used automatically if you miss a day", "questWeekAria": "This week's flame calendar", "questDays": "M,T,W,T,F,S,S", "questToneBtn": "🌡️ Tone Lab", "questSrsBtn": "🔁 Review", "questSrsDue": "Today's review: {n}", "questNoDue": "No reviews due", "srsKicker": "🔁 REVIEW NOTEBOOK · 1 · 3 · 7 · 14 DAYS", "srsTitle": "Meet it again", "srsSub": "Cards you miss or save come back on the right day — 1, 3, 7 and 14 days later.", "srsEmptyTitle": "Nothing to review yet", "srsEmptyBody": "Tap ＋ Review on any card, or miss a quiz question — it lands here automatically.", "srsDue": "Today's review: {n}", "srsTotal": "{n} in your notebook", "srsProgress": "{i} / {n}", "srsShow": "Show meaning", "srsGood": "Got it ✓", "srsForgot": "Not yet ✗", "srsNext": "Next review in {n} day(s)", "srsWrongNote": "No problem — we'll meet it again tomorrow.", "srsDoneTitle": "Review complete!", "srsDoneBody": "{n} cards reviewed today.", "srsClose": "Done", "srsMore": "Review more", "srsLimit": "You've done {n} reviews today — Pro makes it unlimited.", "srsAdd": "＋ Review", "srsAdded": "✓ Review", "srsAddAria": "Add to Review Notebook", "srsToast": "Added to Review Notebook — first review in 1 day.", "srsAlready": "This card is already in your Review Notebook.", "srsStep": "Stage {b}/4 · next in {d} days", "srsFront": "Recall the meaning", "srcDialects": "Dialects", "srcSurvival": "Survival", "srcPatterns": "Patterns", "srcVocab": "Vocab", "srcTone": "Tone", "srcSlang": "Slang", "srcCinema": "Cinema", "srcKpop": "K-Pop", "srcQuiz": "Quiz", "srcHangul": "Hangul", "proNoteSrs": "Review Notebook: up to 10 reviews a day are open to try — Pro makes them unlimited.", "proF9t": "Review Notebook (1 · 3 · 7 · 14 days) — unlimited", "proF9s": "10 card reviews a day are open to try · unlimited with Pro", "tqLaunch": "🌡️ Tone Lab Quiz", "tqKicker": "🌡️ TONE LAB · TEMPERATURE QUIZ", "tqTitle": "Which temperature is right?", "tqSub": "Read the situation, pick the right Korean — misses go straight to your Review Notebook.", "tqQTemp": "What temperature is this sentence?", "tqQPick": "Pick the Korean that fits this temperature", "tqSituation": "Situation", "tqCorrect": "Correct!", "tqWrong": "Not quite — the right answer is highlighted.", "tqWhy": "👃 Nunchi point", "tqCompare": "All 3 temperatures", "tqSaveSet": "⭐ Save this set", "tqSavedSet": "✓ Saved to Review", "tqNext": "Next →", "tqSeeResult": "See result", "tqDoneTitle": "Tone Lab complete!", "tqDoneScore": "{s} / {n} correct", "tqDoneBest": "Today's best: {n} / 5", "tqPractice": "Practice 5 more (Pro)", "tqClose": "Done", "tqDaily": "Today: {n} / 5 answered · Pro unlimited", "tqLimitTitle": "You've finished today's 5 questions", "tqLimitBody": "Pro unlocks unlimited Tone Lab rounds across all 100 situations.", "tqWrongAdded": "Added to your Review Notebook.", "tqSayIn": "Say it in {level} — which one?", "tqProgress": "{i} / {n}", "tqSaveToast": "Saved to your Review Notebook.", "proNoteToneQuiz": "Tone Lab Quiz: 5 questions a day are open to try — Pro adds unlimited practice on all 100 sets.", "proF10t": "Tone Lab Quiz — unlimited practice", "proF10s": "5 questions a day across the 100 situations · unlimited with Pro"},
+    "ja": {"questAria": "毎日3分コース", "questTitle": "🔥 今日の3分コース", "questProgress": "{n} / 3 完了", "questListen": "3回聞く", "questSave": "ブックマーク・復習 1回", "questQuiz": "クイズ1回", "questDoneMsg": "🎉 マルポピ：今日の3分コース完了！また明日。", "questStreak": "🔥 {n}日連続", "questStreakZero": "🔥 今日からスタート", "questFreezeTitle": "週1回の連続フリーズ — 毎週月曜に補充、1日空くと自動で使われます", "questWeekAria": "今週のフレームカレンダー", "questDays": "月,火,水,木,金,土,日", "questToneBtn": "🌡️ トーンラボ", "questSrsBtn": "🔁 復習", "questSrsDue": "今日の復習：{n}枚", "questNoDue": "今日の復習なし", "srsKicker": "🔁 復習ノート · 1 · 3 · 7 · 14日", "srsTitle": "また会いましょう", "srsSub": "間違えたカードや保存したカードが、1・3・7・14日後のベストな日に戻ってきます。", "srsEmptyTitle": "復習するカードはまだありません", "srsEmptyBody": "カードの「＋復習」を押すか、クイズで間違えると、ここに自動でたまります。", "srsDue": "今日の復習：{n}枚", "srsTotal": "ノートに{n}枚", "srsProgress": "{i} / {n}", "srsShow": "意味を見る", "srsGood": "覚えてた ✓", "srsForgot": "あいまい ✗", "srsNext": "次の復習：{n}日後", "srsWrongNote": "大丈夫 — 明日また会いましょう。", "srsDoneTitle": "復習完了！", "srsDoneBody": "今日は{n}枚復習しました。", "srsClose": "完了", "srsMore": "もっと復習する", "srsLimit": "今日の復習は{n}枚完了 — Proなら無制限です。", "srsAdd": "＋復習", "srsAdded": "✓復習", "srsAddAria": "復習ノートに追加", "srsToast": "復習ノートに追加 — 初回の復習は1日後です。", "srsAlready": "すでに復習ノートに入っています。", "srsStep": "ステップ {b}/4 · 次は{d}日後", "srsFront": "意味を思い出してみましょう", "srcDialects": "方言", "srcSurvival": "サバイバル", "srcPatterns": "パターン", "srcVocab": "単語", "srcTone": "トーン", "srcSlang": "スラング", "srcCinema": "Kシネマ", "srcKpop": "K-POP", "srcQuiz": "クイズ", "srcHangul": "ハングル", "proNoteSrs": "復習ノート：1日10枚まで復習できます — Proは無制限。", "proF9t": "復習ノート（1・3・7・14日）— 無制限", "proF9s": "1日10枚の復習がお試し · Proで無制限", "tqLaunch": "🌡️ トーンラボ クイズ", "tqKicker": "🌡️ トーンラボ · 温度クイズ", "tqTitle": "この温度、どれ？", "tqSub": "場面を読んで正しい韓国語を選びましょう — 間違えた文は復習ノートに自動登録。", "tqQTemp": "この文はどの温度？", "tqQPick": "この温度に合う韓国語を選ぼう", "tqSituation": "場面", "tqCorrect": "正解！", "tqWrong": "おしい — 正解をハイライトしました。", "tqWhy": "👃 ニュアンスのポイント", "tqCompare": "3つの温度をくらべる", "tqSaveSet": "⭐ このセットを保存", "tqSavedSet": "✓ 復習に保存済み", "tqNext": "次へ →", "tqSeeResult": "結果を見る", "tqDoneTitle": "トーンラボ完了！", "tqDoneScore": "{n}問中 {s}問正解", "tqDoneBest": "今日のベスト：{n} / 5", "tqPractice": "もう5問（Pro）", "tqClose": "完了", "tqDaily": "今日：{n} / 5 回答済み · Proは無制限", "tqLimitTitle": "今日の5問が終わりました", "tqLimitBody": "Proなら100すべての場面で無制限に練習できます。", "tqWrongAdded": "復習ノートに追加しました。", "tqSayIn": "{level}で言うと？", "tqProgress": "{i} / {n}", "tqSaveToast": "復習ノートに保存しました。", "proNoteToneQuiz": "トーンラボ：1日5問お試し — Proは100セットすべてで無制限。", "proF10t": "トーンラボ クイズ — 無制限", "proF10s": "1日5問・100場面 · Proで無制限"},
+    "zh": {"questAria": "每日3分钟课程", "questTitle": "🔥 今日3分钟课程", "questProgress": "{n} / 3 完成", "questListen": "听3次", "questSave": "收藏或复习 1次", "questQuiz": "完成1次测验", "questDoneMsg": "🎉 马尔波比：今天的3分钟课程完成！明天见。", "questStreak": "🔥 连续 {n} 天", "questStreakZero": "🔥 今天开始", "questFreezeTitle": "每周1次连续冻结 — 每周一自动补充，漏掉一天时自动使用", "questWeekAria": "本周火焰日历", "questDays": "一,二,三,四,五,六,日", "questToneBtn": "🌡️ 语气实验室", "questSrsBtn": "🔁 复习", "questSrsDue": "今日复习：{n} 张", "questNoDue": "今日无需复习", "srsKicker": "🔁 复习笔记本 · 1 · 3 · 7 · 14 天", "srsTitle": "再次相见", "srsSub": "答错或收藏的卡片会在 1、3、7、14 天后准时回来。", "srsEmptyTitle": "还没有要复习的卡片", "srsEmptyBody": "点击卡片上的「＋复习」，或者测验答错，就会自动收录在这里。", "srsDue": "今日复习：{n} 张", "srsTotal": "笔记本共 {n} 张", "srsProgress": "{i} / {n}", "srsShow": "显示意思", "srsGood": "记住了 ✓", "srsForgot": "有点模糊 ✗", "srsNext": "下次复习：{n} 天后", "srsWrongNote": "没关系 — 明天再见一次。", "srsDoneTitle": "复习完成！", "srsDoneBody": "今天复习了 {n} 张卡片。", "srsClose": "完成", "srsMore": "继续复习", "srsLimit": "今天已复习 {n} 张 — Pro 可无限复习。", "srsAdd": "＋复习", "srsAdded": "✓复习", "srsAddAria": "加入复习笔记本", "srsToast": "已加入复习笔记本 — 1 天后第一次复习。", "srsAlready": "已经在复习笔记本里了。", "srsStep": "阶段 {b}/4 · 下次 {d} 天后", "srsFront": "回想一下意思", "srcDialects": "方言", "srcSurvival": "生存", "srcPatterns": "句型", "srcVocab": "单词", "srcTone": "语气", "srcSlang": "俚语", "srcCinema": "K-电影", "srcKpop": "K-Pop", "srcQuiz": "测验", "srcHangul": "韩文", "proNoteSrs": "复习笔记本：每天可复习 10 张 — Pro 无限。", "proF9t": "复习笔记本（1 · 3 · 7 · 14 天）— 无限", "proF9s": "每天可试 10 张 · Pro 无限", "tqLaunch": "🌡️ 语气实验室测验", "tqKicker": "🌡️ 语气实验室 · 温度测验", "tqTitle": "这句话是几度？", "tqSub": "看情境，选出正确的韩语 — 答错的句子会自动进入复习笔记本。", "tqQTemp": "这句话是什么温度？", "tqQPick": "选出适合这个温度的说法", "tqSituation": "情境", "tqCorrect": "答对了！", "tqWrong": "差一点 — 已高亮正确答案。", "tqWhy": "👃 语感要点", "tqCompare": "三种温度对比", "tqSaveSet": "⭐ 收藏这一组", "tqSavedSet": "✓ 已存到复习", "tqNext": "下一题 →", "tqSeeResult": "查看结果", "tqDoneTitle": "语气实验室完成！", "tqDoneScore": "{n} 题答对 {s} 题", "tqDoneBest": "今日最佳：{n} / 5", "tqPractice": "再练 5 题（Pro）", "tqClose": "完成", "tqDaily": "今天：{n} / 5 已答 · Pro 无限", "tqLimitTitle": "今天的 5 题已完成", "tqLimitBody": "Pro 可在全部 100 个情境中无限练习。", "tqWrongAdded": "已加入复习笔记本。", "tqSayIn": "用「{level}」怎么说？", "tqProgress": "{i} / {n}", "tqSaveToast": "已保存到复习笔记本。", "proNoteToneQuiz": "语气实验室：每天 5 题 — Pro 可在 100 组全部无限练习。", "proF10t": "语气实验室测验 — 无限", "proF10s": "每天 5 题 · 100 个情境 · Pro 无限"},
+    "es": {"questAria": "Curso diario de 3 minutos", "questTitle": "🔥 Curso de 3 minutos de hoy", "questProgress": "{n} / 3 hechas", "questListen": "Escuchar 3 veces", "questSave": "Guardar o repasar 1", "questQuiz": "Completar 1 quiz", "questDoneMsg": "🎉 Malpopi: ¡curso de 3 minutos completado! Nos vemos mañana.", "questStreak": "🔥 Racha de {n} días", "questStreakZero": "🔥 Empieza hoy", "questFreezeTitle": "Congelación semanal de racha — se recarga cada lunes y se usa sola si te saltas un día", "questWeekAria": "Calendario de llamas de esta semana", "questDays": "L,M,X,J,V,S,D", "questToneBtn": "🌡️ Lab de tono", "questSrsBtn": "🔁 Repaso", "questSrsDue": "Repaso de hoy: {n}", "questNoDue": "Sin repasos pendientes", "srsKicker": "🔁 CUADERNO DE REPASO · 1 · 3 · 7 · 14 DÍAS", "srsTitle": "Nos vemos otra vez", "srsSub": "Las tarjetas que falles o guardes vuelven en el día justo: 1, 3, 7 y 14 días después.", "srsEmptyTitle": "Aún no hay nada para repasar", "srsEmptyBody": "Pulsa ＋ Repaso en cualquier tarjeta o falla una pregunta del quiz — aparecerá aquí sola.", "srsDue": "Repaso de hoy: {n}", "srsTotal": "{n} en tu cuaderno", "srsProgress": "{i} / {n}", "srsShow": "Ver significado", "srsGood": "Lo recordé ✓", "srsForgot": "Aún no ✗", "srsNext": "Próximo repaso: en {n} día(s)", "srsWrongNote": "Sin problema — la veremos otra vez mañana.", "srsDoneTitle": "¡Repaso completo!", "srsDoneBody": "{n} tarjetas repasadas hoy.", "srsClose": "Listo", "srsMore": "Repasar más", "srsLimit": "Hoy ya repasaste {n} tarjetas — con Pro es ilimitado.", "srsAdd": "＋ Repaso", "srsAdded": "✓ Repaso", "srsAddAria": "Añadir al cuaderno de repaso", "srsToast": "Añadida al cuaderno de repaso — primer repaso en 1 día.", "srsAlready": "Ya está en tu cuaderno de repaso.", "srsStep": "Etapa {b}/4 · próximo en {d} días", "srsFront": "Recuerda el significado", "srcDialects": "Dialectos", "srcSurvival": "Supervivencia", "srcPatterns": "Patrones", "srcVocab": "Vocab", "srcTone": "Tono", "srcSlang": "Jerga", "srcCinema": "K-Cine", "srcKpop": "K-Pop", "srcQuiz": "Quiz", "srcHangul": "Hangul", "proNoteSrs": "Cuaderno de repaso: hasta 10 repasos al día — con Pro son ilimitados.", "proF9t": "Cuaderno de repaso (1 · 3 · 7 · 14 días) — ilimitado", "proF9s": "10 repasos al día de prueba · ilimitado con Pro", "tqLaunch": "🌡️ Quiz del Lab de tono", "tqKicker": "🌡️ LAB DE TONO · QUIZ DE TEMPERATURA", "tqTitle": "¿A qué temperatura va?", "tqSub": "Lee la situación y elige el coreano correcto — los fallos van directos a tu cuaderno de repaso.", "tqQTemp": "¿Qué temperatura tiene esta frase?", "tqQPick": "Elige el coreano que va con esta temperatura", "tqSituation": "Situación", "tqCorrect": "¡Correcto!", "tqWrong": "Casi — la respuesta correcta está resaltada.", "tqWhy": "👃 Punto de nunchi", "tqCompare": "Las 3 temperaturas", "tqSaveSet": "⭐ Guardar este set", "tqSavedSet": "✓ Guardado en Repaso", "tqNext": "Siguiente →", "tqSeeResult": "Ver resultado", "tqDoneTitle": "¡Lab de tono completo!", "tqDoneScore": "{s} de {n} correctas", "tqDoneBest": "Mejor de hoy: {n} / 5", "tqPractice": "Practicar 5 más (Pro)", "tqClose": "Listo", "tqDaily": "Hoy: {n} / 5 respondidas · Pro ilimitado", "tqLimitTitle": "Has terminado las 5 preguntas de hoy", "tqLimitBody": "Pro desbloquea rondas ilimitadas en las 100 situaciones.", "tqWrongAdded": "Añadida a tu cuaderno de repaso.", "tqSayIn": "¿Cómo se dice en {level}?", "tqProgress": "{i} / {n}", "tqSaveToast": "Guardada en tu cuaderno de repaso.", "proNoteToneQuiz": "Tone Lab: 5 preguntas al día — Pro añade práctica ilimitada en los 100 sets.", "proF10t": "Tone Lab Quiz — práctica ilimitada", "proF10s": "5 preguntas al día · 100 situaciones · ilimitado con Pro"},
+    "id": {"questAria": "Kursus Harian 3 Menit", "questTitle": "🔥 Kursus 3 Menit Hari Ini", "questProgress": "{n} / 3 selesai", "questListen": "Dengar 3×", "questSave": "Simpan atau ulas 1", "questQuiz": "Selesaikan 1 kuis", "questDoneMsg": "🎉 Malpopi: kursus 3 menit hari ini selesai! Sampai jumpa besok.", "questStreak": "🔥 Runtun {n} hari", "questStreakZero": "🔥 Mulai hari ini", "questFreezeTitle": "Pembekuan runtun mingguan — diisi ulang tiap Senin, dipakai otomatis kalau kamu absen sehari", "questWeekAria": "Kalender api minggu ini", "questDays": "S,S,R,K,J,S,M", "questToneBtn": "🌡️ Lab Nada", "questSrsBtn": "🔁 Ulasan", "questSrsDue": "Ulasan hari ini: {n}", "questNoDue": "Tidak ada ulasan", "srsKicker": "🔁 BUKU ULASAN · 1 · 3 · 7 · 14 HARI", "srsTitle": "Ketemu lagi", "srsSub": "Kartu yang salah atau kamu simpan akan kembali di hari yang tepat — 1, 3, 7, dan 14 hari kemudian.", "srsEmptyTitle": "Belum ada yang perlu diulas", "srsEmptyBody": "Tekan ＋ Ulasan di kartu mana pun, atau salah jawab kuis — otomatis masuk ke sini.", "srsDue": "Ulasan hari ini: {n}", "srsTotal": "{n} di buku ulasanmu", "srsProgress": "{i} / {n}", "srsShow": "Lihat arti", "srsGood": "Ingat ✓", "srsForgot": "Belum ✗", "srsNext": "Ulasan berikutnya: {n} hari lagi", "srsWrongNote": "Tidak apa-apa — kita ketemu lagi besok.", "srsDoneTitle": "Ulasan selesai!", "srsDoneBody": "{n} kartu diulas hari ini.", "srsClose": "Selesai", "srsMore": "Ulas lagi", "srsLimit": "Hari ini kamu sudah mengulas {n} kartu — Pro jadi tanpa batas.", "srsAdd": "＋ Ulasan", "srsAdded": "✓ Ulasan", "srsAddAria": "Tambah ke Buku Ulasan", "srsToast": "Masuk Buku Ulasan — ulasan pertama 1 hari lagi.", "srsAlready": "Sudah ada di Buku Ulasan.", "srsStep": "Tahap {b}/4 · berikutnya {d} hari lagi", "srsFront": "Ingat kembali artinya", "srcDialects": "Dialek", "srcSurvival": "Survival", "srcPatterns": "Pola", "srcVocab": "Kosakata", "srcTone": "Nada", "srcSlang": "Slang", "srcCinema": "K-Cinema", "srcKpop": "K-Pop", "srcQuiz": "Kuis", "srcHangul": "Hangul", "proNoteSrs": "Buku Ulasan: sampai 10 ulasan sehari — Pro tanpa batas.", "proF9t": "Buku Ulasan (1 · 3 · 7 · 14 hari) — tanpa batas", "proF9s": "10 kartu ulasan sehari untuk dicoba · tanpa batas dengan Pro", "tqLaunch": "🌡️ Kuis Lab Nada", "tqKicker": "🌡️ LAB NADA · KUIS SUHU", "tqTitle": "Suhu yang mana?", "tqSub": "Baca situasinya, pilih bahasa Korea yang tepat — yang salah langsung masuk Buku Ulasan.", "tqQTemp": "Kalimat ini bersuhu apa?", "tqQPick": "Pilih bahasa Korea yang cocok dengan suhu ini", "tqSituation": "Situasi", "tqCorrect": "Benar!", "tqWrong": "Hampir — jawaban benar disorot.", "tqWhy": "👃 Poin nunchi", "tqCompare": "Ketiga suhu", "tqSaveSet": "⭐ Simpan set ini", "tqSavedSet": "✓ Tersimpan di Ulasan", "tqNext": "Berikutnya →", "tqSeeResult": "Lihat hasil", "tqDoneTitle": "Lab Nada selesai!", "tqDoneScore": "{s} dari {n} benar", "tqDoneBest": "Terbaik hari ini: {n} / 5", "tqPractice": "Latihan 5 lagi (Pro)", "tqClose": "Selesai", "tqDaily": "Hari ini: {n} / 5 dijawab · Pro tanpa batas", "tqLimitTitle": "Kamu sudah menyelesaikan 5 soal hari ini", "tqLimitBody": "Pro membuka latihan tanpa batas di semua 100 situasi.", "tqWrongAdded": "Ditambahkan ke Buku Ulasan.", "tqSayIn": "Bagaimana mengatakannya dalam {level}?", "tqProgress": "{i} / {n}", "tqSaveToast": "Disimpan ke Buku Ulasan.", "proNoteToneQuiz": "Tone Lab: 5 soal sehari — Pro menambah latihan tanpa batas di 100 set.", "proF10t": "Kuis Lab Nada — tanpa batas", "proF10s": "5 soal sehari · 100 situasi · tanpa batas dengan Pro"},
+    "vi": {"questAria": "Khóa học 3 phút hằng ngày", "questTitle": "🔥 Khóa 3 phút hôm nay", "questProgress": "{n} / 3 xong", "questListen": "Nghe 3 lần", "questSave": "Lưu hoặc ôn 1 lần", "questQuiz": "Xong 1 bài quiz", "questDoneMsg": "🎉 Malpopi: khóa 3 phút hôm nay hoàn thành! Hẹn gặp lại ngày mai.", "questStreak": "🔥 Chuỗi {n} ngày", "questStreakZero": "🔥 Bắt đầu hôm nay", "questFreezeTitle": "Đóng băng chuỗi hằng tuần — nạp lại mỗi thứ Hai, tự dùng khi bạn nghỉ một ngày", "questWeekAria": "Lịch ngọn lửa tuần này", "questDays": "T2,T3,T4,T5,T6,T7,CN", "questToneBtn": "🌡️ Lab Giọng", "questSrsBtn": "🔁 Ôn tập", "questSrsDue": "Ôn hôm nay: {n}", "questNoDue": "Không có bài ôn", "srsKicker": "🔁 SỔ ÔN TẬP · 1 · 3 · 7 · 14 NGÀY", "srsTitle": "Gặp lại nhau nhé", "srsSub": "Thẻ bạn làm sai hoặc lưu sẽ quay lại đúng ngày — 1, 3, 7 và 14 ngày sau.", "srsEmptyTitle": "Chưa có gì để ôn", "srsEmptyBody": "Nhấn ＋ Ôn tập trên bất kỳ thẻ nào, hoặc sai một câu quiz — thẻ sẽ tự vào đây.", "srsDue": "Ôn hôm nay: {n}", "srsTotal": "{n} thẻ trong sổ", "srsProgress": "{i} / {n}", "srsShow": "Xem nghĩa", "srsGood": "Nhớ rồi ✓", "srsForgot": "Chưa nhớ ✗", "srsNext": "Lần ôn tới: sau {n} ngày", "srsWrongNote": "Không sao — mai gặp lại nhé.", "srsDoneTitle": "Ôn tập xong!", "srsDoneBody": "Hôm nay ôn {n} thẻ.", "srsClose": "Xong", "srsMore": "Ôn thêm", "srsLimit": "Hôm nay bạn đã ôn {n} thẻ — Pro thì không giới hạn.", "srsAdd": "＋ Ôn tập", "srsAdded": "✓ Ôn tập", "srsAddAria": "Thêm vào Sổ ôn tập", "srsToast": "Đã vào Sổ ôn tập — lần ôn đầu sau 1 ngày.", "srsAlready": "Thẻ này đã có trong Sổ ôn tập.", "srsStep": "Bậc {b}/4 · lần tới sau {d} ngày", "srsFront": "Nhớ lại nghĩa", "srcDialects": "Phương ngữ", "srcSurvival": "Sinh tồn", "srcPatterns": "Mẫu câu", "srcVocab": "Từ vựng", "srcTone": "Giọng điệu", "srcSlang": "Tiếng lóng", "srcCinema": "K-Cinema", "srcKpop": "K-Pop", "srcQuiz": "Quiz", "srcHangul": "Hangul", "proNoteSrs": "Sổ ôn tập: tối đa 10 thẻ mỗi ngày — Pro không giới hạn.", "proF9t": "Sổ ôn tập (1 · 3 · 7 · 14 ngày) — không giới hạn", "proF9s": "10 thẻ ôn mỗi ngày để thử · không giới hạn với Pro", "tqLaunch": "🌡️ Quiz Lab Giọng", "tqKicker": "🌡️ LAB GIỌNG · QUIZ NHIỆT ĐỘ", "tqTitle": "Câu này ở mức nào?", "tqSub": "Đọc tình huống, chọn câu tiếng Hàn đúng — câu sai tự vào Sổ ôn tập.", "tqQTemp": "Câu này có nhiệt độ nào?", "tqQPick": "Chọn câu tiếng Hàn hợp với nhiệt độ này", "tqSituation": "Tình huống", "tqCorrect": "Chính xác!", "tqWrong": "Chưa đúng — đáp án đúng đã được tô sáng.", "tqWhy": "👃 Điểm nunchi", "tqCompare": "Cả 3 nhiệt độ", "tqSaveSet": "⭐ Lưu bộ này", "tqSavedSet": "✓ Đã lưu vào Ôn tập", "tqNext": "Tiếp →", "tqSeeResult": "Xem kết quả", "tqDoneTitle": "Hoàn thành Lab Giọng!", "tqDoneScore": "Đúng {s} / {n}", "tqDoneBest": "Tốt nhất hôm nay: {n} / 5", "tqPractice": "Luyện thêm 5 câu (Pro)", "tqClose": "Xong", "tqDaily": "Hôm nay: {n} / 5 câu · Pro không giới hạn", "tqLimitTitle": "Bạn đã làm xong 5 câu hôm nay", "tqLimitBody": "Pro mở khóa luyện tập không giới hạn ở cả 100 tình huống.", "tqWrongAdded": "Đã thêm vào Sổ ôn tập.", "tqSayIn": "Nói bằng {level} thì sao?", "tqProgress": "{i} / {n}", "tqSaveToast": "Đã lưu vào Sổ ôn tập.", "proNoteToneQuiz": "Tone Lab: 5 câu mỗi ngày — Pro thêm luyện tập không giới hạn ở 100 bộ.", "proF10t": "Quiz Lab Giọng — không giới hạn", "proF10s": "5 câu mỗi ngày · 100 tình huống · không giới hạn với Pro"},
+    "th": {"questAria": "คอร์สวันละ 3 นาที", "questTitle": "🔥 คอร์ส 3 นาทีวันนี้", "questProgress": "{n} / 3 เสร็จแล้ว", "questListen": "ฟัง 3 ครั้ง", "questSave": "บุ๊กมาร์กหรือทบทวน 1", "questQuiz": "ทำควิซ 1 ชุด", "questDoneMsg": "🎉 มาลป็อปปี้: คอร์ส 3 นาทีของวันนี้เสร็จแล้ว! เจอกันพรุ่งนี้", "questStreak": "🔥 ต่อเนื่อง {n} วัน", "questStreakZero": "🔥 เริ่มวันนี้", "questFreezeTitle": "ตั๋วแช่แข็งสตรีคสัปดาห์ละ 1 ครั้ง — เติมทุกวันจันทร์ และใช้ให้เองเมื่อขาด 1 วัน", "questWeekAria": "ปฏิทินเปลวไฟสัปดาห์นี้", "questDays": "จ,อ,พ,พฤ,ศ,ส,อา", "questToneBtn": "🌡️ แล็บโทน", "questSrsBtn": "🔁 ทบทวน", "questSrsDue": "ทบทวนวันนี้: {n}", "questNoDue": "ไม่มีทบทวนวันนี้", "srsKicker": "🔁 สมุดทบทวน · 1 · 3 · 7 · 14 วัน", "srsTitle": "เจอกันอีกครั้ง", "srsSub": "การ์ดที่ตอบผิดหรือบันทึกไว้จะกลับมาอีกครั้งในวันที่ مناسب — 1, 3, 7 และ 14 วันถัดไป", "srsEmptyTitle": "ยังไม่มีอะไรต้องทบทวน", "srsEmptyBody": "กด ＋ ทบทวนบนการ์ดใดก็ได้ หรือตอบควิซผิด — จะเข้ามาที่นี่อัตโนมัติ", "srsDue": "ทบทวนวันนี้: {n}", "srsTotal": "ในสมุดมี {n} ใบ", "srsProgress": "{i} / {n}", "srsShow": "ดูความหมาย", "srsGood": "จำได้ ✓", "srsForgot": "ยังไม่แน่ใจ ✗", "srsNext": "ทบทวนครั้งต่อไป: อีก {n} วัน", "srsWrongNote": "ไม่เป็นไร — พรุ่งนี้เจอกันอีก", "srsDoneTitle": "ทบทวนครบแล้ว!", "srsDoneBody": "วันนี้ทบทวน {n} ใบ", "srsClose": "เสร็จ", "srsMore": "ทบทวนต่อ", "srsLimit": "วันนี้ทบทวนไปแล้ว {n} ใบ — Pro ไม่จำกัด", "srsAdd": "＋ ทบทวน", "srsAdded": "✓ ทบทวน", "srsAddAria": "เพิ่มในสมุดทบทวน", "srsToast": "เพิ่มในสมุดทบทวนแล้ว — ทบทวนครั้งแรกใน 1 วัน", "srsAlready": "การ์ดนี้อยู่ในสมุดทบทวนแล้ว", "srsStep": "ขั้น {b}/4 · ครั้งต่อไปอีก {d} วัน", "srsFront": "นึกถึงความหมาย", "srcDialects": "ภาษาถิ่น", "srcSurvival": "เอาตัวรอด", "srcPatterns": "แพตเทิร์น", "srcVocab": "คำศัพท์", "srcTone": "โทนเสียง", "srcSlang": "สแลง", "srcCinema": "K-Cinema", "srcKpop": "K-Pop", "srcQuiz": "ควิซ", "srcHangul": "ฮันกึล", "proNoteSrs": "สมุดทบทวน: ทบทวนได้สูงสุด 10 ใบ/วัน — Pro ไม่จำกัด", "proF9t": "สมุดทบทวน (1 · 3 · 7 · 14 วัน) — ไม่จำกัด", "proF9s": "ทบทวนได้ 10 ใบ/วัน · ไม่จำกัดด้วย Pro", "tqLaunch": "🌡️ ควิซแล็บโทน", "tqKicker": "🌡️ แล็บโทน · ควิซระดับความสุภาพ", "tqTitle": "ประโยคนี้อยู่ระดับไหน?", "tqSub": "อ่านสถานการณ์แล้วเลือกภาษาเกาหลีให้ถูก — ข้อที่ผิดจะเข้าไปในสมุดทบทวนทันที", "tqQTemp": "ประโยคนี้เป็นระดับไหน?", "tqQPick": "เลือกภาษาเกาหลีที่เข้ากับระดับนี้", "tqSituation": "สถานการณ์", "tqCorrect": "ถูกต้อง!", "tqWrong": "เกือบถูก — ไฮไลต์คำตอบที่ถูกแล้ว", "tqWhy": "👃 จุดนุนชิ", "tqCompare": "ทั้ง 3 ระดับ", "tqSaveSet": "⭐ บันทึกชุดนี้", "tqSavedSet": "✓ บันทึกในทบทวนแล้ว", "tqNext": "ถัดไป →", "tqSeeResult": "ดูผลลัพธ์", "tqDoneTitle": "จบแล็บโทน!", "tqDoneScore": "ถูก {s} จาก {n}", "tqDoneBest": "ดีที่สุดวันนี้: {n} / 5", "tqPractice": "ฝึกอีก 5 ข้อ (Pro)", "tqClose": "เสร็จ", "tqDaily": "วันนี้: {n} / 5 ข้อ · Pro ไม่จำกัด", "tqLimitTitle": "ทำครบ 5 ข้อของวันนี้แล้ว", "tqLimitBody": "Pro ปลดล็อกการฝึกไม่จำกัดในทั้ง 100 สถานการณ์", "tqWrongAdded": "เพิ่มในสมุดทบทวนแล้ว", "tqSayIn": "พูดแบบ{level}ยังไง?", "tqProgress": "{i} / {n}", "tqSaveToast": "บันทึกในสมุดทบทวนแล้ว", "proNoteToneQuiz": "Tone Lab: วันละ 5 ข้อ — Pro ฝึกได้ไม่จำกัดในทั้ง 100 ชุด", "proF10t": "ควิซแล็บโทน — ไม่จำกัด", "proF10s": "วันละ 5 ข้อ · 100 สถานการณ์ · ไม่จำกัดด้วย Pro"},
+    "pt": {"questAria": "Curso diário de 3 minutos", "questTitle": "🔥 Curso de 3 minutos de hoje", "questProgress": "{n} / 3 feitos", "questListen": "Ouvir 3×", "questSave": "Salvar ou revisar 1", "questQuiz": "Completar 1 quiz", "questDoneMsg": "🎉 Malpopi: curso de 3 minutos de hoje concluído! Até amanhã.", "questStreak": "🔥 Sequência de {n} dias", "questStreakZero": "🔥 Comece hoje", "questFreezeTitle": "Congelamento semanal da sequência — recarrega toda segunda-feira e é usado sozinho se você faltar um dia", "questWeekAria": "Calendário de chamas desta semana", "questDays": "S,T,Q,Q,S,S,D", "questToneBtn": "🌡️ Lab de Tom", "questSrsBtn": "🔁 Revisão", "questSrsDue": "Revisão de hoje: {n}", "questNoDue": "Nada para revisar", "srsKicker": "🔁 CADERNO DE REVISÃO · 1 · 3 · 7 · 14 DIAS", "srsTitle": "Vamos nos ver de novo", "srsSub": "Os cards que você errar ou salvar voltam no dia certo — 1, 3, 7 e 14 dias depois.", "srsEmptyTitle": "Nada para revisar ainda", "srsEmptyBody": "Toque em ＋ Revisão em qualquer card ou erre uma questão do quiz — aparece aqui automaticamente.", "srsDue": "Revisão de hoje: {n}", "srsTotal": "{n} no seu caderno", "srsProgress": "{i} / {n}", "srsShow": "Ver significado", "srsGood": "Lembrei ✓", "srsForgot": "Ainda não ✗", "srsNext": "Próxima revisão: em {n} dia(s)", "srsWrongNote": "Sem problema — nos vemos de novo amanhã.", "srsDoneTitle": "Revisão concluída!", "srsDoneBody": "{n} cards revisados hoje.", "srsClose": "Concluir", "srsMore": "Revisar mais", "srsLimit": "Hoje você já revisou {n} cards — com Pro é ilimitado.", "srsAdd": "＋ Revisão", "srsAdded": "✓ Revisão", "srsAddAria": "Adicionar ao caderno de revisão", "srsToast": "Adicionado ao caderno de revisão — primeira revisão em 1 dia.", "srsAlready": "Este card já está no caderno de revisão.", "srsStep": "Etapa {b}/4 · próxima em {d} dias", "srsFront": "Lembre o significado", "srcDialects": "Dialetos", "srcSurvival": "Sobrevivência", "srcPatterns": "Padrões", "srcVocab": "Vocab", "srcTone": "Tom", "srcSlang": "Gíria", "srcCinema": "K-Cinema", "srcKpop": "K-Pop", "srcQuiz": "Quiz", "srcHangul": "Hangul", "proNoteSrs": "Caderno de revisão: até 10 revisões por dia — com Pro é ilimitado.", "proF9t": "Caderno de revisão (1 · 3 · 7 · 14 dias) — ilimitado", "proF9s": "10 revisões por dia para testar · ilimitado com Pro", "tqLaunch": "🌡️ Quiz do Lab de Tom", "tqKicker": "🌡️ LAB DE TOM · QUIZ DE TEMPERATURA", "tqTitle": "Qual é a temperatura?", "tqSub": "Leia a situação e escolha o coreano certo — os erros vão direto para o seu caderno de revisão.", "tqQTemp": "Qual é a temperatura desta frase?", "tqQPick": "Escolha o coreano que combina com esta temperatura", "tqSituation": "Situação", "tqCorrect": "Certo!", "tqWrong": "Quase — a resposta certa está destacada.", "tqWhy": "👃 Ponto de nunchi", "tqCompare": "As 3 temperaturas", "tqSaveSet": "⭐ Salvar este conjunto", "tqSavedSet": "✓ Salvo na Revisão", "tqNext": "Próxima →", "tqSeeResult": "Ver resultado", "tqDoneTitle": "Lab de Tom concluído!", "tqDoneScore": "{s} de {n} certas", "tqDoneBest": "Melhor de hoje: {n} / 5", "tqPractice": "Praticar mais 5 (Pro)", "tqClose": "Concluir", "tqDaily": "Hoje: {n} / 5 respondidas · Pro ilimitado", "tqLimitTitle": "Você terminou as 5 perguntas de hoje", "tqLimitBody": "O Pro libera rodadas ilimitadas nas 100 situações.", "tqWrongAdded": "Adicionado ao seu caderno de revisão.", "tqSayIn": "Como dizer em {level}?", "tqProgress": "{i} / {n}", "tqSaveToast": "Salvo no caderno de revisão.", "proNoteToneQuiz": "Tone Lab: 5 perguntas por dia — Pro adiciona prática ilimitada nos 100 conjuntos.", "proF10t": "Quiz do Lab de Tom — prática ilimitada", "proF10s": "5 perguntas por dia · 100 situações · ilimitado com Pro"},
+    "fr": {"questAria": "Cours quotidien de 3 minutes", "questTitle": "🔥 Cours de 3 minutes du jour", "questProgress": "{n} / 3 terminés", "questListen": "Écouter 3×", "questSave": "Favori ou révision 1", "questQuiz": "Terminer 1 quiz", "questDoneMsg": "🎉 Malpopi : cours de 3 minutes terminé ! À demain.", "questStreak": "🔥 Série de {n} jours", "questStreakZero": "🔥 Commence aujourd'hui", "questFreezeTitle": "Gel hebdomadaire de série — rechargé chaque lundi, utilisé automatiquement si tu manques un jour", "questWeekAria": "Calendrier des flammes de la semaine", "questDays": "L,M,M,J,V,S,D", "questToneBtn": "🌡️ Labo Ton", "questSrsBtn": "🔁 Révision", "questSrsDue": "Révision du jour : {n}", "questNoDue": "Rien à réviser", "srsKicker": "🔁 CARNET DE RÉVISION · 1 · 3 · 7 · 14 JOURS", "srsTitle": "On se revoit", "srsSub": "Les cartes ratées ou enregistrées reviennent le bon jour — 1, 3, 7 et 14 jours après.", "srsEmptyTitle": "Rien à réviser pour l'instant", "srsEmptyBody": "Appuie sur ＋ Révision sur une carte, ou rate une question de quiz — ça arrive ici tout seul.", "srsDue": "Révision du jour : {n}", "srsTotal": "{n} dans ton carnet", "srsProgress": "{i} / {n}", "srsShow": "Voir le sens", "srsGood": "Je m'en souviens ✓", "srsForgot": "Pas encore ✗", "srsNext": "Prochaine révision : dans {n} jour(s)", "srsWrongNote": "Pas grave — on se revoit demain.", "srsDoneTitle": "Révision terminée !", "srsDoneBody": "{n} cartes révisées aujourd'hui.", "srsClose": "Terminé", "srsMore": "Réviser encore", "srsLimit": "Tu as révisé {n} cartes aujourd'hui — avec Pro, c'est illimité.", "srsAdd": "＋ Révision", "srsAdded": "✓ Révision", "srsAddAria": "Ajouter au carnet de révision", "srsToast": "Ajouté au carnet de révision — première révision dans 1 jour.", "srsAlready": "Cette carte est déjà dans ton carnet de révision.", "srsStep": "Étape {b}/4 · prochaine dans {d} jours", "srsFront": "Rappelle-toi le sens", "srcDialects": "Dialectes", "srcSurvival": "Survie", "srcPatterns": "Structures", "srcVocab": "Vocab", "srcTone": "Ton", "srcSlang": "Argot", "srcCinema": "K-Cinéma", "srcKpop": "K-Pop", "srcQuiz": "Quiz", "srcHangul": "Hangul", "proNoteSrs": "Carnet de révision : jusqu'à 10 révisions par jour — illimité avec Pro.", "proF9t": "Carnet de révision (1 · 3 · 7 · 14 jours) — illimité", "proF9s": "10 révisions par jour à essayer · illimité avec Pro", "tqLaunch": "🌡️ Quiz du Labo Ton", "tqKicker": "🌡️ LABO TON · QUIZ DE TEMPÉRATURE", "tqTitle": "À quelle température ?", "tqSub": "Lis la situation, choisis le bon coréen — les erreurs filent dans ton carnet de révision.", "tqQTemp": "Quelle est la température de cette phrase ?", "tqQPick": "Choisis le coréen qui correspond à cette température", "tqSituation": "Situation", "tqCorrect": "Correct !", "tqWrong": "Presque — la bonne réponse est surlignée.", "tqWhy": "👃 Point nunchi", "tqCompare": "Les 3 températures", "tqSaveSet": "⭐ Enregistrer ce trio", "tqSavedSet": "✓ Enregistré en révision", "tqNext": "Suivant →", "tqSeeResult": "Voir le résultat", "tqDoneTitle": "Labo Ton terminé !", "tqDoneScore": "{s} / {n} correctes", "tqDoneBest": "Meilleur du jour : {n} / 5", "tqPractice": "S'entraîner sur 5 de plus (Pro)", "tqClose": "Terminé", "tqDaily": "Aujourd'hui : {n} / 5 répondues · Pro illimité", "tqLimitTitle": "Tu as terminé les 5 questions du jour", "tqLimitBody": "Pro débloque des séries illimitées sur les 100 situations.", "tqWrongAdded": "Ajouté à ton carnet de révision.", "tqSayIn": "On le dit comment en {level} ?", "tqProgress": "{i} / {n}", "tqSaveToast": "Enregistré dans le carnet de révision.", "proNoteToneQuiz": "Tone Lab : 5 questions par jour — Pro ajoute un entraînement illimité sur les 100 séries.", "proF10t": "Quiz du Labo Ton — entraînement illimité", "proF10s": "5 questions par jour · 100 situations · illimité avec Pro"},
+    "de": {"questAria": "Täglicher 3-Minuten-Kurs", "questTitle": "🔥 Heutiger 3-Minuten-Kurs", "questProgress": "{n} / 3 erledigt", "questListen": "3× hören", "questSave": "Lesezeichen oder Wiederholung 1", "questQuiz": "1 Quiz abschließen", "questDoneMsg": "🎉 Malpopi: Heutiger 3-Minuten-Kurs geschafft! Bis morgen.", "questStreak": "🔥 {n} Tage in Folge", "questStreakZero": "🔥 Heute starten", "questFreezeTitle": "Wöchentlicher Serien-Frost — wird jeden Montag aufgefüllt und greift automatisch, wenn du einen Tag auslässt", "questWeekAria": "Flammenkalender dieser Woche", "questDays": "M,D,M,D,F,S,S", "questToneBtn": "🌡️ Ton-Labor", "questSrsBtn": "🔁 Wiederholung", "questSrsDue": "Heute zu wiederholen: {n}", "questNoDue": "Nichts zu wiederholen", "srsKicker": "🔁 WIEDERHOLUNGSHEFT · 1 · 3 · 7 · 14 TAGE", "srsTitle": "Wir sehen uns wieder", "srsSub": "Karten, die du verpasst oder speicherst, kommen am richtigen Tag zurück — nach 1, 3, 7 und 14 Tagen.", "srsEmptyTitle": "Noch nichts zu wiederholen", "srsEmptyBody": "Tippe auf ＋ Wiederholung bei einer Karte oder verpasse eine Quizfrage — sie landet automatisch hier.", "srsDue": "Heute zu wiederholen: {n}", "srsTotal": "{n} in deinem Heft", "srsProgress": "{i} / {n}", "srsShow": "Bedeutung zeigen", "srsGood": "Gemerkt ✓", "srsForgot": "Noch nicht ✗", "srsNext": "Nächste Wiederholung: in {n} Tag(en)", "srsWrongNote": "Kein Problem — wir sehen uns morgen wieder.", "srsDoneTitle": "Wiederholung fertig!", "srsDoneBody": "Heute {n} Karten wiederholt.", "srsClose": "Fertig", "srsMore": "Mehr wiederholen", "srsLimit": "Heute hast du {n} Karten wiederholt — mit Pro unbegrenzt.", "srsAdd": "＋ Wiederholung", "srsAdded": "✓ Wiederholung", "srsAddAria": "Zum Wiederholungsheft hinzufügen", "srsToast": "Zum Wiederholungsheft hinzugefügt — erste Wiederholung in 1 Tag.", "srsAlready": "Diese Karte ist schon im Wiederholungsheft.", "srsStep": "Stufe {b}/4 · nächste in {d} Tagen", "srsFront": "Erinnere dich an die Bedeutung", "srcDialects": "Dialekte", "srcSurvival": "Survival", "srcPatterns": "Muster", "srcVocab": "Vokabeln", "srcTone": "Ton", "srcSlang": "Slang", "srcCinema": "K-Kino", "srcKpop": "K-Pop", "srcQuiz": "Quiz", "srcHangul": "Hangul", "proNoteSrs": "Wiederholungsheft: bis zu 10 Wiederholungen pro Tag — mit Pro unbegrenzt.", "proF9t": "Wiederholungsheft (1 · 3 · 7 · 14 Tage) — unbegrenzt", "proF9s": "10 Karten-Wiederholungen pro Tag zum Testen · mit Pro unbegrenzt", "tqLaunch": "🌡️ Ton-Labor-Quiz", "tqKicker": "🌡️ TON-LABOR · TEMPERATUR-QUIZ", "tqTitle": "Welche Temperatur passt?", "tqSub": "Lies die Situation und wähle das richtige Koreanisch — Fehler landen direkt im Wiederholungsheft.", "tqQTemp": "Welche Temperatur hat dieser Satz?", "tqQPick": "Wähle das Koreanisch für diese Temperatur", "tqSituation": "Situation", "tqCorrect": "Richtig!", "tqWrong": "Fast — die richtige Antwort ist markiert.", "tqWhy": "👃 Nunchi-Punkt", "tqCompare": "Alle 3 Temperaturen", "tqSaveSet": "⭐ Dieses Set speichern", "tqSavedSet": "✓ In Wiederholung gespeichert", "tqNext": "Weiter →", "tqSeeResult": "Ergebnis ansehen", "tqDoneTitle": "Ton-Labor geschafft!", "tqDoneScore": "{s} von {n} richtig", "tqDoneBest": "Bestes heute: {n} / 5", "tqPractice": "5 weitere üben (Pro)", "tqClose": "Fertig", "tqDaily": "Heute: {n} / 5 beantwortet · Pro unbegrenzt", "tqLimitTitle": "Du hast die 5 Fragen von heute geschafft", "tqLimitBody": "Pro öffnet unbegrenzte Runden in allen 100 Situationen.", "tqWrongAdded": "Zum Wiederholungsheft hinzugefügt.", "tqSayIn": "Wie sagt man das in {level}?", "tqProgress": "{i} / {n}", "tqSaveToast": "Im Wiederholungsheft gespeichert.", "proNoteToneQuiz": "Tone Lab: 5 Fragen pro Tag — Pro ergänzt unbegrenztes Üben in allen 100 Sets.", "proF10t": "Ton-Labor-Quiz — unbegrenzt üben", "proF10s": "5 Fragen pro Tag · 100 Situationen · mit Pro unbegrenzt"}
+  };
+  Object.keys(SUPER_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(SUPER_I18N[code]).forEach(function (key) { I18N[code][key] = SUPER_I18N[code][key]; });
+  });
+
 
   /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
   var KIT_GROUPS = [
@@ -3225,6 +3245,7 @@
         '<button class="act act-primary" type="button" data-speak="' + esc(it.ko) + '"' + cAttr + ' data-rate="1">' + esc(t('actListen')) + '</button>' +
         '<button class="act act-soft" type="button" data-speak="' + esc(it.ko) + '"' + cAttr + ' data-rate="0.75">' + esc(t('actSlow')) + '</button>' +
         '<button class="act act-ink" type="button" data-repeat="d:' + it.id + '">' + esc(t('actRepeat')) + '</button>' +
+        srsBtnHTML('d:' + it.id) +
       '</div>' +
     '</article>';
   }
@@ -3279,6 +3300,7 @@
           '<button class="act act-primary" type="button" data-speak="' + esc(it.hangul) + '" data-rate="1">' + esc(t('actListen')) + '</button>' +
           '<button class="act act-soft" type="button" data-speak="' + esc(it.hangul) + '" data-rate="0.75">' + esc(t('actSlow')) + '</button>' +
           '<button class="act act-ink" type="button" data-repeat="s:' + it.id + '">' + esc(t('actRepeat')) + '</button>' +
+          srsBtnHTML('s:' + it.id) +
         '</div>' +
       '</article>';
     }
@@ -3398,6 +3420,7 @@
         '<button class="ex-btn ex-play" type="button" data-speak="' + ko + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + ko + '">▶ 1.0x</button>' +
         '<button class="ex-btn ex-slow" type="button" data-speak="' + ko + '" data-rate="0.75">🐢 0.75x</button>' +
         '<button class="ex-btn ex-rep" type="button" data-repeat="' + key + '">🔁 3×</button>' +
+        srsBtnHTML('p:' + it.id + ':' + idx, 'ex-btn ex-srs') +
       '</div>' +
     '</div>';
   }
@@ -3484,7 +3507,7 @@
   function toggleVocabSave(id) {
     if (!vocById[id]) return;
     var cur = readVocSaved(), i = cur.indexOf(id);
-    if (i >= 0) cur.splice(i, 1); else cur.push(id);
+    if (i >= 0) cur.splice(i, 1); else { cur.push(id); questStep('save'); }
     store.set(LS_VOCAB_SAVED, JSON.stringify(cur));
     renderVocabPills();
     renderVocab();
@@ -3521,12 +3544,14 @@
         (it.free ? '<span class="free-badge">' + esc(t('patternFree')) + '</span>' : '<span class="pro-badge">👑 PRO</span>') +
       '</div>';
     var saveBtn = '<button class="vc-save-btn' + (saved ? ' is-saved' : '') + '" type="button" data-vocab-save="' + it.id + '" aria-pressed="' + (saved ? 'true' : 'false') + '" aria-label="' + esc(t('vocabSave')) + '">🔖</button>';
+    var vsrs = srsHas('v:' + it.id);
+    var srsBtn = '<button class="vc-srs-btn srs-add' + (vsrs ? ' is-added' : '') + '" type="button" data-srs-add="v:' + it.id + '" aria-pressed="' + (vsrs ? 'true' : 'false') + '" aria-label="' + esc(t('srsAddAria')) + '">' + (vsrs ? '✓' : '＋') + '</button>';
     if (vocUnlocked(it)) {
       var exKo = esc(it.ex_ko);
       var vimg = vocImg(it);
       var vhead = '<div class="ko-row">' +
           '<h3 class="hangul vc-hangul notranslate" translate="no" lang="ko">' + esc(it.ko) + '</h3>' +
-          '<div class="vc-row-acts">' + saveBtn +
+          '<div class="vc-row-acts">' + saveBtn + srsBtn +
             '<button class="vc-tts-btn" type="button" data-speak="' + esc(it.ko) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
           '</div>' +
         '</div>' +
@@ -3861,6 +3886,10 @@
       launchConfetti();
     } else {
       hgQuiz.wrongPick = pos;
+      var hq = H.quiz[hgQuiz.idx];
+      if (hq) {
+        srsAdd({ id: 'hg:' + hq.ko, ko: hq.ko, rom: hq.rom || '', meaning: (hq.meaning && (hq.meaning[lang] || hq.meaning.en)) || '', src: 'hangul' }, { wrong: true, toast: t('srsToast') });
+      }
       renderHangul();
     }
   }
@@ -3870,6 +3899,7 @@
       hgQuiz.done = true;
       renderHangul();
       launchConfetti();
+      questStep('quiz');
       return;
     }
     hgQuiz.idx += 1;
@@ -3996,6 +4026,7 @@
       '<div class="actions">' +
         '<button class="act act-primary pack-play" type="button" data-rate="1">' + esc(t('actListen')) + '</button>' +
         '<button class="act act-soft pack-play" type="button" data-rate="0.75">' + esc(t('actSlow')) + '</button>' +
+        srsBtnHTML('pack:' + kind + ':' + it.id) +
       '</div>' +
     '</article>';
   }
@@ -4711,6 +4742,7 @@
   function playPack(btn) {
     var card = btn.closest('.pack-card');
     if (!card) return;
+    questStep('listen');
     var clip = card.getAttribute('data-clip');
     var rate = parseFloat(btn.getAttribute('data-rate') || '1') || 1;
     stopAudio();
@@ -4914,6 +4946,7 @@
       '<div class="actions">' +
         '<button class="act act-primary tone-play" type="button" data-speak="' + esc(ko) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(ko) + '">' + esc(t('actListen')) + '</button>' +
         '<button class="act act-soft tone-play" type="button" data-speak="' + esc(ko) + '" data-rate="0.75" aria-label="' + esc(t('listen')) + ': ' + esc(ko) + '">' + esc(t('actSlow')) + '</button>' +
+        srsBtnHTML('tone:' + it.id + ':' + TONE_LEVELS[lv]) +
       '</div>';
   }
   function toneCompareHTML(it, lv) {
@@ -5044,10 +5077,10 @@
     if (card) paintToneCard(card, it, level);
   }
 
-  /* ───────── 🗺️ Korea Top 20 Must-See Places (20 places · 5 regions) — Seoul 9 · Busan 4 · Jeju 3 · Gyeongju 2 · Day Trips 2 ─────────
-     Data: data-places-20.js (window.MALPOP_KR_PLACES, ~19 KB) is lazy-loaded the first time the 🗺️ Places tab opens
+  /* ───────── 🗺️ Korea Top 30 Must-See Places (30 places · 5 regions) — Seoul 10 · Busan 5 · Jeju 4 · Gyeongju 2 · Day Trips 9 ─────────
+     Data: data-places-20.js (window.MALPOP_KR_PLACES, ~29 KB) is lazy-loaded the first time the 🗺️ Places tab opens
      (ensurePlaces) — never on initial load. 4 SAMPLE places (kp-01 경복궁 · kp-10 광안리 · kp-14 성산일출봉 · kp-17 불국사)
-     are open to try; the other 16 unlock with MalPop Pro (photo + name + region + tagline stay visible, only the taxi
+     are open to try; the other 26 unlock with MalPop Pro (photo + name + region + tagline stay visible, only the taxi
      Korean, local tip and booking links are blurred). Images: assets/places/*.webp, loading="lazy".
      Audio: no MP3 — every taxi phrase speaks through the app's TTS chain (Web Speech ko-KR), so 0 audio requests.
      Booking links: 📍 Naver Map (map.naver.com/p/search/<map_query>) and 🎟️ Klook (Adpick affiliate
@@ -5197,10 +5230,10 @@
     if (em) em.hidden = items.length > 0;
   }
 
-  /* ───────── 🍜 K-Food 20 (20 dishes · 7 categories) — BBQ 4 · Soup 4 · Street 5 · Rice 2 · Noodle 2 · Meat 2 · Dessert 1 ─────────
-     Data: data-kfood-20.js (window.MALPOP_KFOOD_20, ~17 KB) is lazy-loaded the first time the 🍜 K-Food tab opens
+  /* ───────── 🍜 K-Food 30 (30 dishes · 7 categories) — BBQ 4 · Soup 7 · Street 6 · Rice 2 · Noodle 4 · Meat 5 · Dessert 2 ─────────
+     Data: data-kfood-20.js (window.MALPOP_KFOOD_20, ~26 KB) is lazy-loaded the first time the 🍜 K-Food tab opens
      (ensureKfood) — never on initial load. 4 SAMPLE dishes (kf-01 삼겹살 · kf-02 돼지국밥 · kf-03 떡볶이 · kf-04 치맥)
-     are open to try; the other 16 unlock with MalPop Pro (photo + name + category + tagline + price + spice stay visible,
+     are open to try; the other 26 unlock with MalPop Pro (photo + name + category + tagline + price + spice stay visible,
      only the order Korean, local tip and Klook booking link are blurred). Images: assets/kfood/*.webp, loading="lazy".
      Audio: no MP3 — every order phrase speaks through the app's TTS chain (Web Speech ko-KR), so 0 audio requests.
      Booking link: 🎟️ Book on Klook (Adpick affiliate https://saleinfo.co.kr/rO5HgH, rel="noopener noreferrer sponsored",
@@ -5275,6 +5308,7 @@
       '<h3 class="pc-ko hangul notranslate" lang="ko" translate="no">' + esc(it.name_ko) + '</h3>' +
       '<p class="pc-en" lang="en" translate="no">' + esc(it.name_en) + '</p>' +
       '<p class="pc-tagline" lang="en" translate="no">' + esc(it.tagline_en || '') + '</p>' +
+      (it.allergy_en ? '<p class="kf-allergy" lang="en" translate="no"><span class="kf-allergy-tag">' + esc(t('kfoodAllergyTag')) + '</span> ' + esc(it.allergy_en) + '</p>' : '') +
       '<div class="kf-meta" lang="en" translate="no">' +
         '<span class="kf-chip kf-price">💰 ' + esc(it.price_range_en || '') + '</span>' +
         kfoodSpiceHTML(it.spice_level) +
@@ -5537,7 +5571,7 @@
       });
     }
 
-    /* ── Korea Top 20 Places (lazy data-places-20.js) ── */
+    /* ── Korea Top 30 Places (lazy data-places-20.js) ── */
     if (PL && PL.places) {
       PL.places.forEach(function (p) {
         add({
@@ -5552,7 +5586,7 @@
       });
     }
 
-    /* ── K-Food 20 (lazy data-kfood-20.js) ── */
+    /* ── K-Food 30 (lazy data-kfood-20.js) ── */
     if (KF && KF.items) {
       KF.items.forEach(function (d) {
         add({
@@ -5562,7 +5596,7 @@
           mean: d.name_en || '', meanEn: d.name_en || '',
           sub: kfoodCatLabel(d.category),
           speak: d.name_ko, clip: null,
-          extra: [d.name_en || '', d.tagline_en || '', d.order_ko || '', d.order_rom || '', d.order_en || '', d.local_tip_en || ''].join(' ')
+          extra: [d.name_en || '', d.tagline_en || '', d.order_ko || '', d.order_rom || '', d.order_en || '', d.local_tip_en || '', d.allergy_en || ''].join(' ')
         });
       });
     }
@@ -5705,6 +5739,719 @@
     if (tab) setTab(tab);
   }
 
+  /* ═════════════ 🔥 Daily 3-Min Quest + Flame Calendar · 🔁 Review Notebook (SRS 1·3·7·14) · 🌡️ Tone Lab Quiz — 100% original MalPop UI (2026-12-28) ═════════════
+     · Quest: localStorage malpop_kr_quest_v2 {date, listen, save, quiz, done[], streak, best, calendar:{YYYY-MM-DD:1|2}, freezes, freezeWeek}
+       Missions: listen 3× · bookmark/review 1 · finish 1 quiz. Missing ONE day is bridged automatically by the weekly
+       "flame freeze" (1 per week, refilled every Monday); otherwise the streak simply starts again — no punishment, no energy.
+     · Review Notebook: localStorage malpop_kr_srs_v1 {items:{id:{box,due,wrong,right,seen,ko,rom,meaning,src}}, day:{date,count}}
+       Spacing 1 → 3 → 7 → 14 days. Correct → next stage; wrong → back to 1 day. Free 10 reviews a day, unlimited with Pro.
+     · Tone Lab Quiz: 🌡️ active quiz built from the existing 100 Tone sets (data-tone-100.js, lazy-loaded via ensureTone).
+       5 questions a day → 3 choices (temperature or sentence) → wrong answer explains why (localized tone note + vibe note),
+       1.0x / 0.8x listen, 3-temperature comparison, ⭐ save this set, and the missed sentence lands in the Review Notebook.
+       Pro unlocks unlimited rounds across all 100 situations. */
+  var LS_QUEST = 'malpop_kr_quest_v2';
+  var LS_SRS = 'malpop_kr_srs_v1';
+  var LS_TQ = 'malpop_kr_tonequiz_v1';
+  var SRS_DAYS = [1, 3, 7, 14];
+  var SRS_FREE_PER_DAY = 10;
+  var TQ_DAILY = 5;
+  var questState = null;
+  var srsState = null;
+  var srsSession = null;
+  var tqState = null;
+
+  /* ── date helpers (local calendar days, YYYY-MM-DD) ── */
+  function ymdShift(s, n) {
+    var p = String(s).split('-');
+    var d = new Date(+p[0], (+p[1]) - 1, +p[2]);
+    d.setDate(d.getDate() + n);
+    return todayStr(d);
+  }
+  function weekStartStr(d) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); /* Monday = 0 */
+    return todayStr(x);
+  }
+
+  /* ───────── 🔥 Daily 3-Min Quest + Flame Calendar ───────── */
+  function readQuest() {
+    var q = null;
+    try { q = JSON.parse(store.get(LS_QUEST) || 'null'); } catch (e) { q = null; }
+    if (!q || typeof q !== 'object') q = {};
+    q.date = typeof q.date === 'string' ? q.date : todayStr();
+    q.listen = Math.max(0, Number(q.listen) || 0);
+    q.save = Number(q.save) ? 1 : 0;
+    q.quiz = Number(q.quiz) ? 1 : 0;
+    q.calendar = (q.calendar && typeof q.calendar === 'object') ? q.calendar : {};
+    q.freezes = (q.freezes === 0) ? 0 : 1;
+    q.freezeWeek = typeof q.freezeWeek === 'string' ? q.freezeWeek : '';
+    q.streak = Math.max(0, Number(q.streak) || 0);
+    q.best = Math.max(0, Number(q.best) || 0);
+    return q;
+  }
+  function questDoneList(q) {
+    var a = [];
+    if (q.listen >= 3) a.push('listen');
+    if (q.save >= 1) a.push('save');
+    if (q.quiz >= 1) a.push('quiz');
+    return a;
+  }
+  function questCalcStreak(cal, today) {
+    var count = 0, cur = today, guard = 0;
+    if (cal[today] !== 1) cur = ymdShift(today, -1); /* today not finished yet → count the chain ending yesterday */
+    while (guard++ < 400) {
+      var v = cal[cur];
+      if (v === 1) count += 1;
+      else if (v === 2) { /* frozen day — bridges the chain without adding a day */ }
+      else break;
+      cur = ymdShift(cur, -1);
+    }
+    return count;
+  }
+  function questSettle(q) {
+    var now = new Date(), today = todayStr(now), wk = weekStartStr(now);
+    if (q.freezeWeek !== wk) { q.freezes = 1; q.freezeWeek = wk; } /* weekly automatic refill (every Monday) */
+    if (q.date !== today) { q.date = today; q.listen = 0; q.save = 0; q.quiz = 0; }
+    /* one missed day (yesterday) is protected automatically when a freeze is available and a streak is alive */
+    var yest = ymdShift(today, -1);
+    if (q.calendar[today] !== 1 && q.calendar[yest] !== 1 && q.calendar[yest] !== 2) {
+      var before = q.calendar[ymdShift(today, -2)];
+      if ((before === 1 || before === 2) && q.freezes > 0) { q.calendar[yest] = 2; q.freezes = 0; }
+    }
+    q.streak = questCalcStreak(q.calendar, today);
+    q.best = Math.max(q.best || 0, q.streak);
+    return q;
+  }
+  function questLoad() { questState = questSettle(readQuest()); return questState; }
+  function questPersist() { store.set(LS_QUEST, JSON.stringify(questState)); }
+  function questStep(kind) {
+    if (kind !== 'listen' && kind !== 'save' && kind !== 'quiz') return;
+    var q = questLoad();
+    var changed = false;
+    if (kind === 'listen') { if (q.listen < 3) { q.listen += 1; changed = true; } }
+    else if (kind === 'save') { if (q.save < 1) { q.save = 1; changed = true; } }
+    else if (kind === 'quiz') { if (q.quiz < 1) { q.quiz = 1; changed = true; } }
+    if (!changed) return;
+    var today = todayStr();
+    var justDone = false;
+    if (questDoneList(q).length >= 3 && q.calendar[today] !== 1) {
+      q.calendar[today] = 1;
+      q.streak = questCalcStreak(q.calendar, today);
+      q.best = Math.max(q.best || 0, q.streak);
+      justDone = true;
+    } else if (q.calendar[today] !== 1) {
+      q.streak = questCalcStreak(q.calendar, today);
+    }
+    questState = q;
+    questPersist();
+    renderQuest();
+    updateStreakBadge();
+    if (justDone) { showToast(t('questDoneMsg')); launchConfetti(); }
+  }
+  function questStepHTML(ico, label, num, ok, goTab) {
+    return '<button class="quest-step' + (ok ? ' is-done' : '') + '" type="button" data-quest-go="' + esc(goTab) + '" aria-pressed="' + (ok ? 'true' : 'false') + '">' +
+      '<span class="qs-ico" aria-hidden="true">' + (ok ? '✅' : ico) + '</span>' +
+      '<span class="qs-txt">' + esc(label) + '</span>' +
+      '<span class="qs-num">' + esc(num) + '</span>' +
+    '</button>';
+  }
+  function renderQuest() {
+    var box = $('#questBar');
+    if (!box) return;
+    var q = questLoad();
+    questPersist();
+    box.setAttribute('aria-label', t('questAria'));
+    var done = questDoneList(q).length;
+    var complete = done >= 3;
+    var pct = Math.round((done / 3) * 100);
+    var today = todayStr();
+    var streakTxt = q.streak > 0 ? fmt(t('questStreak'), { n: q.streak }) : t('questStreakZero');
+    var dueN = srsDueList().length;
+    var dueTxt = dueN > 0 ? fmt(t('questSrsDue'), { n: dueN }) : t('questNoDue');
+    var week = t('questDays').split(',');
+    var daysHTML = '';
+    /* 7-day flame calendar: the last 7 days ending today (today is the rightmost cell) */
+    for (var i = 6; i >= 0; i--) {
+      var ds = ymdShift(today, -i);
+      var pds = ds.split('-');
+      var dow = (new Date(+pds[0], (+pds[1]) - 1, +pds[2]).getDay() + 6) % 7;
+      var v = q.calendar[ds];
+      var isToday = ds === today;
+      var future = false;
+      var cls = 'quest-day' + (isToday ? ' is-today' : '') + (v === 1 ? ' is-done' : '') + (v === 2 ? ' is-frozen' : '');
+      var ico = v === 1 ? '🔥' : v === 2 ? '🧊' : isToday ? '✨' : '·';
+      daysHTML += '<div class="' + cls + '" data-date="' + ds + '">' +
+        '<span class="qd-w">' + esc(week[dow] || '') + '</span>' +
+        '<span class="qd-n">' + esc(String(Number(ds.slice(8)))) + '</span>' +
+        '<span class="qd-ico" aria-hidden="true">' + ico + '</span>' +
+      '</div>';
+    }
+    box.classList.toggle('is-complete', complete);
+    box.innerHTML =
+      '<div class="quest-top">' +
+        '<span class="quest-title">' + esc(t('questTitle')) + '</span>' +
+        '<span class="quest-badges">' +
+          '<span class="quest-streak" id="questStreak">' + esc(streakTxt) + '</span>' +
+          '<span class="quest-freeze" id="questFreeze" title="' + esc(t('questFreezeTitle')) + '" aria-label="' + esc(t('questFreezeTitle')) + '">🧊 ' + q.freezes + '</span>' +
+          '<span class="quest-prog' + (complete ? ' is-done' : '') + '" id="questProgress">' + esc(fmt(t('questProgress'), { n: done })) + '</span>' +
+        '</span>' +
+      '</div>' +
+      '<div class="quest-bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="' + done + '" aria-label="' + esc(t('questTitle')) + '"><span style="width:' + pct + '%"></span></div>' +
+      '<div class="quest-steps">' +
+        questStepHTML('🔊', t('questListen'), Math.min(q.listen, 3) + '/3', q.listen >= 3, 'dialects') +
+        questStepHTML('🔖', t('questSave'), q.save >= 1 ? '1/1' : '0/1', q.save >= 1, 'vocab') +
+        questStepHTML('🎮', t('questQuiz'), q.quiz >= 1 ? '1/1' : '0/1', q.quiz >= 1, 'quiz') +
+      '</div>' +
+      '<div class="quest-actions">' +
+        '<button class="quest-act quest-act-tone" type="button" data-open-tonequiz="1">' + esc(t('questToneBtn')) + '</button>' +
+        '<button class="quest-act quest-act-srs" type="button" data-open-srs="1">' + esc(t('questSrsBtn')) +
+          '<span class="quest-srs-badge' + (dueN ? ' is-on' : '') + '" id="questSrsBadge">' + esc(dueTxt) + '</span></button>' +
+      '</div>' +
+      '<div class="quest-week" id="questWeek" role="group" aria-label="' + esc(t('questWeekAria')) + '">' + daysHTML + '</div>' +
+      (complete ? '<p class="quest-done" id="questDoneMsg">🎉 ' + esc(t('questDoneMsg').replace(/^🎉\s*/, '')) + '</p>' : '');
+  }
+
+  /* ───────── 🔁 Review Notebook — spaced repetition (1 · 3 · 7 · 14 days) ───────── */
+  function readSrs() {
+    var raw = null;
+    try { raw = JSON.parse(store.get(LS_SRS) || 'null'); } catch (e) { raw = null; }
+    var out = { items: {}, day: { date: todayStr(), count: 0 } };
+    if (raw && raw.items && typeof raw.items === 'object') out.items = raw.items;
+    if (raw && raw.day && raw.day.date === todayStr()) out.day = { date: raw.day.date, count: Math.max(0, Number(raw.day.count) || 0) };
+    return out;
+  }
+  function srsLoad() { srsState = readSrs(); return srsState; }
+  function srsPersist() { store.set(LS_SRS, JSON.stringify(srsState)); }
+  function srsHas(id) {
+    if (!srsState) srsLoad();
+    return !!(srsState.items && srsState.items[id]);
+  }
+  function srsDueList() {
+    if (!srsState) srsLoad();
+    var today = todayStr();
+    var out = [];
+    Object.keys(srsState.items).forEach(function (id) {
+      var it = srsState.items[id];
+      if (it && it.due && it.due <= today) {
+        var o = {};
+        for (var k in it) o[k] = it[k];
+        o.id = id;
+        out.push(o);
+      }
+    });
+    out.sort(function (a, b) {
+      if (a.due !== b.due) return a.due < b.due ? -1 : 1;
+      return (Number(a.added) || 0) - (Number(b.added) || 0);
+    });
+    return out;
+  }
+  function srsSrcLabel(src) {
+    var map = { dialects: 'srcDialects', survival: 'srcSurvival', patterns: 'srcPatterns', vocab: 'srcVocab', tone: 'srcTone', slang: 'srcSlang', cinema: 'srcCinema', kpop: 'srcKpop', quiz: 'srcQuiz', hangul: 'srcHangul' };
+    return t(map[src] || 'srcQuiz');
+  }
+  /* resolve a card / example / tone set / pack line into a Review Notebook snapshot */
+  function srsSnapshot(key) {
+    var p = String(key || '').split(':');
+    var kind = p[0];
+    if (kind === 'd') {
+      var dit = dialectById[p[1]];
+      if (!dit) return null;
+      return { id: key, ko: dit.ko, rom: dPhon(dit), meaning: dMeaning(dit), src: 'dialects' };
+    }
+    if (kind === 's') {
+      var sit = survById[p[1]];
+      if (!sit) return null;
+      return { id: key, ko: sit.hangul, rom: sPhon(sit), meaning: sMeaning(sit), src: 'survival' };
+    }
+    if (kind === 'p') {
+      var pit = patById[p[1]];
+      var pex = pit && pit.examples ? (pit.examples[Number(p[2]) || 0] || pit.examples[0]) : null;
+      if (!pex) return null;
+      return { id: key, ko: pex.ko, rom: exPhon(pex), meaning: exMeaning(pex), src: 'patterns' };
+    }
+    if (kind === 'v') {
+      var vit = vocById[p[1]];
+      if (!vit) return null;
+      return { id: key, ko: vit.ko, rom: vocPhon(vit), meaning: vocMeaning(vit), src: 'vocab' };
+    }
+    if (kind === 'tone') {
+      var tset = toneById[p[1]];
+      var lv = p[2];
+      if (!tset || (lv !== 'casual' && lv !== 'polite' && lv !== 'formal')) return null;
+      var part = tset[lv] || {};
+      return { id: key, ko: part.ko || '', rom: part.rom || '', meaning: part.en || '', src: 'tone' };
+    }
+    if (kind === 'pack') {
+      var pk = p[1], pid = p[2];
+      var arr = pk === 'slang' ? CAT_SLANG : pk === 'cinema' ? CAT_CINEMA : pk === 'kpop' ? CAT_KPOP : null;
+      var pit2 = null;
+      if (arr) for (var i = 0; i < arr.length; i++) if (arr[i].id === pid) { pit2 = arr[i]; break; }
+      if (!pit2) return null;
+      return { id: key, ko: pit2.ko, rom: packPhon(pit2), meaning: packMeaning(pit2), src: pk };
+    }
+    return null;
+  }
+  function srsDisplay(item) {
+    if (!item) return item;
+    var fresh = srsSnapshot(item.id);
+    if (fresh && fresh.ko) return fresh;
+    return item;
+  }
+  function refreshSrsButtons() {
+    $$('[data-srs-add]').forEach(function (b) {
+      var on = srsHas(b.getAttribute('data-srs-add'));
+      b.classList.toggle('is-added', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var round = b.classList.contains('vc-srs-btn');
+      b.textContent = on ? (round ? '✓' : t('srsAdded')) : (round ? '＋' : t('srsAdd'));
+    });
+  }
+  function srsAdd(snap, opts) {
+    opts = opts || {};
+    if (!snap || !snap.id || !snap.ko) return false;
+    var s = srsLoad();
+    var today = todayStr();
+    var cur = s.items[snap.id];
+    if (cur) {
+      if (opts.wrong) {
+        cur.box = 0;
+        cur.due = ymdShift(today, SRS_DAYS[0]);
+        cur.wrong = (Number(cur.wrong) || 0) + 1;
+        cur.ko = snap.ko; cur.rom = snap.rom || ''; cur.meaning = snap.meaning || ''; cur.src = snap.src || cur.src;
+        srsPersist();
+        refreshSrsButtons();
+        renderQuest();
+        if (opts.toast !== false) showToast(opts.toast || t('srsToast'));
+        questStep('save');
+        return true;
+      }
+      if (opts.toast !== false) showToast(t('srsAlready'));
+      return false;
+    }
+    s.items[snap.id] = {
+      ko: snap.ko, rom: snap.rom || '', meaning: snap.meaning || '', src: snap.src || 'quiz',
+      box: 0, due: ymdShift(today, SRS_DAYS[0]),
+      wrong: opts.wrong ? 1 : 0, right: 0, seen: 0, added: Date.now()
+    };
+    srsPersist();
+    refreshSrsButtons();
+    renderQuest();
+    if (opts.toast !== false) showToast(opts.toast || t('srsToast'));
+    questStep('save');
+    return true;
+  }
+  function srsAddFromKey(key) {
+    var snap = srsSnapshot(key);
+    if (!snap) return;
+    srsAdd(snap, {});
+  }
+  function openSrs() {
+    if (!$('#repeatModal').hidden) closeModal('repeatModal');
+    if (!$('#proModal').hidden) closeModal('proModal');
+    if (!$('#toneQuizModal').hidden) closeModal('toneQuizModal');
+    stopAudio();
+    var s = srsLoad();
+    var due = srsDueList();
+    var pro = isPro();
+    var left = pro ? due.length : Math.max(0, SRS_FREE_PER_DAY - (s.day.count || 0));
+    srsSession = {
+      queue: due.slice(0, left), idx: 0, revealed: false, rated: null, nextDays: 0,
+      reviewed: 0, correct: 0, totalDue: due.length, limited: !pro && due.length > left,
+      limitHit: due.length > 0 && left === 0, done: false
+    };
+    $('#srsModal').hidden = false;
+    document.body.classList.add('modal-open');
+    renderSrs();
+    var c = $('#srsModal .sheet-close');
+    if (c) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function srsRate(ok) {
+    if (!srsSession || srsSession.rated !== null) return;
+    var cur = srsSession.queue[srsSession.idx];
+    if (!cur) return;
+    var s = srsLoad();
+    var it = s.items[cur.id];
+    if (!it) return;
+    var today = todayStr();
+    it.seen = (Number(it.seen) || 0) + 1;
+    if (ok) {
+      it.right = (Number(it.right) || 0) + 1;
+      it.box = Math.min((Number(it.box) || 0) + 1, SRS_DAYS.length - 1);
+      it.due = ymdShift(today, SRS_DAYS[it.box]);
+    } else {
+      it.wrong = (Number(it.wrong) || 0) + 1;
+      it.box = 0;
+      it.due = ymdShift(today, SRS_DAYS[0]);
+    }
+    s.day = { date: today, count: (s.day.count || 0) + 1 };
+    srsPersist();
+    srsSession.rated = ok ? 'good' : 'bad';
+    srsSession.nextDays = SRS_DAYS[it.box];
+    srsSession.reviewed += 1;
+    if (ok) srsSession.correct += 1;
+    renderSrs();
+    refreshSrsButtons();
+    questStep('save');
+  }
+  function srsNext() {
+    if (!srsSession || srsSession.rated === null) return;
+    if (srsSession.idx + 1 < srsSession.queue.length) {
+      srsSession.idx += 1; srsSession.revealed = false; srsSession.rated = null;
+      renderSrs();
+      return;
+    }
+    srsSession.done = true;
+    renderSrs();
+  }
+  function renderSrs() {
+    var host = $('#srsStage');
+    if (!host || !srsSession) return;
+    var ss = srsSession;
+    if (ss.queue.length === 0 && !ss.done) {
+      if (ss.limitHit) {
+        host.innerHTML = '<div class="srs-empty">' +
+          '<div class="srs-empty-ico" aria-hidden="true">🧊</div>' +
+          '<h3>' + esc(fmt(t('srsDue'), { n: ss.totalDue })) + '</h3>' +
+          '<p>' + esc(fmt(t('srsLimit'), { n: SRS_FREE_PER_DAY })) + '</p>' +
+          '<button class="btn-primary" type="button" data-pro-open="srs"><span aria-hidden="true">👑</span> MalPop Pro</button>' +
+          '<button class="btn-secondary" type="button" data-close="srsModal">' + esc(t('srsClose')) + '</button>' +
+        '</div>';
+      } else {
+        host.innerHTML = '<div class="srs-empty">' +
+          '<div class="srs-empty-ico" aria-hidden="true">🔁</div>' +
+          '<h3>' + esc(t('srsEmptyTitle')) + '</h3>' +
+          '<p>' + esc(t('srsEmptyBody')) + '</p>' +
+          '<button class="btn-secondary" type="button" data-close="srsModal">' + esc(t('srsClose')) + '</button>' +
+        '</div>';
+      }
+      return;
+    }
+    if (ss.done) {
+      var extra = ss.totalDue > ss.queue.length && !isPro()
+        ? '<p class="srs-limit-note">' + esc(fmt(t('srsLimit'), { n: ss.reviewed })) + '</p>' +
+          '<button class="btn-primary" type="button" data-pro-open="srs"><span aria-hidden="true">👑</span> MalPop Pro</button>'
+        : '<button class="btn-secondary" type="button" data-srs-reopen="1">' + esc(t('srsMore')) + '</button>';
+      host.innerHTML = '<div class="srs-done">' +
+        '<div class="srs-done-emoji" aria-hidden="true">🎉</div>' +
+        '<h3>' + esc(t('srsDoneTitle')) + '</h3>' +
+        '<p>' + esc(fmt(t('srsDoneBody'), { n: ss.reviewed })) + '</p>' +
+        '<div class="srs-done-actions">' + extra + '</div>' +
+        '<button class="btn-ink" type="button" data-close="srsModal">' + esc(t('srsClose')) + '</button>' +
+      '</div>';
+      return;
+    }
+    var cur = ss.queue[ss.idx];
+    var d = srsDisplay(cur);
+    var ko = esc(d.ko || '');
+    var totalNote = fmt(t('srsTotal'), { n: Object.keys(srsState.items).length });
+    var top = '<div class="srs-top">' +
+        '<span class="srs-prog" id="srsProgress">' + esc(fmt(t('srsProgress'), { i: ss.idx + 1, n: ss.queue.length })) + '</span>' +
+        '<span class="srs-total">' + esc(totalNote) + '</span>' +
+      '</div>' +
+      '<div class="srs-card">' +
+        '<div class="srs-card-top">' +
+          '<span class="chip srs-src">' + esc(srsSrcLabel(d.src)) + '</span>' +
+          '<span class="chip pat-num">' + esc(fmt(t('srsStep'), { b: Math.min((Number(cur.box) || 0) + 1, SRS_DAYS.length), d: SRS_DAYS[Math.min((Number(cur.box) || 0) + 1, SRS_DAYS.length - 1)] })) + '</span>' +
+        '</div>' +
+        '<h3 class="srs-ko hangul notranslate" lang="ko" translate="no">' + ko + '</h3>' +
+        '<div class="srs-listen">' +
+          '<button class="act act-primary" type="button" data-speak="' + ko + '" data-rate="1">' + esc(t('actListen')) + '</button>' +
+          '<button class="act act-soft" type="button" data-speak="' + ko + '" data-rate="0.75">' + esc(t('actSlow')) + '</button>' +
+        '</div>';
+    if (!ss.revealed) {
+      top += '<p class="srs-hint">' + esc(t('srsFront')) + '</p>' +
+        '<button class="btn-primary big" type="button" data-srs-show="1">' + esc(t('srsShow')) + '</button>';
+    } else {
+      top += '<p class="srs-rom phonetic notranslate" translate="no">' + esc(d.rom || '') + '</p>' +
+        '<p class="srs-mean notranslate" translate="no">' + esc(d.meaning || '') + '</p>';
+      if (ss.rated === null) {
+        top += '<div class="srs-rate">' +
+          '<button class="btn-primary" type="button" data-srs-good="1">' + esc(t('srsGood')) + '</button>' +
+          '<button class="btn-secondary" type="button" data-srs-bad="1">' + esc(t('srsForgot')) + '</button>' +
+        '</div>';
+      } else {
+        top += '<p class="srs-fb ' + (ss.rated === 'good' ? 'is-good' : 'is-bad') + '" id="srsFb">' +
+          esc(ss.rated === 'good' ? fmt(t('srsNext'), { n: ss.nextDays }) : t('srsWrongNote')) + '</p>' +
+          '<button class="btn-primary big" type="button" data-srs-next="1">' + esc(t('tqNext')) + '</button>';
+      }
+    }
+    top += '</div>';
+    host.innerHTML = top;
+  }
+
+  /* ───────── 🌡️ Tone Lab Quiz — active quiz on the 100 Tone sets ───────── */
+  function tqHash(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function tqRng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function tqShuffle(arr, rng) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var x = a[i]; a[i] = a[j]; a[j] = x;
+    }
+    return a;
+  }
+  function readTqDay() {
+    var d = null;
+    try { d = JSON.parse(store.get(LS_TQ) || 'null'); } catch (e) { d = null; }
+    if (d && d.date === todayStr()) {
+      return { date: d.date, count: Math.max(0, Number(d.count) || 0), correct: Math.max(0, Number(d.correct) || 0), best: Math.max(0, Number(d.best) || 0) };
+    }
+    return { date: todayStr(), count: 0, correct: 0, best: 0 };
+  }
+  function writeTqDay(d) { store.set(LS_TQ, JSON.stringify(d)); }
+  function tqBuildQueue(practice) {
+    var sets = toneSets();
+    if (!sets.length) return [];
+    var seedStr = todayStr() + (practice ? ':p' + Date.now() + Math.floor(Math.random() * 1e6) : '');
+    var rng = tqRng(tqHash(seedStr));
+    var idxs = [];
+    for (var i = 0; i < sets.length; i++) idxs.push(i);
+    idxs = tqShuffle(idxs, rng);
+    var out = [];
+    for (var k = 0; k < TQ_DAILY; k++) {
+      var set = sets[idxs[k % idxs.length]];
+      var mode = (k % 2 === 0) ? 'temp' : 'say';
+      var target = Math.floor(rng() * 3) % 3;
+      var opts = mode === 'say' ? tqShuffle([0, 1, 2], rng) : [0, 1, 2];
+      out.push({ set: set, mode: mode, target: target, opts: opts, key: set.id + ':' + target });
+    }
+    return out;
+  }
+  function tqOptionLevel(q, i) { return q.mode === 'say' ? q.opts[i] : i; }
+  function tqIsCorrect(q, i) { return tqOptionLevel(q, i) === q.target; }
+  function tqSnapshot(q) {
+    var part = q.set[TONE_LEVELS[q.target]] || {};
+    return { id: 'tone:' + q.set.id + ':' + TONE_LEVELS[q.target], ko: part.ko || '', rom: part.rom || '', meaning: part.en || '', src: 'tone' };
+  }
+  function openToneQuiz() {
+    ensureTone(function () { tqStart(false); });
+  }
+  function tqStart(practice) {
+    if (!$('#srsModal').hidden) closeModal('srsModal');
+    if (!$('#proModal').hidden) closeModal('proModal');
+    if (!$('#repeatModal').hidden) closeModal('repeatModal');
+    stopAudio();
+    var day = readTqDay();
+    var pro = isPro();
+    if (!pro && !practice && day.count >= TQ_DAILY) {
+      tqState = { gated: true, practice: false, day: day };
+    } else {
+      var isPractice = !!practice || (pro && day.count >= TQ_DAILY);
+      var queue = tqBuildQueue(isPractice);
+      var startIdx = (!isPractice && day.count < TQ_DAILY) ? Math.min(day.count, Math.max(0, queue.length - 1)) : 0;
+      tqState = {
+        gated: false, practice: isPractice, queue: queue, idx: startIdx, picked: -1, answered: false,
+        correct: (!isPractice ? day.correct : 0), saved: {}, done: false, day: day
+      };
+    }
+    $('#toneQuizModal').hidden = false;
+    document.body.classList.add('modal-open');
+    renderTq();
+    var c = $('#toneQuizModal .sheet-close');
+    if (c) { try { c.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function tqPick(i) {
+    if (!tqState || tqState.gated || tqState.done || tqState.answered) return;
+    var q = tqState.queue[tqState.idx];
+    if (!q || i < 0 || i > 2) return;
+    var ok = tqIsCorrect(q, i);
+    tqState.picked = i;
+    tqState.answered = true;
+    if (ok) tqState.correct += 1;
+    if (!tqState.practice) {
+      var day = readTqDay();
+      day.count += 1;
+      if (ok) day.correct += 1;
+      writeTqDay(day);
+      tqState.day = day;
+    }
+    if (!ok) srsAdd(tqSnapshot(q), { wrong: true, toast: t('tqWrongAdded') });
+    renderTq();
+  }
+  function tqSaveSet() {
+    if (!tqState || tqState.gated || tqState.done) return;
+    var q = tqState.queue[tqState.idx];
+    if (!q) return;
+    srsAdd(tqSnapshot(q), { toast: t('tqSaveToast') });
+    tqState.saved[q.key] = true;
+    renderTq();
+  }
+  function tqNext() {
+    if (!tqState || tqState.gated || tqState.done || !tqState.answered) return;
+    if (tqState.idx + 1 < tqState.queue.length) {
+      tqState.idx += 1; tqState.picked = -1; tqState.answered = false;
+      renderTq();
+      return;
+    }
+    tqState.done = true;
+    if (!tqState.practice) {
+      var day = readTqDay();
+      day.best = Math.max(day.best, tqState.correct);
+      writeTqDay(day);
+      tqState.day = day;
+    }
+    if (tqState.correct >= tqState.queue.length) launchConfetti();
+    questStep('quiz');
+    renderTq();
+  }
+  function tqPracticeMore() {
+    if (!isPro()) { openPro('tonequiz'); return; }
+    tqStart(true);
+  }
+  function tqLevelBadge(lv) {
+    return '<span class="tq-lv lv' + lv + '"><span aria-hidden="true">' + TONE_ICONS[lv] + '</span> ' + esc(toneLvName(lv)) +
+      ' · <span class="notranslate" lang="ko" translate="no">' + TONE_KO[lv] + '</span></span>';
+  }
+  function tqCompareRow(q, lv) {
+    var cur = q.set[TONE_LEVELS[lv]] || {};
+    var ko = esc(cur.ko || '');
+    var on = lv === q.target;
+    return '<div class="tq-cmp-row lv' + lv + (on ? ' is-target' : '') + '">' +
+      '<div class="tq-cmp-head">' + tqLevelBadge(lv) +
+        '<span class="tq-mini-acts">' +
+          '<button class="tone-mini-play" type="button" data-speak="' + ko + '" data-rate="1" aria-label="' + esc(t('actListen') + ': ' + ko) + '">▶ 1.0x</button>' +
+          '<button class="tone-mini-play" type="button" data-speak="' + ko + '" data-rate="0.8" aria-label="' + esc(t('actSlow') + ': ' + ko) + '">🐢 0.8x</button>' +
+        '</span>' +
+      '</div>' +
+      '<p class="tq-cmp-ko hangul notranslate" lang="ko" translate="no">' + ko + '</p>' +
+      '<p class="tq-cmp-rom phonetic notranslate" translate="no">' + esc(cur.rom || '') + '</p>' +
+      '<p class="tq-cmp-en notranslate" lang="en" translate="no">' + esc(cur.en || '') + '</p>' +
+    '</div>';
+  }
+  function renderTq() {
+    var host = $('#tqStage');
+    if (!host || !tqState) return;
+    var st = tqState;
+    if (st.gated) {
+      host.innerHTML = '<div class="tq-gate">' +
+        '<div class="tq-done-emoji" aria-hidden="true">🌡️</div>' +
+        '<h3>' + esc(t('tqLimitTitle')) + '</h3>' +
+        '<p>' + esc(t('tqLimitBody')) + '</p>' +
+        '<button class="btn-primary" type="button" data-pro-open="tonequiz"><span aria-hidden="true">👑</span> MalPop Pro</button>' +
+        '<button class="btn-secondary" type="button" data-close="toneQuizModal">' + esc(t('tqClose')) + '</button>' +
+      '</div>';
+      return;
+    }
+    if (st.done) {
+      var total = st.queue.length;
+      var pracLabel = t('tqPractice').replace(/\s*[（(]Pro[)）]\s*/, '');
+      host.innerHTML = '<div class="tq-done">' +
+        '<div class="tq-done-emoji" aria-hidden="true">🎉</div>' +
+        '<h3>' + esc(t('tqDoneTitle')) + '</h3>' +
+        '<p class="tq-score">' + esc(fmt(t('tqDoneScore'), { s: st.correct, n: total })) + '</p>' +
+        '<p class="tq-best">' + esc(fmt(t('tqDoneBest'), { n: st.practice ? st.correct : (st.day.best || st.correct) })) + '</p>' +
+        '<div class="tq-done-actions">' +
+          '<button class="btn-primary" type="button" data-tq-practice="1">' + esc(pracLabel) + '</button>' +
+          '<button class="btn-secondary" type="button" data-close="toneQuizModal">' + esc(t('tqClose')) + '</button>' +
+        '</div>' +
+      '</div>';
+      return;
+    }
+    var q = st.queue[st.idx];
+    if (!q) return;
+    var set = q.set;
+    var num = '#' + String(parseInt(String(set.id).split('-')[1], 10) || 0).padStart(3, '0');
+    var sitKo = esc(set.situation_ko || '');
+    var sitEn = esc(set.situation_en || '');
+    var html = '<div class="tq-top">' +
+        '<span class="tq-prog" id="tqProgress">' + esc(fmt(t('tqProgress'), { i: st.idx + 1, n: st.queue.length })) + '</span>' +
+        '<span class="tq-daily">' + esc(st.practice ? '👑 Pro' : fmt(t('tqDaily'), { n: st.day.count })) + '</span>' +
+      '</div>' +
+      '<div class="tq-sit">' +
+        '<div class="tq-chips"><span class="chip pat-num">' + esc(num) + '</span><span class="chip sit-chip">' + esc(toneCatLabel(set.category)) + '</span></div>' +
+        '<p class="tq-sit-ko notranslate" lang="ko" translate="no">' + sitKo + '</p>' +
+        '<p class="tq-sit-en notranslate" lang="en" translate="no">' + sitEn + '</p>' +
+      '</div>';
+    var optsHTML = '';
+    if (q.mode === 'temp') {
+      var sent = set[TONE_LEVELS[q.target]] || {};
+      var sentKo = esc(sent.ko || '');
+      html += '<div class="tq-q">' +
+        '<p class="tq-q-ask">' + esc(t('tqQTemp')) + '</p>' +
+        '<p class="tq-q-ko hangul notranslate" lang="ko" translate="no">' + sentKo + '</p>' +
+        '<div class="tq-q-listen">' +
+          '<button class="act act-primary" type="button" data-speak="' + sentKo + '" data-rate="1">' + esc(t('actListen')) + '</button>' +
+          '<button class="act act-soft" type="button" data-speak="' + sentKo + '" data-rate="0.8" aria-label="' + esc(t('actSlow')) + '">🐢 0.8x</button>' +
+        '</div>' +
+      '</div>';
+      for (var i = 0; i < 3; i++) {
+        var cls = 'tq-opt lv' + i;
+        var mark = '';
+        if (st.answered) {
+          if (i === q.target) { cls += ' is-correct'; mark = '✓'; }
+          else if (i === st.picked) { cls += ' is-wrong'; mark = '✕'; }
+          else cls += ' is-dim';
+        }
+        optsHTML += '<button class="' + cls + '" type="button" data-tq-pick="' + i + '"' + (st.answered ? ' disabled' : '') + '>' +
+          '<span class="tq-opt-ico" aria-hidden="true">' + TONE_ICONS[i] + '</span>' +
+          '<span class="tq-opt-txt"><b>' + esc(toneLvName(i)) + '</b><small>' + esc(toneLvSub(i)) + '</small></span>' +
+          '<span class="tq-opt-mark" aria-hidden="true">' + mark + '</span>' +
+        '</button>';
+      }
+    } else {
+      html += '<div class="tq-q">' +
+        '<p class="tq-q-ask">' + esc(t('tqQPick')) + '</p>' +
+        '<p class="tq-q-target">' + tqLevelBadge(q.target) + '</p>' +
+      '</div>';
+      for (var j = 0; j < 3; j++) {
+        var lv = q.opts[j];
+        var part = set[TONE_LEVELS[lv]] || {};
+        var ocls = 'tq-opt tq-opt-say lv' + lv;
+        var omark = '';
+        if (st.answered) {
+          if (lv === q.target) { ocls += ' is-correct'; omark = '✓'; }
+          else if (j === st.picked) { ocls += ' is-wrong'; omark = '✕'; }
+          else ocls += ' is-dim';
+        }
+        optsHTML += '<button class="' + ocls + '" type="button" data-tq-pick="' + j + '"' + (st.answered ? ' disabled' : '') + '>' +
+          '<span class="tq-opt-ko hangul notranslate" lang="ko" translate="no">' + esc(part.ko || '') + '</span>' +
+          '<span class="tq-opt-rom phonetic notranslate" translate="no">' + esc(part.rom || '') + '</span>' +
+          '<span class="tq-opt-mark" aria-hidden="true">' + omark + '</span>' +
+        '</button>';
+      }
+    }
+    html += '<div class="tq-opts" role="group" aria-label="' + esc(t('tqTitle')) + '">' + optsHTML + '</div>';
+    if (st.answered) {
+      var wasOk = st.picked >= 0 && tqIsCorrect(q, st.picked);
+      var targetPart = set[TONE_LEVELS[q.target]] || {};
+      var savedOn = !!st.saved[q.key] || srsHas(tqSnapshot(q).id);
+      html += '<div class="tq-fb ' + (wasOk ? 'is-good' : 'is-bad') + '" id="tqFb" aria-live="polite">' +
+        '<p class="tq-fb-head">' + esc(wasOk ? ('✅ ' + t('tqCorrect')) : ('💡 ' + t('tqWrong'))) + '</p>' +
+        (wasOk ? '' : '<p class="tq-fb-answer"><b>' + esc(toneLvName(q.target)) + ' · ' + esc(TONE_KO[q.target]) + '</b> — <span class="hangul notranslate" lang="ko" translate="no">' + esc(targetPart.ko || '') + '</span></p>') +
+        '<div class="tq-why">' +
+          '<span class="tq-why-tag">' + esc(t('tqWhy')) + '</span>' +
+          '<p class="tq-why-line">' + esc(toneLvName(q.target)) + ' (' + esc(TONE_KO[q.target]) + ') — ' + esc(toneLvSub(q.target)) + '</p>' +
+          '<p class="tq-why-note notranslate" lang="en" translate="no">' + esc(set.vibe_note_en || '') + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tq-cmp">' + [0, 1, 2].map(function (lv) { return tqCompareRow(q, lv); }).join('') + '</div>' +
+      '<div class="tq-actions">' +
+        '<button class="act act-srs tq-save' + (savedOn ? ' is-added' : '') + '" type="button" data-tq-save="1" aria-pressed="' + (savedOn ? 'true' : 'false') + '">' + esc(savedOn ? t('tqSavedSet') : t('tqSaveSet')) + '</button>' +
+        '<button class="btn-primary tq-next" type="button" data-tq-next="1">' + esc(st.idx + 1 >= st.queue.length ? t('tqSeeResult') : t('tqNext')) + '</button>' +
+      '</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  /* ── "+ Review" button markup reused on cards ── */
+  function srsBtnHTML(id, cls) {
+    var on = srsHas(id);
+    return '<button class="' + (cls || 'act act-srs') + ' srs-add' + (on ? ' is-added' : '') + '" type="button" data-srs-add="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t('srsAddAria')) + '">' + esc(on ? t('srsAdded') : t('srsAdd')) + '</button>';
+  }
+
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 630) */
   var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'kit'];
@@ -5767,8 +6514,12 @@
     updateStreakBadge();
     renderQuizBanner();
     syncQuizLang();
+    renderQuest();
+    refreshSrsButtons();
     if (!$('#repeatModal').hidden) renderRepeat();
     if (!$('#proModal').hidden) updateProView();
+    if (!$('#srsModal').hidden) renderSrs();
+    if (!$('#toneQuizModal').hidden) renderTq();
   }
 
   /* ───────── Streak ───────── */
@@ -5796,8 +6547,10 @@
   function updateStreakBadge() {
     var badge = $('#streakBadge');
     if (!badge) return;
-    var st = getStreak();
-    badge.textContent = st.count <= 1 ? t('streakOne') : tFn('streakMany', st.count);
+    /* once the daily 3-min course has a streak, the hero flame follows it (flame calendar · freeze bridges) */
+    var qs = questState ? Number(questState.streak) || 0 : 0;
+    var n = qs > 0 ? qs : getStreak().count;
+    badge.textContent = n <= 1 ? t('streakOne') : tFn('streakMany', n);
   }
 
   /* ───────── Pro entitlement (gating now; Google Play Billing connects at release) ───────── */
@@ -5823,6 +6576,10 @@
     renderKit();
     if (!$('#repeatModal').hidden) renderRepeat();
     if (!$('#proModal').hidden) updateProView();
+    if (!$('#srsModal').hidden) renderSrs();
+    if (!$('#toneQuizModal').hidden) renderTq();
+    refreshSrsButtons();
+    renderQuest();
   }
 
   /* ───────── Audio: bundled MP3 clips → native TTS → Web Speech → honest fallback ─────────
@@ -5978,6 +6735,7 @@
     if (playingBtn) playingBtn.classList.remove('is-playing');
     playingBtn = btn;
     btn.classList.add('is-playing');
+    questStep('listen');
     speakPhrase({ text: text, rate: rate, clip: clip }, function (result) {
       if (playingBtn === btn) { btn.classList.remove('is-playing'); playingBtn = null; }
       if (result !== 'done') showToast(t('toastNoAudio'));
@@ -6146,6 +6904,7 @@
     rep.busy = true;
     var btn = $('#repStage [data-rep-play]');
     if (btn) btn.classList.add('is-playing');
+    questStep('listen');
     speakPhrase({ text: rep.phrase.ko, rate: rate, clip: rep.phrase.clip }, function (result) {
       rep.busy = false;
       if ($('#repeatModal').hidden || rep.complete) return;
@@ -6253,7 +7012,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -6299,7 +7058,8 @@
       var gb = $('#globalSearchBtn');
       if (gb) { try { gb.focus({ preventScroll: true }); } catch (e) {} }
     }
-    if ($('#repeatModal').hidden && $('#proModal').hidden && $('#searchModal').hidden) document.body.classList.remove('modal-open');
+    if (id === 'srsModal' || id === 'toneQuizModal') stopAudio();
+    if ($('#repeatModal').hidden && $('#proModal').hidden && $('#searchModal').hidden && $('#srsModal').hidden && $('#toneQuizModal').hidden) document.body.classList.remove('modal-open');
   }
 
   /* ───────── Toast ───────── */
@@ -6398,6 +7158,24 @@
 
     var closeEl = tgt.closest('[data-close]');
     if (closeEl) { closeModal(closeEl.getAttribute('data-close')); return; }
+
+    /* 🔥 Daily 3-Min Quest · 🔁 Review Notebook (SRS) · 🌡️ Tone Lab Quiz */
+    var qGo = tgt.closest('[data-quest-go]');
+    if (qGo) { setTab(qGo.getAttribute('data-quest-go')); return; }
+    if (tgt.closest('[data-open-srs]')) { openSrs(); return; }
+    if (tgt.closest('[data-open-tonequiz]') || tgt.closest('#toneLabBtn')) { openToneQuiz(); return; }
+    var srsAddBtn = tgt.closest('[data-srs-add]');
+    if (srsAddBtn) { srsAddFromKey(srsAddBtn.getAttribute('data-srs-add')); return; }
+    if (tgt.closest('[data-srs-show]')) { if (srsSession) { srsSession.revealed = true; renderSrs(); } return; }
+    if (tgt.closest('[data-srs-good]')) { srsRate(true); return; }
+    if (tgt.closest('[data-srs-bad]')) { srsRate(false); return; }
+    if (tgt.closest('[data-srs-next]')) { srsNext(); return; }
+    if (tgt.closest('[data-srs-reopen]')) { openSrs(); return; }
+    var tqPickBtn = tgt.closest('[data-tq-pick]');
+    if (tqPickBtn) { tqPick(Number(tqPickBtn.getAttribute('data-tq-pick'))); return; }
+    if (tgt.closest('[data-tq-next]')) { tqNext(); return; }
+    if (tgt.closest('[data-tq-save]')) { tqSaveSet(); return; }
+    if (tgt.closest('[data-tq-practice]')) { tqPracticeMore(); return; }
 
     /* 🔍 Global Instant Search */
     if (tgt.closest('#globalSearchBtn')) { openSearch(); return; }
@@ -6602,6 +7380,8 @@
       if (!$('#searchModal').hidden) closeModal('searchModal');
       else if (!$('#repeatModal').hidden) closeModal('repeatModal');
       else if (!$('#proModal').hidden) closeModal('proModal');
+      else if (!$('#srsModal').hidden) closeModal('srsModal');
+      else if (!$('#toneQuizModal').hidden) closeModal('toneQuizModal');
       return;
     }
     if (ev.key === 'Enter' || ev.key === ' ') {
@@ -6627,6 +7407,8 @@
         if (!$('#searchModal').hidden) { closeModal('searchModal'); return; }
         if (!$('#proModal').hidden) { closeModal('proModal'); return; }
         if (!$('#repeatModal').hidden) { closeModal('repeatModal'); return; }
+        if (!$('#srsModal').hidden) { closeModal('srsModal'); return; }
+        if (!$('#toneQuizModal').hidden) { closeModal('toneQuizModal'); return; }
         if (activeTab === 'quiz') { setTab(quizReturnTab || 'dialects'); return; }
         if (activeTab === 'vocab') { setTab(vocReturnTab || 'dialects'); return; }
         if (activeTab === 'kit') { setTab(kitReturnTab || 'dialects'); return; }
@@ -6650,7 +7432,9 @@
     toggle.addEventListener('change', onPhonChange);
 
     repeatTotal = readRepeatTotal();
+    srsLoad();
     applyStaticI18n();
+    renderQuest();
     renderRegionPills();
     renderSitPills();
     renderDialects();
@@ -6668,8 +7452,12 @@
     renderQuizBanner();
     updateRepCount();
     document.addEventListener('malpop:quiz-ready', function () { syncQuizLang(); renderQuizBanner(); });
-    document.addEventListener('malpop:quiz-complete', function () { renderQuizBanner(); });
-    document.addEventListener('malpop:quiz-practice-complete', function () { renderQuizBanner(); });
+    document.addEventListener('malpop:quiz-complete', function () { renderQuizBanner(); questStep('quiz'); });
+    document.addEventListener('malpop:quiz-practice-complete', function () { renderQuizBanner(); questStep('quiz'); });
+    document.addEventListener('malpop:quiz-answer', function (ev) {
+      var d = ev.detail || {};
+      if (!d.correct && d.item) srsAdd(d.item, { wrong: true, toast: t('srsToast') });
+    });
     initBackButton();
   }
 
@@ -6797,6 +7585,41 @@
     _setPro: setProForTest,
     _hangul: function () { return { hasData: !!H, con: hgCon, vow: hgVow, quiz: { idx: hgQuiz.idx, score: hgQuiz.score, answered: hgQuiz.answered, picked: hgQuiz.picked, wrongPick: hgQuiz.wrongPick, done: hgQuiz.done } }; },
     _hangulReset: function () { hgCon = 'ㄱ'; hgVow = 'ㅏ'; hgResetQuiz(); },
+    _quest: function () {
+      var q = questLoad();
+      return {
+        date: q.date, listen: q.listen, save: q.save, quiz: q.quiz, done: questDoneList(q), complete: questDoneList(q).length >= 3,
+        streak: q.streak, best: q.best, freezes: q.freezes, freezeWeek: q.freezeWeek, calendar: q.calendar,
+        dueCount: srsDueList().length, widgetRendered: !!$('#questBar .quest-top'), stepButtons: document.querySelectorAll('#questBar .quest-step').length,
+        weekDays: document.querySelectorAll('#questBar .quest-day').length
+      };
+    },
+    _srs: function () {
+      var s = srsLoad();
+      return {
+        total: Object.keys(s.items).length, due: srsDueList().length, dayCount: s.day.count,
+        items: Object.keys(s.items).reduce(function (o, id) { var it = s.items[id]; o[id] = { box: it.box, due: it.due, wrong: it.wrong, right: it.right, seen: it.seen, src: it.src, ko: it.ko }; return o; }, {}),
+        modalHidden: $('#srsModal') ? $('#srsModal').hidden : true,
+        session: srsSession ? { queue: srsSession.queue.length, idx: srsSession.idx, revealed: srsSession.revealed, rated: srsSession.rated, reviewed: srsSession.reviewed, done: srsSession.done, limitHit: srsSession.limitHit } : null,
+        addButtons: document.querySelectorAll('[data-srs-add]').length
+      };
+    },
+    _srsAddKey: srsAddFromKey,
+    openSrs: openSrs,
+    _tq: function () {
+      return {
+        ready: toneReady, modalHidden: $('#toneQuizModal') ? $('#toneQuizModal').hidden : true,
+        gated: tqState ? !!tqState.gated : null, done: tqState ? !!tqState.done : null, practice: tqState ? !!tqState.practice : null,
+        idx: tqState && tqState.queue ? tqState.idx : -1, total: tqState && tqState.queue ? tqState.queue.length : 0,
+        answered: tqState ? !!tqState.answered : false, picked: tqState ? tqState.picked : -1, correct: tqState ? tqState.correct : 0,
+        day: readTqDay(), optionCount: document.querySelectorAll('#tqStage [data-tq-pick]').length,
+        current: (tqState && tqState.queue && tqState.queue[tqState.idx]) ? {
+          key: tqState.queue[tqState.idx].key, mode: tqState.queue[tqState.idx].mode, target: tqState.queue[tqState.idx].target,
+          set: tqState.queue[tqState.idx].set.id, opts: (tqState.queue[tqState.idx].opts || []).slice(), answered: !!tqState.answered, picked: tqState.picked
+        } : null
+      };
+    },
+    openToneQuiz: openToneQuiz,
     ADMOB_BANNER_ID: ADMOB_BANNER_ID,
     initAdMob: initAdMob
   };

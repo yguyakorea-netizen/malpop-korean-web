@@ -277,13 +277,31 @@
       if (S.mode === 'ko') return i === q.answer;
       return q.options[i] === q.answer;
     }
+    function answerItem(q) {
+      /* snapshot for the Review Notebook (SRS) — only used by the host app when an answer is wrong */
+      try {
+        if (S.mode === 'ko') {
+          return { id: 'q:' + q.id, ko: q.ko, rom: '', meaning: q.text || '', src: 'quiz' };
+        }
+        if (q.type === 'region') {
+          var dobj = data.global.dialects[q.key];
+          if (!dobj) return null;
+          return { id: 'q:' + q.id, ko: dobj.ko, rom: phonGlobal(dobj), meaning: (dobj.meaning && (dobj.meaning[S.lang] || dobj.meaning.en)) || '', src: 'quiz' };
+        }
+        var sobj = data.global.slang[q.key];
+        if (!sobj) return null;
+        return { id: 'q:' + q.id, ko: sobj.ko, rom: phonGlobal(sobj), meaning: (sobj.meaning && (sobj.meaning[S.lang] || sobj.meaning.en)) || '', src: 'quiz' };
+      } catch (e) { return null; }
+    }
     function choose(i) {
       if (S.screen !== 'playing' || !S.round) return;
       if (S.round.answers[S.round.idx] !== undefined) return;
       var q = curQ(); if (!q) return;
       if (i < 0 || i >= q.options.length) return;
-      S.round.answers[S.round.idx] = isCorrectChoice(q, i);
+      var okNow = isCorrectChoice(q, i);
+      S.round.answers[S.round.idx] = okNow;
       S.round.lastChoice = i;
+      dispatch('malpop:quiz-answer', { correct: okNow, mode: S.mode, id: q.id, item: answerItem(q) });
       renderQuestion();
       renderHero();
     }

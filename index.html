@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
 <meta name="theme-color" content="#FBF5EA">
-<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 2,000 essential Korean words across 10 topics (card list + 1-tap flashcard), Free 3-minute Hangul reading cheat sheet, 3,000 core Korean patterns with 4,000 examples, 1,000 regional dialects, 800 survival phrases across 16 everyday categories, 200 regional comparisons across 5 regions, a Nunchi · Tone Slider (100 situations × casual 반말 / polite 해요체 / formal 합쇼체 with TTS), plus Slang (500), K-Cinema (630 — Romance · Drama · Comfort · 🕶️ K-Noir 30 original lines, 3 SAMPLE / 27 PRO), K-Pop Fan & Concert Korean (100) with 620 bundled audio clips and TTS, a 100-song original K-Pop Mini-Album (Vol. 1, Vol. 2 &amp; Vol. 3), the Pro Bonus Korea Survival Kit (12 must-have Korea apps + 1330 / 119 / 112 emergency numbers), and Korea Top 20 Must-See Places (Seoul · Busan · Jeju · Gyeongju · Day Trips — with taxi Korean, Naver Map &amp; Klook links), and K-Food 20 Must-Eat Korean Dishes (how to order in Korean, spice level, price range &amp; Klook links) — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
+<meta name="description" content="MalPop Korean — learn real Korean in bite-sized pops. 2,000 essential Korean words across 10 topics (card list + 1-tap flashcard), Free 3-minute Hangul reading cheat sheet, 3,000 core Korean patterns with 4,000 examples, 1,000 regional dialects, 800 survival phrases across 16 everyday categories, 200 regional comparisons across 5 regions, a Nunchi · Tone Slider (100 situations × casual 반말 / polite 해요체 / formal 합쇼체 with TTS), plus Slang (500), K-Cinema (630 — Romance · Drama · Comfort · 🕶️ K-Noir 30 original lines, 3 SAMPLE / 27 PRO), K-Pop Fan & Concert Korean (100) with 620 bundled audio clips and TTS, a 100-song original K-Pop Mini-Album (Vol. 1, Vol. 2 &amp; Vol. 3), the Pro Bonus Korea Survival Kit (12 must-have Korea apps + 1330 / 119 / 112 emergency numbers), and Korea Top 30 Must-See Places (Seoul · Busan · Jeju · Gyeongju · Day Trips — with taxi Korean, Naver Map &amp; Klook links), and K-Food 30 Must-Eat Korean Dishes (how to order in Korean, spice level, price range, allergens &amp; Klook links) — for English, 日本語, 中文, Español, Bahasa Indonesia, Tiếng Việt, ไทย, Português, Français & Deutsch learners.">
 <title>MalPop Korean — Learn Real Korean &amp; Regional Dialects</title>
 <link rel="canonical" href="https://korean.malpop.com/">
 <meta name="naver-site-verification" content="595590c019b4dd6a0d170fb44a1024c927a3abca" />
-<link rel="icon" type="image/webp" href="assets/malpop-logo-v2.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-3d-32x32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-3d-64x64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-3d-180.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="quiz.css">
 </head>
@@ -18,7 +21,7 @@
 
   <!-- Web preview banner — shown on the standalone site (korean.malpop.com) -->
   <div class="webpreview-bar" role="note">
-    <a class="wp-back notranslate" href="https://korean.malpop.com/" translate="no">← MalPop Korean</a>
+    <a class="wp-back notranslate" href="https://malpop.com/" translate="no">← MalPop</a>
     <span class="wp-txt wp-lang wp-lang-en">Web preview — Google Play Closed Beta coming soon</span>
     <span class="wp-txt wp-lang wp-lang-ja">Webプレビュー — Google Play クローズドベータ近日公開</span>
     <span class="wp-txt wp-lang wp-lang-zh">網頁預覽 — Google Play 封閉測試即將推出</span>
@@ -33,7 +36,7 @@
 
   <header class="top">
     <div class="brand">
-      <img class="logo-img" src="assets/malpop-logo-v2.webp" alt="MalPop app icon" width="32" height="32" decoding="async">
+      <img class="logo-img" src="assets/malpop-3d-handflag-korean-256.webp" alt="MalPop Korean 3D mascot holding a miniature Taegeukgi" width="32" height="32" decoding="async">
       <span class="brand-name">Mal<span class="pop">Pop</span></span>
       <span class="brand-sub">Korean</span>
     </div>
@@ -81,6 +84,9 @@
       </label>
     </div>
   </section>
+
+  <!-- 🔥 Daily 3-Min Quest + Flame Calendar — JS-rendered compact widget, persisted in localStorage malpop_kr_quest_v2 -->
+  <section class="quest" id="questBar" aria-label="Daily 3-Min Quest"></section>
 
   <!-- 📘 2027 Real Korean Workbook — optional $9.99 Gumroad bundle (98p PDF + 50 Flashcards, 10-language i18n) -->
   <div class="wb-entry">
@@ -141,8 +147,8 @@
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="cinema" id="tab-cinema" data-i18n="tabCinema">Cinema (630)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="kpop" id="tab-kpop" data-i18n="tabKpop">K-Pop (100)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="tone" id="tab-tone" data-i18n="tabTone">🎭 Tone (100)</button>
-      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="places" id="tab-places" data-i18n="tabPlaces">🗺️ Places (20)</button>
-      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="kfood" id="tab-kfood" data-i18n="tabKfood">🍜 K-Food (20)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="places" id="tab-places" data-i18n="tabPlaces">🗺️ Places (30)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="kfood" id="tab-kfood" data-i18n="tabKfood">🍜 K-Food (30)</button>
     </nav>
   </div>
 
@@ -190,7 +196,7 @@
       <header class="vc-top">
         <button class="vc-back" id="vocabBackBtn" type="button" aria-label="Back">←</button>
         <div class="vc-brand">
-          <img class="vc-logo" src="assets/malpop-logo-v2.webp" alt="MalPop" width="28" height="28">
+          <img class="vc-logo" src="assets/malpop-3d-handflag-korean-256.webp" alt="MalPop" width="28" height="28">
           <span class="vc-brand-name">Mal<span class="pop">Pop</span></span>
           <span class="vc-brand-sub">📚 <span data-i18n="vocabBrandSub">Vocab 2,000</span></span>
         </div>
@@ -265,7 +271,7 @@
       <header class="vc-top">
         <button class="vc-back" id="kitBackBtn" type="button" aria-label="Back">←</button>
         <div class="vc-brand">
-          <img class="vc-logo" src="assets/malpop-logo-v2.webp" alt="MalPop" width="28" height="28">
+          <img class="vc-logo" src="assets/malpop-3d-handflag-korean-256.webp" alt="MalPop" width="28" height="28">
           <span class="vc-brand-name">Mal<span class="pop">Pop</span></span>
           <span class="vc-brand-sub kit-brand-sub">👑 <span data-i18n="kitBrandSub">Survival Kit</span></span>
         </div>
@@ -314,7 +320,7 @@
         <header class="mpq-top">
           <button class="mpq-back" id="quizBackBtn" type="button" aria-label="Back">←</button>
           <div class="mpq-brand">
-            <img class="mpq-logo" src="assets/malpop-logo-v2.webp" alt="MalPop" width="32" height="32">
+            <img class="mpq-logo" src="assets/malpop-3d-handflag-korean-256.webp" alt="MalPop" width="32" height="32">
             <span class="mpq-brand-name">Mal<span class="pop">Pop</span></span>
             <span class="mpq-brand-sub">🎮 Quiz</span>
           </div>
@@ -536,7 +542,7 @@
         </div>
         <div class="kpa-tools">
           <button class="kpa-auto is-on" id="kpaAuto" type="button" aria-pressed="true"><span class="kpa-auto-dot" aria-hidden="true"></span><span data-i18n="kpaAuto">Auto-play</span></button>
-          <span class="kpa-meta" id="kpaMeta">지하철 환승 · Upbeat Electropop</span>
+          <span class="kpa-meta notranslate" id="kpaMeta" lang="ko" translate="no">지하철 환승 · Upbeat Electropop</span>
         </div>
         <div class="kpa-vol-pills" id="kpaVolPills" role="group" aria-label="Album volume filter">
           <button class="kpa-vol is-active" type="button" data-kpa-vol="all" aria-pressed="true" data-i18n="kpaVolAll">All (100)</button>
@@ -552,7 +558,7 @@
         <details class="song-lyrics-box kpa-lyrics-box" id="kpaLyricsBox">
           <summary data-i18n="kpaLyrics">Lyrics · KO / Romanization / EN</summary>
           <div class="kpa-lang-row" role="group" aria-label="Lyrics language">
-            <button class="kpa-lang is-on" type="button" data-kpa-lang="ko" aria-pressed="true" lang="ko" data-i18n="kpaKo">한국어</button>
+            <button class="kpa-lang is-on notranslate" type="button" data-kpa-lang="ko" aria-pressed="true" lang="ko" translate="no" data-i18n="kpaKo">한국어</button>
             <button class="kpa-lang is-on" type="button" data-kpa-lang="rom" aria-pressed="true" data-i18n="kpaRom">Romanization</button>
             <button class="kpa-lang is-on" type="button" data-kpa-lang="en" aria-pressed="true" data-i18n="kpaEn">English</button>
           </div>
@@ -580,6 +586,7 @@
         <span class="tone-hero-kicker" data-i18n="toneHeroKicker">🎭 NUNCHI · TONE SLIDER</span>
         <h3 class="tone-hero-title" data-i18n="toneHeroTitle">One situation, three temperatures</h3>
         <p class="tone-hero-sub" data-i18n="toneHeroSub">Slide between casual 반말, polite 해요체 and formal 합쇼체 — same situation, a whole different social temperature.</p>
+        <button class="tq-launch" type="button" id="toneLabBtn" data-i18n="tqLaunch">🌡️ Tone Lab Quiz</button>
         <div class="tone-view-row" id="toneViewRow" role="group" aria-label="View mode">
           <button class="tone-view is-active" type="button" data-tone-view="slider" aria-pressed="true" data-i18n="toneViewSlider">🌡️ Slider</button>
           <button class="tone-view" type="button" data-tone-view="compare" aria-pressed="false" data-i18n="toneViewCompare">📋 All 3 side by side</button>
@@ -597,19 +604,19 @@
       <div class="empty" id="toneEmpty" hidden data-i18n="toneEmpty">No situations match that filter.</div>
     </section>
 
-    <!-- 🗺️ Korea Top 20 Must-See Places (5 regions · Seoul 9 · Busan 4 · Jeju 3 · Gyeongju 2 · Day Trips 2) — 4 SAMPLE free / 16 Pro · data-places-20.js lazy-loaded on first open -->
+    <!-- 🗺️ Korea Top 30 Must-See Places (5 regions · Seoul 10 · Busan 5 · Jeju 4 · Gyeongju 2 · Day Trips 9) — 4 SAMPLE free / 26 Pro · data-places-20.js lazy-loaded on first open -->
     <section class="panel" id="panel-places" role="tabpanel" aria-labelledby="tab-places" hidden>
-      <h2 class="sr-only" data-i18n="tabPlaces">🗺️ Places (20)</h2>
+      <h2 class="sr-only" data-i18n="tabPlaces">🗺️ Places (30)</h2>
       <header class="places-hero">
-        <span class="places-hero-kicker" data-i18n="placesHeroKicker">🗺️ KOREA TOP 20 · MUST-SEE PLACES</span>
-        <h3 class="places-hero-title" data-i18n="placesHeroTitle">Korea's Top 20 must-see places</h3>
-        <p class="places-hero-sub" data-i18n="placesHeroSub">20 places across Seoul, Busan, Jeju, Gyeongju and day trips — with the exact Korean to tell a taxi driver, the best time to go and a local tip.</p>
-        <span class="places-hero-stats" id="placesHeroStats" data-i18n="placesHeroStats">20 places · 5 regions · 4 free samples</span>
+        <span class="places-hero-kicker" data-i18n="placesHeroKicker">🗺️ KOREA TOP 30 · MUST-SEE PLACES</span>
+        <h3 class="places-hero-title" data-i18n="placesHeroTitle">Korea's Top 30 must-see places</h3>
+        <p class="places-hero-sub" data-i18n="placesHeroSub">30 places across Seoul, Busan, Jeju, Gyeongju and day trips — with the exact Korean to tell a taxi driver, the best time to go and a local tip.</p>
+        <span class="places-hero-stats" id="placesHeroStats" data-i18n="placesHeroStats">30 places · 5 regions · 4 free samples</span>
       </header>
       <div class="pills places-pills" id="placesPills" aria-label="Region filter"></div>
       <div class="list-meta">
-        <span class="count" id="placesCount">20 places</span>
-        <span id="placesMetaHint" data-i18n="placesMetaHint">4 places open to try · 16 more with Pro</span>
+        <span class="count" id="placesCount">30 places</span>
+        <span id="placesMetaHint" data-i18n="placesMetaHint">4 places open to try · 26 more with Pro</span>
       </div>
       <p class="places-data-note" id="placesDataNote" hidden data-i18n="placesDataNote">Place names, tips and taxi phrases are shown in English.</p>
       <div id="placesProNote" hidden></div>
@@ -618,19 +625,19 @@
       <p class="kit-affiliate places-affiliate" id="placesAffiliate" data-i18n="kitAffiliate">Some travel links (such as Klook) are affiliate links — we may earn a small commission at no extra cost to you.</p>
     </section>
 
-    <!-- 🍜 K-Food 20 — Must-Eat Korean Dishes (7 categories · BBQ 4 · Soup 4 · Street 5 · Rice 2 · Noodle 2 · Meat 2 · Dessert 1) — 4 SAMPLE free / 16 Pro · data-kfood-20.js lazy-loaded on first open -->
+    <!-- 🍜 K-Food 30 — Must-Eat Korean Dishes (7 categories · BBQ 4 · Soup 7 · Street 6 · Rice 2 · Noodle 4 · Meat 5 · Dessert 2) — 4 SAMPLE free / 26 Pro · data-kfood-20.js lazy-loaded on first open -->
     <section class="panel" id="panel-kfood" role="tabpanel" aria-labelledby="tab-kfood" hidden>
-      <h2 class="sr-only" data-i18n="tabKfood">🍜 K-Food (20)</h2>
+      <h2 class="sr-only" data-i18n="tabKfood">🍜 K-Food (30)</h2>
       <header class="places-hero kfood-hero">
-        <span class="places-hero-kicker" data-i18n="kfoodHeroKicker">🍜 K-FOOD 20 · MUST-EAT KOREAN DISHES</span>
-        <h3 class="places-hero-title" data-i18n="kfoodHeroTitle">20 Korean dishes you must eat — and how to order them</h3>
+        <span class="places-hero-kicker" data-i18n="kfoodHeroKicker">🍜 K-FOOD 30 · MUST-EAT KOREAN DISHES</span>
+        <h3 class="places-hero-title" data-i18n="kfoodHeroTitle">30 Korean dishes you must eat — and how to order them</h3>
         <p class="places-hero-sub" data-i18n="kfoodHeroSub">From sizzling samgyeopsal to bingsu — the exact Korean to order each dish, how spicy it is, what it costs and a local tip.</p>
-        <span class="places-hero-stats" id="kfoodHeroStats" data-i18n="kfoodHeroStats">20 dishes · 7 categories · 4 SAMPLE dishes</span>
+        <span class="places-hero-stats" id="kfoodHeroStats" data-i18n="kfoodHeroStats">30 dishes · 7 categories · 4 SAMPLE dishes</span>
       </header>
       <div class="pills places-pills" id="kfoodPills" aria-label="Category filter"></div>
       <div class="list-meta">
-        <span class="count" id="kfoodCount">20 dishes</span>
-        <span id="kfoodMetaHint" data-i18n="kfoodMetaHint">4 dishes open to try · 16 more with Pro</span>
+        <span class="count" id="kfoodCount">30 dishes</span>
+        <span id="kfoodMetaHint" data-i18n="kfoodMetaHint">4 dishes open to try · 26 more with Pro</span>
       </div>
       <p class="places-data-note" id="kfoodDataNote" hidden data-i18n="kfoodDataNote">Dish names, tips and order phrases are shown in English.</p>
       <div id="kfoodProNote" hidden></div>
@@ -672,6 +679,32 @@
   </div>
 </div>
 
+<!-- ───────── 🔁 Review Notebook — spaced repetition (1 · 3 · 7 · 14 days) ───────── -->
+<div class="modal" id="srsModal" hidden>
+  <div class="modal-backdrop" data-close="srsModal"></div>
+  <div class="sheet srs-sheet" role="dialog" aria-modal="true" aria-labelledby="srsTitle">
+    <div class="sheet-grip"></div>
+    <button class="sheet-close" type="button" data-close="srsModal" aria-label="Close">✕</button>
+    <span class="rep-kicker" data-i18n="srsKicker">🔁 REVIEW NOTEBOOK · 1 · 3 · 7 · 14 DAYS</span>
+    <h2 class="srs-title" id="srsTitle" data-i18n="srsTitle">Meet it again</h2>
+    <p class="srs-sub" data-i18n="srsSub">Cards you miss or save come back on the right day — 1, 3, 7 and 14 days later.</p>
+    <div id="srsStage"></div>
+  </div>
+</div>
+
+<!-- ───────── 🌡️ Tone Lab Quiz — active quiz built on the 100 Tone sets ───────── -->
+<div class="modal" id="toneQuizModal" hidden>
+  <div class="modal-backdrop" data-close="toneQuizModal"></div>
+  <div class="sheet tq-sheet" role="dialog" aria-modal="true" aria-labelledby="tqTitle">
+    <div class="sheet-grip"></div>
+    <button class="sheet-close" type="button" data-close="toneQuizModal" aria-label="Close">✕</button>
+    <span class="rep-kicker" data-i18n="tqKicker">🌡️ TONE LAB · TEMPERATURE QUIZ</span>
+    <h2 class="tq-title" id="tqTitle" data-i18n="tqTitle">Which temperature is right?</h2>
+    <p class="tq-sub" data-i18n="tqSub">Read the situation, pick the right Korean — misses go straight to your Review Notebook.</p>
+    <div id="tqStage"></div>
+  </div>
+</div>
+
 <!-- ───────── MalPop Korean Pro modal ───────── -->
 <div class="modal" id="proModal" hidden>
   <div class="modal-backdrop" data-close="proModal"></div>
@@ -690,6 +723,8 @@
       <li><span>📚</span><div><b data-i18n="proF6t">Essential Korean Vocabulary 2,000</b><small data-i18n="proF6s">First 5 words in every topic free (50 free) · unlock the other 1,950</small></div></li>
       <li><span>👑</span><div><b data-i18n="proF7t">Korea Survival Kit (Pro Bonus)</b><small data-i18n="proF7s">12 must-have Korea apps with download links + setup tips · emergency numbers always visible</small></div></li>
       <li><span>🎭</span><div><b data-i18n="proF8t">Nunchi · Tone Slider · 100 sets</b><small data-i18n="proF8s">First 10 situations to try · unlock the other 90</small></div></li>
+      <li><span>🔁</span><div><b data-i18n="proF9t">Review Notebook (1 · 3 · 7 · 14 days) — unlimited</b><small data-i18n="proF9s">10 card reviews a day are open to try · unlimited with Pro</small></div></li>
+      <li><span>🌡️</span><div><b data-i18n="proF10t">Tone Lab Quiz — unlimited practice</b><small data-i18n="proF10s">5 questions a day across the 100 situations · unlimited with Pro</small></div></li>
       <li><span>🔓</span><div><b data-i18n="proF1t">All 800 Survival Korean phrases</b><small data-i18n="proF1s">3 free in every category · unlock the other 752</small></div></li>
       <li><span>🗺️</span><div><b data-i18n="proF2t">All 200 region comparisons</b><small data-i18n="proF2s">Sets #01–#03 are free · unlock the other 197</small></div></li>
       <li><span>✨</span><div><b data-i18n="proF3t">All 1,500 cultural tips</b><small data-i18n="proF3s">Free on the first 3 sets · unlock the other 1,485</small></div></li>
@@ -741,8 +776,8 @@
     <div class="srch-prompt" id="searchPrompt">
       <p class="srch-prompt-txt" data-i18n="searchHint">Type Hangul, romanization or your language — results from every tab, instantly.</p>
       <div class="srch-sugs">
-        <button class="srch-sug" type="button" data-srch-suggest="안녕" lang="ko">안녕</button>
-        <button class="srch-sug" type="button" data-srch-suggest="밥" lang="ko">밥</button>
+        <button class="srch-sug notranslate" type="button" data-srch-suggest="안녕" lang="ko" translate="no">안녕</button>
+        <button class="srch-sug notranslate" type="button" data-srch-suggest="밥" lang="ko" translate="no">밥</button>
         <button class="srch-sug" type="button" data-srch-suggest="hello">hello</button>
         <button class="srch-sug" type="button" data-srch-suggest="busan">busan</button>
       </div>
