@@ -15,7 +15,7 @@ Runs the full flow on https://korean.malpop.com/ (or --local for the working cop
         0 duplicate romanization · 0 duplicate English · 0 empty fields · 0 "undefined"
       – filter pills: All 570 + 6 categories × 95 · guide box 6 rows · Show more (12 → 24) · Pro unlock 24/24
       – SRS (rl:rl-001 → src reallife) · Bookmark · 🔁 3× Loop · 🔊 1.0x · 🐢 0.8x · 💡 tip
-  · 10 UI languages: RL_I18N 35 keys × 10 complete (0 undefined) · JA tab label リアル生活 · counts in the UI language
+  · 10 UI languages: RL_I18N 32 keys × 10 complete (0 undefined) · JA tab label リアル生活 · counts in the UI language
   · 🔍 Global Search: index exactly 13,000 (sum of every tab) · prompt meta "13,000 items · every tab · instant" ·
     real-life hits (보증금 · 택배) · badge 🎯 · tap → jumps to the Real-Life tab
   · 🎧 Hands-Free: Real-Life tab queues all 570 lines (it.ko + it.en) · 0 audio requests
