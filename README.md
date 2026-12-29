@@ -44,6 +44,7 @@ MalPop Korean의 독립 웹 사이트 저장소입니다. GitHub Pages(`main` �
 | `assets/` | 로고·마스코트 이미지(WebP), 슬랭·시네마·K-Pop MP3 620개(신규 슬랭 #201–#500·시네마 #301–#630은 TTS 재생) + K-Pop 싱어롱 곡 4개(`kpop-song-01.mp3`·`-02.mp3`·`-03.mp3`·`-04-dialects.mp3`) + `assets/places/` 한국 명소 사진 30장(960×600, 16:10 WebP) + `assets/kfood/` K-Food 사진 30장(960×600, 16:10 WebP) + 3D 미니 태극기 로고 `malpop-3d-handflag-korean-256/512.webp` · `favicon-3d-32x32.png` · `favicon-3d-64x64.png` · `apple-touch-icon-3d-180.png` |
 | `audio/` | 방언 비교 음성 클립 15개 (set1–set3 × 5지역) · `vocab-songs/vocab-01..10.mp3` 필수 단어 송 10곡 (주제별 ~30초) · `kpop-album/kpop-05..104*.mp3` K-Pop 미니앨범 100곡 (~28초씩, 50.41MB) |
 | `privacy.html` | 개인정보처리방침 |
+| `manifest.json` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` | PWA 매니페스트(standalone · 테마 `#FF6B57` · 12,430-item 설명) + 앱 아이콘 — 나머지 10개 서브도메인과 동일 구성 (2026-12-29 추가) |
 
 ## QA
 

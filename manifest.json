@@ -1,0 +1,38 @@
+{
+  "name": "MalPop Korean — Learn Real Korean & Regional Dialects",
+  "short_name": "MalPop Korean",
+  "description": "Learn real Korean in bite-sized pops — 5,000 essential words across 25 topics with 3D swipe flashcards, 3,000 core patterns with 4,000 examples, 1,000 regional dialects, 800 survival phrases, 200 regional comparisons, 500 slang, 630 K-cinema lines, 100 K-Pop fan & concert lines, 100 Nunchi · Tone Slider sets, 140 business packs, 300 humor packs, 200 natural rewrites, 200 Love & Rizz lines, 100 glue words, Korea Top 30 Places, K-Food 30, the 3-minute Hangul cheat sheet, 5-level Survival Quiz and Hands-Free Radio — 12,430-item search in 10 learner languages.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "dir": "ltr",
+  "background_color": "#FBF5EA",
+  "theme_color": "#FF6B57",
+  "categories": [
+    "education",
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

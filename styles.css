@@ -57,11 +57,10 @@ img { display: block; }
 .brand-name .pop { color: var(--coral-d); }
 .brand-sub { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; background: var(--ink); color: #FFF4E8; padding: 3px 6px; border-radius: 6px; line-height: 1; margin-top: 1px; white-space: nowrap; }
 .top-right { display: flex; align-items: center; gap: 6px; flex: none; }
-/* 10-language chip bar — horizontally scrollable strip, active chip stays centered (fits 320px) */
+/* 10-language chip bar — 5 × 2 grid on phones/tablets (all 10 visible, no clipping at 320–899px), single 10-column row from 900px */
 .lang-bar-wrap { padding: 0 16px 2px; }
-.lang-switch { display: flex; align-items: center; gap: 4px; background: #EFE6D5; border-radius: 999px; padding: 4px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
-.lang-switch::-webkit-scrollbar { display: none; }
-.lang-btn { flex: none; display: inline-flex; align-items: center; padding: 8px 11px; min-height: 36px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--ink-2); line-height: 1.1; white-space: nowrap; scroll-snap-align: center; transition: background .15s, color .15s; }
+.lang-switch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: 4px; background: #EFE6D5; border-radius: 22px; padding: 4px; }
+.lang-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 4px; min-height: 38px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--ink-2); line-height: 1.1; white-space: nowrap; transition: background .15s, color .15s; }
 .lang-btn.is-active { background: #fff; color: var(--ink); box-shadow: 0 3px 8px -4px rgba(21,36,63,.35); }
 .pro-pill { display: inline-flex; align-items: center; gap: 3px; background: var(--ink); color: #FFF4E8; font-size: 12px; font-weight: 800; padding: 8px 11px; min-height: 36px; border-radius: 999px; white-space: nowrap; line-height: 1; }
 .pro-pill span { font-size: 11px; }
@@ -470,7 +469,7 @@ body.quiz-open .hero, body.quiz-open .quiz-entry, body.quiz-open .wb-entry, body
   .top-right { gap: 4px; }
   .lang-bar-wrap { padding: 0 12px 2px; }
   .lang-switch { padding: 3px; gap: 3px; }
-  .lang-btn { padding: 7px 9px; font-size: 11.5px; }
+  .lang-btn { padding: 7px 2px; font-size: 11.5px; }
   .pro-pill { padding: 7px 9px; font-size: 11.5px; }
   .hero { margin: 2px 12px 0; padding: 12px 12px 10px; border-radius: 22px; }
   .hero-main { gap: 10px; }
@@ -567,6 +566,7 @@ html[lang="de"] .webpreview-bar .wp-lang-de { display: inline; }
   .webpreview-bar { padding: 10px 32px; font-size: 12.5px; }
   .top { padding: 16px 32px 8px; }
   .lang-bar-wrap { padding: 0 32px 2px; }
+  .lang-switch { grid-template-columns: repeat(10, minmax(0, 1fr)); border-radius: 999px; }
   .hero { margin: 4px 32px 0; padding: 18px 20px 15px; }
   .hero-main { gap: 16px; }
   .mascot { width: 88px; height: 88px; border-radius: 26px; }
