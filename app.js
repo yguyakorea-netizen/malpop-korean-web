@@ -16,6 +16,9 @@
          data-kpop-album-100.js — 🎧 K-POP MINI-ALBUM · 100 original songs (#05–#104 in three volumes:
          Vol. 1 #05–#34 + Vol. 2 #35–#64 + Vol. 3 #65–#104, audio/kpop-album/), lazy-loaded the first
          time the K-Pop tab opens (ensureKpopAlbum) — never on initial load.
+         data-real-life-570.js — 🎯 REAL-LIFE KOREAN 570 (6 categories × 95: housing · bank · orders · calls ·
+         repairs · neighbors; first 5 of every category = 30 SAMPLE / 540 Pro), lazy-loaded the first time the
+         🎯 Real-Life tab opens (ensureRealLife) — never on initial load.
          data-tone-100.js — 🎭 NUNCHI · TONE SLIDER · 100 sets (casual 반말 / polite 해요체 / formal 합쇼체,
          11 categories, first 10 free_sample · 90 Pro), lazy-loaded the first time the 🎭 Tone tab
          opens (ensureTone) — never on initial load. TTS only (no MP3 → 0 audio requests).
@@ -2831,6 +2834,14 @@
     Object.keys(CONN_I18N[code]).forEach(function (key) { I18N[code][key] = CONN_I18N[code][key]; });
   });
 
+  /* ───────── 🎯 Real-Life Korean 570 — i18n (10 learner languages · 2026-12-29) ─────────
+     100% original MalPop UI strings. No FREE / 무료 wording. */
+  var RL_I18N = {"en": {"tabRealLife": "🎯 Real-Life (570)", "srcRealLife": "Real-Life", "seTabRealLife": "Real-Life", "rlHeroKicker": "🎯 REAL-LIFE KOREAN · 570 EVERYDAY LINES", "rlHeroTitle": "Korean for the moments that actually happen", "rlHeroSub": "570 real-life lines for housing, banks, deliveries, calls, repairs and neighbors — each with when to say it.", "rlHeroStats": "570 lines · 6 categories · 30 sample lines", "rlCountTpl": "{n} lines", "rlMetaHint": "30 sample lines open to try · 540 more with Pro", "rlMetaPro": "All 570 real-life lines unlocked with Pro", "rlDataNote": "Meanings and tips are shown in English.", "rlProNoteT": "Unlock the other 540 real-life lines with Pro", "rlProNoteS": "30 sample lines are open to try — 540 more across 6 categories.", "rlLockAria": "Unlock this line and 539 more with MalPop Pro", "rlEmpty": "No real-life lines match that filter.", "rlTipTag": "💡 When to say it", "rlCat_home": "Housing & Rent", "rlCat_bank": "Bank & Public Office", "rlCat_order": "Orders & Delivery", "rlCat_call": "Calls & Bookings", "rlCat_repair": "Repairs & Services", "rlCat_neighbor": "Neighbors & Events", "rlGuideTitle": "🔎 Where you'll use it — at a glance", "rlGuide_home": "Finding a room, deposit and rent, move-in, fixing what breaks.", "rlGuide_bank": "Opening an account, transfers, the post office, the community center.", "rlGuide_order": "Online orders, deliveries, delivery apps, returns and refunds.", "rlGuide_call": "Phone calls, booking and changing times, texts and KakaoTalk.", "rlGuide_repair": "Internet setup, appliance repairs, water, power, gas and locks.", "rlGuide_neighbor": "Greeting neighbors, invitations, weddings, funerals and small favors.", "proF14t": "Real-Life Korean 570 — every line", "proF14s": "30 sample lines open to try · unlock the other 540", "proNoteRealLife": "Real-Life: 30 sample lines are open to try — Pro unlocks the other 540 lines for housing, banks, deliveries, calls, repairs and neighbors."}, "ja": {"tabRealLife": "🎯 リアル生活 (570)", "srcRealLife": "リアル生活", "seTabRealLife": "リアル生活", "rlHeroKicker": "🎯 リアル生活韓国語 · 毎日使える570フレーズ", "rlHeroTitle": "実際の場面で使う韓国語", "rlHeroSub": "住まい・銀行・宅配・電話・修理・ご近所の570フレーズ。それぞれに「いつ使うか」のヒント付き。", "rlHeroStats": "570フレーズ · 6カテゴリ · お試し30", "rlCountTpl": "{n} フレーズ", "rlMetaHint": "お試し30フレーズ · 残り540はProで解放", "rlMetaPro": "Proで570フレーズすべて解放済み", "rlDataNote": "意味とヒントは英語で表示されます。", "rlProNoteT": "残り540フレーズをProで解放", "rlProNoteS": "お試し30フレーズが開いています — 6カテゴリに540フレーズが追加。", "rlLockAria": "このフレーズと残り539をMalPop Proで解放", "rlEmpty": "条件に合うフレーズがありません。", "rlTipTag": "💡 使う場面", "rlCat_home": "住まい・不動産", "rlCat_bank": "銀行・役所", "rlCat_order": "注文・宅配", "rlCat_call": "電話・予約", "rlCat_repair": "修理・サービス", "rlCat_neighbor": "ご近所・行事", "rlGuideTitle": "🔎 どこで使う？ — ひと目で", "rlGuide_home": "部屋探し・保証金と家賃・引っ越し・故障の修理。", "rlGuide_bank": "口座開設・送金・郵便局・住民センター。", "rlGuide_order": "ネット注文・配達・配達アプリ・返品と返金。", "rlGuide_call": "電話・予約と変更・メッセージ・カカオトーク。", "rlGuide_repair": "ネット開通・家電修理・水道・電気・ガス・鍵。", "rlGuide_neighbor": "ご近所の挨拶・招待・結婚式・葬儀・小さなお願い。", "proF14t": "リアル生活韓国語 570 — 全フレーズ", "proF14s": "お試し30フレーズ · 残り540を解放", "proNoteRealLife": "リアル生活：お試し30フレーズが開いています — Proで残り540フレーズ（住まい・銀行・宅配・電話・修理・ご近所）が解放。"}, "zh": {"tabRealLife": "🎯 真實生活 (570)", "srcRealLife": "真實生活", "seTabRealLife": "真實生活", "rlHeroKicker": "🎯 真實生活韓語 · 570 句日常實戰", "rlHeroTitle": "真正用得到的韓語", "rlHeroSub": "570 句真實生活用語——租屋、銀行、網購、電話、維修、鄰居，每句都附「什麼時候說」。", "rlHeroStats": "570 句 · 6 類 · 30 句試看", "rlCountTpl": "{n} 句", "rlMetaHint": "30 句試看已開放 · 其餘 540 句以 Pro 解鎖", "rlMetaPro": "Pro 已解鎖全部 570 句真實生活用語", "rlDataNote": "意思與提示以英文顯示。", "rlProNoteT": "以 Pro 解鎖其餘 540 句真實生活用語", "rlProNoteS": "30 句試看已開放 — 其餘 540 句橫跨 6 個分類。", "rlLockAria": "以 MalPop Pro 解鎖這句與其餘 539 句", "rlEmpty": "沒有符合篩選的句子。", "rlTipTag": "💡 什麼時候說", "rlCat_home": "租屋・住房", "rlCat_bank": "銀行・公家機關", "rlCat_order": "網購・宅配", "rlCat_call": "電話・預約", "rlCat_repair": "維修・服務", "rlCat_neighbor": "鄰居・活動", "rlGuideTitle": "🔎 在哪裡用？——一眼看懂", "rlGuide_home": "找房子、押金與房租、搬家、報修。", "rlGuide_bank": "開戶、匯款、郵局、區公所。", "rlGuide_order": "網路下單、配送、外送 App、退貨與退款。", "rlGuide_call": "打電話、預約與改時間、簡訊、KakaoTalk。", "rlGuide_repair": "網路安裝、家電維修、水電瓦斯、門鎖。", "rlGuide_neighbor": "和鄰居打招呼、邀請、婚喪喜慶、小忙。", "proF14t": "真實生活韓語 570 — 全部句子", "proF14s": "30 句試看 · 解鎖其餘 540 句", "proNoteRealLife": "真實生活：30 句試看已開放 — Pro 解鎖其餘 540 句（租屋、銀行、宅配、電話、維修、鄰居）。"}, "es": {"tabRealLife": "🎯 Vida real (570)", "srcRealLife": "Vida real", "seTabRealLife": "Vida real", "rlHeroKicker": "🎯 COREANO DE LA VIDA REAL · 570 FRASES COTIDIANAS", "rlHeroTitle": "Coreano para lo que de verdad pasa", "rlHeroSub": "570 frases de la vida real para vivienda, banco, pedidos, llamadas, reparaciones y vecinos, con cuándo decirlas.", "rlHeroStats": "570 frases · 6 categorías · 30 de muestra", "rlCountTpl": "{n} frases", "rlMetaHint": "30 frases de muestra abiertas para probar · 540 más con Pro", "rlMetaPro": "Las 570 frases de la vida real desbloqueadas con Pro", "rlDataNote": "Los significados y consejos se muestran en inglés.", "rlProNoteT": "Desbloquea las otras 540 frases con Pro", "rlProNoteS": "30 frases de muestra abiertas para probar — 540 más en 6 categorías.", "rlLockAria": "Desbloquea esta frase y 539 más con MalPop Pro", "rlEmpty": "Ninguna frase coincide con ese filtro.", "rlTipTag": "💡 Cuándo decirlo", "rlCat_home": "Vivienda y alquiler", "rlCat_bank": "Banco y oficina pública", "rlCat_order": "Pedidos y entregas", "rlCat_call": "Llamadas y reservas", "rlCat_repair": "Reparaciones y servicios", "rlCat_neighbor": "Vecinos y eventos", "rlGuideTitle": "🔎 ¿Dónde lo usarás? — de un vistazo", "rlGuide_home": "Buscar piso, fianza y alquiler, mudanza, arreglos.", "rlGuide_bank": "Abrir cuenta, transferencias, correos, oficina municipal.", "rlGuide_order": "Compras online, entregas, apps de reparto, devoluciones.", "rlGuide_call": "Llamadas, reservar y cambiar horas, mensajes y KakaoTalk.", "rlGuide_repair": "Instalar internet, arreglar electrodomésticos, agua, luz, gas, llaves.", "rlGuide_neighbor": "Saludar a vecinos, invitaciones, bodas, funerales y favores.", "proF14t": "Coreano de la vida real 570 — todas las frases", "proF14s": "30 frases de muestra · desbloquea las otras 540", "proNoteRealLife": "Vida real: 30 frases de muestra abiertas — Pro desbloquea las otras 540 de vivienda, banco, pedidos, llamadas, reparaciones y vecinos."}, "id": {"tabRealLife": "🎯 Kehidupan Nyata (570)", "srcRealLife": "Kehidupan Nyata", "seTabRealLife": "Kehidupan Nyata", "rlHeroKicker": "🎯 BAHASA KOREA KEHIDUPAN NYATA · 570 KALIMAT SEHARI-HARI", "rlHeroTitle": "Bahasa Korea untuk momen yang benar-benar terjadi", "rlHeroSub": "570 kalimat kehidupan nyata untuk rumah, bank, pesanan, telepon, perbaikan, dan tetangga — lengkap dengan kapan mengucapkannya.", "rlHeroStats": "570 kalimat · 6 kategori · 30 contoh", "rlCountTpl": "{n} kalimat", "rlMetaHint": "30 kalimat contoh bisa dicoba · 540 lagi dengan Pro", "rlMetaPro": "Semua 570 kalimat telah terbuka dengan Pro", "rlDataNote": "Arti dan tips ditampilkan dalam bahasa Inggris.", "rlProNoteT": "Buka 540 kalimat kehidupan nyata lainnya dengan Pro", "rlProNoteS": "30 kalimat contoh terbuka untuk dicoba — 540 lagi di 6 kategori.", "rlLockAria": "Buka kalimat ini dan 539 lainnya dengan MalPop Pro", "rlEmpty": "Tidak ada kalimat yang cocok dengan filter itu.", "rlTipTag": "💡 Kapan mengucapkannya", "rlCat_home": "Rumah & Sewa", "rlCat_bank": "Bank & Kantor Publik", "rlCat_order": "Pesanan & Pengiriman", "rlCat_call": "Telepon & Reservasi", "rlCat_repair": "Perbaikan & Layanan", "rlCat_neighbor": "Tetangga & Acara", "rlGuideTitle": "🔎 Dipakai di mana? — sekilas", "rlGuide_home": "Cari kamar, deposit dan sewa, pindahan, perbaikan.", "rlGuide_bank": "Buka rekening, transfer, kantor pos, kantor kelurahan.", "rlGuide_order": "Belanja online, pengiriman, aplikasi antar, retur dan refund.", "rlGuide_call": "Telepon, pesan dan ganti jadwal, SMS, KakaoTalk.", "rlGuide_repair": "Pasang internet, servis alat, air, listrik, gas, kunci.", "rlGuide_neighbor": "Sapa tetangga, undangan, pernikahan, duka, minta bantuan kecil.", "proF14t": "Bahasa Korea Kehidupan Nyata 570 — semua kalimat", "proF14s": "30 kalimat contoh · buka 540 lainnya", "proNoteRealLife": "Kehidupan Nyata: 30 kalimat contoh terbuka untuk dicoba — Pro membuka 540 lainnya untuk rumah, bank, pesanan, telepon, perbaikan, dan tetangga."}, "vi": {"tabRealLife": "🎯 Đời thực (570)", "srcRealLife": "Đời thực", "seTabRealLife": "Đời thực", "rlHeroKicker": "🎯 TIẾNG HÀN ĐỜI THỰC · 570 CÂU THƯỜNG NGÀY", "rlHeroTitle": "Tiếng Hàn cho những tình huống thật", "rlHeroSub": "570 câu đời thực cho nhà ở, ngân hàng, đặt hàng, gọi điện, sửa chữa và hàng xóm — kèm khi nào nên nói.", "rlHeroStats": "570 câu · 6 nhóm · 30 câu xem thử", "rlCountTpl": "{n} câu", "rlMetaHint": "30 câu xem thử · 540 câu nữa với Pro", "rlMetaPro": "Đã mở khóa cả 570 câu đời thực với Pro", "rlDataNote": "Nghĩa và mẹo được hiển thị bằng tiếng Anh.", "rlProNoteT": "Mở khóa 540 câu đời thực còn lại với Pro", "rlProNoteS": "30 câu xem thử đang mở — 540 câu nữa thuộc 6 nhóm.", "rlLockAria": "Mở khóa câu này và 539 câu nữa với MalPop Pro", "rlEmpty": "Không có câu nào khớp bộ lọc đó.", "rlTipTag": "💡 Khi nào nên nói", "rlCat_home": "Nhà ở & Thuê nhà", "rlCat_bank": "Ngân hàng & Cơ quan công", "rlCat_order": "Đặt hàng & Giao nhận", "rlCat_call": "Gọi điện & Đặt lịch", "rlCat_repair": "Sửa chữa & Dịch vụ", "rlCat_neighbor": "Hàng xóm & Sự kiện", "rlGuideTitle": "🔎 Dùng ở đâu? — nhìn qua là hiểu", "rlGuide_home": "Tìm phòng, tiền cọc và tiền thuê, chuyển nhà, gọi sửa.", "rlGuide_bank": "Mở tài khoản, chuyển tiền, bưu điện, phường.", "rlGuide_order": "Mua online, giao hàng, app giao đồ ăn, trả hàng và hoàn tiền.", "rlGuide_call": "Gọi điện, đặt lịch và đổi giờ, tin nhắn, KakaoTalk.", "rlGuide_repair": "Lắp internet, sửa đồ điện, nước, điện, gas, khóa cửa.", "rlGuide_neighbor": "Chào hàng xóm, mời họp mặt, cưới hỏi, tang lễ, nhờ vả.", "proF14t": "Tiếng Hàn Đời thực 570 — mọi câu", "proF14s": "30 câu xem thử · mở khóa 540 câu còn lại", "proNoteRealLife": "Đời thực: 30 câu xem thử đang mở — Pro mở khóa 540 câu còn lại: nhà ở, ngân hàng, giao nhận, gọi điện, sửa chữa và hàng xóm."}, "th": {"tabRealLife": "🎯 ชีวิตจริง (570)", "srcRealLife": "ชีวิตจริง", "seTabRealLife": "ชีวิตจริง", "rlHeroKicker": "🎯 เกาหลีชีวิตจริง · 570 ประโยคใช้ได้จริง", "rlHeroTitle": "ภาษาเกาหลีสำหรับสถานการณ์จริง", "rlHeroSub": "570 ประโยคชีวิตจริง เรื่องที่พัก ธนาคาร สั่งของ โทรศัพท์ ซ่อมแซม และเพื่อนบ้าน พร้อมบอกว่าเมื่อไหร่ควรพูด", "rlHeroStats": "570 ประโยค · 6 หมวด · ตัวอย่าง 30", "rlCountTpl": "{n} ประโยค", "rlMetaHint": "ตัวอย่าง 30 ประโยคเปิดให้ลอง · อีก 540 ด้วย Pro", "rlMetaPro": "ปลดล็อกครบทั้ง 570 ประโยคด้วย Pro", "rlDataNote": "คำอธิบายและเคล็ดลับแสดงเป็นภาษาอังกฤษ", "rlProNoteT": "ปลดล็อกอีก 540 ประโยคด้วย Pro", "rlProNoteS": "ตัวอย่าง 30 ประโยคเปิดให้ลอง — อีก 540 อยู่ใน 6 หมวด", "rlLockAria": "ปลดล็อกประโยคนี้และอีก 539 ด้วย MalPop Pro", "rlEmpty": "ไม่มีประโยคที่ตรงกับตัวกรองนี้", "rlTipTag": "💡 ควรพูดเมื่อไหร่", "rlCat_home": "ที่อยู่อาศัย & เช่า", "rlCat_bank": "ธนาคาร & ราชการ", "rlCat_order": "สั่งซื้อ & จัดส่ง", "rlCat_call": "โทรศัพท์ & จอง", "rlCat_repair": "ซ่อมแซม & บริการ", "rlCat_neighbor": "เพื่อนบ้าน & กิจกรรม", "rlGuideTitle": "🔎 ใช้ที่ไหน? — เห็นปุ๊บเข้าใจปั๊บ", "rlGuide_home": "หาห้อง เงินมัดจำและค่าเช่า ย้ายบ้าน แจ้งซ่อม", "rlGuide_bank": "เปิดบัญชี โอนเงิน ไปรษณีย์ สำนักงานเขต", "rlGuide_order": "สั่งของออนไลน์ จัดส่ง แอปส่งอาหาร คืนสินค้าและคืนเงิน", "rlGuide_call": "โทรศัพท์ จองและเลื่อนนัด ข้อความ KakaoTalk", "rlGuide_repair": "ติดตั้งเน็ต ซ่อมเครื่องใช้ น้ำ ไฟ แก๊ส กุญแจ", "rlGuide_neighbor": "ทักทายเพื่อนบ้าน เชิญงาน งานแต่ง งานศพ ขอความช่วยเหลือ", "proF14t": "เกาหลีชีวิตจริง 570 — ทุกประโยค", "proF14s": "ตัวอย่าง 30 ประโยค · ปลดล็อกอีก 540", "proNoteRealLife": "ชีวิตจริง: ตัวอย่าง 30 ประโยคเปิดให้ลอง — Pro ปลดล็อกอีก 540 ประโยค ทั้งที่พัก ธนาคาร จัดส่ง โทรศัพท์ ซ่อมแซม และเพื่อนบ้าน"}, "pt": {"tabRealLife": "🎯 Vida real (570)", "srcRealLife": "Vida real", "seTabRealLife": "Vida real", "rlHeroKicker": "🎯 COREANO DA VIDA REAL · 570 FRASES DO DIA A DIA", "rlHeroTitle": "Coreano para o que realmente acontece", "rlHeroSub": "570 frases da vida real para moradia, banco, pedidos, ligações, reparos e vizinhos — cada uma com quando usar.", "rlHeroStats": "570 frases · 6 categorias · 30 amostras", "rlCountTpl": "{n} frases", "rlMetaHint": "30 frases de amostra abertas para testar · 540 mais com Pro", "rlMetaPro": "As 570 frases da vida real liberadas com Pro", "rlDataNote": "Os significados e dicas são exibidos em inglês.", "rlProNoteT": "Libere as outras 540 frases com Pro", "rlProNoteS": "30 frases de amostra abertas para testar — 540 mais em 6 categorias.", "rlLockAria": "Libere esta frase e mais 539 com MalPop Pro", "rlEmpty": "Nenhuma frase corresponde a esse filtro.", "rlTipTag": "💡 Quando dizer", "rlCat_home": "Moradia e aluguel", "rlCat_bank": "Banco e órgão público", "rlCat_order": "Pedidos e entregas", "rlCat_call": "Ligações e reservas", "rlCat_repair": "Reparos e serviços", "rlCat_neighbor": "Vizinhos e eventos", "rlGuideTitle": "🔎 Onde você vai usar — num relance", "rlGuide_home": "Achar quarto, caução e aluguel, mudança, consertos.", "rlGuide_bank": "Abrir conta, transferências, correios, subprefeitura.", "rlGuide_order": "Compras online, entregas, apps de delivery, devoluções.", "rlGuide_call": "Ligações, reservar e remarcar, mensagens e KakaoTalk.", "rlGuide_repair": "Instalar internet, consertar eletrodomésticos, água, luz, gás, fechaduras.", "rlGuide_neighbor": "Cumprimentar vizinhos, convites, casamentos, funerais e favores.", "proF14t": "Coreano da vida real 570 — todas as frases", "proF14s": "30 frases de amostra · libere as outras 540", "proNoteRealLife": "Vida real: 30 frases de amostra abertas — o Pro libera as outras 540: moradia, banco, entregas, ligações, reparos e vizinhos."}, "fr": {"tabRealLife": "🎯 Vie réelle (570)", "srcRealLife": "Vie réelle", "seTabRealLife": "Vie réelle", "rlHeroKicker": "🎯 CORÉEN DE LA VIE RÉELLE · 570 PHRASES DU QUOTIDIEN", "rlHeroTitle": "Le coréen pour les moments qui arrivent vraiment", "rlHeroSub": "570 phrases de la vie réelle : logement, banque, commandes, appels, réparations et voisins — avec quand les dire.", "rlHeroStats": "570 phrases · 6 catégories · 30 en aperçu", "rlCountTpl": "{n} phrases", "rlMetaHint": "30 phrases d'aperçu à essayer · 540 de plus avec Pro", "rlMetaPro": "Les 570 phrases débloquées avec Pro", "rlDataNote": "Les explications et astuces sont affichées en anglais.", "rlProNoteT": "Débloquez les 540 autres phrases avec Pro", "rlProNoteS": "30 phrases d'aperçu ouvertes à l'essai — 540 de plus dans 6 catégories.", "rlLockAria": "Débloquez cette phrase et 539 autres avec MalPop Pro", "rlEmpty": "Aucune phrase ne correspond à ce filtre.", "rlTipTag": "💡 Quand le dire", "rlCat_home": "Logement et location", "rlCat_bank": "Banque et administration", "rlCat_order": "Commandes et livraisons", "rlCat_call": "Appels et réservations", "rlCat_repair": "Réparations et services", "rlCat_neighbor": "Voisins et événements", "rlGuideTitle": "🔎 Où ça sert ? — en un coup d'œil", "rlGuide_home": "Trouver un logement, caution et loyer, déménagement, réparations.", "rlGuide_bank": "Ouvrir un compte, virements, la poste, la mairie de quartier.", "rlGuide_order": "Commandes en ligne, livraisons, apps de repas, retours et remboursements.", "rlGuide_call": "Appels, réserver et décaler, SMS et KakaoTalk.", "rlGuide_repair": "Installer internet, réparer un appareil, eau, électricité, gaz, serrures.", "rlGuide_neighbor": "Saluer les voisins, invitations, mariages, funérailles et petits services.", "proF14t": "Coréen de la vie réelle 570 — toutes les phrases", "proF14s": "30 phrases d'aperçu · débloquez les 540 autres", "proNoteRealLife": "Vie réelle : 30 phrases d'aperçu ouvertes à l'essai — Pro débloque les 540 autres : logement, banque, livraisons, appels, réparations et voisins."}, "de": {"tabRealLife": "🎯 Alltag (570)", "srcRealLife": "Alltag", "seTabRealLife": "Alltag", "rlHeroKicker": "🎯 KOREANISCH FÜR DEN ALLTAG · 570 SÄTZE", "rlHeroTitle": "Koreanisch für die Momente, die wirklich passieren", "rlHeroSub": "570 Alltagssätze zu Wohnen, Bank, Bestellungen, Anrufen, Reparaturen und Nachbarn — mit Hinweis, wann du sie sagst.", "rlHeroStats": "570 Sätze · 6 Kategorien · 30 Vorschau", "rlCountTpl": "{n} Sätze", "rlMetaHint": "30 Vorschau-Sätze zum Ausprobieren · 540 weitere mit Pro", "rlMetaPro": "Alle 570 Alltagssätze mit Pro freigeschaltet", "rlDataNote": "Bedeutungen und Tipps werden auf Englisch angezeigt.", "rlProNoteT": "Die anderen 540 Alltagssätze mit Pro freischalten", "rlProNoteS": "30 Vorschau-Sätze sind offen zum Ausprobieren — 540 weitere in 6 Kategorien.", "rlLockAria": "Diesen Satz und 539 weitere mit MalPop Pro freischalten", "rlEmpty": "Keine Sätze passen zu diesem Filter.", "rlTipTag": "💡 Wann du es sagst", "rlCat_home": "Wohnen & Miete", "rlCat_bank": "Bank & Amt", "rlCat_order": "Bestellen & Lieferung", "rlCat_call": "Anrufe & Termine", "rlCat_repair": "Reparatur & Service", "rlCat_neighbor": "Nachbarn & Anlässe", "rlGuideTitle": "🔎 Wo brauchst du es? — auf einen Blick", "rlGuide_home": "Zimmer suchen, Kaution und Miete, Einzug, Reparaturen.", "rlGuide_bank": "Konto eröffnen, Überweisungen, Post, Bürgeramt.", "rlGuide_order": "Online bestellen, Lieferung, Liefer-Apps, Rückgabe und Erstattung.", "rlGuide_call": "Anrufe, Termine buchen und verschieben, SMS und KakaoTalk.", "rlGuide_repair": "Internet installieren, Geräte reparieren, Wasser, Strom, Gas, Schlösser.", "rlGuide_neighbor": "Nachbarn grüßen, Einladungen, Hochzeiten, Beerdigungen, kleine Gefallen.", "proF14t": "Alltagskoreanisch 570 — jeder Satz", "proF14s": "30 Vorschau-Sätze · schalte die anderen 540 frei", "proNoteRealLife": "Alltag: 30 Vorschau-Sätze sind offen zum Ausprobieren — Pro schaltet die anderen 540 frei: Wohnen, Bank, Lieferungen, Anrufe, Reparaturen und Nachbarn."}};
+  Object.keys(RL_I18N).forEach(function (code) {
+    if (!I18N[code]) return;
+    Object.keys(RL_I18N[code]).forEach(function (key) { I18N[code][key] = RL_I18N[code][key]; });
+  });
+
   /* 👑 Korea Survival Kit — 4 groups × 12 curated apps (official Google Play / App Store / brand links only, no affiliate params) */
   var KIT_GROUPS = [
     { id: 'maps', emoji: '🗺️', key: 'kitGroupMaps', sub: 'kitGroupMapsSub' },
@@ -3226,7 +3237,7 @@
   /* ───────── Pagination — render 24 cards first, "Show more (N left)" reveals the next 24 ───────── */
   var PAGE_SIZE = 24;
   var shownCount = { dialects: PAGE_SIZE, survival: PAGE_SIZE, patterns: PAGE_SIZE, compare: PAGE_SIZE, slang: PAGE_SIZE, cinema: PAGE_SIZE, kpop: PAGE_SIZE };
-  function pageSizeFor(key) { return (key === 'business' || key === 'humor' || key === 'literal' || key === 'love' || key === 'connectors') ? PARITY_PAGE : (key === 'tone' ? TONE_PAGE : PAGE_SIZE); }
+  function pageSizeFor(key) { return (key === 'business' || key === 'humor' || key === 'literal' || key === 'love' || key === 'connectors' || key === 'reallife') ? PARITY_PAGE : (key === 'tone' ? TONE_PAGE : PAGE_SIZE); }
   function resetShown(key) { shownCount[key] = pageSizeFor(key); }
   function moreText(key, total) {
     var left = Math.max(0, total - shownCount[key]);
@@ -6148,7 +6159,7 @@
      Data: data-connectors-100.js (window.MALPOP_KR_CONNECTORS) — lazy-loaded the first time the 🔗 Glue Words tab opens.
      5 categories × 20 = 100 (15 SAMPLE / 85 PRO). Every card: one-line plain meaning + one real example +
      🔊 1.0x · 🐢 0.8x · 🔁 3× Loop · 🔖 Bookmark · ＋ Review (SRS 1·3·7·14 · key 'conn:<id>'). TTS only (no MP3).
-     Indexed in 🔍 Global Search (→ 12,430 after Vocab 5,000) and queued in 🎧 Hands-Free Radio. */
+     Indexed in 🔍 Global Search (→ 13,000 after Real-Life 570) and queued in 🎧 Hands-Free Radio. */
   var CN = null;
   var connReady = false, connLoading = false, connWaiters = [];
   var CONN_CATS = ['connector', 'adverb', 'particle', 'filler', 'pair'];
@@ -6263,6 +6274,106 @@
     list.innerHTML = items.slice(0, shownCount.connectors).map(connCardHTML).join('');
     var em = $('#connEmpty'); if (em) em.hidden = items.length > 0;
     updateMore('connectors', items.length);
+  }
+
+
+  /* ───────── 🎯 Real-Life Korean 570 (6 categories × 95 · 2026-12-29) ─────────
+     Data: data-real-life-570.js (window.MALPOP_KR_REALLIFE) — lazy-loaded the first time the 🎯 Real-Life tab opens.
+     home 95 · bank 95 · order 95 · call 95 · repair 95 · neighbor 95 — 100% original lines, unique across every tab.
+     SAMPLE: first 5 lines of every category (30) · the other 540 unlock with MalPop Pro.
+     Each card: 🔊 1.0x · 🐢 0.8x · 🔁 3× Loop · 🔖 Bookmark · ＋ Review (SRS 1·3·7·14 · key 'rl:<id>')
+     + 💡 When to say it tip. No MP3 — TTS only (Web Speech ko-KR). Indexed in 🔍 Global Search
+     (13,000 total) and queued in 🎧 Hands-Free Radio. */
+  var RL = null;
+  var rlReady = false, rlLoading = false, rlWaiters = [];
+  var RL_CATS = ['home', 'bank', 'order', 'call', 'repair', 'neighbor'];
+  var RL_ICONS = { home: '🏠', bank: '🏦', order: '📦', call: '📞', repair: '🛠️', neighbor: '🤝' };
+  var rlFilter = 'all';
+  shownCount.reallife = PARITY_PAGE;
+
+  function rlList() { return (RL && RL.items) ? RL.items : []; }
+  function rlUnlocked(it) { return !!(it && (it.tier === 'sample' || isPro())); }
+  function rlCatLabel(cid) { return (RL_ICONS[cid] || '🎯') + ' ' + t('rlCat_' + cid); }
+  function rlNum(it) { return '#' + String(parseInt(String(it.id || '').replace(/\D+/g, ''), 10) || 0).padStart(3, '0'); }
+
+  function initRlData() { if (rlReady || !RL) return; rlReady = true; }
+  function ensureRealLife(cb) {
+    if (rlReady) { if (cb) cb(); return; }
+    if (cb) rlWaiters.push(cb);
+    if (rlLoading) return;
+    rlLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-real-life-570.js';
+    sc.async = true;
+    sc.onload = function () {
+      rlLoading = false;
+      RL = window.MALPOP_KR_REALLIFE;
+      initRlData();
+      var ws = rlWaiters; rlWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[reallife]', e); } });
+      document.dispatchEvent(new Event('malpop:reallife-ready'));
+    };
+    sc.onerror = function () { rlLoading = false; console.error('MalPop Korean: data-real-life-570.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  function rlFiltered() { return rlList().filter(function (it) { return rlFilter === 'all' || it.cat === rlFilter; }); }
+  function rlPillsHTML() {
+    var list = rlList();
+    var html = '<button class="pill' + (rlFilter === 'all' ? ' is-active' : '') + '" type="button" data-rl-cat="all">' + esc(t('all')) + ' · ' + list.length + '</button>';
+    RL_CATS.forEach(function (cid) {
+      var n = 0; for (var i = 0; i < list.length; i++) if (list[i].cat === cid) n++;
+      html += '<button class="pill' + (rlFilter === cid ? ' is-active' : '') + '" type="button" data-rl-cat="' + cid + '">' + esc(rlCatLabel(cid)) + ' · ' + n + '</button>';
+    });
+    return html;
+  }
+  function rlGuideHTML() {
+    var html = '<span class="rl-guide-title">' + esc(t('rlGuideTitle')) + '</span><ul class="rl-guide-list">';
+    RL_CATS.forEach(function (cid) {
+      html += '<li><b>' + esc(rlCatLabel(cid)) + '</b><span>' + esc(t('rlGuide_' + cid)) + '</span></li>';
+    });
+    return html + '</ul>';
+  }
+  function rlCardHTML(it) {
+    var unlocked = rlUnlocked(it);
+    var top = '<div class="card-top">' +
+      '<span class="chip pat-num">' + esc(rlNum(it)) + '</span>' +
+      '<span class="chip sit-chip">' + esc(rlCatLabel(it.cat)) + '</span>' +
+      (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="pc-sample parity-sample">' + esc(t('pSample')) + '</span>' : '') : '<span class="pro-badge">👑 PRO</span>') +
+    '</div>';
+    if (!unlocked) {
+      return '<article class="card parity-card rl-card is-locked" data-rl-id="' + esc(it.id) + '" data-pro-open="reallife" role="button" tabindex="0" aria-label="' + esc(it.ko + ' — ' + t('rlLockAria')) + '">' +
+        top +
+        '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+        '<p class="parity-rom phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(it.rom) + '</p>' +
+        '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
+        '<button class="lock-row" type="button" data-pro-open="reallife"><span>' + esc(t('rlLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card parity-card rl-card" data-rl-id="' + esc(it.id) + '">' +
+      top +
+      '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
+      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+      '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
+      '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('rlTipTag')) + '</span><p lang="en" translate="no">' + esc(it.tip) + '</p></div>' +
+      parityActsHTML(it.ko, 'rl:' + it.id) +
+    '</article>';
+  }
+  function renderRlPills() { if (!rlReady) return; var host = $('#rlPills'); if (host) host.innerHTML = rlPillsHTML(); }
+  function renderRealLife() {
+    if (!rlReady) return;
+    var items = rlFiltered();
+    var list = $('#rlList'); if (!list) return;
+    renderRlPills();
+    var gd = $('#rlGuide'); if (gd) gd.innerHTML = rlGuideHTML();
+    var cnt = $('#rlCount'); if (cnt) cnt.textContent = parityCount('rlCountTpl', items.length);
+    var hint = $('#rlMetaHint'); if (hint) hint.textContent = isPro() ? t('rlMetaPro') : t('rlMetaHint');
+    var dn = $('#rlDataNote'); if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#rlProNote');
+    if (pn) { if (isPro()) { pn.hidden = true; pn.innerHTML = ''; } else { pn.hidden = false; pn.innerHTML = parityProNoteHTML('reallife', 'rlProNoteT', 'rlProNoteS'); } }
+    list.innerHTML = items.slice(0, shownCount.reallife).map(rlCardHTML).join('');
+    var em = $('#rlEmpty'); if (em) em.hidden = items.length > 0;
+    updateMore('reallife', items.length);
   }
 
   /* ───────── 📱 9:16 Travel Emergency Wallpaper (client-side HTML5 canvas · 1080 × 1920 PNG) ─────────
@@ -6496,14 +6607,15 @@
     tone: ['🎭', 'seTabTone'], places: ['🗺️', 'seTabPlaces'], kfood: ['🍜', 'seTabKfood'],
     business: ['💼', 'seTabBusiness'], humor: ['😂', 'seTabHumor'], literal: ['🔄', 'seTabLiteral'],
     love: ['💘', 'seTabLove'],
-    connectors: ['🔗', 'seTabConnectors']
+    connectors: ['🔗', 'seTabConnectors'],
+    reallife: ['🎯', 'seTabRealLife']
   };
   var SEARCH_TAB_KEYS = {
     dialects: 'seTabDialects', survival: 'seTabSurvival', patterns: 'seTabPatterns', vocab: 'seTabVocab',
     slang: 'seTabSlang', cinema: 'seTabCinema', kpop: 'seTabKpop', tone: 'seTabTone',
     places: 'seTabPlaces', kfood: 'seTabKfood',
     business: 'seTabBusiness', humor: 'seTabHumor', literal: 'seTabLiteral', love: 'seTabLove',
-    connectors: 'seTabConnectors'
+    connectors: 'seTabConnectors', reallife: 'seTabRealLife'
   };
 
   /* Lowercase, strip Latin diacritics, turn punctuation into spaces — Hangul stays composed. */
@@ -6516,7 +6628,7 @@
   }
 
   function searchAllDataReady() {
-    return patReady && vocReady && kpaReady && toneReady && placesReady && kfoodReady && bizReady && humReady && litReady && loveReady && connReady;
+    return patReady && vocReady && kpaReady && toneReady && placesReady && kfoodReady && bizReady && humReady && litReady && loveReady && connReady && rlReady;
   }
   function searchDataArrived() {
     if (!searchIndex) return;
@@ -6535,6 +6647,7 @@
     try { ensureLiteral(searchDataArrived); } catch (e) { console.warn('[search]', e); }
     try { ensureLove(searchDataArrived); } catch (e) { console.warn('[search]', e); }
     try { ensureConnectors(searchDataArrived); } catch (e) { console.warn('[search]', e); }
+    try { ensureRealLife(searchDataArrived); } catch (e) { console.warn('[search]', e); }
   }
 
   function buildSearchIndex() {
@@ -6774,6 +6887,21 @@
           sub: '🔗 ' + (t('connCat_' + it.cat) || ''),
           speak: csay, clip: null,
           extra: [it.en || '', it.easy || '', (it.ex && it.ex.ko) || '', (it.ex && it.ex.en) || '', it.polite || '', it.politeRom || '', t('connCat_' + it.cat) || ''].join(' ')
+        });
+      });
+    }
+
+    /* ── 🎯 Real-Life Korean 570 (lazy data-real-life-570.js) ── */
+    if (RL && RL.items) {
+      RL.items.forEach(function (it) {
+        add({
+          kind: 'reallife', tab: 'reallife', badge: 'reallife', id: it.id,
+          ko: it.ko, phon: it.rom || '',
+          rom: it.rom || '',
+          mean: it.en || '', meanEn: it.en || '',
+          sub: '🎯 ' + (t('rlCat_' + it.cat) || ''),
+          speak: it.ko, clip: null,
+          extra: [it.en || '', it.tip || '', t('rlCat_' + it.cat) || ''].join(' ')
         });
       });
     }
@@ -7127,7 +7255,7 @@
     return out;
   }
   function srsSrcLabel(src) {
-    var map = { dialects: 'srcDialects', survival: 'srcSurvival', patterns: 'srcPatterns', vocab: 'srcVocab', tone: 'srcTone', slang: 'srcSlang', cinema: 'srcCinema', kpop: 'srcKpop', quiz: 'srcQuiz', hangul: 'srcHangul', business: 'srcBusiness', humor: 'srcHumor', literal: 'srcLiteral', love: 'srcLove', connectors: 'srcConnectors' };
+    var map = { dialects: 'srcDialects', survival: 'srcSurvival', patterns: 'srcPatterns', vocab: 'srcVocab', tone: 'srcTone', slang: 'srcSlang', cinema: 'srcCinema', kpop: 'srcKpop', quiz: 'srcQuiz', hangul: 'srcHangul', business: 'srcBusiness', humor: 'srcHumor', literal: 'srcLiteral', love: 'srcLove', connectors: 'srcConnectors', reallife: 'srcRealLife' };
     return t(map[src] || 'srcQuiz');
   }
   /* resolve a card / example / tone set / pack line into a Review Notebook snapshot */
@@ -7191,6 +7319,13 @@
       for (var ci = 0; ci < carr.length; ci++) if (carr[ci].id === p[1]) { cfound = carr[ci]; break; }
       if (!cfound) return null;
       return { id: key, ko: connSay(cfound), rom: cfound.cat === 'pair' ? (cfound.politeRom || '') : (cfound.rom || ''), meaning: cfound.en || '', src: 'connectors' };
+    }
+    if (kind === 'rl') {
+      var rarr = rlList();
+      var rfound = null;
+      for (var ri = 0; ri < rarr.length; ri++) if (rarr[ri].id === p[1]) { rfound = rarr[ri]; break; }
+      if (!rfound) return null;
+      return { id: key, ko: rfound.ko || '', rom: rfound.rom || '', meaning: rfound.en || '', src: 'reallife' };
     }
     return null;
   }
@@ -7669,7 +7804,7 @@
   var LS_HF_DAY = 'malpop_kr_hf_day_v1';
   var HF_PAUSE_MS = 800;
   var HF_LANG_TTS = { en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', es: 'es-ES', id: 'id-ID', vi: 'vi-VN', th: 'th-TH', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
-  var HF_TAB_KEYS = { dialects: 'tabDialects', survival: 'tabSurvival', patterns: 'tabPatterns', compare: 'tabCompare', vocab: 'vocabBannerTitle', slang: 'tabSlang', cinema: 'tabCinema', kpop: 'tabKpop', tone: 'tabTone', places: 'tabPlaces', kfood: 'tabKfood', business: 'tabBusiness', humor: 'tabHumor', literal: 'tabLiteral', love: 'tabLove', connectors: 'tabConnectors' };
+  var HF_TAB_KEYS = { dialects: 'tabDialects', survival: 'tabSurvival', patterns: 'tabPatterns', compare: 'tabCompare', vocab: 'vocabBannerTitle', slang: 'tabSlang', cinema: 'tabCinema', kpop: 'tabKpop', tone: 'tabTone', places: 'tabPlaces', kfood: 'tabKfood', business: 'tabBusiness', humor: 'tabHumor', literal: 'tabLiteral', love: 'tabLove', connectors: 'tabConnectors', reallife: 'tabRealLife' };
   var hf = {
     open: false, playing: false, tab: 'dialects', items: [], idx: 0,
     speed: 1, phase: 0, steps: [], timer: null, token: 0,
@@ -7761,6 +7896,8 @@
       loveFiltered().forEach(function (it) { push(it.ko, it.en, it.id); });
     } else if (tab === 'connectors') {
       connFiltered().forEach(function (it) { push(connSay(it), it.en, it.id); });
+    } else if (tab === 'reallife') {
+      rlFiltered().forEach(function (it) { push(it.ko, it.en, it.id); });
     } else {
       /* tabs without sentences (Hangul · Quiz · Survival Kit) → Dialects */
       eff = 'dialects';
@@ -7781,6 +7918,7 @@
     if (tab === 'literal') { if (litReady) return cb(); ensureLiteral(cb); return; }
     if (tab === 'love') { if (loveReady) return cb(); ensureLove(cb); return; }
     if (tab === 'connectors') { if (connReady) return cb(); ensureConnectors(cb); return; }
+    if (tab === 'reallife') { if (rlReady) return cb(); ensureRealLife(cb); return; }
     cb();
   }
 
@@ -8044,7 +8182,7 @@
 
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 630) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'love', 'connectors', 'kit'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'love', 'connectors', 'reallife', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (vocFlashAuto) stopVocabFlashAuto();
@@ -8080,6 +8218,7 @@
     if (tab === 'literal') ensureLiteral(function () { renderLiteral(); });
     if (tab === 'love') ensureLove(function () { renderLove(); });
     if (tab === 'connectors') ensureConnectors(function () { renderConnectors(); });
+    if (tab === 'reallife') ensureRealLife(function () { renderRealLife(); });
     if (tab === 'kit') renderKit();
   }
 
@@ -8111,6 +8250,7 @@
     if (litReady) renderLiteral();
     if (loveReady) renderLove();
     if (connReady) renderConnectors();
+    if (rlReady) renderRealLife();
     renderKit();
     refreshBmButtons();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
@@ -8182,6 +8322,7 @@
     if (litReady) renderLiteral();
     if (loveReady) renderLove();
     if (connReady) renderConnectors();
+    if (rlReady) renderRealLife();
     renderCinema();
     renderCompare();
     renderKit();
@@ -8635,7 +8776,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS', love: 'loveProNoteS', connectors: 'proNoteConnectors', handsfree: 'proNoteHandsFree' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS', love: 'loveProNoteS', connectors: 'proNoteConnectors', reallife: 'proNoteRealLife', handsfree: 'proNoteHandsFree' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -8890,6 +9031,7 @@
         else if (moreKey === 'literal') renderLiteral();
         else if (moreKey === 'love') renderLove();
         else if (moreKey === 'connectors') renderConnectors();
+        else if (moreKey === 'reallife') renderRealLife();
       }
       return;
     }
@@ -8936,6 +9078,9 @@
     /* 🔗 Glue Words 100 — category pills */
     var connCatPill = tgt.closest('#connPills .pill');
     if (connCatPill) { connFilter = connCatPill.getAttribute('data-conn-cat') || 'all'; resetShown('connectors'); renderConnectors(); return; }
+    /* 🎯 Real-Life Korean 570 — category pills */
+    var rlCatPill = tgt.closest('#rlPills .pill');
+    if (rlCatPill) { rlFilter = rlCatPill.getAttribute('data-rl-cat') || 'all'; resetShown('reallife'); renderRealLife(); return; }
     /* 📱 9:16 emergency wallpaper — download + share */
     if (tgt.closest('#wgDownload')) { wgDownload(); return; }
     if (tgt.closest('#wgShare')) { wgShare(); return; }
@@ -9293,6 +9438,22 @@
         pills: document.querySelectorAll('#connPills .pill').length,
         guideRows: document.querySelectorAll('#connGuide .conn-guide-list li').length,
         shown: shownCount.connectors
+      };
+    },
+    _reallife: function () {
+      return {
+        ready: rlReady, filter: rlFilter, pro: isPro(), activeTab: activeTab,
+        total: rlList().length, visible: document.querySelectorAll('#rlList .rl-card').length,
+        unlocked: document.querySelectorAll('#rlList .rl-card:not(.is-locked)').length,
+        locked: document.querySelectorAll('#rlList .rl-card.is-locked').length,
+        samples: document.querySelectorAll('#rlList .parity-sample').length,
+        rows: document.querySelectorAll('#rlList .parity-acts').length,
+        loopButtons: document.querySelectorAll('#rlList [data-loop-speak]').length,
+        bmButtons: document.querySelectorAll('#rlList [data-bm]').length,
+        srsButtons: document.querySelectorAll('#rlList [data-srs-add]').length,
+        pills: document.querySelectorAll('#rlPills .pill').length,
+        guideRows: document.querySelectorAll('#rlGuide .rl-guide-list li').length,
+        shown: shownCount.reallife
       };
     },
     _hf: function () {

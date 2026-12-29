@@ -5,8 +5,8 @@
 Runs the full flow on https://korean.malpop.com/ (or --local for the working copy):
   · HTTP 200 · 0 console errors · 0 page errors · 0 failed requests · 0 broken images · 0 horizontal overflow
   · Safety copy: 3D mini-Taegeukgi logo (header · panels · favicon · apple-touch-icon), ← MalPop → https://malpop.com/,
-    google notranslate, color-scheme light only, cream #FBF5EA, Naver meta intact, 16 mode tabs + 10 language chips,
-    og-card ?v=12430 · og:image:alt 12,430 items · 5,000 Vocab · 3D Swipe Flashcards
+    google notranslate, color-scheme light only, cream #FBF5EA, Naver meta intact, 17 mode tabs + 10 language chips,
+    og-card ?v=13000 · og:image:alt 13,000 items · 5,000 Vocab · 3D Swipe Flashcards
   · 📚 Vocab 5,000 (data-vocab.js 3,000 + lazy data-vocab-ext2k.js +2,000 chained before ready):
       25 topics × 200 = 5,000 · 500 SAMPLE (first 20 of every topic) / 4,500 PRO
       – 0 duplicate ids · 0 duplicate Hangul · 0 duplicate ex_ko · 0 duplicate ex_en across all 5,000
@@ -20,7 +20,7 @@ Runs the full flow on https://korean.malpop.com/ (or --local for the working cop
         swipe right "Got it!" → next card (touch pointer swipe + desktop mouse drag + keyboard ← →)
       – shuffle (seeded order, off restores natural order) · auto-play (ko-KR TTS → flip → next) · N / M progress bar
       – topic / all selection (All 5,000 · topic 200) · locked card → Pro modal · 🎧 Hands-Free link
-  · 🔍 Global Search: index 10,430 → 12,430 (+2,000 Vocab) · new-word hits · 📚 badge · jump to Vocab
+  · 🔍 Global Search: index 13,000 (+570 Real-Life) · new-word hits · 📚 badge · jump to Vocab
   · 🎧 Hands-Free on the Vocab tab (queue = 5,000 lines; topic filter 200)
   · 10 learner languages: 21 VOCAB/FLASH i18n keys × 10 complete · 0 undefined · 0 stale 3,000/2,700/15-topic strings
   · Regressions: Dialects 1,000 · Survival 800 · Patterns 3,000 · Slang 500 · Cinema 630 · K-Pop 100 · Album 100 ·
@@ -162,13 +162,13 @@ def main():
         })""")
         check('meta description: 5,000 essential Korean words across 25 topics · 3D swipe flashcard',
               '5,000 essential Korean words across 25 topics' in meta['desc'] and '3D swipe flashcard' in meta['desc'], meta['desc'][:90])
-        check('og/twitter description: 5,000 Korean words · 12,430-item search',
-              '5,000 Korean words' in meta['ogDesc'] and '12,430-item search' in meta['ogDesc']
-              and '5,000 Korean words' in meta['twDesc'] and '12,430-item search' in meta['twDesc'], (meta['ogDesc'][:80], meta['twDesc'][:80]))
-        check('og-card.png ?v=12430 cache tag (og:image + twitter:image)',
-              meta['ogImg'].endswith('/assets/og-card.png?v=12430') and meta['twImg'].endswith('/assets/og-card.png?v=12430'), (meta['ogImg'], meta['twImg']))
-        check('og:image:alt: 12,430 items · 5,000 Vocab · 3D Swipe Flashcards',
-              '12,430 items' in meta['ogAlt'] and '5,000 Vocab' in meta['ogAlt'] and '3D Swipe Flashcards' in meta['ogAlt'], meta['ogAlt'][:100])
+        check('og/twitter description: 5,000 Korean words · 13,000-item search',
+              '5,000 Korean words' in meta['ogDesc'] and '13,000-item search' in meta['ogDesc']
+              and '5,000 Korean words' in meta['twDesc'] and '13,000-item search' in meta['twDesc'], (meta['ogDesc'][:80], meta['twDesc'][:80]))
+        check('og-card.png ?v=13000 cache tag (og:image + twitter:image)',
+              meta['ogImg'].endswith('/assets/og-card.png?v=13000') and meta['twImg'].endswith('/assets/og-card.png?v=13000'), (meta['ogImg'], meta['twImg']))
+        check('og:image:alt: 13,000 items · 5,000 Vocab · 3D Swipe Flashcards',
+              '13,000 items' in meta['ogAlt'] and '5,000 Vocab' in meta['ogAlt'] and '3D Swipe Flashcards' in meta['ogAlt'], meta['ogAlt'][:100])
 
         # safety copy + structure
         head = pg.evaluate("""() => ({
@@ -208,7 +208,7 @@ def main():
         check('cream background #FBF5EA (rgb(251, 245, 234)) on the app column + html', head['bodyBg'] == 'rgb(251, 245, 234)' and head['htmlBg'] == 'rgb(251, 245, 234)', (head['bodyBg'], head['htmlBg']))
         check('favicon + apple-touch-icon 3D links', len(head['icons']) == 3 and all(('favicon-3d' in u or 'apple-touch-icon-3d' in u) for u in head['icons']), head['icons'])
         check('Naver verification meta intact', head['naver'] == '595590c019b4dd6a0d170fb44a1024c927a3abca', head['naver'])
-        check('16 mode tabs + 10 language chips · last tab = connectors', head['tabs'] == 16 and head['langBtns'] == 10 and head['tabIds'][-2:] == ['love', 'connectors'], (head['tabs'], head['langBtns'], head['tabIds'][-3:]))
+        check('17 mode tabs + 10 language chips · last tabs = connectors · real-life', head['tabs'] == 17 and head['langBtns'] == 10 and head['tabIds'][-3:] == ['love', 'connectors', 'reallife'], (head['tabs'], head['langBtns'], head['tabIds'][-3:]))
         check('quest bar intact: 3 steps · 7-day calendar · 3 actions (Hands-Free · Tone Lab · Review)', head['questSteps'] == 3 and head['questDays'] == 7 and head['questActs'] == 3, (head['questSteps'], head['questDays'], head['questActs']))
         check('🎧 Hands-Free entry button in the 3-min course bar', head['hfBtn'].startswith('🎧 Hands-Free') and head['hfBarHidden'] is True, head['hfBtn'])
         check('Vocab banner: Essential Vocab 5,000 · 500 free · 25 topics × 200 words · 10 languages · flashcards · aria 5,000',
@@ -582,16 +582,16 @@ def main():
         pg.click('.vc-mode[data-vocab-mode="list"]')
         pg.wait_for_timeout(200)
 
-        # ── 5) 🔍 Global Search: index 12,430 · new-word hits · jump ──
+        # ── 5) 🔍 Global Search: index 13,000 · new-word hits · jump ──
         pg.click('#vocabBackBtn')
         pg.wait_for_timeout(250)
         pg.click('#globalSearchBtn')
-        pg.wait_for_function("() => { var s = window.__malpopKr._search(); return s.open && s.ready && s.indexed >= 12430; }", timeout=90000)
+        pg.wait_for_function("() => { var s = window.__malpopKr._search(); return s.open && s.ready && s.indexed >= 13000; }", timeout=90000)
         pg.wait_for_timeout(250)
         srch = pg.evaluate("() => window.__malpopKr._search()")
-        check('Global Search index = 12,430 entries (10,430 → 12,430 · +2,000 Vocab)', srch['indexed'] == 12430, srch['indexed'])
+        check('Global Search index = 13,000 entries (+570 Real-Life)', srch['indexed'] == 13000, srch['indexed'])
         meta0 = pg.inner_text('#searchMeta')
-        check('Search prompt meta shows 12,430 items', '12,430' in meta0, meta0)
+        check('Search prompt meta shows 13,000 items', '13,000' in meta0, meta0)
         pg.fill('#searchInput', '세탁기')
         pg.wait_for_timeout(400)
         hit = pg.evaluate("""() => {
@@ -817,9 +817,9 @@ def main():
               reg['dialects'] == 1000 and reg['survival'] == 800 and reg['patterns'] == 3000 and reg['vocab'] == 5000 and reg['slang'] == 500 and reg['cinema'] == 630 and reg['kpop'] == 100 and reg['album'] == 100, reg)
         check('Regressions: Tone 100 · Places 30 · K-Food 30 · Business 140 · Humor 300 · Literal 200 · Love 200 · Glue Words 100',
               reg['tone'] == 100 and reg['places'] == 30 and reg['kfood'] == 30 and reg['biz'] == 140 and reg['hum'] == 300 and reg['lit'] == 200 and reg['love'] == 200 and reg['conn'] == 100, reg)
-        check('Search index = sum of every tab (12,430)', reg['indexed'] == 12430, reg['indexed'])
+        check('Search index = sum of every tab (13,000)', reg['indexed'] == 13000, reg['indexed'])
 
-        # tel: 5 buttons + wallpaper canvas 1080×1920 + 16 tabs intact
+        # tel: 5 buttons + wallpaper canvas 1080×1920 + 17 tabs intact
         pg.evaluate("() => window.__malpopKr.setTab('survival')")
         pg.wait_for_timeout(450)
         misc = pg.evaluate("""() => ({
@@ -830,7 +830,7 @@ def main():
         })""")
         check('Survival tel: 5 buttons intact (112 · 119 · 1339 · 1330 · 114)', len(misc['tel']) == 5 and misc['tel'][0] == 'tel:112' and 'tel:119' in misc['tel'] and 'tel:1339' in misc['tel'] and 'tel:1330' in misc['tel'] and 'tel:114' in misc['tel'], misc['tel'])
         check('📱 9:16 wallpaper canvas 1080×1920 intact', misc['wp']['canvasW'] == 1080 and misc['wp']['canvasH'] == 1920 and misc['wp']['previewW'] == 270, (misc['wp']['canvasW'], misc['wp']['canvasH']))
-        check('16 tabs · Vocab panel hidden on other tabs', misc['tabs'] == 16 and misc['vocabPanelHidden'] is True, (misc['tabs'], misc['vocabPanelHidden']))
+        check('17 tabs · Vocab panel hidden on other tabs', misc['tabs'] == 17 and misc['vocabPanelHidden'] is True, (misc['tabs'], misc['vocabPanelHidden']))
 
         check('desktop: 0 broken images (full run)', len(broken_imgs(pg)) == 0, broken_imgs(pg))
         check('desktop: no horizontal overflow at 1280', overflow(pg)['sw'] <= 1280, overflow(pg))
@@ -972,7 +972,7 @@ def main():
             except Exception:
                 f20 = ImageFont.load_default()
                 f14 = ImageFont.load_default()
-            dr.text((16, 7), 'MalPop Korean · Vocab 3,000 → 5,000 (25 topics × 200 · 500 SAMPLE / 4,500 PRO) · Search 12,430', fill=(31, 42, 68), font=f20)
+            dr.text((16, 7), 'MalPop Korean · Vocab 5,000 + Real-Life 570 · 17 tabs · Search 13,000', fill=(31, 42, 68), font=f20)
             dr.text((16, 34), '3D Swipe Flashcard 3.0: 3D flip · swipe left "Still confused" → SRS Review Notebook · right "Got it!" → · Shuffle · Auto-play · N / M progress · topic / all filter  |  RIGHT: mobile 390×844 touch swipe → SRS → flip  |  JA UI = 日本語ラベル', fill=(95, 100, 110), font=f14)
             labels = ['1) Vocab home (25 topics · All · 5,000)', '2) Vocab list · daily 200 (세탁기 first) · 20 free / 4 PRO',
                       '3) Flashcard front (3D card · 1 / 5000 · progress · Shuffle / Auto / Hands-Free)', '4) 3D flip back (pronunciation · meaning · example)',
