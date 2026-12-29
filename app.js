@@ -86,6 +86,7 @@
       toastPhonOn: 'Easy Phonetic ON — say it like it sounds',
       toastPhonOff: 'Easy Phonetic OFF',
       toastNoAudio: '🔇 No speech audio available here — read it out loud!',
+      toastNoVoice: '🔇 No matching voice on this device yet — read it aloud for now. You can add voices in your device\'s text-to-speech settings.',
       toastRepeat: function (n) { return '🎉 3× repeat complete! Total: ' + n; },
       soonToast: 'Available after store release — nothing was charged.',
       repKicker: '🔁 3-Step Repeat Loop',
@@ -228,6 +229,7 @@
       toastPhonOn: 'かんたん発音 ON — 響きのまま読んでみよう',
       toastPhonOff: 'かんたん発音 OFF',
       toastNoAudio: '🔇 この環境では音声を再生できません — 声に出して読んでみよう！',
+      toastNoVoice: '🔇 この端末に合う音声がまだありません — 今は声に出して読んでみよう。端末の設定で音声を追加できます。',
       toastRepeat: function (n) { return '🎉 3回リピート完了！ 累計 ' + n + '回'; },
       soonToast: 'ストア公開後にご利用いただけます — 請求はありません。',
       repKicker: '🔁 3ステップ・リピート',
@@ -370,6 +372,7 @@
       toastPhonOn: '注音發音 ON — 照著唸就對了',
       toastPhonOff: '注音發音 OFF',
       toastNoAudio: '🔇 此環境沒有語音可播放 — 大聲唸出來試試看！',
+      toastNoVoice: '🔇 此设备还没有匹配的语音 — 先大声读出来吧。可在系统设置中添加语音。',
       toastRepeat: function (n) { return '🎉 重複 3 次完成！累計 ' + n + ' 次'; },
       soonToast: '商店上架後即可使用 — 不會收取費用。',
       repKicker: '🔁 三步重複練習',
@@ -513,6 +516,7 @@
       toastPhonOn: "Fonética fácil ACTIVADA — léelo tal como suena",
       toastPhonOff: "Fonética fácil DESACTIVADA",
       toastNoAudio: "🔇 No hay audio disponible aquí — ¡léelo en voz alta!",
+      toastNoVoice: '🔇 Aún no hay una voz adecuada en este dispositivo — léelo en voz alta por ahora. Puedes añadir voces en los ajustes del dispositivo.',
       toastRepeat: function (n) { return fmt("🎉 ¡3 repeticiones completas! Total: {n}", { n: n }); },
       soonToast: "Disponible tras el lanzamiento en la tienda — no se ha cobrado nada.",
       repKicker: "🔁 Repetición en 3 pasos",
@@ -655,6 +659,7 @@
       toastPhonOn: "Ejaan mudah AKTIF — baca seperti bunyinya",
       toastPhonOff: "Ejaan mudah NONAKTIF",
       toastNoAudio: "🔇 Tidak ada audio di sini — baca dengan suara keras!",
+      toastNoVoice: '🔇 Perangkat ini belum punya suara yang cocok — coba baca dengan suara keras dulu. Kamu bisa menambah suara di pengaturan perangkat.',
       toastRepeat: function (n) { return fmt("🎉 3× ulang selesai! Total: {n}", { n: n }); },
       soonToast: "Tersedia setelah rilis di toko — tidak ada biaya yang ditagihkan.",
       repKicker: "🔁 Ulangi 3 Langkah",
@@ -797,6 +802,7 @@
       toastPhonOn: "Đã BẬT phiên âm dễ — đọc theo âm là được",
       toastPhonOff: "Đã TẮT phiên âm dễ",
       toastNoAudio: "🔇 Ở đây không có âm thanh — hãy đọc to lên nhé!",
+      toastNoVoice: '🔇 Thiết bị chưa có giọng đọc phù hợp — hãy đọc to lên nhé. Bạn có thể thêm giọng trong cài đặt thiết bị.',
       toastRepeat: function (n) { return fmt("🎉 Hoàn thành lặp 3×! Tổng cộng: {n}", { n: n }); },
       soonToast: "Có sau khi phát hành trên cửa hàng — chưa có khoản nào bị trừ.",
       repKicker: "🔁 Lặp 3 bước",
@@ -939,6 +945,7 @@
       toastPhonOn: "เปิดคำอ่านง่าย ๆ แล้ว — อ่านตามเสียงได้เลย",
       toastPhonOff: "ปิดคำอ่านง่าย ๆ แล้ว",
       toastNoAudio: "🔇 ที่นี่ไม่มีเสียง — ลองอ่านออกเสียงดูสิ!",
+      toastNoVoice: '🔇 อุปกรณ์นี้ยังไม่มีเสียงที่ตรงกัน — ลองอ่านออกเสียงดูก่อน เพิ่มเสียงได้ในการตั้งค่าอุปกรณ์',
       toastRepeat: function (n) { return fmt("🎉 ฝึกซ้ำ 3 รอบครบ! รวมทั้งหมด: {n}", { n: n }); },
       soonToast: "จะใช้ได้หลังวางจำหน่ายบนสโตร์ — ยังไม่มีการเรียกเก็บเงิน",
       repKicker: "🔁 ฝึกซ้ำ 3 ขั้นตอน",
@@ -1081,6 +1088,7 @@
       toastPhonOn: "Fonética fácil ATIVADA — leia como soa",
       toastPhonOff: "Fonética fácil DESATIVADA",
       toastNoAudio: "🔇 Sem áudio disponível aqui — leia em voz alta!",
+      toastNoVoice: '🔇 Ainda não há uma voz compatível neste dispositivo — leia em voz alta por enquanto. Você pode adicionar vozes nas configurações do dispositivo.',
       toastRepeat: function (n) { return fmt("🎉 3 repetições completas! Total: {n}", { n: n }); },
       soonToast: "Disponível após o lançamento na loja — nada foi cobrado.",
       repKicker: "🔁 Repetição em 3 passos",
@@ -1223,6 +1231,7 @@
       toastPhonOn: "Phonétique facile ACTIVÉE — lisez comme ça sonne",
       toastPhonOff: "Phonétique facile DÉSACTIVÉE",
       toastNoAudio: "🔇 Pas d’audio ici — lisez-la à voix haute !",
+      toastNoVoice: '🔇 Aucune voix correspondante sur cet appareil pour l\'instant — lisez-le à voix haute. Vous pouvez ajouter des voix dans les réglages de l\'appareil.',
       toastRepeat: function (n) { return fmt("🎉 3 répétitions terminées ! Total : {n}", { n: n }); },
       soonToast: "Disponible après la sortie en boutique — rien n’a été débité.",
       repKicker: "🔁 Boucle en 3 étapes",
@@ -1365,6 +1374,7 @@
       toastPhonOn: "Einfache Lautschrift AN — lies es, wie es klingt",
       toastPhonOff: "Einfache Lautschrift AUS",
       toastNoAudio: "🔇 Hier gibt es kein Audio — lies es laut vor!",
+      toastNoVoice: '🔇 Auf diesem Gerät gibt es noch keine passende Stimme — lies es vorerst laut vor. Stimmen kannst du in den Geräteeinstellungen hinzufügen.',
       toastRepeat: function (n) { return fmt("🎉 3× komplett wiederholt! Gesamt: {n}", { n: n }); },
       soonToast: "Verfügbar nach dem Store-Release — es wurde nichts berechnet.",
       repKicker: "🔁 3-Schritt-Wiederholung",
@@ -5235,7 +5245,7 @@
     btn.classList.add('is-playing');
     speakPhrase({ text: text, rate: rate, clip: null }, function (result) {
       if (playingBtn === btn) { btn.classList.remove('is-playing'); playingBtn = null; }
-      if (result !== 'done') showToast(t('toastNoAudio'));
+      if (result !== 'done') notifyNoVoice();
     });
   }
 
@@ -6035,7 +6045,7 @@
         if (st.cancelled) return;
         if (result !== 'done') {
           btn.classList.remove('is-playing'); btn.textContent = t('pLoop'); loopState = null;
-          showToast(t('toastNoAudio')); return;
+          notifyNoVoice(); return;
         }
         if (st.i >= 3) {
           btn.classList.remove('is-playing'); btn.textContent = t('pLoop'); loopState = null; return;
@@ -7991,18 +8001,9 @@
   function hfLeftToday() { return Math.max(0, HF_FREE_LINES_PER_DAY - hfUsedToday()); }
   function hfBumpToday() { store.set(LS_HF_DAY, JSON.stringify({ date: todayStr(), count: hfUsedToday() + 1 })); }
 
-  /* voice lookup by primary subtag — e.g. 'ja-JP' matches a voice whose lang is 'ja_JP' / 'ja-JP' / 'ja' */
+  /* voice lookup — smart pickVoice (exact locale › quality · same language prefix fallback) */
   function hfVoiceFor(langCode) {
-    var want = String(langCode || 'ko-KR').toLowerCase().replace('_', '-');
-    var base = want.split('-')[0];
-    var vs = getVoices();
-    var loose = null;
-    for (var i = 0; i < vs.length; i++) {
-      var vl = String(vs[i].lang || '').toLowerCase().replace('_', '-');
-      if (vl === want) return vs[i];
-      if (!loose && vl.indexOf(base) === 0) loose = vs[i];
-    }
-    return loose;
+    return pickVoice(getVoices(), langCode || 'ko-KR');
   }
   /* the meaning step exists only when a TTS voice can actually speak the learner's UI language */
   function hfMeaningSupported() {
@@ -8185,7 +8186,7 @@
         hfStopTimer();
         hf.activeKind = 'ready';
         renderHf();
-        showToast(t('toastNoAudio'));
+        notifyNoVoice();
         return;
       }
       hf.phase++;
@@ -8534,6 +8535,56 @@
     if (!hasWebSpeech()) return [];
     try { return window.speechSynthesis.getVoices() || []; } catch (e) { return []; }
   }
+  /* ───────── 🔊 Smart voice ranking (exact locale › quality · ko-KR first) ─────────
+     점수 = 로케일 일치(요청 로케일 정확 100 > 같은 언어 우선 지역 70-… > 언어만 45 / 다른 지역 35) + 품질 가산점.
+     고품질: Natural · Neural · Premium · Enhanced · Wavenet · Siri · Google · Online / 로봇 보이스(eSpeak·compact·novelty…)는 감점.
+     요청한 언어 접두사 보이스가 아예 없을 때만 세션당 1회 가벼운 토스트 안내 후 기본 음성으로 조용히 폴백. */
+  var VOICE_FALLBACK = {
+    en: ['en-us', 'en-gb', 'en-au', 'en-ca'], ko: ['ko-kr'], ja: ['ja-jp'], zh: ['zh-cn', 'zh-tw', 'zh-hk'],
+    es: ['es-es', 'es-mx', 'es-419', 'es-us'], fr: ['fr-fr', 'fr-ca', 'fr-be', 'fr-ch'], de: ['de-de', 'de-at', 'de-ch'],
+    it: ['it-it', 'it-ch'], vi: ['vi-vn'], th: ['th-th'], id: ['id-id'], pt: ['pt-br', 'pt-pt']
+  };
+  var VOICE_BAD = /espeak|compact|novelty|eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|hysterical|jester|junior|organ|superstar|trinoids|whisper|zarvox/i;
+  var noVoiceNoticeShown = false;
+  function voiceQuality(v) {
+    var n = String((v && v.name) || '');
+    if (VOICE_BAD.test(n)) return -200;
+    var q = 0;
+    if (/natural/i.test(n)) q += 60;
+    if (/neural/i.test(n)) q += 55;
+    if (/premium/i.test(n)) q += 50;
+    if (/enhanced/i.test(n)) q += 45;
+    if (/wavenet/i.test(n)) q += 45;
+    if (/siri/i.test(n)) q += 40;
+    if (/google/i.test(n)) q += 35;
+    if (/online/i.test(n)) q += 25;
+    if (v && v.localService === false) q += 10;
+    if (v && v.default) q += 5;
+    return q;
+  }
+  function pickVoice(vs, lang) {
+    if (!vs || !vs.length) return null;
+    var want = String(lang || 'ko-KR').toLowerCase().replace(/_/g, '-');
+    var base = want.split('-')[0];
+    var pref = VOICE_FALLBACK[base] || [want];
+    var best = null, bestScore = -1e9;
+    for (var i = 0; i < vs.length; i++) {
+      var v = vs[i];
+      var vl = String((v && v.lang) || '').toLowerCase().replace(/_/g, '-');
+      if (!vl || vl.split('-')[0] !== base) continue;
+      var s = voiceQuality(v);
+      if (vl === want) s += 100;
+      else { var fi = pref.indexOf(vl); if (fi >= 0) s += 70 - fi * 3; else if (vl === base) s += 45; else s += 35; }
+      if (s > bestScore) { bestScore = s; best = v; }
+    }
+    return best;
+  }
+  /* 음성 없음 안내 — 세션당 1회만 가볍게 토스트 (alert 금지 · 이후 클릭은 조용히 폴백) */
+  function notifyNoVoice() {
+    if (noVoiceNoticeShown) return;
+    noVoiceNoticeShown = true;
+    try { showToast(t('toastNoVoice')); } catch (e) {}
+  }
   function engineFor(clip) {
     if (clip) return 'clip';
     if (isNativeApp() && ttsPlugin()) return 'native';
@@ -8615,14 +8666,8 @@
       u.lang = want;
       u.rate = rate;
       u.pitch = 1;
-      var voices = getVoices();
-      var loose = null;
-      for (var i = 0; i < voices.length; i++) {
-        var vl = String(voices[i].lang || '').toLowerCase().replace('_', '-');
-        if (vl === want.toLowerCase()) { u.voice = voices[i]; break; }
-        if (!loose && vl.indexOf(base) === 0) loose = voices[i];
-      }
-      if (!u.voice && loose) u.voice = loose;
+      var v = pickVoice(getVoices(), want);
+      if (v) u.voice = v; else notifyNoVoice();
       u.onend = function () { end('done'); };
       u.onerror = function (ev) {
         var code = ev && ev.error;
@@ -8651,12 +8696,14 @@
         var fallback = (isNativeApp() && ttsPlugin()) ? 'native' : (hasWebSpeech() && getVoices().length > 0 ? 'web' : null);
         if (fallback === 'native') return playNativeTts(opts.text, rate, done, langCode);
         if (fallback === 'web') return playWebSpeech(opts.text, rate, done, langCode);
+        notifyNoVoice();
         done('unavailable');
       });
       return;
     }
     if (engine === 'native') return playNativeTts(opts.text, rate, done, langCode);
     if (engine === 'web') return playWebSpeech(opts.text, rate, done, langCode);
+    notifyNoVoice();
     done('unavailable');
   }
 
@@ -8672,7 +8719,7 @@
     questStep('listen');
     speakPhrase({ text: text, rate: rate, clip: clip }, function (result) {
       if (playingBtn === btn) { btn.classList.remove('is-playing'); playingBtn = null; }
-      if (result !== 'done') showToast(t('toastNoAudio'));
+      if (result !== 'done') notifyNoVoice();
     });
   }
 
@@ -8684,7 +8731,7 @@
       return new Promise(function (resolve) {
         try {
           speakPhrase({ text: String(o.text || ''), rate: Number(o.rate) || 1, lang: o.lang || 'ko-KR', clip: null }, function (result) {
-            if (result !== 'done') { try { showToast(t('toastNoAudio')); } catch (e) {} }
+            if (result !== 'done') { try { notifyNoVoice(); } catch (e) {} }
             resolve(result);
           });
         } catch (e) { resolve('unavailable'); }
@@ -8845,7 +8892,7 @@
       if (result !== 'done') {
         /* No silent skip: stay on this step, show the honest note and a Next button */
         rep.audioFail = true;
-        showToast(t('toastNoAudio'));
+        notifyNoVoice();
         renderRepeat();
         return;
       }
