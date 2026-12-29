@@ -473,13 +473,13 @@ def main():
             d_search = load('d_search').resize((768, 540))
             m_rl = load('m_rl')
             m_rl = m_rl.resize((int(m_rl.width * 540 / m_rl.height), 540)) if abs(m_rl.width / m_rl.height - 390 / 844) > 0.02 else m_rl.resize((250, 541))
-            W = 768 + 30 + 250 + 40
+            W = 768 + 30 + 250 + 132
             col1 = [d_top, d_rl, d_vocab, d_search]
             H = 540 * len(col1) + 70
             canvas = Image.new('RGB', (W, H), (251, 245, 234))
             dr = ImageDraw.Draw(canvas)
             try:
-                f19 = ImageFont.truetype('/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', 19)
+                f19 = ImageFont.truetype('/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', 18)
                 f13 = ImageFont.truetype('/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf', 13)
             except Exception:
                 f19 = ImageFont.load_default()
