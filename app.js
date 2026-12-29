@@ -4291,6 +4291,170 @@
   var CAT_CINEMA = (CAT && CAT.cinema) || [];
   var CAT_KPOP = (CAT && CAT.kpop) || [];
   var PACK_AUDIO_BASE = 'assets/audio/';
+  /* ───────── 🎧 Free-sample native Korean MP3s — 146 clips in audio/sample/ (2026-12-30) ─────────
+     Natural Korean voice (speech tool · ko-kr-assistant-3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS ·
+     silence-trimmed 20/60 ms) for the free SAMPLE cards that had no bundled MP3:
+       🎯 Real-Life Korean 570 SAMPLE 30 (rl-001 … rl-480) · 🛟 Survival 800 free 48 (3 per category) ·
+       🔁 Core Patterns free 10 × 2 examples (18 unique) · 📚 Vocab 5,000 first word + example of all 25 topics (50).
+     Keyed by the exact Korean text shown on the card (data-speak): MP3 first at 1.0x / 0.8x / 0.75x
+     (playbackRate, pitch preserved), and the existing playClip error path falls back to the TTS chain.
+     Untouched: the 749 pre-existing MP3s (assets/audio/ 624 + audio/ 15 + kpop-album 100 + vocab-songs 10). */
+  var SAMPLE_AUDIO_BASE = 'audio/sample/';
+  var SAMPLE_AUDIO_MAP = {
+    "안녕하세요, 이 근처 원룸을 보고 싶어요.": "rl-001.mp3",
+    "이 방은 언제부터 들어갈 수 있어요?": "rl-002.mp3",
+    "보증금은 얼마나 내야 해요?": "rl-003.mp3",
+    "월세는 얼마고 관리비는 따로예요?": "rl-004.mp3",
+    "관리비에는 뭐가 포함돼 있어요?": "rl-005.mp3",
+    "계좌를 새로 만들고 싶어요.": "rl-096.mp3",
+    "외국인도 계좌를 만들 수 있어요?": "rl-097.mp3",
+    "신분증이 필요해요?": "rl-098.mp3",
+    "외국인등록증을 가져왔어요.": "rl-099.mp3",
+    "전화번호를 등록해야 해요?": "rl-100.mp3",
+    "이거 온라인으로 주문하고 싶어요.": "rl-191.mp3",
+    "주문이 잘 됐는지 확인하고 싶어요.": "rl-192.mp3",
+    "주문 번호가 뭐예요?": "rl-193.mp3",
+    "결제가 두 번 됐어요.": "rl-194.mp3",
+    "카드 결제가 안 돼요.": "rl-195.mp3",
+    "여보세요, 계세요?": "rl-286.mp3",
+    "안녕하세요, 거기 맞으세요?": "rl-287.mp3",
+    "지금 통화 괜찮으세요?": "rl-288.mp3",
+    "잠시만요, 지금 찾아볼게요.": "rl-289.mp3",
+    "조금 더 크게 말해 주시겠어요?": "rl-290.mp3",
+    "인터넷을 새로 설치하고 싶어요.": "rl-381.mp3",
+    "설치 기사님이 언제 오세요?": "rl-382.mp3",
+    "설치비가 얼마예요?": "rl-383.mp3",
+    "약정 기간이 얼마예요?": "rl-384.mp3",
+    "위약금이 있어요?": "rl-385.mp3",
+    "안녕하세요, 옆집에 새로 이사 온 사람이에요.": "rl-476.mp3",
+    "앞으로 사이좋게 지내요.": "rl-477.mp3",
+    "저는 4층에 살아요.": "rl-478.mp3",
+    "어떻게 불러 드리면 돼요?": "rl-479.mp3",
+    "여기 오래 사셨어요?": "rl-480.mp3",
+    "아메리카노 한 잔 주세요.": "sv-cafe-01.mp3",
+    "아이스로 주세요.": "sv-cafe-02.mp3",
+    "덜 달게 해 주세요.": "sv-cafe-03.mp3",
+    "이 역은 무슨 역이에요?": "sv-travel-01.mp3",
+    "시청역은 어떻게 가요?": "sv-travel-02.mp3",
+    "지하철 몇 호선이에요?": "sv-travel-03.mp3",
+    "헐, 진짜?!": "sv-drama-01.mp3",
+    "대박!": "sv-drama-02.mp3",
+    "미쳤다…": "sv-drama-03.mp3",
+    "카톡 해도 돼요?": "sv-flirting-01.mp3",
+    "저녁 같이 먹을래요?": "sv-flirting-02.mp3",
+    "번호 뭐예요?": "sv-flirting-03.mp3",
+    "잠깐만 기다려 주세요.": "sv-polite-01.mp3",
+    "잠깐만.": "sv-polite-02.mp3",
+    "이름이 뭐예요?": "sv-polite-03.mp3",
+    "여권 여기 있어요.": "sv-airport-01.mp3",
+    "관광하러 왔어요.": "sv-airport-02.mp3",
+    "일주일 있을 거예요.": "sv-airport-03.mp3",
+    "예약했어요.": "sv-hotel-01.mp3",
+    "체크인하고 싶어요.": "sv-hotel-02.mp3",
+    "몇 시에 체크아웃이에요?": "sv-hotel-03.mp3",
+    "이거 얼마예요?": "sv-store-01.mp3",
+    "카드 돼요?": "sv-store-02.mp3",
+    "봉투 주세요.": "sv-store-03.mp3",
+    "약국이 어디 있어요?": "sv-emergency-01.mp3",
+    "두통약 주세요.": "sv-emergency-02.mp3",
+    "배가 아파요.": "sv-emergency-03.mp3",
+    "여기 분위기 좋네요.": "sv-nightlife-01.mp3",
+    "뭐 마실래요?": "sv-nightlife-02.mp3",
+    "한 잔 더 할래요?": "sv-nightlife-03.mp3",
+    "올리브영이 어디 있어요?": "sv-shopping-01.mp3",
+    "면세점은 몇 층이에요?": "sv-shopping-02.mp3",
+    "이거 면세 돼요?": "sv-shopping-03.mp3",
+    "미용실 예약하고 싶어요.": "sv-beauty-01.mp3",
+    "오늘 예약 가능해요?": "sv-beauty-02.mp3",
+    "커트만 하고 싶어요.": "sv-beauty-03.mp3",
+    "오늘도 수고하셨습니다.": "sv-work-01.mp3",
+    "안녕하세요, 신입사원입니다.": "sv-work-02.mp3",
+    "잘 부탁드립니다.": "sv-work-03.mp3",
+    "여보세요?": "sv-phone-01.mp3",
+    "전화 좀 빌려도 돼요?": "sv-phone-02.mp3",
+    "휴대폰을 잃어버렸어요.": "sv-phone-03.mp3",
+    "관광 안내소가 어디 있어요?": "sv-sightseeing-01.mp3",
+    "관광 지도 있어요?": "sv-sightseeing-02.mp3",
+    "입장권 얼마예요?": "sv-sightseeing-03.mp3",
+    "내과에 가고 싶어요.": "sv-hospital-01.mp3",
+    "이 근처에 피부과 있어요?": "sv-hospital-02.mp3",
+    "안과를 찾고 있어요.": "sv-hospital-03.mp3",
+    "안녕하세요? 만나서 반갑습니다.": "pat-greet-01-ex1.mp3",
+    "안녕하세요? 오늘 날씨가 좋네요.": "pat-greet-01-ex2.mp3",
+    "천천히 말해 주세요.": "pat-request-01-ex1.mp3",
+    "조금만 기다려 주세요.": "pat-request-01-ex2.mp3",
+    "따뜻한 라떼 한 잔 주세요.": "pat-cafe-01-ex2.mp3",
+    "여기 이거 얼마예요?": "pat-shop-01-ex2.mp3",
+    "화장실 어디예요?": "pat-directions-01-ex1.mp3",
+    "지하철역 어디예요?": "pat-directions-01-ex2.mp3",
+    "진짜요? 믿을 수 없어요.": "pat-feelings-01-ex1.mp3",
+    "진짜요? 대박이네요.": "pat-feelings-01-ex2.mp3",
+    "나 너를 좋아해요.": "pat-love-01-ex1.mp3",
+    "저는 매운 음식을 좋아해요.": "pat-love-01-ex2.mp3",
+    "한국에 가고 싶어요.": "pat-plans-01-ex1.mp3",
+    "오늘은 집에서 쉬고 싶어요.": "pat-plans-01-ex2.mp3",
+    "정말 죄송합니다.": "pat-polite-01-ex1.mp3",
+    "죄송합니다. 제가 실수했어요.": "pat-polite-01-ex2.mp3",
+    "도와주세요! 길을 잃었어요.": "pat-help-01-ex1.mp3",
+    "도와주세요! 지갑을 도둑맞았어요.": "pat-help-01-ex2.mp3",
+    "안녕": "voc-greet-01.mp3",
+    "안녕! 오늘 날씨 좋다.": "voc-greet-01-ex.mp3",
+    "하나": "voc-numbers-01.mp3",
+    "사과 하나 주세요.": "voc-numbers-01-ex.mp3",
+    "밥": "voc-food-01.mp3",
+    "밥 먹었어요?": "voc-food-01-ex.mp3",
+    "돈": "voc-shop-01.mp3",
+    "돈이 없어요.": "voc-shop-01-ex.mp3",
+    "지하철": "voc-travel-01.mp3",
+    "지하철을 타고 가요.": "voc-travel-01-ex.mp3",
+    "먹다": "voc-verbs-01.mp3",
+    "아침을 먹었어요.": "voc-verbs-01-ex.mp3",
+    "좋다": "voc-adjs-01.mp3",
+    "날씨가 정말 좋아요.": "voc-adjs-01-ex.mp3",
+    "기쁘다": "voc-feelings-01.mp3",
+    "시험에 합격해서 기뻐요.": "voc-feelings-01-ex.mp3",
+    "머리": "voc-body-01.mp3",
+    "머리가 아파요.": "voc-body-01-ex.mp3",
+    "한국": "voc-klife-01.mp3",
+    "한국에 온 지 일 년 됐어요.": "voc-klife-01-ex.mp3",
+    "출장비": "voc-work-01.mp3",
+    "이번 출장비는 다음 주에 정산해요.": "voc-work-01-ex.mp3",
+    "스킨": "voc-beauty-01.mp3",
+    "세안 후에 스킨을 발라요.": "voc-beauty-01-ex.mp3",
+    "스마트폰": "voc-tech-01.mp3",
+    "스마트폰으로 사진을 찍었어요.": "voc-tech-01-ex.mp3",
+    "남자친구": "voc-dating-01.mp3",
+    "남자친구와 영화를 봤어요.": "voc-dating-01-ex.mp3",
+    "정월대보름": "voc-culture-01.mp3",
+    "정월대보름에 부럼을 깼어요.": "voc-culture-01-ex.mp3",
+    "세탁기": "voc-daily-01.mp3",
+    "세탁기에 빨래를 넣었어요.": "voc-daily-01-ex.mp3",
+    "회계사": "voc-office-01.mp3",
+    "회계사가 세금 계산을 도와주었어요.": "voc-office-01-ex.mp3",
+    "자유여행": "voc-trip-01.mp3",
+    "자유여행으로 제주도를 돌아다녔어요.": "voc-trip-01-ex.mp3",
+    "피아노": "voc-arts-01.mp3",
+    "누나가 거실에서 피아노를 쳐요.": "voc-arts-01-ex.mp3",
+    "덕질": "voc-kpop-01.mp3",
+    "주말에는 집에서 덕질을 해요.": "voc-kpop-01-ex.mp3",
+    "뉴스": "voc-media-01.mp3",
+    "저녁 뉴스에서 그 소식을 들었어요.": "voc-media-01-ex.mp3",
+    "정부": "voc-society-01.mp3",
+    "정부가 새 정책을 발표했어요.": "voc-society-01-ex.mp3",
+    "과학": "voc-science-01.mp3",
+    "과학은 세상을 이해하는 방법이에요.": "voc-science-01-ex.mp3",
+    "아련하다": "voc-nuance-01.mp3",
+    "옛 사진을 보니 마음이 아련해요.": "voc-nuance-01-ex.mp3",
+    "눈이 높다": "voc-idiom-01.mp3",
+    "그분은 눈이 높아서 아무것도 마음에 안 들어요.": "voc-idiom-01-ex.mp3"
+  };
+  function sampleKey(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function sampleClipFor(text) {
+    var k = sampleKey(text);
+    if (!k) return null;
+    var f = Object.prototype.hasOwnProperty.call(SAMPLE_AUDIO_MAP, k) ? SAMPLE_AUDIO_MAP[k] : null;
+    return f ? (SAMPLE_AUDIO_BASE + f) : null;
+  }
   /* Bundled MP3s exist for Slang #001–#200 (slug clips + slang-101..200.mp3) and Cinema #1–#300.
      The expanded lines — Slang 201–500 & Cinema 301–630 (incl. K-Noir 601–630) — ship without an MP3
      yet, so they get no data-clip and are spoken through the TTS chain (Web Speech ko-KR / native
@@ -6654,6 +6818,10 @@
     var out = [];
     var seq = 0;
     function add(e) {
+      if (!e.clip) {
+        var sampleClip = sampleClipFor(e.speak || e.ko);
+        if (sampleClip) e.clip = sampleClip;
+      }
       e.nKo = normSearch(e.ko);
       e.nRom = normSearch(e.rom || '');
       e.nMean = normSearch((e.mean || '') + ' ' + (e.meanEn || ''));
@@ -8474,9 +8642,11 @@
     function done(result) { if (my !== audioSeq) return; cb && cb(result); }
     var rate = opts.rate || 1;
     var langCode = opts.lang || 'ko-KR';   /* ko-KR for Korean lines · the learner's UI language for a meaning (🎧 Hands-Free) */
-    var engine = engineFor(opts.clip);
+    /* 🎧 Free-sample MP3s (audio/sample/*.mp3): resolved by the exact Korean text when the button carries no data-clip. */
+    var clip = opts.clip || (/^ko/i.test(String(langCode)) ? sampleClipFor(opts.text) : null);
+    var engine = engineFor(clip);
     if (engine === 'clip') {
-      playClip(opts.clip, rate, function (r) {
+      playClip(clip, rate, function (r) {
         if (r === 'done') return done('done');
         var fallback = (isNativeApp() && ttsPlugin()) ? 'native' : (hasWebSpeech() && getVoices().length > 0 ? 'web' : null);
         if (fallback === 'native') return playNativeTts(opts.text, rate, done, langCode);
@@ -8533,7 +8703,7 @@
       var it = survById[id];
       var cat = catById[it.category];
       return {
-        kind: 's', id: id, ko: it.hangul, clip: null, tint: '',
+        kind: 's', id: id, ko: it.hangul, clip: sampleClipFor(it.hangul), tint: '',
         phon: function () { return sPhon(it); },
         meaning: function () { return sMeaning(it); },
         chips: function () {
@@ -8548,7 +8718,7 @@
       var exIdx = Number(parts[2]) || 0;
       var pex = pit.examples[exIdx] || pit.examples[0];
       return {
-        kind: 'p', id: id + ':' + exIdx, ko: pex.ko, clip: null, tint: '',
+        kind: 'p', id: id + ':' + exIdx, ko: pex.ko, clip: sampleClipFor(pex.ko), tint: '',
         phon: function () { return exPhon(pex); },
         meaning: function () { return exMeaning(pex); },
         chips: function () {
@@ -9527,6 +9697,8 @@
     },
     openSearch: openSearch,
     speak: speakPhrase,
+    _sampleAudio: function () { return { count: Object.keys(SAMPLE_AUDIO_MAP).length, base: SAMPLE_AUDIO_BASE, map: SAMPLE_AUDIO_MAP }; },
+    _sampleClipFor: sampleClipFor,
     toast: showToast,
     t: t,
     tFn: tFn,
