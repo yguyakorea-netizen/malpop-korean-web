@@ -9,7 +9,7 @@ Checks the smart ko-KR voice picker + once-per-session no-voice notice (no MP3 c
   D. empty voices []  — one toast (toastNoVoice) per session, no alert, result 'unavailable', 2nd call quiet
   E. wrong language   — only en-US voices → one toast per session, silent fallback (voice = null)
   F. voiceschanged    — voices arrive later → next speak picks the smart voice
-  G. normal load      — no console/page errors, 13,000 intact, MP3 clip button click safe (895 sample MP3 untouched)
+  G. normal load      — no console/page errors, 16,000 intact, MP3 clip button click safe (895 sample MP3 untouched)
   --live : same A/D/E against https://korean.malpop.com/ + app.js ??voiceQuality proof + screenshot
 """
 import argparse, functools, http.server, json, os, re, socketserver, sys, threading, time
@@ -21,7 +21,7 @@ SITE = 'korean'
 LIVE = 'https://korean.malpop.com/'
 TARGET = 'ko-KR'
 ALT = 'ko'
-HERO_TOTAL = '13,000'
+HERO_TOTAL = '16,000'
 TOAST_EN = "🔇 No matching voice on this device yet — read it aloud for now. You can add voices in your device's text-to-speech settings."
 LIVE_SHOT = '/workspace/downloads/malpop-smart-voice-korean-live-2026-12-30.png'
 TEST_TEXT = '테스트 문장입니다'
@@ -141,7 +141,7 @@ def run(live=False, report_name='report-smart-voice.txt'):
     sync_playwright = load_playwright()
     srv = None
     if live:
-        base = LIVE + '?v=20261230voice'
+        base = LIVE + '?v=20261230-16k'
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/index.html' % port
@@ -232,7 +232,7 @@ def run(live=False, report_name='report-smart-voice.txt'):
             check('F2 after voices arrive → smart voice picked', bool(log) and log[-1]['voice'] == 'Google 한국의', log[-1] if log else None)
             ctx.close()
 
-            # ── G. normal load — no errors, 13,000 intact, click a data-speak (MP3 clip) is safe ──
+            # ── G. normal load — no errors, 16,000 intact, click a data-speak (MP3 clip) is safe ──
             ctx = b.new_context(viewport={'width': 390, 'height': 844})
             pg = ctx.new_page()
             cerr, perr = [], []
@@ -240,7 +240,7 @@ def run(live=False, report_name='report-smart-voice.txt'):
             pg.on('pageerror', lambda e: perr.append(str(e)))
             pg.goto(base, wait_until='load'); pg.wait_for_timeout(1200)
             desc = pg.evaluate("() => ((document.querySelector('meta[property=\"og:description\"]') || {}).content || '') + ' ' + ((document.querySelector('meta[name=\"twitter:description\"]') || {}).content || '')")
-            check('G1 13,000 og/twitter description intact', HERO_TOTAL in desc, desc[:90])
+            check('G1 16,000 og/twitter description intact', HERO_TOTAL in desc, desc[:90])
             pg.evaluate("() => { const els = Array.from(document.querySelectorAll('[data-speak]')); const el = els.find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); if (el) { el.scrollIntoView({ block: 'center' }); el.click(); } }")
             pg.wait_for_timeout(500)
             check('G2 normal load → console errors 0', not cerr, cerr[:3])
@@ -255,7 +255,7 @@ def run(live=False, report_name='report-smart-voice.txt'):
             if live:
                 c2 = b.new_context()
                 p2 = c2.new_page()
-                p2.goto(LIVE + 'app.js?v=20261230-voice', wait_until='load')
+                p2.goto(LIVE + 'app.js?v=20261230-16k', wait_until='load')
                 txt = p2.evaluate('() => document.body.innerText')
                 check('L1 live app.js has smart voice picker', 'voiceQuality' in txt and 'pickVoice' in txt, len(txt))
                 c2.close()

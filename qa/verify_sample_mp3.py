@@ -10,7 +10,7 @@ Runs on https://korean.malpop.com/ or --local (working copy):
   · UI click per area: 🎯 Real-Life (rl-001) · 🛟 Survival (sv-cafe-01) · 🔁 Patterns free (ex1 + ex2) ·
     📚 Vocab (voc-greet-01 + example) · 🐢 slow 0.75x · 🔁 3× Loop · Repeat modal · 🔍 Search clip
   · Fallback: unmapped text → TTS chain (speechSynthesis ko-KR stub) · 404 sample clip → TTS fallback
-  · Regressions: 13,000 search index · Pro locks intact · 0 console/page errors · 0 failed requests ·
+  · Regressions: 16,000 search index · Pro locks intact · 0 console/page errors · 0 failed requests ·
     0 horizontal overflow at 1280×900 and 390×844
   · Proof screenshot (stitched) → /workspace/downloads/korean-sample-mp3-live-2026-12-30.png
 
@@ -24,7 +24,7 @@ OUTDIR = os.path.join(HERE, 'out')
 SHOTS = os.path.join(OUTDIR, 'sample-mp3')
 MANIFEST = os.path.join(HERE, 'sample_mp3_manifest.json')
 DEFAULT_OUT = '/workspace/downloads/korean-sample-mp3-live-2026-12-30.png'
-VER = '20261230-voice'
+VER = '20261230-16k'
 
 results = []
 
@@ -365,14 +365,14 @@ def main():
         pg.evaluate("() => window.__malpopKr.closeModal('searchModal')")
         pg.wait_for_timeout(150)
         pg.click('#globalSearchBtn')
-        pg.wait_for_function("() => { var s = window.__malpopKr._search(); return s.open && s.ready && s.indexed >= 13000; }", timeout=120000)
+        pg.wait_for_function("() => { var s = window.__malpopKr._search(); return s.open && s.ready && s.indexed >= 16000; }", timeout=120000)
         smeta = pg.inner_text('#searchMeta')
         sres = pg.evaluate("() => window.__malpopKr._searchQuery('보증금')")
         hit_rl = [x for x in sres['list'] if x['id'] == 'rl-003']
         sres2 = pg.evaluate("() => window.__malpopKr._searchQuery('안녕')")
         hit_vc = [x for x in sres2['list'] if x['id'] == 'voc-greet-01']
-        check('🔍 Search index 13,000 · meta intact · 0 stale counts',
-              pg.evaluate("() => window.__malpopKr._search().indexed") == 13000 and '13,000 items' in smeta, (smeta, pg.evaluate("() => window.__malpopKr._search().indexed")))
+        check('🔍 Search index 16,000 · meta intact · 0 stale counts',
+              pg.evaluate("() => window.__malpopKr._search().indexed") == 16000 and '16,000 items' in smeta, (smeta, pg.evaluate("() => window.__malpopKr._search().indexed")))
         check('🔍 Search hits carry sample clip: rl-003 → audio/sample/rl-003.mp3 · voc-greet-01 → voc-greet-01.mp3',
               bool(hit_rl) and hit_rl[0]['clip'] == 'audio/sample/rl-003.mp3' and bool(hit_vc) and hit_vc[0]['clip'] == 'audio/sample/voc-greet-01.mp3',
               (hit_rl[:1], hit_vc[:1]))
@@ -489,7 +489,7 @@ def main():
             labels = ['1) Real-Life Korean 570 — 30 SAMPLE now native MP3 (rl-001.mp3 playing · 1.0x / 0.8x playbackRate)',
                       '2) Real-Life first SAMPLE card → <audio> audio/sample/rl-001.mp3 (is-playing state)',
                       '3) Vocab 5,000 — first word of all 25 topics + example now MP3 (voc-greet-01.mp3)',
-                      '4) Global Search — 13,000 items intact · 보증금 hit carries clip rl-003.mp3']
+                      '4) Global Search — 16,000 items intact · 보증금 hit carries clip rl-003.mp3']
             for i, im in enumerate(col1):
                 yy = 66 + i * 540
                 canvas.paste(im, (16, yy))

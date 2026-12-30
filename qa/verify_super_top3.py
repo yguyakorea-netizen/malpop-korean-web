@@ -15,7 +15,7 @@ Runs the full flow on https://korean.malpop.com/ (or --local for the working cop
     summary, empty state, 10-a-day gate → Pro
   · 10 learner languages: every new string present & rendered; no FREE / 무료 wording in the new UI
   · Regressions: 11 tabs · Patterns 3,000 · Global Search 8,470 · Tone 100 · Places 20 · K-Food 20 · Vocab 2,000 ·
-    Naver meta · Gumroad banner · Klook links
+    Naver meta · workbook/Gumroad banner removed · Klook links
   · 1280×900 desktop + 390×844 mobile · stitched proof screenshot
 
 Usage: python3 qa/verify_super_top3.py [--local] [--url https://korean.malpop.com/] [--out PATH]
@@ -136,6 +136,7 @@ def main():
           icons: Array.from(document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')).map(l => l.href),
           naver: document.querySelector('meta[name="naver-site-verification"]') ? document.querySelector('meta[name="naver-site-verification"]').content : null,
           wb: document.querySelector('#workbookBanner') ? document.querySelector('#workbookBanner').getAttribute('href') : null,
+          wbGone: !document.querySelector('#workbookBanner') && !document.querySelector('.wb-entry'),
           tabs: document.querySelectorAll('.mode-tab').length,
           langBtns: document.querySelectorAll('.lang-btn').length
         })""")
@@ -150,7 +151,7 @@ def main():
             rr = pg.request.get(u)
             check('icon HTTP 200 ' + u.split('/')[-1], rr.status == 200 and len(rr.body()) > 500, rr.status)
         check('Naver meta intact', head['naver'] == '595590c019b4dd6a0d170fb44a1024c927a3abca', head['naver'])
-        check('Gumroad workbook banner intact', head['wb'] == 'https://malpopkorean.gumroad.com/l/2027-real-korean-workbook', head['wb'])
+        check('Workbook / Gumroad banner removed (no #workbookBanner)', head['wbGone'] is True and head['wb'] is None, head['wb'])
         check('14 mode tabs + 10 language chips', head['tabs'] == 14 and head['langBtns'] == 10, (head['tabs'], head['langBtns']))
 
         # Quest widget initial

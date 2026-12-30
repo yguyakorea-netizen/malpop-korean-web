@@ -8,7 +8,7 @@ Runs the full flow on https://korean.malpop.com/ (or --local for the working cop
   · Regressions intact: 14 tabs · Dialects 1,000 · Survival 800 · Patterns 3,000 · Vocab 2,000 · Slang 500 ·
     Cinema 630 · K-Pop 100 · Tone 100 · Places 30 · K-Food 30 · Quest widget · Review Notebook (SRS) · Tone Lab Quiz ·
     3D mini-Taegeukgi logo · ← MalPop → https://malpop.com/ · google notranslate · color-scheme light only · cream in dark mode ·
-    Naver meta · Gumroad banner
+    Naver meta · workbook/Gumroad banner removed
   · 💼 Business 140: lazy load · 140 total · 20 SAMPLE / 120 PRO · 5 category filters · Show more · locked → Pro modal ·
     Pro unlock · 🔊 1.0x / 🐢 0.8x / 🔁 3× Loop (real TTS chain called 3×) · 🔖 Bookmark (localStorage) · ＋ Review (SRS 1·3·7·14)
   · 😂 Humor 300: 300 total · 30 SAMPLE / 270 PRO · 6 filters · surface vs hidden meaning + nunchi point · same action row
@@ -160,6 +160,7 @@ def main():
           icons: Array.from(document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')).map(l => l.href),
           naver: document.querySelector('meta[name="naver-site-verification"]') ? document.querySelector('meta[name="naver-site-verification"]').content : null,
           wb: document.querySelector('#workbookBanner') ? document.querySelector('#workbookBanner').getAttribute('href') : null,
+          wbGone: !document.querySelector('#workbookBanner') && !document.querySelector('.wb-entry'),
           tabs: Array.from(document.querySelectorAll('.mode-tab')).map(b => b.getAttribute('data-tab')),
           tabTxt: Array.from(document.querySelectorAll('.mode-tab')).map(b => b.textContent.trim()),
           langBtns: document.querySelectorAll('.lang-btn').length,
@@ -180,7 +181,7 @@ def main():
             rr = pg.request.get(u)
             check('icon HTTP 200 ' + u.split('/')[-1], rr.status == 200 and len(rr.body()) > 500, rr.status)
         check('Naver meta intact', head['naver'] == '595590c019b4dd6a0d170fb44a1024c927a3abca', head['naver'])
-        check('Gumroad workbook banner intact', head['wb'] == 'https://malpopkorean.gumroad.com/l/2027-real-korean-workbook', head['wb'])
+        check('Workbook / Gumroad banner removed (no #workbookBanner)', head['wbGone'] is True and head['wb'] is None, head['wb'])
         check('14 mode tabs + 10 language chips', len(head['tabs']) == 14 and head['langBtns'] == 10, (len(head['tabs']), head['langBtns']))
         check('new tab buttons: business · humor · literal (in order after kfood)',
               head['tabs'][11:] == ['business', 'humor', 'literal'] and head['tabs'][10] == 'kfood', head['tabs'])

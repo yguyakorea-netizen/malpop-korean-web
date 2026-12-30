@@ -47,12 +47,12 @@
     en: {
       docTitle: 'MalPop Korean — Learn Real Korean & Regional Dialects',
       heroTitle: 'Speak real Korean,<br>one pop at a time.',
-      heroSub: '3,000 core patterns · 1,000 dialects · 800 survival · 3-min Hangul',
+      heroSub: '4,000 core patterns · 1,000 dialects · 1,800 survival · 3-min Hangul',
       phonTitle: 'Easy Phonetic',
       phonSample: '“bop moot-nah?” style',
       tabDialects: 'Dialects (1,000)',
-      tabSurvival: 'Survival (800)',
-      tabPatterns: 'Patterns (3,000)',
+      tabSurvival: 'Survival (1,800)',
+      tabPatterns: 'Patterns (4,000)',
       tabCompare: 'Compare (200)',
       metaHintDialect: 'Tap 🔊 to hear it',
       metaHintSurvival: 'First 3 free in every category',
@@ -83,6 +83,8 @@
       tipProBadge: '✨ PRO',
       tipLockHint: 'Unlock cultural tip with Pro',
       catFree: '3 free · 47 pro',
+      catFreeFmt: function (f, p) { return f + ' free · ' + p + ' pro'; },
+      catFreePatFmt: function (f, p) { return f + ' free · ' + p + ' pro'; },
       toastPhonOn: 'Easy Phonetic ON — say it like it sounds',
       toastPhonOff: 'Easy Phonetic OFF',
       toastNoAudio: '🔇 No speech audio available here — read it out loud!',
@@ -114,11 +116,11 @@
       repLeft: function (left) { return 'Free repeats left today: ' + left; },
       repAudioNote: '🔇 Audio isn’t available here — read it out loud, then tap Next.',
       proTitle: 'Go <span>Pro</span>',
-      proSub: 'Unlock Core Patterns 3,000, every Survival phrase, every region comparison, every cultural tip — and unlimited 3× repeats.',
-      proF0t: 'Core Patterns 3,000 (2,990 unlocked)',
-      proF0s: '1st pattern in each of the 10 categories free · unlock the other 2,990',
-      proF1t: 'All 800 Survival Korean phrases',
-      proF1s: '3 free in every category · unlock the other 752',
+      proSub: 'Unlock Core Patterns 4,000, every Survival phrase, every region comparison, every cultural tip — and unlimited 3× repeats.',
+      proF0t: 'Core Patterns 4,000 (3,980 unlocked)',
+      proF0s: '1st pattern in each of the 20 categories free · unlock the other 3,980',
+      proF1t: 'All 1,800 Survival Korean phrases',
+      proF1s: '3 free in every category · unlock the other 1,702',
       proF2t: 'All 200 region comparisons',
       proF2s: 'Sets #01–#03 are free · unlock the other 197',
       proF3t: 'All 1,500 cultural tips',
@@ -145,8 +147,8 @@
       proNoteRepeat: 'You’ve used today’s 3 free repeat loops — Pro makes them unlimited.',
       proNoteCompare: 'Sets #04–#200 are included with Pro. Free preview: #01–#03.',
       proNoteTip: 'This cultural tip is included with Pro. Free tip preview: the first 3 sets.',
-      proNoteSurvival: 'Survival Korean: the first 3 phrases in each category are free — the other 752 are Pro.',
-      proNotePatterns: 'Core Patterns: the 1st pattern in every category is free — the other 2,990 are Pro.',
+      proNoteSurvival: 'Survival Korean: the first 3 phrases in each category are free — the other 1,702 are Pro.',
+      proNotePatterns: 'Core Patterns: the 1st pattern in every category is free — the other 3,980 are Pro.',
       quizBannerTitle: "Today's 1-Min Quiz",
       quizBannerBadge: 'Daily 5',
       quizBannerSub: '5 new questions every day · 120 slang & dialect Qs · 1 minute',
@@ -155,20 +157,20 @@
       proF5t: 'Unlimited 1-Min Quiz retries',
       proF5s: 'Daily 5-question quiz is always free · Pro adds unlimited fresh practice rounds',
       proLater: 'Maybe later',
-      vocabBannerTitle: "Essential Vocab 5,000",
-      vocabBannerBadge: "500 free",
-      vocabBannerSub: "25 topics × 200 words · 10 languages · flashcards",
-      vocabBrandSub: "Vocab 5,000",
-      vocabTitle: "Essential Korean Vocabulary 5,000",
-      vocabIntro: "25 topics × 200 everyday words · 500 free · 4,500 Pro",
+      vocabBannerTitle: "Essential Vocab 6,000",
+      vocabBannerBadge: "700 free",
+      vocabBannerSub: "35 topics · 6,000 words · 10 languages · flashcards",
+      vocabBrandSub: "Vocab 6,000",
+      vocabTitle: "Essential Korean Vocabulary 6,000",
+      vocabIntro: "35 topics · 700 free · 5,300 Pro",
       vocabModeList: "📇 Card list",
       vocabModeFlash: "🃏 Flashcard",
       metaHintVocab: "First 20 words in every topic are free",
       catFreeVocab: "20 free · 180 pro",
       lockVocabRow: "🔒 Unlock this word with MalPop Pro",
-      proNoteVocab: "Essential Korean Vocabulary: the first 20 words in each of the 25 topics are free (500 free) — the other 4,500 are Pro.",
-      proF6t: "Essential Korean Vocabulary 5,000",
-      proF6s: "First 20 words in every topic free (500 free) · unlock the other 4,500",
+      proNoteVocab: "Essential Korean Vocabulary: the first 20 words in each of the 35 topics are free (700 free) — the other 5,300 are Pro.",
+      proF6t: "Essential Korean Vocabulary 6,000",
+      proF6s: "First 20 words in every topic free (700 free) · unlock the other 5,300",
       countVocab: function (n) { return n + (n === 1 ? ' word' : ' words'); },
       vocabShowMore: "Show more",
       vocabFlipHint: "Tap to flip",
@@ -190,12 +192,12 @@
     ja: {
       docTitle: 'MalPop Korean — 本物の韓国語と方言をひとくちずつ',
       heroTitle: '本物の韓国語を、<br>ひとくちずつ。',
-      heroSub: '核心パターン 3,000 · 方言 1,000 · サバイバル 800 · 3分ハングル',
+      heroSub: '核心パターン 4,000 · 方言 1,000 · サバイバル 1,800 · 3分ハングル',
       phonTitle: 'かんたん発音',
       phonSample: '「パプ ムンナ？」みたいに',
       tabDialects: '方言 (1,000)',
-      tabSurvival: 'サバイバル (800)',
-      tabPatterns: 'パターン (3,000)',
+      tabSurvival: 'サバイバル (1,800)',
+      tabPatterns: 'パターン (4,000)',
       tabCompare: '地域くらべ (200)',
       metaHintDialect: '🔊 をタップして聞く',
       metaHintSurvival: '各カテゴリ最初の3つは無料',
@@ -226,6 +228,8 @@
       tipProBadge: '✨ PRO',
       tipLockHint: '文化メモを Pro で解放',
       catFree: '3つ無料・47 Pro',
+      catFreeFmt: function (f, p) { return f + 'つ無料 · ' + p + ' Pro'; },
+      catFreePatFmt: function (f, p) { return f + 'つ無料 · ' + p + ' Pro'; },
       toastPhonOn: 'かんたん発音 ON — 響きのまま読んでみよう',
       toastPhonOff: 'かんたん発音 OFF',
       toastNoAudio: '🔇 この環境では音声を再生できません — 声に出して読んでみよう！',
@@ -257,11 +261,11 @@
       repLeft: function (left) { return '今日の無料リピート残り ' + left + '回'; },
       repAudioNote: '🔇 この環境では音声を再生できません — 声に出して読んでから「次へ」を押してね！',
       proTitle: '<span>Pro</span> にアップグレード',
-      proSub: '核心パターン3,000・サバイバル韓国語・地域くらべ・文化メモのすべてと、3回リピート無制限を解放。',
-      proF0t: '核心パターン 3,000（2,990個を解放）',
-      proF0s: '10カテゴリ各1つ目は無料 · 残り2,990個を解放',
-      proF1t: 'サバイバル韓国語 800フレーズすべて',
-      proF1s: '各カテゴリ3つは無料 · 残り752フレーズを解放',
+      proSub: '核心パターン4,000・サバイバル韓国語・地域くらべ・文化メモのすべてと、3回リピート無制限を解放。',
+      proF0t: '核心パターン 4,000（3,980個を解放）',
+      proF0s: '20カテゴリ各1つ目は無料 · 残り3,980個を解放',
+      proF1t: 'サバイバル韓国語 1,800フレーズすべて',
+      proF1s: '各カテゴリ3つは無料 · 残り1,702フレーズを解放',
       proF2t: '地域くらべ 200セットすべて',
       proF2s: 'セット#01〜#03は無料 · 残り197セットを解放',
       proF3t: '文化メモ1,500個すべて',
@@ -288,8 +292,8 @@
       proNoteRepeat: '今日の無料リピート3回を使い切りました — Proなら無制限。',
       proNoteCompare: 'セット#04〜#200はProに含まれます。無料お試しは #01〜#03。',
       proNoteTip: 'この文化メモはProに含まれます。お試しは最初の3セット。',
-      proNoteSurvival: 'サバイバル韓国語は各カテゴリ最初の3つが無料、残り752フレーズがPro。',
-      proNotePatterns: '核心パターンは各カテゴリの1つ目が無料、残り2,990個がProです。',
+      proNoteSurvival: 'サバイバル韓国語は各カテゴリ最初の3つが無料、残り1,702フレーズがPro。',
+      proNotePatterns: '核心パターンは各カテゴリの1つ目が無料、残り3,980個がProです。',
       quizBannerTitle: '今日の1分韓国語クイズ',
       quizBannerBadge: '毎日5問',
       quizBannerSub: '毎日新しい5問 · スラング・方言120問 · 1分で完了',
@@ -298,20 +302,20 @@
       proF5t: '1分クイズの再挑戦が無制限',
       proF5s: '毎日の5問は常に無料 · Proで新しい練習ラウンドが無制限',
       proLater: 'あとで',
-      vocabBannerTitle: "必須単語 5,000",
-      vocabBannerBadge: "500語無料",
-      vocabBannerSub: "25テーマ × 200語 · 10言語 · 単語カード",
-      vocabBrandSub: "単語5,000",
-      vocabTitle: "韓国語 必須単語 5,000",
-      vocabIntro: "25テーマ × 200語の日常単語 · 500語無料 · 4,500語 Pro",
+      vocabBannerTitle: "必須単語 6,000",
+      vocabBannerBadge: "700語無料",
+      vocabBannerSub: "35テーマ · 6,000語 · 10言語 · 単語カード",
+      vocabBrandSub: "単語6,000",
+      vocabTitle: "韓国語 必須単語 6,000",
+      vocabIntro: "35テーマの日常単語 · 700語無料 · 5,300語 Pro",
       vocabModeList: "📇 カード一覧",
       vocabModeFlash: "🃏 フラッシュカード",
       metaHintVocab: "各テーマの最初の20語は無料",
       catFreeVocab: "20語無料 · 180語 Pro",
       lockVocabRow: "🔒 この単語は MalPop Pro で解放",
-      proNoteVocab: "必須単語5,000：25テーマそれぞれの最初の20語（計500語）は無料、残りの4,500語は Pro です。",
-      proF6t: "韓国語 必須単語 5,000",
-      proF6s: "各テーマの最初の20語が無料（500語）· 残り4,500語を解放",
+      proNoteVocab: "必須単語6,000：35テーマそれぞれの最初の20語（計700語）は無料、残りの5,300語は Pro です。",
+      proF6t: "韓国語 必須単語 6,000",
+      proF6s: "各テーマの最初の20語が無料（700語）· 残り5,300語を解放",
       countVocab: function (n) { return n + '語'; },
       vocabShowMore: "もっと見る",
       vocabFlipHint: "タップでめくる",
@@ -333,12 +337,12 @@
     zh: {
       docTitle: 'MalPop Korean — 學會真正的韓語與方言',
       heroTitle: '說出真正的韓語，<br>一口一口學會。',
-      heroSub: '3,000 個核心句型 · 1,000 句方言 · 800 句生存韓語 · 3 分鐘韓文字',
+      heroSub: '4,000 個核心句型 · 1,000 句方言 · 1,800 句生存韓語 · 3 分鐘韓文字',
       phonTitle: '注音發音',
       phonSample: '像「帕普 莫勾搜喲？」這樣',
       tabDialects: '方言 (1,000)',
-      tabSurvival: '生存 (800)',
-      tabPatterns: '句型 (3,000)',
+      tabSurvival: '生存 (1,800)',
+      tabPatterns: '句型 (4,000)',
       tabCompare: '地區對比 (200)',
       metaHintDialect: '點 🔊 聆聽發音',
       metaHintSurvival: '每類前 3 句免費',
@@ -369,6 +373,8 @@
       tipProBadge: '✨ PRO',
       tipLockHint: '用 Pro 解鎖文化小知識',
       catFree: '3 句免費 · 47 句 Pro',
+      catFreeFmt: function (f, p) { return f + ' 句免費 · ' + p + ' 句 Pro'; },
+      catFreePatFmt: function (f, p) { return f + ' 個免費 · ' + p + ' 個 Pro'; },
       toastPhonOn: '注音發音 ON — 照著唸就對了',
       toastPhonOff: '注音發音 OFF',
       toastNoAudio: '🔇 此環境沒有語音可播放 — 大聲唸出來試試看！',
@@ -400,11 +406,11 @@
       repLeft: function (left) { return '今日免費重複次數剩 ' + left + ' 次'; },
       repAudioNote: '🔇 此環境無法播放語音 — 大聲唸出來再按「下一步」！',
       proTitle: '升級 <span>Pro</span>',
-      proSub: '解鎖核心句型 3,000、全部生存韓語、所有地區對比、所有文化小知識，以及無限次 3 次重複練習。',
-      proF0t: '核心句型 3,000（解鎖 2,990 個）',
-      proF0s: '10 個類別各第 1 個免費 · 解鎖其餘 2,990 個',
-      proF1t: '全部 800 句生存韓語',
-      proF1s: '每類 3 句免費 · 解鎖其餘 752 句',
+      proSub: '解鎖核心句型 4,000、全部生存韓語、所有地區對比、所有文化小知識，以及無限次 3 次重複練習。',
+      proF0t: '核心句型 4,000（解鎖 3,980 個）',
+      proF0s: '20 個類別各第 1 個免費 · 解鎖其餘 3,980 個',
+      proF1t: '全部 1,800 句生存韓語',
+      proF1s: '每類 3 句免費 · 解鎖其餘 1,702 句',
       proF2t: '全部 200 組地區對比',
       proF2s: '#01–#03 免費 · 解鎖其餘 197 組',
       proF3t: '全部 1,500 則文化小知識',
@@ -431,8 +437,8 @@
       proNoteRepeat: '今天的 3 次免費重複已用完 — 升級 Pro 即可無限使用。',
       proNoteCompare: '#04–#200 組對比包含在 Pro 內。免費體驗：#01–#03。',
       proNoteTip: '這則文化小知識包含在 Pro 內。免費體驗：前 3 組。',
-      proNoteSurvival: '生存韓語每類前 3 句免費，其餘 752 句為 Pro。',
-      proNotePatterns: '核心句型每類第 1 個免費，其餘 2,990 個為 Pro。',
+      proNoteSurvival: '生存韓語每類前 3 句免費，其餘 1,702 句為 Pro。',
+      proNotePatterns: '核心句型每類第 1 個免費，其餘 3,980 個為 Pro。',
       quizBannerTitle: '今日 1 分鐘韓語小測驗',
       quizBannerBadge: '每日 5 題',
       quizBannerSub: '每天 5 道新題 · 120 道流行語與方言 · 1 分鐘完成',
@@ -441,20 +447,20 @@
       proF5t: '1 分鐘測驗無限重新挑戰',
       proF5s: '每日 5 題永遠免費 · Pro 可無限練習全新回合',
       proLater: '再看看',
-      vocabBannerTitle: "必備單字 5,000",
-      vocabBannerBadge: "500 個免費",
-      vocabBannerSub: "25 主題 × 200 字 · 10 語言 · 單字卡",
-      vocabBrandSub: "單字 5,000",
-      vocabTitle: "韓語必備單字 5,000",
-      vocabIntro: "25 主題 × 200 個日常單字 · 500 個免費 · 4,500 個 Pro",
+      vocabBannerTitle: "必備單字 6,000",
+      vocabBannerBadge: "700 個免費",
+      vocabBannerSub: "35 主題 · 6,000 字 · 10 語言 · 單字卡",
+      vocabBrandSub: "單字 6,000",
+      vocabTitle: "韓語必備單字 6,000",
+      vocabIntro: "35 主題 · 700 個免費 · 5,300 個 Pro",
       vocabModeList: "📇 卡片清單",
       vocabModeFlash: "🃏 單字卡",
       metaHintVocab: "每個主題前 20 個單字免費",
       catFreeVocab: "20 個免費 · 180 個 Pro",
       lockVocabRow: "🔒 用 MalPop Pro 解鎖這個單字",
-      proNoteVocab: "必備單字 5,000：25 個主題各前 20 個字（共 500 個）免費，其餘 4,500 個為 Pro。",
-      proF6t: "韓語必備單字 5,000",
-      proF6s: "每個主題前 20 個單字免費（500 個）· 解鎖其餘 4,500 個",
+      proNoteVocab: "必備單字 6,000：35 個主題各前 20 個字（共 700 個）免費，其餘 5,300 個為 Pro。",
+      proF6t: "韓語必備單字 6,000",
+      proF6s: "每個主題前 20 個單字免費（700 個）· 解鎖其餘 5,300 個",
       countVocab: function (n) { return n + ' 個單字'; },
       vocabShowMore: "載入更多",
       vocabFlipHint: "點一下翻面",
@@ -477,12 +483,12 @@
     es: {
       docTitle: "MalPop Korean — Aprende coreano real y sus dialectos",
       heroTitle: "Habla coreano de verdad,<br>poquito a poco.",
-      heroSub: '3.000 patrones clave · 1.000 dialectos · 800 de supervivencia · Hangul en 3 min',
+      heroSub: '4.000 patrones clave · 1.000 dialectos · 1.800 de supervivencia · Hangul en 3 min',
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanización en inglés",
       tabDialects: "Dialectos (1.000)",
-      tabSurvival: 'Supervivencia (800)',
-      tabPatterns: "Patrones (3.000)",
+      tabSurvival: 'Supervivencia (1.800)',
+      tabPatterns: "Patrones (4.000)",
       tabCompare: 'Comparar (200)',
       metaHintDialect: "Toca 🔊 para escucharlo",
       metaHintSurvival: "Las 3 primeras de cada categoría son gratis",
@@ -513,6 +519,8 @@
       tipProBadge: "✨ PRO",
       tipLockHint: "Desbloquea el consejo cultural con Pro",
       catFree: '3 gratis · 47 Pro',
+      catFreeFmt: function (f, p) { return f + ' gratis · ' + p + ' Pro'; },
+      catFreePatFmt: function (f, p) { return f + ' gratis · ' + p + ' Pro'; },
       toastPhonOn: "Fonética fácil ACTIVADA — léelo tal como suena",
       toastPhonOff: "Fonética fácil DESACTIVADA",
       toastNoAudio: "🔇 No hay audio disponible aquí — ¡léelo en voz alta!",
@@ -544,11 +552,11 @@
       repLeft: function (left) { return fmt("Repeticiones gratis que quedan hoy: {left}", { left: left }); },
       repAudioNote: "🔇 Aquí no hay audio — léelo en voz alta y toca Siguiente.",
       proTitle: "Hazte <span>Pro</span>",
-      proSub: "Desbloquea los 3.000 patrones clave, todas las frases de supervivencia, todas las comparaciones regionales, todos los consejos culturales y repeticiones 3× ilimitadas.",
-      proF0t: "Patrones clave 3.000 (2.990 desbloqueados)",
-      proF0s: "1.er patrón de cada una de las 10 categorías gratis · desbloquea los otros 2.990",
-      proF1t: 'Las 800 frases de coreano de supervivencia',
-      proF1s: '3 gratis en cada categoría · desbloquea las otras 752',
+      proSub: "Desbloquea los 4.000 patrones clave, todas las frases de supervivencia, todas las comparaciones regionales, todos los consejos culturales y repeticiones 3× ilimitadas.",
+      proF0t: "Patrones clave 4.000 (3.980 desbloqueados)",
+      proF0s: "1.er patrón de cada una de las 20 categorías gratis · desbloquea los otros 3.980",
+      proF1t: 'Las 1.800 frases de coreano de supervivencia',
+      proF1s: '3 gratis en cada categoría · desbloquea las otras 1.702',
       proF2t: 'Las 200 comparaciones regionales',
       proF2s: 'Los sets #01–#03 son gratis · desbloquea los otros 197',
       proF3t: 'Los 1.500 consejos culturales',
@@ -575,8 +583,8 @@
       proNoteRepeat: "Ya usaste tus 3 repeticiones gratis de hoy — con Pro son ilimitadas.",
       proNoteCompare: 'Los sets #04–#200 están incluidos con Pro. Vista previa gratis: #01–#03.',
       proNoteTip: "Este consejo cultural está incluido con Pro. Vista previa gratis: los 3 primeros sets.",
-      proNoteSurvival: 'Supervivencia: las 3 primeras frases de cada categoría son gratis — las otras 752 son Pro.',
-      proNotePatterns: "Patrones clave: el 1.er patrón de cada categoría es gratis — los otros 2.990 son Pro.",
+      proNoteSurvival: 'Supervivencia: las 3 primeras frases de cada categoría son gratis — las otras 1.702 son Pro.',
+      proNotePatterns: "Patrones clave: el 1.er patrón de cada categoría es gratis — los otros 3.980 son Pro.",
       quizBannerTitle: "Quiz de 1 minuto de hoy",
       quizBannerBadge: "5 al día",
       quizBannerSub: "5 preguntas nuevas cada día · 120 de jerga y dialecto · 1 minuto",
@@ -585,20 +593,20 @@
       proF5t: "Reintentos ilimitados del quiz de 1 minuto",
       proF5s: "El quiz diario de 5 preguntas siempre es gratis · Pro añade rondas de práctica ilimitadas",
       proLater: "Quizás más tarde",
-      vocabBannerTitle: "Vocabulario esencial 5,000",
-      vocabBannerBadge: "500 gratis",
-      vocabBannerSub: "25 temas × 200 palabras · 10 idiomas · tarjetas didácticas",
-      vocabBrandSub: "vocabulario 5,000",
-      vocabTitle: "Vocabulario coreano esencial 5,000",
-      vocabIntro: "25 temas × 200 palabras cotidianas · 500 gratis · 4,500 Pro",
+      vocabBannerTitle: "Vocabulario esencial 6,000",
+      vocabBannerBadge: "700 gratis",
+      vocabBannerSub: "35 temas · 6,000 palabras · 10 idiomas · tarjetas didácticas",
+      vocabBrandSub: "vocabulario 6,000",
+      vocabTitle: "Vocabulario coreano esencial 6,000",
+      vocabIntro: "35 temas · 700 gratis · 5,300 Pro",
       vocabModeList: "📇 Lista de tarjetas",
       vocabModeFlash: "🃏 Tarjeta didáctica",
       metaHintVocab: "Las primeras 20 palabras de cada tema son gratuitas.",
       catFreeVocab: "20 gratis · 180 pro",
       lockVocabRow: "🔒 Desbloquea esta palabra con MalPop Pro",
-      proNoteVocab: "Vocabulario coreano esencial: las primeras 20 palabras de cada uno de los 25 temas son gratuitas (500 gratis); las otras 4,500 son Pro.",
-      proF6t: "Vocabulario coreano esencial 5,000",
-      proF6s: "Las primeras 20 palabras de cada tema gratis (500 gratis) · desbloquea las otras 4,500",
+      proNoteVocab: "Vocabulario coreano esencial: las primeras 20 palabras de cada uno de los 35 temas son gratuitas (700 gratis); las otras 5,300 son Pro.",
+      proF6t: "Vocabulario coreano esencial 6,000",
+      proF6s: "Las primeras 20 palabras de cada tema gratis (700 gratis) · desbloquea las otras 5,300",
       countVocab: function (n) { return fmt({one:"{n} palabra",other:"{n} palabras"}, { n: n }); },
       vocabShowMore: "Mostrar más",
       vocabFlipHint: "Toque para voltear",
@@ -620,12 +628,12 @@
     id: {
       docTitle: "MalPop Korean — Belajar Bahasa Korea Asli & Dialeknya",
       heroTitle: "Bicara bahasa Korea asli,<br>sedikit demi sedikit.",
-      heroSub: '3.000 pola inti · 1.000 dialek · 800 ungkapan darurat · Hangul 3 menit',
+      heroSub: '4.000 pola inti · 1.000 dialek · 1.800 ungkapan darurat · Hangul 3 menit',
       phonTitle: "Ejaan mudah",
       phonSample: "“bop moot-nah?” — cara baca bahasa Inggris",
       tabDialects: "Dialek (1.000)",
-      tabSurvival: 'Darurat (800)',
-      tabPatterns: "Pola (3.000)",
+      tabSurvival: 'Darurat (1.800)',
+      tabPatterns: "Pola (4.000)",
       tabCompare: 'Bandingkan (200)',
       metaHintDialect: "Ketuk 🔊 untuk mendengar",
       metaHintSurvival: "3 pertama di tiap kategori gratis",
@@ -656,6 +664,8 @@
       tipProBadge: "✨ PRO",
       tipLockHint: "Buka tips budaya dengan Pro",
       catFree: '3 gratis · 47 Pro',
+      catFreeFmt: function (f, p) { return f + ' gratis · ' + p + ' Pro'; },
+      catFreePatFmt: function (f, p) { return f + ' gratis · ' + p + ' Pro'; },
       toastPhonOn: "Ejaan mudah AKTIF — baca seperti bunyinya",
       toastPhonOff: "Ejaan mudah NONAKTIF",
       toastNoAudio: "🔇 Tidak ada audio di sini — baca dengan suara keras!",
@@ -687,11 +697,11 @@
       repLeft: function (left) { return fmt("Sisa ulangan gratis hari ini: {left}", { left: left }); },
       repAudioNote: "🔇 Audio tidak tersedia di sini — baca dengan suara keras lalu ketuk Lanjut.",
       proTitle: "Jadi <span>Pro</span>",
-      proSub: "Buka 3.000 Pola Inti, semua ungkapan Darurat, semua perbandingan daerah, semua tips budaya — dan ulangan 3× tanpa batas.",
-      proF0t: "3.000 Pola Inti (2.990 terbuka)",
-      proF0s: "Pola ke-1 di tiap 10 kategori gratis · buka 2.990 lainnya",
-      proF1t: 'Semua 800 ungkapan Darurat',
-      proF1s: '3 gratis di tiap kategori · buka 752 lainnya',
+      proSub: "Buka 4.000 Pola Inti, semua ungkapan Darurat, semua perbandingan daerah, semua tips budaya — dan ulangan 3× tanpa batas.",
+      proF0t: "4.000 Pola Inti (3.980 terbuka)",
+      proF0s: "Pola ke-1 di tiap 20 kategori gratis · buka 3.980 lainnya",
+      proF1t: 'Semua 1.800 ungkapan Darurat',
+      proF1s: '3 gratis di tiap kategori · buka 1.702 lainnya',
       proF2t: 'Semua 200 perbandingan daerah',
       proF2s: 'Set #01–#03 gratis · buka 197 lainnya',
       proF3t: 'Semua 1.500 tips budaya',
@@ -718,8 +728,8 @@
       proNoteRepeat: "Kamu sudah memakai 3 ulangan gratis hari ini — dengan Pro jadi tanpa batas.",
       proNoteCompare: 'Set #04–#200 termasuk dalam Pro. Pratinjau gratis: #01–#03.',
       proNoteTip: "Tips budaya ini termasuk dalam Pro. Pratinjau gratis: 3 set pertama.",
-      proNoteSurvival: 'Darurat: 3 ungkapan pertama di tiap kategori gratis — 752 lainnya Pro.',
-      proNotePatterns: "Pola Inti: pola ke-1 di tiap kategori gratis — 2.990 lainnya Pro.",
+      proNoteSurvival: 'Darurat: 3 ungkapan pertama di tiap kategori gratis — 1.702 lainnya Pro.',
+      proNotePatterns: "Pola Inti: pola ke-1 di tiap kategori gratis — 3.980 lainnya Pro.",
       quizBannerTitle: "Kuis 1 Menit Hari Ini",
       quizBannerBadge: "5 per hari",
       quizBannerSub: "5 soal baru setiap hari · 120 soal slang & dialek · 1 menit",
@@ -728,20 +738,20 @@
       proF5t: "Ulang kuis 1 menit tanpa batas",
       proF5s: "Kuis harian 5 soal selalu gratis · Pro menambah ronde latihan tanpa batas",
       proLater: "Nanti saja",
-      vocabBannerTitle: "Kosakata Penting 5,000",
-      vocabBannerBadge: "500 gratis",
-      vocabBannerSub: "25 topik × 200 kata · 10 bahasa · kartu flash",
-      vocabBrandSub: "Kosakata 5,000",
-      vocabTitle: "Kosakata Penting Bahasa Korea 5,000",
-      vocabIntro: "25 topik × 200 kata sehari-hari · 500 gratis · 4,500 Pro",
+      vocabBannerTitle: "Kosakata Penting 6,000",
+      vocabBannerBadge: "700 gratis",
+      vocabBannerSub: "35 topik · 6,000 kata · 10 bahasa · kartu flash",
+      vocabBrandSub: "Kosakata 6,000",
+      vocabTitle: "Kosakata Penting Bahasa Korea 6,000",
+      vocabIntro: "35 topik · 700 gratis · 5,300 Pro",
       vocabModeList: "📇 Daftar kartu",
       vocabModeFlash: "🃏 Kartu Flash",
       metaHintVocab: "20 kata pertama di setiap topik gratis",
       catFreeVocab: "20 gratis · 180 pro",
       lockVocabRow: "🔒 Buka kunci kata ini dengan MalPop Pro",
-      proNoteVocab: "Kosakata Penting Bahasa Korea: 20 kata pertama di masing-masing 25 topik gratis (500 gratis) — 4,500 kata lainnya adalah Pro.",
-      proF6t: "Kosakata Penting Bahasa Korea 5,000",
-      proF6s: "20 kata pertama di setiap topik gratis (500 gratis) · buka 4,500 kata lainnya",
+      proNoteVocab: "Kosakata Penting Bahasa Korea: 20 kata pertama di masing-masing 35 topik gratis (700 gratis) — 5,300 kata lainnya adalah Pro.",
+      proF6t: "Kosakata Penting Bahasa Korea 6,000",
+      proF6s: "20 kata pertama di setiap topik gratis (700 gratis) · buka 5,300 kata lainnya",
       countVocab: function (n) { return fmt({one:"{n} kata",other:"{n} kata"}, { n: n }); },
       vocabShowMore: "Tampilkan lebih banyak",
       vocabFlipHint: "Ketuk untuk membalik",
@@ -763,12 +773,12 @@
     vi: {
       docTitle: "MalPop Korean — Học tiếng Hàn thực tế & phương ngữ",
       heroTitle: "Nói tiếng Hàn thật,<br>từng chút một.",
-      heroSub: '3.000 mẫu câu cốt lõi · 1.000 phương ngữ · 800 câu sinh tồn · Hangul 3 phút',
+      heroSub: '4.000 mẫu câu cốt lõi · 1.000 phương ngữ · 1.800 câu sinh tồn · Hangul 3 phút',
       phonTitle: "Phiên âm dễ",
       phonSample: "“bop moot-nah?” — phiên âm tiếng Anh",
       tabDialects: "Phương ngữ (1.000)",
-      tabSurvival: 'Sinh tồn (800)',
-      tabPatterns: "Mẫu câu (3.000)",
+      tabSurvival: 'Sinh tồn (1.800)',
+      tabPatterns: "Mẫu câu (4.000)",
       tabCompare: 'So sánh (200)',
       metaHintDialect: "Nhấn 🔊 để nghe",
       metaHintSurvival: "3 câu đầu mỗi mục miễn phí",
@@ -799,6 +809,8 @@
       tipProBadge: "✨ PRO",
       tipLockHint: "Mở khóa mẹo văn hóa với Pro",
       catFree: '3 miễn phí · 47 Pro',
+      catFreeFmt: function (f, p) { return f + ' miễn phí · ' + p + ' Pro'; },
+      catFreePatFmt: function (f, p) { return f + ' miễn phí · ' + p + ' Pro'; },
       toastPhonOn: "Đã BẬT phiên âm dễ — đọc theo âm là được",
       toastPhonOff: "Đã TẮT phiên âm dễ",
       toastNoAudio: "🔇 Ở đây không có âm thanh — hãy đọc to lên nhé!",
@@ -830,11 +842,11 @@
       repLeft: function (left) { return fmt("Lượt lặp miễn phí còn lại hôm nay: {left}", { left: left }); },
       repAudioNote: "🔇 Ở đây không có âm thanh — hãy đọc to rồi nhấn Tiếp.",
       proTitle: "Nâng cấp <span>Pro</span>",
-      proSub: "Mở khóa 3.000 mẫu câu cốt lõi, toàn bộ câu sinh tồn, mọi so sánh vùng miền, mọi mẹo văn hóa và lặp 3× không giới hạn.",
-      proF0t: "3.000 mẫu câu cốt lõi (mở 2.990)",
-      proF0s: "Mẫu câu đầu tiên mỗi mục trong 10 mục miễn phí · mở 2.990 mẫu còn lại",
-      proF1t: 'Toàn bộ 800 câu tiếng Hàn sinh tồn',
-      proF1s: '3 câu miễn phí mỗi mục · mở 752 câu còn lại',
+      proSub: "Mở khóa 4.000 mẫu câu cốt lõi, toàn bộ câu sinh tồn, mọi so sánh vùng miền, mọi mẹo văn hóa và lặp 3× không giới hạn.",
+      proF0t: "4.000 mẫu câu cốt lõi (mở 3.980)",
+      proF0s: "Mẫu câu đầu tiên mỗi mục trong 20 mục miễn phí · mở 3.980 mẫu còn lại",
+      proF1t: 'Toàn bộ 1.800 câu tiếng Hàn sinh tồn',
+      proF1s: '3 câu miễn phí mỗi mục · mở 1.702 câu còn lại',
       proF2t: 'Toàn bộ 200 bộ so sánh vùng miền',
       proF2s: 'Bộ #01–#03 miễn phí · mở 197 bộ còn lại',
       proF3t: 'Toàn bộ 1.500 mẹo văn hóa',
@@ -861,8 +873,8 @@
       proNoteRepeat: "Bạn đã dùng hết 3 lượt lặp miễn phí hôm nay — có Pro thì không giới hạn.",
       proNoteCompare: 'Các bộ #04–#200 có trong gói Pro. Xem trước miễn phí: #01–#03.',
       proNoteTip: "Mẹo văn hóa này có trong gói Pro. Xem trước miễn phí: 3 bộ đầu.",
-      proNoteSurvival: 'Sinh tồn: 3 câu đầu mỗi mục miễn phí — 752 câu còn lại thuộc gói Pro.',
-      proNotePatterns: "Mẫu câu cốt lõi: mẫu đầu tiên mỗi mục miễn phí — 2.990 mẫu còn lại thuộc gói Pro.",
+      proNoteSurvival: 'Sinh tồn: 3 câu đầu mỗi mục miễn phí — 1.702 câu còn lại thuộc gói Pro.',
+      proNotePatterns: "Mẫu câu cốt lõi: mẫu đầu tiên mỗi mục miễn phí — 3.980 mẫu còn lại thuộc gói Pro.",
       quizBannerTitle: "Quiz 1 phút hôm nay",
       quizBannerBadge: "5 câu/ngày",
       quizBannerSub: "5 câu mới mỗi ngày · 120 câu tiếng lóng & phương ngữ · 1 phút",
@@ -871,20 +883,20 @@
       proF5t: "Làm lại quiz 1 phút không giới hạn",
       proF5s: "Quiz 5 câu hằng ngày luôn miễn phí · Pro mở thêm vòng luyện không giới hạn",
       proLater: "Để sau",
-      vocabBannerTitle: "Từ Vựng Thiết Yếu 5,000",
-      vocabBannerBadge: "500 miễn phí",
-      vocabBannerSub: "25 chủ đề × 200 từ · 10 ngôn ngữ · flashcards",
-      vocabBrandSub: "Từ vựng 5,000",
-      vocabTitle: "Từ Vựng Tiếng Hàn Cần Thiết 5,000",
-      vocabIntro: "25 chủ đề × 200 từ ngữ thường ngày · 500 miễn phí · 4,500 Pro",
+      vocabBannerTitle: "Từ Vựng Thiết Yếu 6,000",
+      vocabBannerBadge: "700 miễn phí",
+      vocabBannerSub: "35 chủ đề · 6,000 từ · 10 ngôn ngữ · flashcards",
+      vocabBrandSub: "Từ vựng 6,000",
+      vocabTitle: "Từ Vựng Tiếng Hàn Cần Thiết 6,000",
+      vocabIntro: "35 chủ đề · 700 miễn phí · 5,300 Pro",
       vocabModeList: "📇 Danh sách thẻ",
       vocabModeFlash: "🃏 Thẻ nhớ",
       metaHintVocab: "20 từ đầu tiên trong mỗi chủ đề là miễn phí",
       catFreeVocab: "20 miễn phí · 180 Pro",
       lockVocabRow: "🔒 Mở khóa từ này với MalPop Pro",
-      proNoteVocab: "Từ vựng tiếng Hàn thiết yếu: 20 từ đầu tiên trong mỗi chủ đề trong số 25 chủ đề là miễn phí (500 từ miễn phí) — 4,500 từ còn lại là Pro.",
-      proF6t: "Từ Vựng Tiếng Hàn Cần Thiết 5,000",
-      proF6s: "20 từ đầu tiên trong mỗi chủ đề miễn phí (500 miễn phí) · mở khóa 4,500 từ còn lại",
+      proNoteVocab: "Từ vựng tiếng Hàn thiết yếu: 20 từ đầu tiên trong mỗi chủ đề trong số 35 chủ đề là miễn phí (700 từ miễn phí) — 5,300 từ còn lại là Pro.",
+      proF6t: "Từ Vựng Tiếng Hàn Cần Thiết 6,000",
+      proF6s: "20 từ đầu tiên trong mỗi chủ đề miễn phí (700 miễn phí) · mở khóa 5,300 từ còn lại",
       countVocab: function (n) { return fmt({one:"{n} từ",other:"{n} từ"}, { n: n }); },
       vocabShowMore: "Hiển thị thêm",
       vocabFlipHint: "Nhấn để lật",
@@ -906,12 +918,12 @@
     th: {
       docTitle: "MalPop Korean — เรียนภาษาเกาหลีจริง ๆ พร้อมภาษาถิ่น",
       heroTitle: "พูดเกาหลีได้จริง<br>ทีละคำ",
-      heroSub: '3,000 สำนวนหลัก · 1,000 ภาษาถิ่น · 800 ประโยคเอาตัวรอด · ฮันกึล 3 นาที',
+      heroSub: '4,000 สำนวนหลัก · 1,000 ภาษาถิ่น · 1,800 ประโยคเอาตัวรอด · ฮันกึล 3 นาที',
       phonTitle: "คำอ่านง่าย ๆ",
       phonSample: "“bop moot-nah?” — คำอ่านอักษรอังกฤษ",
       tabDialects: "ภาษาถิ่น (1,000)",
-      tabSurvival: 'เอาตัวรอด (800)',
-      tabPatterns: "สำนวน (3,000)",
+      tabSurvival: 'เอาตัวรอด (1,800)',
+      tabPatterns: "สำนวน (4,000)",
       tabCompare: 'เทียบถิ่น (200)',
       metaHintDialect: "แตะ 🔊 เพื่อฟังเสียง",
       metaHintSurvival: "3 ประโยคแรกของทุกหมวดฟรี",
@@ -942,6 +954,8 @@
       tipProBadge: "✨ PRO",
       tipLockHint: "ปลดล็อกเกร็ดวัฒนธรรมด้วย Pro",
       catFree: 'ฟรี 3 · Pro 47',
+      catFreeFmt: function (f, p) { return 'ฟรี ' + f + ' · Pro ' + p; },
+      catFreePatFmt: function (f, p) { return 'ฟรี ' + f + ' · Pro ' + p; },
       toastPhonOn: "เปิดคำอ่านง่าย ๆ แล้ว — อ่านตามเสียงได้เลย",
       toastPhonOff: "ปิดคำอ่านง่าย ๆ แล้ว",
       toastNoAudio: "🔇 ที่นี่ไม่มีเสียง — ลองอ่านออกเสียงดูสิ!",
@@ -973,11 +987,11 @@
       repLeft: function (left) { return fmt("รอบซ้ำฟรีที่เหลือวันนี้: {left}", { left: left }); },
       repAudioNote: "🔇 ที่นี่ไม่มีเสียง — อ่านออกเสียงดัง ๆ แล้วแตะถัดไป",
       proTitle: "อัปเกรดเป็น <span>Pro</span>",
-      proSub: "ปลดล็อก 3,000 สำนวนหลัก ประโยคเอาตัวรอดทุกประโยค การเทียบทุกภูมิภาค เกร็ดวัฒนธรรมทุกข้อ และฝึกซ้ำ 3× แบบไม่จำกัด",
-      proF0t: "3,000 สำนวนหลัก (ปลดล็อก 2,990)",
-      proF0s: "สำนวนแรกของทั้ง 10 หมวดฟรี · ปลดล็อกอีก 2,990 สำนวน",
-      proF1t: '800 ประโยคเอาตัวรอดครบชุด',
-      proF1s: 'ฟรี 3 ประโยคทุกหมวด · ปลดล็อกอีก 752 ประโยค',
+      proSub: "ปลดล็อก 4,000 สำนวนหลัก ประโยคเอาตัวรอดทุกประโยค การเทียบทุกภูมิภาค เกร็ดวัฒนธรรมทุกข้อ และฝึกซ้ำ 3× แบบไม่จำกัด",
+      proF0t: "4,000 สำนวนหลัก (ปลดล็อก 3,980)",
+      proF0s: "สำนวนแรกของทั้ง 20 หมวดฟรี · ปลดล็อกอีก 3,980 สำนวน",
+      proF1t: '1,800 ประโยคเอาตัวรอดครบชุด',
+      proF1s: 'ฟรี 3 ประโยคทุกหมวด · ปลดล็อกอีก 1,702 ประโยค',
       proF2t: 'การเทียบภูมิภาคครบ 200 ชุด',
       proF2s: 'ชุด #01–#03 ฟรี · ปลดล็อกอีก 197 ชุด',
       proF3t: 'เกร็ดวัฒนธรรมครบ 1,500 ข้อ',
@@ -1004,8 +1018,8 @@
       proNoteRepeat: "วันนี้คุณใช้รอบซ้ำฟรีครบ 3 รอบแล้ว — Pro ใช้ได้ไม่จำกัด",
       proNoteCompare: 'ชุด #04–#200 รวมอยู่ใน Pro แล้ว ตัวอย่างฟรี: #01–#03',
       proNoteTip: "เกร็ดวัฒนธรรมนี้รวมอยู่ใน Pro ตัวอย่างฟรี: 3 ชุดแรก",
-      proNoteSurvival: 'เอาตัวรอด: 3 ประโยคแรกของทุกหมวดฟรี — อีก 752 ประโยคเป็น Pro',
-      proNotePatterns: "สำนวนหลัก: สำนวนแรกของทุกหมวดฟรี — อีก 2,990 สำนวนเป็น Pro",
+      proNoteSurvival: 'เอาตัวรอด: 3 ประโยคแรกของทุกหมวดฟรี — อีก 1,702 ประโยคเป็น Pro',
+      proNotePatterns: "สำนวนหลัก: สำนวนแรกของทุกหมวดฟรี — อีก 3,980 สำนวนเป็น Pro",
       quizBannerTitle: "ควิซ 1 นาทีวันนี้",
       quizBannerBadge: "วันละ 5 ข้อ",
       quizBannerSub: "ข้อใหม่ 5 ข้อทุกวัน · 120 ข้อสแลงและภาษาถิ่น · 1 นาที",
@@ -1014,20 +1028,20 @@
       proF5t: "เล่นควิซ 1 นาทีซ้ำได้ไม่จำกัด",
       proF5s: "ควิซวันละ 5 ข้อฟรีเสมอ · Pro เพิ่มรอบฝึกใหม่ไม่จำกัด",
       proLater: "ไว้ทีหลัง",
-      vocabBannerTitle: "คำศัพท์สำคัญ 5,000",
-      vocabBannerBadge: "ฟรี 500",
-      vocabBannerSub: "25 หัวข้อ × 200 คำ · 10 ภาษา · บัตรคำศัพท์",
-      vocabBrandSub: "คำศัพท์ 5,000",
-      vocabTitle: "คำศัพท์ภาษาเกาหลีที่จำเป็น 5,000",
-      vocabIntro: "25 หัวข้อ × 200 คำศัพท์ในชีวิตประจำวัน · ฟรี 500 รายการ · 4,500 Pro",
+      vocabBannerTitle: "คำศัพท์สำคัญ 6,000",
+      vocabBannerBadge: "ฟรี 700",
+      vocabBannerSub: "35 หัวข้อ · 6,000 คำ · 10 ภาษา · บัตรคำศัพท์",
+      vocabBrandSub: "คำศัพท์ 6,000",
+      vocabTitle: "คำศัพท์ภาษาเกาหลีที่จำเป็น 6,000",
+      vocabIntro: "35 หัวข้อ · 700 รายการฟรี · 5,300 Pro",
       vocabModeList: "📇 รายการการ์ด",
       vocabModeFlash: "🃏 แฟลชการ์ด",
       metaHintVocab: "20 คำแรกในทุกหัวข้อฟรี",
       catFreeVocab: "ฟรี 20 รายการ · 180 โปร",
       lockVocabRow: "🔒 ปลดล็อคคำนี้ด้วย MalPop Pro",
-      proNoteVocab: "คำศัพท์ภาษาเกาหลีที่จำเป็น: 20 คำแรกในแต่ละหัวข้อจาก 25 หัวข้อนั้นฟรี (ฟรี 500 คำ) — อีก 4,500 คำเป็น Pro",
-      proF6t: "คำศัพท์ภาษาเกาหลีที่จำเป็น 5,000",
-      proF6s: "20 คำแรกทุกหัวข้อฟรี (ฟรี 500) · ปลดล็อคที่เหลือ 4,500",
+      proNoteVocab: "คำศัพท์ภาษาเกาหลีที่จำเป็น: 20 คำแรกในแต่ละหัวข้อจาก 35 หัวข้อนั้นฟรี (ฟรี 700 คำ) — อีก 5,300 คำเป็น Pro",
+      proF6t: "คำศัพท์ภาษาเกาหลีที่จำเป็น 6,000",
+      proF6s: "20 คำแรกทุกหัวข้อฟรี (ฟรี 700) · ปลดล็อคที่เหลือ 5,300",
       countVocab: function (n) { return fmt({one:"{n} คำ",other:"{n} คำ"}, { n: n }); },
       vocabShowMore: "แสดงเพิ่มเติม",
       vocabFlipHint: "แตะเพื่อพลิก",
@@ -1049,12 +1063,12 @@
     pt: {
       docTitle: "MalPop Korean — Aprenda coreano de verdade e seus dialetos",
       heroTitle: "Fale coreano de verdade,<br>aos pouquinhos.",
-      heroSub: '3.000 padrões essenciais · 1.000 dialetos · 800 de sobrevivência · Hangul em 3 min',
+      heroSub: '4.000 padrões essenciais · 1.000 dialetos · 1.800 de sobrevivência · Hangul em 3 min',
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanização em inglês",
       tabDialects: "Dialetos (1.000)",
-      tabSurvival: 'Sobrevivência (800)',
-      tabPatterns: "Padrões (3.000)",
+      tabSurvival: 'Sobrevivência (1.800)',
+      tabPatterns: "Padrões (4.000)",
       tabCompare: 'Comparar (200)',
       metaHintDialect: "Toque em 🔊 para ouvir",
       metaHintSurvival: "As 3 primeiras de cada categoria são grátis",
@@ -1085,6 +1099,8 @@
       tipProBadge: "✨ PRO",
       tipLockHint: "Desbloqueie a dica cultural com o Pro",
       catFree: '3 grátis · 47 Pro',
+      catFreeFmt: function (f, p) { return f + ' grátis · ' + p + ' Pro'; },
+      catFreePatFmt: function (f, p) { return f + ' grátis · ' + p + ' Pro'; },
       toastPhonOn: "Fonética fácil ATIVADA — leia como soa",
       toastPhonOff: "Fonética fácil DESATIVADA",
       toastNoAudio: "🔇 Sem áudio disponível aqui — leia em voz alta!",
@@ -1116,11 +1132,11 @@
       repLeft: function (left) { return fmt("Repetições grátis restantes hoje: {left}", { left: left }); },
       repAudioNote: "🔇 Sem áudio aqui — leia em voz alta e toque em Próximo.",
       proTitle: "Vire <span>Pro</span>",
-      proSub: "Desbloqueie os 3.000 padrões essenciais, todas as frases de sobrevivência, todas as comparações regionais, todas as dicas culturais — e repetições 3× ilimitadas.",
-      proF0t: "Padrões essenciais 3.000 (2.990 desbloqueados)",
-      proF0s: "1º padrão de cada uma das 10 categorias grátis · desbloqueie os outros 2.990",
-      proF1t: 'Todas as 800 frases de sobrevivência',
-      proF1s: '3 grátis em cada categoria · desbloqueie as outras 752',
+      proSub: "Desbloqueie os 4.000 padrões essenciais, todas as frases de sobrevivência, todas as comparações regionais, todas as dicas culturais — e repetições 3× ilimitadas.",
+      proF0t: "Padrões essenciais 4.000 (3.980 desbloqueados)",
+      proF0s: "1º padrão de cada uma das 20 categorias grátis · desbloqueie os outros 3.980",
+      proF1t: 'Todas as 1.800 frases de sobrevivência',
+      proF1s: '3 grátis em cada categoria · desbloqueie as outras 1.702',
       proF2t: 'Todas as 200 comparações regionais',
       proF2s: 'Os conjuntos #01–#03 são grátis · desbloqueie os outros 197',
       proF3t: 'Todas as 1.500 dicas culturais',
@@ -1147,8 +1163,8 @@
       proNoteRepeat: "Você já usou as 3 repetições grátis de hoje — com o Pro são ilimitadas.",
       proNoteCompare: 'Os conjuntos #04–#200 estão incluídos no Pro. Prévia grátis: #01–#03.',
       proNoteTip: "Esta dica cultural está incluída no Pro. Prévia grátis: os 3 primeiros conjuntos.",
-      proNoteSurvival: 'Sobrevivência: as 3 primeiras frases de cada categoria são grátis — as outras 752 são Pro.',
-      proNotePatterns: "Padrões essenciais: o 1º padrão de cada categoria é grátis — os outros 2.990 são Pro.",
+      proNoteSurvival: 'Sobrevivência: as 3 primeiras frases de cada categoria são grátis — as outras 1.702 são Pro.',
+      proNotePatterns: "Padrões essenciais: o 1º padrão de cada categoria é grátis — os outros 3.980 são Pro.",
       quizBannerTitle: "Quiz de 1 minuto de hoje",
       quizBannerBadge: "5 por dia",
       quizBannerSub: "5 perguntas novas por dia · 120 de gíria e dialeto · 1 minuto",
@@ -1157,20 +1173,20 @@
       proF5t: "Refazer o quiz de 1 minuto sem limite",
       proF5s: "O quiz diário de 5 perguntas é sempre grátis · Pro adiciona rodadas de prática ilimitadas",
       proLater: "Talvez depois",
-      vocabBannerTitle: "Vocabulário Essencial 5,000",
-      vocabBannerBadge: "500 grátis",
-      vocabBannerSub: "25 tópicos × 200 palavras · 10 idiomas · flashcards",
-      vocabBrandSub: "Vocabulário 5,000",
-      vocabTitle: "Vocabulário Coreano Essencial 5,000",
-      vocabIntro: "25 tópicos × 200 palavras do dia a dia · 500 grátis · 4,500 Pro",
+      vocabBannerTitle: "Vocabulário Essencial 6,000",
+      vocabBannerBadge: "700 grátis",
+      vocabBannerSub: "35 tópicos · 6,000 palavras · 10 idiomas · flashcards",
+      vocabBrandSub: "Vocabulário 6,000",
+      vocabTitle: "Vocabulário Coreano Essencial 6,000",
+      vocabIntro: "35 tópicos · 700 grátis · 5,300 Pro",
       vocabModeList: "📇 Lista de cartões",
       vocabModeFlash: "🃏 Cartão Flash",
       metaHintVocab: "As primeiras 20 palavras em cada tópico são gratuitas",
       catFreeVocab: "20 grátis · 180 profissionais",
       lockVocabRow: "🔒 Desbloqueie esta palavra com MalPop Pro",
-      proNoteVocab: "Vocabulário Coreano Essencial: as primeiras 20 palavras em cada um dos 25 tópicos são gratuitas (500 gratuitas) — as outras 4,500 são Pro.",
-      proF6t: "Vocabulário Coreano Essencial 5,000",
-      proF6s: "As primeiras 20 palavras em cada tópico são gratuitas (500 gratuitas) · desbloqueie as outras 4,500",
+      proNoteVocab: "Vocabulário Coreano Essencial: as primeiras 20 palavras em cada um dos 35 tópicos são gratuitas (700 gratuitas) — as outras 5,300 são Pro.",
+      proF6t: "Vocabulário Coreano Essencial 6,000",
+      proF6s: "As primeiras 20 palavras em cada tópico são gratuitas (700 gratuitas) · desbloqueie as outras 5,300",
       countVocab: function (n) { return fmt({one:"{n} palavra",other:"{n} palavras"}, { n: n }); },
       vocabShowMore: "Mostrar mais",
       vocabFlipHint: "Toque para virar",
@@ -1192,12 +1208,12 @@
     fr: {
       docTitle: "MalPop Korean — Apprenez le vrai coréen et ses dialectes",
       heroTitle: "Parlez un vrai coréen,<br>petit à petit.",
-      heroSub: '3 000 schémas clés · 1 000 dialectes · 800 formules de survie · Hangul en 3 min',
+      heroSub: '4 000 schémas clés · 1 000 dialectes · 1 800 formules de survie · Hangul en 3 min',
       phonTitle: "Phonétique facile",
       phonSample: "“bop moot-nah?” — romanisation anglaise",
       tabDialects: "Dialectes (1 000)",
-      tabSurvival: 'Survie (800)',
-      tabPatterns: "Structures (3 000)",
+      tabSurvival: 'Survie (1 800)',
+      tabPatterns: "Structures (4 000)",
       tabCompare: 'Comparer (200)',
       metaHintDialect: "Touchez 🔊 pour écouter",
       metaHintSurvival: "Les 3 premières de chaque catégorie sont gratuites",
@@ -1228,6 +1244,8 @@
       tipProBadge: "✨ PRO",
       tipLockHint: "Débloquez l’astuce culturelle avec Pro",
       catFree: '3 gratuites · 47 Pro',
+      catFreeFmt: function (f, p) { return f + ' gratuites · ' + p + ' Pro'; },
+      catFreePatFmt: function (f, p) { return f + ' gratuit · ' + p + ' Pro'; },
       toastPhonOn: "Phonétique facile ACTIVÉE — lisez comme ça sonne",
       toastPhonOff: "Phonétique facile DÉSACTIVÉE",
       toastNoAudio: "🔇 Pas d’audio ici — lisez-la à voix haute !",
@@ -1259,14 +1277,14 @@
       repLeft: function (left) { return fmt("Répétitions gratuites restantes aujourd’hui : {left}", { left: left }); },
       repAudioNote: "🔇 Pas d’audio ici — lisez à voix haute puis touchez Suivant.",
       proTitle: "Passez <span>Pro</span>",
-      proSub: "Débloquez les 3 000 schémas clés, toutes les formules de survie, toutes les comparaisons régionales, toutes les astuces culturelles — et des répétitions 3× illimitées.",
-      proF0t: "3 000 schémas clés (2 990 débloqués)",
-      proF0s: "1er schéma de chacune des 10 catégories gratuit · débloquez les 2 990 autres",
-      proF1t: 'Les 800 formules de survie',
-      proF1s: '3 gratuites par catégorie · débloquez les 752 autres',
+      proSub: "Débloquez les 4 000 schémas clés, toutes les formules de survie, toutes les comparaisons régionales, toutes les astuces culturelles — et des répétitions 3× illimitées.",
+      proF0t: "4 000 schémas clés (3 980 débloqués)",
+      proF0s: "1er schéma de chacune des 20 catégories gratuit · débloquez les 3 980 autres",
+      proF1t: 'Les 1 800 formules de survie',
+      proF1s: '3 gratuites par catégorie · débloquez les 1 702 autres',
       proF2t: 'Les 200 comparaisons régionales',
       proF2s: 'Les séries #01–#03 sont gratuites · débloquez les 197 autres',
-      proF3t: 'Les 1 500 astuces culturelles',
+      proF3t: 'Les 1 700 astuces culturelles',
       proF3s: 'Gratuites sur les 3 premières séries · débloquez les 1 485 autres',
       proF4t: "Répétitions 3× illimitées",
       proF4s: "3 répétitions gratuites par jour · illimitées avec Pro",
@@ -1290,8 +1308,8 @@
       proNoteRepeat: "Vous avez utilisé vos 3 répétitions gratuites du jour — Pro les rend illimitées.",
       proNoteCompare: 'Les séries #04–#200 sont incluses avec Pro. Aperçu gratuit : #01–#03.',
       proNoteTip: "Cette astuce culturelle est incluse avec Pro. Aperçu gratuit : les 3 premières séries.",
-      proNoteSurvival: 'Survie : les 3 premières formules de chaque catégorie sont gratuites — les 752 autres sont Pro.',
-      proNotePatterns: "Schémas clés : le 1er schéma de chaque catégorie est gratuit — les 2 990 autres sont Pro.",
+      proNoteSurvival: 'Survie : les 3 premières formules de chaque catégorie sont gratuites — les 1 702 autres sont Pro.',
+      proNotePatterns: "Schémas clés : le 1er schéma de chaque catégorie est gratuit — les 3 980 autres sont Pro.",
       quizBannerTitle: "Quiz d'1 minute du jour",
       quizBannerBadge: "5 par jour",
       quizBannerSub: "5 nouvelles questions par jour · 120 d'argot et de dialecte · 1 minute",
@@ -1300,20 +1318,20 @@
       proF5t: "Rejouer le quiz d'1 minute sans limite",
       proF5s: "Le quiz quotidien de 5 questions est toujours gratuit · Pro ajoute des manches illimitées",
       proLater: "Plus tard",
-      vocabBannerTitle: "Vocabulaire essentiel 5,000",
-      vocabBannerBadge: "500 gratuits",
-      vocabBannerSub: "25 sujets × 200 mots · 10 langues · flashcards",
-      vocabBrandSub: "Vocabulaire 5,000",
-      vocabTitle: "Vocabulaire coréen essentiel 5,000",
-      vocabIntro: "25 sujets × 200 mots de tous les jours · 500 gratuits · 4,500 Pro",
+      vocabBannerTitle: "Vocabulaire essentiel 6,000",
+      vocabBannerBadge: "700 gratuits",
+      vocabBannerSub: "35 sujets · 6,000 mots · 10 langues · flashcards",
+      vocabBrandSub: "Vocabulaire 6,000",
+      vocabTitle: "Vocabulaire coréen essentiel 6,000",
+      vocabIntro: "35 sujets · 700 gratuits · 5,300 Pro",
       vocabModeList: "📇 Liste des cartes",
       vocabModeFlash: "🃏 Flashcard",
       metaHintVocab: "Les 20 premiers mots de chaque sujet sont gratuits",
       catFreeVocab: "20 gratuits · 180 pro",
       lockVocabRow: "🔒 Débloquez ce mot avec MalPop Pro",
-      proNoteVocab: "Vocabulaire coréen essentiel : les 20 premiers mots de chacun des 25 sujets sont gratuits (500 gratuits) — les 4,500 autres sont Pro.",
-      proF6t: "Vocabulaire coréen essentiel 5,000",
-      proF6s: "20 premiers mots dans chaque sujet gratuits (500 gratuits) · débloquez les 4,500 autres",
+      proNoteVocab: "Vocabulaire coréen essentiel : les 20 premiers mots de chacun des 35 sujets sont gratuits (700 gratuits) — les 5,300 autres sont Pro.",
+      proF6t: "Vocabulaire coréen essentiel 6,000",
+      proF6s: "20 premiers mots dans chaque sujet gratuits (700 gratuits) · débloquez les 5,300 autres",
       countVocab: function (n) { return fmt({one:"{n} mot",other:"{n} mots"}, { n: n }); },
       vocabShowMore: "Afficher plus",
       vocabFlipHint: "Appuyez pour retourner",
@@ -1335,12 +1353,12 @@
     de: {
       docTitle: "MalPop Korean — Echtes Koreanisch & Dialekte lernen",
       heroTitle: "Sprich echtes Koreanisch,<br>Schluck für Schluck.",
-      heroSub: '3.000 Kernmuster · 1.000 Dialekte · 800 Survival-Sätze · Hangeul in 3 Min.',
+      heroSub: '4.000 Kernmuster · 1.000 Dialekte · 1.800 Survival-Sätze · Hangeul in 3 Min.',
       phonTitle: "Einfache Lautschrift",
       phonSample: "“bop moot-nah?” — englische Umschrift",
       tabDialects: "Dialekte (1.000)",
-      tabSurvival: 'Survival (800)',
-      tabPatterns: "Muster (3.000)",
+      tabSurvival: 'Survival (1.800)',
+      tabPatterns: "Muster (4.000)",
       tabCompare: 'Vergleichen (200)',
       metaHintDialect: "Tippe auf 🔊 zum Anhören",
       metaHintSurvival: "Die ersten 3 jeder Kategorie sind gratis",
@@ -1371,6 +1389,8 @@
       tipProBadge: "✨ PRO",
       tipLockHint: "Kultur-Tipp mit Pro freischalten",
       catFree: '3 gratis · 47 Pro',
+      catFreeFmt: function (f, p) { return f + ' gratis · ' + p + ' Pro'; },
+      catFreePatFmt: function (f, p) { return f + ' gratis · ' + p + ' Pro'; },
       toastPhonOn: "Einfache Lautschrift AN — lies es, wie es klingt",
       toastPhonOff: "Einfache Lautschrift AUS",
       toastNoAudio: "🔇 Hier gibt es kein Audio — lies es laut vor!",
@@ -1402,11 +1422,11 @@
       repLeft: function (left) { return fmt("Gratis-Wiederholungen heute übrig: {left}", { left: left }); },
       repAudioNote: "🔇 Hier gibt es kein Audio — lies laut vor und tippe auf Weiter.",
       proTitle: "Hol dir <span>Pro</span>",
-      proSub: "Schalte alle 3.000 Kernmuster frei, alle Survival-Sätze, alle Regionsvergleiche, alle Kultur-Tipps — und unbegrenzte 3×-Wiederholungen.",
-      proF0t: "3.000 Kernmuster (2.990 freigeschaltet)",
-      proF0s: "1. Muster jeder der 10 Kategorien gratis · die anderen 2.990 freischalten",
-      proF1t: 'Alle 800 Survival-Sätze',
-      proF1s: '3 gratis in jeder Kategorie · die anderen 752 freischalten',
+      proSub: "Schalte alle 4.000 Kernmuster frei, alle Survival-Sätze, alle Regionsvergleiche, alle Kultur-Tipps — und unbegrenzte 3×-Wiederholungen.",
+      proF0t: "4.000 Kernmuster (3.980 freigeschaltet)",
+      proF0s: "1. Muster jeder der 20 Kategorien gratis · die anderen 3.980 freischalten",
+      proF1t: 'Alle 1.800 Survival-Sätze',
+      proF1s: '3 gratis in jeder Kategorie · die anderen 1.702 freischalten',
       proF2t: 'Alle 200 Regionsvergleiche',
       proF2s: 'Sets #01–#03 sind gratis · die anderen 197 freischalten',
       proF3t: 'Alle 1.500 Kultur-Tipps',
@@ -1433,8 +1453,8 @@
       proNoteRepeat: "Du hast heute deine 3 Gratis-Wiederholungen verbraucht — mit Pro sind sie unbegrenzt.",
       proNoteCompare: 'Die Sets #04–#200 sind mit Pro enthalten. Gratis-Vorschau: #01–#03.',
       proNoteTip: "Dieser Kultur-Tipp ist mit Pro enthalten. Gratis-Vorschau: die ersten 3 Sets.",
-      proNoteSurvival: 'Survival: Die ersten 3 Sätze jeder Kategorie sind gratis — die anderen 752 sind Pro.',
-      proNotePatterns: "Kernmuster: Das 1. Muster jeder Kategorie ist gratis — die anderen 2.990 sind Pro.",
+      proNoteSurvival: 'Survival: Die ersten 3 Sätze jeder Kategorie sind gratis — die anderen 1.702 sind Pro.',
+      proNotePatterns: "Kernmuster: Das 1. Muster jeder Kategorie ist gratis — die anderen 3.980 sind Pro.",
       quizBannerTitle: "Das 1-Minuten-Quiz von heute",
       quizBannerBadge: "Täglich 5",
       quizBannerSub: "Jeden Tag 5 neue Fragen · 120 Slang- & Dialektfragen · 1 Minute",
@@ -1443,20 +1463,20 @@
       proF5t: "Unbegrenzt 1-Minuten-Quiz wiederholen",
       proF5s: "Das tägliche 5-Fragen-Quiz ist immer gratis · Pro schaltet unbegrenzte Übungsrunden frei",
       proLater: "Vielleicht später",
-      vocabBannerTitle: "Grundlegender Wortschatz 5,000",
-      vocabBannerBadge: "500 gratis",
-      vocabBannerSub: "25 Themen × 200 Wörter · 10 Sprachen · Lernkarten",
-      vocabBrandSub: "Vokabeln 5,000",
-      vocabTitle: "Grundlegender koreanischer Wortschatz 5,000",
-      vocabIntro: "25 Themen × 200 alltägliche Wörter · 500 kostenlos · 4,500 Pro",
+      vocabBannerTitle: "Grundlegender Wortschatz 6,000",
+      vocabBannerBadge: "700 gratis",
+      vocabBannerSub: "35 Themen · 6,000 Wörter · 10 Sprachen · Lernkarten",
+      vocabBrandSub: "Vokabeln 6,000",
+      vocabTitle: "Grundlegender koreanischer Wortschatz 6,000",
+      vocabIntro: "35 Themen · 700 kostenlos · 5,300 Pro",
       vocabModeList: "📇 Kartenliste",
       vocabModeFlash: "🃏 Karteikarte",
       metaHintVocab: "Die ersten 20 Wörter in jedem Thema sind kostenlos",
       catFreeVocab: "20 kostenlos · 180 pro",
       lockVocabRow: "🔒 Schalten Sie dieses Wort mit MalPop Pro frei",
-      proNoteVocab: "Grundlegender koreanischer Wortschatz: Die ersten 20 Wörter in jedem der 25 Themen sind kostenlos (500 kostenlos) – die anderen 4,500 sind Pro.",
-      proF6t: "Grundlegender koreanischer Wortschatz 5,000",
-      proF6s: "Die ersten 20 Wörter in jedem Thema kostenlos (500 kostenlos) · die anderen 4,500 freischalten",
+      proNoteVocab: "Grundlegender koreanischer Wortschatz: Die ersten 20 Wörter in jedem der 35 Themen sind kostenlos (700 kostenlos) – die anderen 5,300 sind Pro.",
+      proF6t: "Grundlegender koreanischer Wortschatz 6,000",
+      proF6s: "Die ersten 20 Wörter in jedem Thema kostenlos (700 kostenlos) · die anderen 5,300 freischalten",
       countVocab: function (n) { return fmt({one:"{n} Wort",other:"{n} Wörter"}, { n: n }); },
       vocabShowMore: "Mehr anzeigen",
       vocabFlipHint: "Zum Umdrehen tippen",
@@ -2220,24 +2240,6 @@
     Object.keys(KPALBUM_I18N[code]).forEach(function (key) { I18N[code][key] = KPALBUM_I18N[code][key]; });
   });
 
-  /* ───────── 📘 2027 Real Korean Workbook — optional $9.99 Gumroad bundle (98p PDF + 50 Flashcards) · 10 languages ─────────
-     The product name stays English (it is the title printed on the PDF cover); the detail line and the CTA are localized. */
-  var WORKBOOK_I18N = {
-    en: { wbTitle: '2027 Real Korean Workbook', wbSub: '(98p PDF + 50 Flashcards) — $9.99', wbCta: 'Get the Workbook →' },
-    ja: { wbTitle: '2027 Real Korean Workbook', wbSub: '（98ページ PDF + フラッシュカード50枚）— $9.99', wbCta: 'ワークブックを入手 →' },
-    zh: { wbTitle: '2027 Real Korean Workbook', wbSub: '（98 頁 PDF + 50 張字卡）— $9.99', wbCta: '取得工作簿 →' },
-    es: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF de 98 págs. + 50 tarjetas de memoria) — $9.99', wbCta: 'Consigue el Workbook →' },
-    id: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF 98 hlm + 50 kartu flash) — $9.99', wbCta: 'Dapatkan Workbook →' },
-    vi: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF 98 trang + 50 thẻ ghi nhớ) — $9.99', wbCta: 'Nhận Workbook →' },
-    th: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF 98 หน้า + แฟลชการ์ด 50 ใบ) — $9.99', wbCta: 'รับสมุดแบบฝึกหัด →' },
-    pt: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF de 98 pág. + 50 cartões de memória) — $9.99', wbCta: 'Obter o Workbook →' },
-    fr: { wbTitle: '2027 Real Korean Workbook', wbSub: '(PDF de 98 p. + 50 cartes mémo) — $9.99', wbCta: 'Obtenir le Workbook →' },
-    de: { wbTitle: '2027 Real Korean Workbook', wbSub: '(98-Seiten-PDF + 50 Lernkarten) — $9.99', wbCta: 'Workbook holen →' }
-  };
-  Object.keys(WORKBOOK_I18N).forEach(function (code) {
-    if (!I18N[code]) return;
-    Object.keys(WORKBOOK_I18N[code]).forEach(function (key) { I18N[code][key] = WORKBOOK_I18N[code][key]; });
-  });
 
   /* ───────── 👑 Korea Survival Kit — Pro Bonus: 12 must-have apps + emergency numbers (10 learner languages) ─────────
      The teaser (hook, app count, categories, emergency numbers) is always visible; download links + setup tips open with MalPop Pro.
@@ -3087,6 +3089,19 @@
   var catById = {}, survById = {};
   S.categories.forEach(function (c) { catById[c.id] = c; });
   S.items.forEach(function (it) { survById[it.id] = it; });
+  /* v3.1 — Survival 800 → 1,800: data-survival-ext3k.js (+1,000 phrases · 10 new categories × 100, first 3 of each free
+     → 78 SAMPLE / 1,722 PRO site-wide) is loaded right after data-survival.js and merged before anything renders. */
+  (function mergeSurvivalExt3() {
+    var E = window.MALPOP_KR_SURVIVAL_EXT3K;
+    if (!E || !E.categories || !E.items) return;
+    E.categories.forEach(function (c) { if (c && c.id && !catById[c.id]) { S.categories.push(c); catById[c.id] = c; } });
+    var added = 0;
+    E.items.forEach(function (it) {
+      if (it && it.id && !survById[it.id] && catById[it.category]) { S.items.push(it); survById[it.id] = it; added++; }
+    });
+    S.total = S.items.length; /* 800 → 1,800 */
+    S.extTotal = added;
+  })();
   var patCatById = {}, patById = {}, patOrder = {};
   var patReady = false, patLoading = false, patWaiters = [];
 
@@ -3114,6 +3129,31 @@
     P.extTotal = added;
     return added;
   }
+  /* v3.1 — Core Patterns 3,000 → 4,000: data-patterns-ext3k.js (+1,000 patterns · 10 new categories × 100,
+     1st pattern of each new category free → 20 SAMPLE / 3,980 PRO site-wide) is chained after ext2k. */
+  function mergePatternExt3() {
+    var E = window.MALPOP_KR_PATTERNS_EXT3K;
+    if (!E || !E.items || !P || P._ext3Merged) return 0;
+    P._ext3Merged = true;
+    var haveCat = {}, haveId = {};
+    P.categories.forEach(function (c) { haveCat[c.id] = true; });
+    P.items.forEach(function (it) { haveId[it.id] = true; });
+    (E.categories || []).forEach(function (c) {
+      if (c && c.id && !haveCat[c.id]) { P.categories.push(c); haveCat[c.id] = true; }
+    });
+    var added = 0;
+    E.items.forEach(function (it) {
+      if (it && it.id && !haveId[it.id] && haveCat[it.category]) {
+        P.items.push(it); haveId[it.id] = true; added++;
+      }
+    });
+    P.total = P.items.length;
+    var ex = 0;
+    P.items.forEach(function (it) { ex += (it.examples || []).length; });
+    P.exampleTotal = ex;
+    P.ext3Total = added;
+    return added;
+  }
   function initPatternData() {
     if (patReady || !P) return;
     patReady = true;
@@ -3134,30 +3174,40 @@
       var done = function () {
         patLoading = false;
         try { mergePatternExt(); } catch (e) { console.warn('[patterns-ext]', e); }
+        try { mergePatternExt3(); } catch (e) { console.warn('[patterns-ext3]', e); }
         initPatternData();
         var ws = patWaiters; patWaiters = [];
         ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[patterns]', e); } });
         document.dispatchEvent(new Event('malpop:patterns-ready'));
       };
-      if (window.MALPOP_KR_PATTERNS_EXT) { done(); return; }
+      var loadExt3 = function () {
+        if (window.MALPOP_KR_PATTERNS_EXT3K) { done(); return; }
+        var s3 = document.createElement('script');
+        s3.src = 'data-patterns-ext3k.js';
+        s3.async = true;
+        s3.onload = done;
+        s3.onerror = function () { console.warn('MalPop Korean: data-patterns-ext3k.js failed to load — showing 3,000 patterns'); done(); };
+        document.head.appendChild(s3);
+      };
+      if (window.MALPOP_KR_PATTERNS_EXT) { loadExt3(); return; }
       var sx = document.createElement('script');
       sx.src = 'data-patterns-ext2k.js';
       sx.async = true;
-      sx.onload = done;
-      sx.onerror = function () { console.warn('MalPop Korean: data-patterns-ext2k.js failed to load — showing 1,000 patterns'); done(); };
+      sx.onload = loadExt3;
+      sx.onerror = function () { console.warn('MalPop Korean: data-patterns-ext2k.js failed to load — showing 1,000 patterns'); loadExt3(); };
       document.head.appendChild(sx);
     };
     sc.onerror = function () { patLoading = false; console.error('MalPop Korean: data-patterns.js failed to load'); };
     document.head.appendChild(sc);
   }
-  /* v3.0 — 📚 Essential Korean Vocabulary 3,000 → 5,000.
+  /* v3.0 — 📚 Essential Korean Vocabulary 3,000 → 5,000 → 6,000 (v3.1 ext3k).
      data-vocab.js (15 topics × 200 = 3,000) loads first; the lazy extension pack data-vocab-ext2k.js
      (10 new topics × 200 = 2,000) is chained right after it and merged BEFORE anything renders or the
      search index builds, so the first page load stays untouched (both files are requested only when the
      📚 Vocab banner opens, the 🔍 Search starts, or 🎧 Hands-Free needs the Vocab queue). */
   var V = null;
   var vocCatById = {}, vocById = {};
-  var vocReady = false, vocLoading = false, vocExtReady = false, vocWaiters = [];
+  var vocReady = false, vocLoading = false, vocExtReady = false, vocExt3Ready = false, vocWaiters = [];
   function initVocabData() {
     if (!V) return;
     V.topics.forEach(function (tp) { vocCatById[tp.id] = tp; });
@@ -3175,6 +3225,22 @@
     V.exampleTotal = V.items.length; /* 3,000 → 5,000 */
     V.extTotal = added;
     vocExtReady = true;
+    return true;
+  }
+  /* v3.1 — 📚 Essential Korean Vocabulary 5,000 → 6,000: data-vocab-ext3k.js (+1,000 words · 10 new topics × 100,
+     first 20 words of each new topic free → 700 SAMPLE / 5,300 PRO site-wide) is chained after ext2k. */
+  function mergeVocabExt3() {
+    if (vocExt3Ready || !V) return false;
+    var E = window.MALPOP_KR_VOCAB_EXT3K;
+    if (!E || !E.topics || !E.items) return false;
+    E.topics.forEach(function (tp) { if (!vocCatById[tp.id]) { V.topics.push(tp); vocCatById[tp.id] = tp; } });
+    var added = 0;
+    E.items.forEach(function (it) { if (!vocById[it.id]) { V.items.push(it); vocById[it.id] = it; added++; } });
+    V.total = V.items.length; /* 5,000 → 6,000 */
+    V.freeTotal = V.items.filter(function (it) { return !!it.free; }).length; /* 500 → 700 */
+    V.exampleTotal = V.items.length; /* 5,000 → 6,000 */
+    V.ext3Total = added;
+    vocExt3Ready = true;
     return true;
   }
   function finishVocabLoad() {
@@ -3195,12 +3261,21 @@
     sc.onload = function () {
       V = window.MALPOP_KR_VOCAB;
       initVocabData();
-      /* chain the 2,000-word extension pack (10 new topics) before declaring the Vocab data ready */
+      /* chain the 2,000-word extension pack (10 new topics) and then the +1,000 ext3k pack (10 more topics) before declaring the Vocab data ready */
+      var loadExt3 = function () {
+        if (window.MALPOP_KR_VOCAB_EXT3K) { mergeVocabExt3(); finishVocabLoad(); return; }
+        var s3 = document.createElement('script');
+        s3.src = 'data-vocab-ext3k.js';
+        s3.async = true;
+        s3.onload = function () { mergeVocabExt3(); finishVocabLoad(); };
+        s3.onerror = function () { console.warn('MalPop Korean: data-vocab-ext3k.js failed to load — showing 5,000 words'); finishVocabLoad(); };
+        document.head.appendChild(s3);
+      };
       var sx = document.createElement('script');
       sx.src = 'data-vocab-ext2k.js';
       sx.async = true;
-      sx.onload = function () { mergeVocabExt(); finishVocabLoad(); };
-      sx.onerror = function () { console.warn('MalPop Korean: data-vocab-ext2k.js failed to load — showing 3,000 words'); finishVocabLoad(); };
+      sx.onload = function () { mergeVocabExt(); loadExt3(); };
+      sx.onerror = function () { console.warn('MalPop Korean: data-vocab-ext2k.js failed to load — showing 3,000 words'); loadExt3(); };
       document.head.appendChild(sx);
     };
     sc.onerror = function () { vocLoading = false; console.error('MalPop Korean: data-vocab.js failed to load'); };
@@ -3473,13 +3548,24 @@
     '</article>';
   }
 
+  function catFreeLabel(freeN, proN) {
+    var fn = I18N[lang] && I18N[lang].catFreeFmt;
+    if (typeof fn === 'function') return fn(freeN, proN);
+    return freeN + ' free · ' + proN + ' pro';
+  }
+  function catFreePatLabel(freeN, proN) {
+    var fn = I18N[lang] && I18N[lang].catFreePatFmt;
+    if (typeof fn === 'function') return fn(freeN, proN);
+    return freeN + ' free · ' + proN + ' pro';
+  }
   function renderSurvival() {
     var c = catById[catFilter];
+    var items = S.items.filter(function (it) { return it.category === c.id; });
+    var freeN = items.filter(function (it) { return !!it.free; }).length;
     $('#catBanner').innerHTML =
       '<div class="cat-ico tint-' + c.tint + '">' + c.icon + '</div>' +
       '<div class="cat-txt"><b>' + esc(catName(c)) + '</b><small>' + esc(catTagline(c)) + '</small></div>' +
-      '<span class="cat-free">' + esc(t('catFree')) + '</span>';
-    var items = S.items.filter(function (it) { return it.category === c.id; });
+      '<span class="cat-free">' + esc(catFreeLabel(freeN, items.length - freeN)) + '</span>';
     $('#survivalList').innerHTML = slicePage('survival', items).map(survCardHTML).join('');
     $('#survivalCount').textContent = tFn('countExpr', items.length);
     updateMore('survival', items.length);
@@ -3616,11 +3702,12 @@
     if (!patReady) return;
     var c = patCatById[patCatFilter];
     patOrder[c.id] = 0;
+    var items = P.items.filter(function (it) { return it.category === c.id; });
+    var freeN = items.filter(function (it) { return !!it.free; }).length;
     $('#patternBanner').innerHTML =
       '<div class="cat-ico tint-' + c.tint + '">' + c.icon + '</div>' +
       '<div class="cat-txt"><b>' + esc(patCatName(c)) + '</b><small>' + esc(patCatTagline(c)) + '</small></div>' +
-      '<span class="cat-free">' + esc(t('catFreePatterns')) + '</span>';
-    var items = P.items.filter(function (it) { return it.category === c.id; });
+      '<span class="cat-free">' + esc(catFreePatLabel(freeN, items.length - freeN)) + '</span>';
     var shown = items.slice(0, patLimit);
     var html = shown.map(patternCardHTML).join('');
     if (items.length > shown.length) {
@@ -3740,7 +3827,7 @@
      · 3D flip: .vc-flash-inner turns rotateY(180deg) (CSS perspective + backface-visibility) on tap/Space.
      · Swipe: pointer/touch drag on the card — left = "Still confused" (auto-adds v:<id> to the 🔁 Review Notebook via SRS),
        right = "Got it!" → next card. Keyboard ← / → do the same, Space flips.
-     · Shuffle: seeded Fisher–Yates order over the active filter (all 5,000 or one topic 200).
+     · Shuffle: seeded Fisher–Yates order over the active filter (all 6,000 or one topic).
      · Auto-play: speaks the Korean word (ko-KR 1.0x), flips to the meaning, then advances (Hands-Free chain).
        The 🎧 Hands-Free button opens the full Hands-Free Radio on the current Vocab filter. */
   function vocShuffleOrder(n, seedExtra) {
@@ -4305,7 +4392,7 @@
      Natural Korean voice (speech tool · ko-kr-assistant-3 · 24 kHz mono 48 kbps · loudnorm −16 LUFS ·
      silence-trimmed 20/60 ms) for the free SAMPLE cards that had no bundled MP3:
        🎯 Real-Life Korean 570 SAMPLE 30 (rl-001 … rl-480) · 🛟 Survival 800 free 48 (3 per category) ·
-       🔁 Core Patterns free 10 × 2 examples (18 unique) · 📚 Vocab 5,000 first word + example of all 25 topics (50).
+       🔁 Core Patterns free 20 × examples · 📚 Vocab 6,000 first word + example of all 35 topics (70).
      Keyed by the exact Korean text shown on the card (data-speak): MP3 first at 1.0x / 0.8x / 0.75x
      (playbackRate, pitch preserved), and the existing playClip error path falls back to the TTS chain.
      Untouched: the 749 pre-existing MP3s (assets/audio/ 624 + audio/ 15 + kpop-album 100 + vocab-songs 10). */
@@ -6333,7 +6420,7 @@
      Data: data-connectors-100.js (window.MALPOP_KR_CONNECTORS) — lazy-loaded the first time the 🔗 Glue Words tab opens.
      5 categories × 20 = 100 (15 SAMPLE / 85 PRO). Every card: one-line plain meaning + one real example +
      🔊 1.0x · 🐢 0.8x · 🔁 3× Loop · 🔖 Bookmark · ＋ Review (SRS 1·3·7·14 · key 'conn:<id>'). TTS only (no MP3).
-     Indexed in 🔍 Global Search (→ 13,000 after Real-Life 570) and queued in 🎧 Hands-Free Radio. */
+     Indexed in 🔍 Global Search (→ 16,000 after Vocab/Patterns/Survival +3,000) and queued in 🎧 Hands-Free Radio. */
   var CN = null;
   var connReady = false, connLoading = false, connWaiters = [];
   var CONN_CATS = ['connector', 'adverb', 'particle', 'filler', 'pair'];
@@ -6457,7 +6544,7 @@
      SAMPLE: first 5 lines of every category (30) · the other 540 unlock with MalPop Pro.
      Each card: 🔊 1.0x · 🐢 0.8x · 🔁 3× Loop · 🔖 Bookmark · ＋ Review (SRS 1·3·7·14 · key 'rl:<id>')
      + 💡 When to say it tip. No MP3 — TTS only (Web Speech ko-KR). Indexed in 🔍 Global Search
-     (13,000 total) and queued in 🎧 Hands-Free Radio. */
+     (16,000 total) and queued in 🎧 Hands-Free Radio. */
   var RL = null;
   var rlReady = false, rlLoading = false, rlWaiters = [];
   var RL_CATS = ['home', 'bank', 'order', 'call', 'repair', 'neighbor'];

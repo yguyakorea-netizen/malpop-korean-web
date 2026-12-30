@@ -10,7 +10,7 @@ tap-to-listen clip/TTS buttons · one-tap jump-to-tab), lazy index build (0 befo
 Cinema 630 (K-Noir 30) · K-Pop fan 100 · K-Pop Mini-Album 100 (titles / key phrases / lyrics) ·
 Tone 300 forms · Places 20 · K-Food 20) and real queries (밥 / hello / busan / romanization bap /
 one query per dataset / per-language meanings), zero horizontal overflow at 390px mobile &
-1280px desktop (& 320px), plus existing Naver meta · Gumroad banner · Klook links · 11 tabs intact.
+1280px desktop (& 320px), plus existing Naver meta · Gumroad banner removed · Klook links · 11 tabs intact.
 Captures desktop + mobile screenshots and stitches them into
 downloads/korean-malpop-search-live-2026-12-28.png.
 
@@ -85,7 +85,7 @@ def main():
         page.wait_for_selector('#dialectList .card', timeout=30000)
         page.wait_for_timeout(300)
 
-        # ── Existing site intact (Naver tag · Gumroad · Klook · 11 tabs · datasets) ──
+        # ── Existing site intact (Naver tag · Gumroad removed · Klook · 11 tabs · datasets) ──
         base = page.evaluate('''() => {
             const q = (s, a) => { const el = document.querySelector(s); return el ? (el.getAttribute(a) || '') : null; };
             return {
@@ -93,6 +93,7 @@ def main():
                 naver: q('meta[name="naver-site-verification"]', 'content'),
                 canonical: q('link[rel="canonical"]', 'href'),
                 workbook: q('#workbookBanner', 'href'),
+                workbookGone: !document.querySelector('#workbookBanner') && !document.querySelector('.wb-entry'),
                 klook: document.querySelectorAll('a[data-affiliate="klook"][href="https://saleinfo.co.kr/rO5HgH"]').length,
                 tabs: Array.from(document.querySelectorAll('.mode-tab')).map(e => e.textContent.trim()),
                 D: (window.MALPOP_KR_DIALECTS || {}).total,
@@ -105,7 +106,7 @@ def main():
             };
         }''')
         check('Existing Naver verification meta intact', base['naver'] == '595590c019b4dd6a0d170fb44a1024c927a3abca', base['naver'])
-        check('Existing canonical + Gumroad workbook banner intact', base['canonical'] == 'https://korean.malpop.com/' and base['workbook'] == 'https://malpopkorean.gumroad.com/l/2027-real-korean-workbook', (base['canonical'], base['workbook']))
+        check('Existing canonical + workbook/Gumroad banner removed', base['canonical'] == 'https://korean.malpop.com/' and base['workbook'] is None and base['workbookGone'] is True, (base['canonical'], base['workbook']))
         check('Existing 11 mode tabs intact (Dialects·Survival·Patterns·Compare·Hangul·Slang·Cinema·K-Pop·Tone·Places·K-Food)',
               len(base['tabs']) == 11 and 'Dialects (1,000)' in base['tabs'] and 'Survival (800)' in base['tabs'] and 'Cinema (630)' in base['tabs']
               and 'K-Pop (100)' in base['tabs'] and any('Tone (100)' in x for x in base['tabs']) and any('Places (20)' in x for x in base['tabs']) and any('K-Food (20)' in x for x in base['tabs']), base['tabs'])
