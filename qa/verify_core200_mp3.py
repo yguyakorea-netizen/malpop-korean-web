@@ -11,7 +11,7 @@ Total repo MP3: 1,095 (895 preserved: 749 legacy + 146 audio/sample + 200 audio/
 Checks (LOCAL working copy or LIVE https://korean.malpop.com/):
   A. repo: 1,095 MP3 total · 749 legacy untouched · sample 146 · core200 200 · CORE_AUDIO_MAP 200 keys (disjoint from 146)
   B. HTTP: all 200 core200 MP3 → 200 · byte size = qa/core200_mp3_manifest.json · legacy/ sample spot checks 200
-  C. bridge: _coreAudio().count == 200 · base audio/core200/ · _sampleAudio().count == 146 · app.js?v=20261231b2pro4500
+  C. bridge: _coreAudio().count == 200 · base audio/core200/ · _sampleAudio().count == 146 · app.js?v=20261231b2pro5500
   D. speak 1.0x / 0.8x / 0.75x on new Real-Life · Survival · Pattern texts → <audio> audio/core200/<id>.mp3 (0 TTS)
      · unmapped text → TTS · aborted core clip → TTS fallback
   E. guest Pro locks intact (Real-Life 570 · 5 sample unlocked / 7 locked on page 1) · VIP unlocked UI clicks:
@@ -30,7 +30,7 @@ OUTDIR = os.path.join(HERE, 'out')
 SHOTS = os.path.join(OUTDIR, 'core200-mp3')
 MANIFEST = os.path.join(HERE, 'core200_mp3_manifest.json')
 DEFAULT_OUT = '/workspace/downloads/korean-core200-mp3-live-2026-12-30.png'
-VER = '20261231b2pro4500'
+VER = '20261231b2pro5500'
 LIVE = 'https://korean.malpop.com/'
 
 results = []
