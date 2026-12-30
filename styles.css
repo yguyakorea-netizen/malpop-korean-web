@@ -135,8 +135,8 @@ main { padding: 0 16px 42px; }
 .tip-box { margin-top: 8px; display: flex; gap: 7px; align-items: flex-start; background: #FFF9EC; border: 1px dashed var(--sand-line); border-radius: 14px; padding: 8px 10px; }
 .tip-tag { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .07em; color: var(--sand-ink); background: var(--sand); padding: 2px 6px; border-radius: 6px; margin-top: 1px; line-height: 1.35; white-space: nowrap; }
 .tip-box p { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); font-weight: 500; }
-.actions { display: flex; gap: 6px; margin-top: 11px; }
-.act { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 10px 4px; min-height: 44px; border-radius: 13px; font-size: 12px; font-weight: 800; letter-spacing: -.02em; white-space: normal; line-height: 1.15; text-align: center; overflow-wrap: anywhere; transition: transform .12s; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+.act { flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 10px 4px; min-height: 44px; border-radius: 13px; font-size: 12px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; line-height: 1.15; text-align: center; transition: transform .12s; }
 .act:active { transform: scale(.97); }
 .act-primary { background: var(--coral-btn); color: #fff; box-shadow: 0 8px 16px -10px rgba(196,59,38,.9); }
 .act-soft { background: var(--coral-soft); color: var(--coral-d); }
@@ -1415,7 +1415,7 @@ body.admob-on.hf-open .toast { bottom: 240px; }
 .parity-en { margin-top: 3px; font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.4; }
 .parity-tip { margin-top: 9px; }
 .parity-acts { flex-wrap: wrap; gap: 6px; }
-.parity-acts .act { flex: 1 1 calc(32% - 4px); }
+.parity-acts .act { flex: 1 1 auto; }
 .parity-bm { background: #EAF1FB; color: #1F5FA8; }
 .parity-bm.is-on { background: var(--mint); color: var(--mint-ink); }
 .parity-loop.is-playing { background: var(--coral-btn); color: #fff; }
