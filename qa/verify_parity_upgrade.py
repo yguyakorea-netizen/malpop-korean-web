@@ -185,8 +185,8 @@ def main():
         check('14 mode tabs + 10 language chips', len(head['tabs']) == 14 and head['langBtns'] == 10, (len(head['tabs']), head['langBtns']))
         check('new tab buttons: business · humor · literal (in order after kfood)',
               head['tabs'][11:] == ['business', 'humor', 'literal'] and head['tabs'][10] == 'kfood', head['tabs'])
-        check('new tab labels EN: 💼 Business (140) · 😂 Humor (300) · 🔄 Natural (200)',
-              head['tabTxt'][11:14] == ['💼 Business (140)', '😂 Humor (300)', '🔄 Natural (200)'], head['tabTxt'][11:14])
+        check('new tab labels EN: 💼 Business (140) · 😂 Humor (300) · 🔄 Literal→Natural (200)',
+              head['tabTxt'][11:14] == ['💼 Business (140)', '😂 Humor (300)', '🔄 Literal→Natural (200)'], head['tabTxt'][11:14])
         check('quest widget · Review button · Tone Lab button intact', head['quest'] and head['srsBtn'] and head['toneLabBtn'], (head['quest'], head['srsBtn'], head['toneLabBtn']))
         check('no horizontal overflow 1280 initial', overflow(pg)['sw'] <= 1280, overflow(pg))
         ls0 = pg.evaluate("() => localStorage.getItem('malpop_kr_bookmarks_v1')")
