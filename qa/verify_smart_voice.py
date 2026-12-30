@@ -141,7 +141,7 @@ def run(live=False, report_name='report-smart-voice.txt'):
     sync_playwright = load_playwright()
     srv = None
     if live:
-        base = LIVE + '?v=20261231b2pro3500'
+        base = LIVE + '?v=20261231b2pro4500'
     else:
         srv, port = start_server()
         base = 'http://127.0.0.1:%d/index.html' % port
@@ -255,7 +255,7 @@ def run(live=False, report_name='report-smart-voice.txt'):
             if live:
                 c2 = b.new_context()
                 p2 = c2.new_page()
-                p2.goto(LIVE + 'app.js?v=20261231b2pro3500', wait_until='load')
+                p2.goto(LIVE + 'app.js?v=20261231b2pro4500', wait_until='load')
                 txt = p2.evaluate('() => document.body.innerText')
                 check('L1 live app.js has smart voice picker', 'voiceQuality' in txt and 'pickVoice' in txt, len(txt))
                 c2.close()
