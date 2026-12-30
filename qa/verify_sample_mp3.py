@@ -24,7 +24,7 @@ OUTDIR = os.path.join(HERE, 'out')
 SHOTS = os.path.join(OUTDIR, 'sample-mp3')
 MANIFEST = os.path.join(HERE, 'sample_mp3_manifest.json')
 DEFAULT_OUT = '/workspace/downloads/korean-sample-mp3-live-2026-12-30.png'
-VER = '20261230-16k'
+VER = '20261230-core200'
 
 results = []
 
@@ -116,10 +116,10 @@ def main():
         tracked = subprocess.run(['git', 'ls-files', '*.mp3'], cwd=REPO, capture_output=True, text=True).stdout.split('\n')
         untracked = subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', '*.mp3'], cwd=REPO, capture_output=True, text=True).stdout.split('\n')
         all_mp3 = [t for t in tracked + untracked if t.strip()]
-        legacy = [t for t in all_mp3 if not t.startswith('audio/sample/')]
+        legacy = [t for t in all_mp3 if not t.startswith('audio/sample/') and not t.startswith('audio/core200/')]
         on_disk_sample = [f for f in os.listdir(os.path.join(REPO, 'audio', 'sample')) if f.endswith('.mp3')]
         diff = subprocess.run(['git', 'diff', '--name-status', 'HEAD', '--', '*.mp3'], cwd=REPO, capture_output=True, text=True).stdout.strip()
-        check('repo: 749 pre-existing MP3 untouched (0 modified/deleted in git diff) · +146 new audio/sample/*.mp3',
+        check('repo: 749 pre-existing MP3 untouched (0 modified/deleted in git diff) · +146 audio/sample/*.mp3 (core200 excluded)',
               len(legacy) == 749 and len(on_disk_sample) == 146 and diff == '', (len(legacy), len(on_disk_sample), diff[:120]))
 
     httpd = None

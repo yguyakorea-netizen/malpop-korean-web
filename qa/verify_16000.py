@@ -167,14 +167,17 @@ def main():
     mp3_all = glob.glob(os.path.join(REPO, '**', '*.mp3'), recursive=True)
     mp3_audio = glob.glob(os.path.join(REPO, 'audio', '**', '*.mp3'), recursive=True)
     mp3_sample = glob.glob(os.path.join(REPO, 'audio', 'sample', '*.mp3'))
-    check('repo: 895 MP3 total (audio/ 271 incl. sample 146 + assets 624) — original 895 preserved', len(mp3_all) == 895 and len(mp3_audio) == 271 and len(mp3_sample) == 146,
-          (len(mp3_all), len(mp3_audio), len(mp3_sample)))
+    mp3_core = glob.glob(os.path.join(REPO, 'audio', 'core200', '*.mp3'))
+    check('repo: 1,095 MP3 total (audio/ 471 = sample 146 + core200 200 + 125, assets 624) — original 895 preserved + 200 core',
+          len(mp3_all) == 1095 and len(mp3_audio) == 471 and len(mp3_sample) == 146 and len(mp3_core) == 200,
+          (len(mp3_all), len(mp3_audio), len(mp3_sample), len(mp3_core)))
     try:
         st = subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', 'audio', 'assets/audio'], cwd=REPO, capture_output=True, text=True).stdout.strip()
         st2 = subprocess.run(['git', 'status', '--short', '--', 'audio', 'assets/audio'], cwd=REPO, capture_output=True, text=True).stdout.strip()
+        st2 = '\n'.join(l for l in st2.splitlines() if 'audio/core200/' not in l).strip()
     except Exception:  # noqa: BLE001
         st = st2 = ''
-    check('repo: git diff/status — 0 audio/ asset MP3 modified or added', st == '' and st2 == '', (st[:80], st2[:80]))
+    check('repo: git diff/status — 0 legacy audio/ asset MP3 modified (new audio/core200/ additions allowed)', st == '' and st2 == '', (st[:80], st2[:80]))
 
     for fn in ('index.html', 'app.js', 'styles.css', 'manifest.json'):
         try:
@@ -251,7 +254,7 @@ def main():
         check('index.html: 0 gumroad / workbook / wb-entry / wb-strip / 워크북', all(t not in raw.lower() for t in ('gumroad', 'workbookbanner', 'workbook_i18n', 'wb-entry', 'wb-strip', '워크북')),
               [t for t in ('gumroad', 'workbookbanner', 'workbook_i18n', 'wb-entry', 'wb-strip', '워크북') if t in raw.lower()])
 
-        appjs = pg.request.get(url.rstrip('/') + '/app.js?v=20261230-16k').text()
+        appjs = pg.request.get(url.rstrip('/') + '/app.js?v=20261230-core200').text()
         cssjs = pg.request.get(url.rstrip('/') + '/styles.css').text()
         check('app.js: 0 WORKBOOK_I18N / gumroad / wb- · smart voice pickVoice kept · mergeVocabExt3/mergePatternExt3/mergeSurvivalExt3 present',
               all(t not in appjs for t in ('WORKBOOK_I18N', 'gumroad', 'wb-entry', 'wb-strip')) and 'function pickVoice(' in appjs
@@ -625,6 +628,8 @@ def main():
         # ── 8) MP3 · smart voice · privacy ──
         sa = pg.evaluate("() => { try { return window.__malpopKr._sampleAudio(); } catch (e) { return { count: -1 }; } }")
         check('sample audio bridge intact: _sampleAudio().count == 146 · base audio/sample/', sa.get('count') == 146 and sa.get('base') == 'audio/sample/', sa.get('count'))
+        ca = pg.evaluate("() => { try { return window.__malpopKr._coreAudio(); } catch (e) { return { count: -1 }; } }")
+        check('core audio bridge intact: _coreAudio().count == 200 · base audio/core200/', ca.get('count') == 200 and ca.get('base') == 'audio/core200/', ca.get('count'))
         spot = ['audio/sample/rl-001.mp3', 'audio/sample/sv-cafe-01.mp3', 'audio/sample/voc-greet-01.mp3', 'audio/set1-seoul.mp3', 'audio/vocab-songs/vocab-01.mp3']
         bad_http = []
         for s in spot:
