@@ -1605,6 +1605,9 @@ body.admob-on.hf-open .toast { bottom: 240px; }
   }
   .tabs-wrap.is-compact .mode-tab.is-active { background: var(--ink); border-color: var(--ink); color: var(--bg); box-shadow: none; }
   .tabs-wrap.is-compact .mode-tab.is-active .tab-n { color: var(--bg); opacity: .82; }
+  .tabs-wrap.is-compact { animation: tabsBarIn .18s ease-out; }
+  @keyframes tabsBarIn { from { transform: translate(-50%, -100%); opacity: .5; } to { transform: translate(-50%, 0); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .tabs-wrap.is-compact { animation: none; } }
 }
 
 /* Small touch targets — invisible hit-area extension (visuals unchanged) */

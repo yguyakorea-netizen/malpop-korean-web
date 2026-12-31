@@ -53,8 +53,9 @@
     var y = scrollTop();
     if (!on) {
       measure();
-      if (y >= wrapTop - 1) setCompact(true);
-    } else if (y < wrapTop - 1) {
+      /* only once the full grid has scrolled completely out of view — so no blank gap ever shows under the bar */
+      if (y >= wrapTop + wrapH - 1) setCompact(true);
+    } else if (y < wrapTop + wrapH - 1) {
       setCompact(false);
     }
   }
