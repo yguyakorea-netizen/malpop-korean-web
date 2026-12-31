@@ -39,6 +39,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="styles.css?v=20261231ux">
 <link rel="stylesheet" href="quiz.css">
+<link rel="stylesheet" href="stamp.css?v=20261231">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
 (function () {
@@ -1179,5 +1180,32 @@ document.documentElement.className += ' js';
 </script>
 <script src="quiz-engine.js"></script>
 <script src="tab-polish.js?v=20261231ux" defer></script>
+<!-- ✨ MalPop Passport Stamp (Daily Passport Stamp) — listen to one line a day → a quiet orange stamp (localStorage · 0 cost) -->
+<script>
+window.MALPOP_STAMP_CFG = {
+  anchor: '#questBar',
+  hostInset: true,
+  storageKey: 'malpop_passport_stamp_v1',
+  brand: 'MALPOP',
+  eyebrow: 'MALPOP · PASSPORT',
+  sealBottom: 'KOREA',
+  title: 'Passport Stamp',
+  totalLabel: 'Total',
+  todayDone: 'Today · Done',
+  todayPending: 'Today · 1 min',
+  hintDone: "Today's stamp is in your passport.",
+  hintPending: "Listen to one line to earn today's stamp.",
+  weekAria: 'Last 7 days of stamps',
+  weekdays: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+  dayDoneTitle: 'stamped',
+  dayPendingTitle: 'open',
+  cardAria: 'MalPop Passport Stamp',
+  sealAriaDone: "Today's stamp is stamped",
+  sealAriaPending: "Today's stamp is waiting",
+  weeklyDropUrl: null,
+  weeklyDropLabel: "This week's drop"
+};
+</script>
+<script src="stamp.js?v=20261231" defer></script>
 </body>
 </html>
