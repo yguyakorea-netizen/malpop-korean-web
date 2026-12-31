@@ -1563,3 +1563,52 @@ body.admob-on.hf-open .toast { bottom: 240px; }
   }
   .pills > * { scroll-snap-align: start; }
 }
+
+/* ═════════════ 2026-12-31 mobile scroll readability — tall tab grid scrolls away, slim tab strip sticks ═════════════
+   Before: on a phone the 3–5 row sticky tab grid stayed pinned at the top while scrolling (176–329px = 21–39% of an 844px
+   screen), so the sentence you were reading sat behind it and the top of the scrolled content could never be seen.
+   Now (<900px): the full grid stays in the page flow and scrolls away with the page; once it passes the top, scroll-tabs.js
+   swaps in a single-row, swipeable tab strip (40px chips / ~56px bar) that keeps the active tab centred.
+   Desktop (>=900px) keeps the original sticky grid untouched. */
+@media (max-width: 899px) {
+  .tabs-wrap { position: static; }
+  .tabs-spacer { display: block; width: 100%; pointer-events: none; }
+  .tabs-wrap.is-compact {
+    position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 430px; z-index: 30;
+    background: var(--bg);
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 0 6px 16px;
+    box-shadow: 0 1px 0 var(--line), 0 12px 20px -18px rgba(21, 36, 63, .5);
+  }
+  .tabs-wrap.is-compact .mode-tabs {
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
+    background: transparent; border-radius: 0; box-shadow: none;
+    padding: 1px 26px 1px 0;
+    overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), rgba(0, 0, 0, 0) 100%);
+  }
+  .tabs-wrap.is-compact .mode-tabs::-webkit-scrollbar { display: none; }
+  .tabs-wrap.is-compact .mode-tab {
+    flex: 0 0 auto; scroll-snap-align: center;
+    min-height: 40px; padding: 4px 13px;
+    flex-direction: row; flex-wrap: nowrap;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
+    font-size: 12px; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap;
+    color: var(--ink-2); box-shadow: none;
+  }
+  .tabs-wrap.is-compact .mode-tab .tab-lbl { display: inline; }
+  .tabs-wrap.is-compact .mode-tab .tab-n {
+    display: inline; margin-left: .35em; margin-top: 0;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0; color: var(--ink-3);
+  }
+  .tabs-wrap.is-compact .mode-tab.is-active { background: var(--ink); border-color: var(--ink); color: var(--bg); box-shadow: none; }
+  .tabs-wrap.is-compact .mode-tab.is-active .tab-n { color: var(--bg); opacity: .82; }
+}
+
+/* Small touch targets — invisible hit-area extension (visuals unchanged) */
+.wp-back { position: relative; }
+.wp-back::after { content: ""; position: absolute; inset: -8px -6px; }
+.switch::after { content: ""; position: absolute; inset: -7px 0; }
+.pst-card .pst-share { min-height: 40px; }
