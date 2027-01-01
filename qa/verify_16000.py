@@ -254,7 +254,7 @@ def main():
         check('index.html: 0 gumroad / workbook / wb-entry / wb-strip / 워크북', all(t not in raw.lower() for t in ('gumroad', 'workbookbanner', 'workbook_i18n', 'wb-entry', 'wb-strip', '워크북')),
               [t for t in ('gumroad', 'workbookbanner', 'workbook_i18n', 'wb-entry', 'wb-strip', '워크북') if t in raw.lower()])
 
-        appjs = pg.request.get(url.rstrip('/') + '/app.js?v=20270101b2pro11433').text()
+        appjs = pg.request.get(url.rstrip('/') + '/app.js?v=20270101b2pro12433').text()
         cssjs = pg.request.get(url.rstrip('/') + '/styles.css').text()
         check('app.js: 0 WORKBOOK_I18N / gumroad / wb- · smart voice pickVoice kept · mergeVocabExt3/mergePatternExt3/mergeSurvivalExt3 present',
               all(t not in appjs for t in ('WORKBOOK_I18N', 'gumroad', 'wb-entry', 'wb-strip')) and 'function pickVoice(' in appjs
