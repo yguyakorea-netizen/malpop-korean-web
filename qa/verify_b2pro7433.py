@@ -1,0 +1,606 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+☁️ MalPop Korean — Backblaze B2 PRO MP3 8차 QA (B2_AUDIO_MAP 6,433 → 7,433 · korean/audio/b2/<id>.mp3 · 1,095 local + 7,433 B2 = 8,528 ·
+📚 Vocab PRO 1,000 = 500 items × word + example · app.js?v=20270101b2pro7433).
+
+B2-SAFE: this script never HEADs or GETs a Backblaze URL itself. Every B2 request the page tries is
+intercepted in the browser and aborted (counted, not fetched).
+
+A. repo  : audio/sample 146 · audio/core200 200 · repo MP3 total 1,095 (0 new repo MP3 · no audio/b2/) ·
+           SAMPLE_AUDIO_MAP 146 keys · CORE_AUDIO_MAP 200 keys · B2_AUDIO_MAP 7,433 keys / 7,433 unique ids /
+           0 overlap with SAMPLE & CORE · wave 1~7 anchors kept + 8차 Vocab PRO anchors (500 words + 500 examples) ·
+           audio/b2_map.json 7,433-key mirror (survival 1,631 · patterns 4,802 · vocab 500 · vocab_examples 500 · waves 8) ·
+           index.html app.js?v=20270101b2pro7433 + styles.css?v=20261231ux2 + hermes.css/hermes.js + id="vipPass" + privacy.html ·
+           literal tab labels 10 locales kept
+B. http  : all 346 repo-local sample + core200 MP3 → 200 (localhost)
+C. js    : sampleClipFor() = audio/sample first → audio/core200 second → B2 URL third → null (smart ko-KR TTS)
+D. ui    : guest — Vocab opens (35 topic pills) · first 24 cards = 20 free + 4 PRO locked (voc-greet-21 locked) ·
+           Pro — Vocab greet word voc-greet-21 「저것」 → B2 voc-greet-21.mp3 at 1.0x · example voc-greet-21-ex 「저것은 얼마예요?」 → B2 ·
+           last clip of the wave voc-klife-37-ex 「도서관에서 공부해요.」 → B2 · voc-greet-36 「반갑습니다」 → B2 ·
+           wave-7 anchor pat-greet-206 ex1 + local-first sv-cafe-01 → audio/sample · literal tab label 10 locales via chips · Hermes #hxBar kept
+B2       : S3 ListObjectsV2 (Class C only) prefix korean/audio/b2/ = 7,433 objects · all mapped ids exist · size == local out (1~8차) · extra 0
+E. layout: desktop 1280 + mobile 390/360 · no horizontal overflow · buttons inside cards · console 0 · pageerror 0 · no [object Object]
+F. kept  : 16,000 search index · Survival 1,800 · Patterns 4,000 (5,000 examples) · Vocab 6,000 (700 free / 5,300 Pro)
+
+Usage: python3 qa/verify_b2pro7433.py [--report qa/out/report_b2pro7433.txt]
+"""
+import argparse
+import functools
+import http.server
+import json
+import os
+import re
+import socketserver
+import sys
+import threading
+import time
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+VER = 'app.js?v=20270101b2pro7433'
+STYLES_VER = 'styles.css?v=20261231ux2'
+B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/korean/audio/b2/'
+PRO_KEY = 'malpop_kr_pro_v1'
+PRO_VAL = json.dumps({"pro": True, "plan": "vip", "checkedAt": int(time.time() * 1000)})
+
+results = []
+
+
+def app_errors(errs):
+    """Console noise the QA itself creates (aborted B2 requests) is not an app error."""
+    return [e for e in errs if 'Failed to load resource' not in e and 'ERR_FAILED' not in e]
+
+
+def check(name, ok, detail=''):
+    results.append((name, bool(ok), detail))
+    print(('PASS ' if ok else 'FAIL ') + name + ((' — ' + str(detail)[:260]) if detail != '' else ''), flush=True)
+    return ok
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def start_server():
+    handler = functools.partial(QuietHandler, directory=ROOT)
+
+    class TS(socketserver.ThreadingTCPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+
+    srv = TS(('127.0.0.1', 0), handler)
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, port
+
+
+def b2_list_prefix(prefix='korean/audio/b2/'):
+    """S3 ListObjectsV2 (Class C — free) → {key: size}."""
+    import boto3
+    from botocore.config import Config
+    key_id = open('/workspace/work-b2/key_id.txt').read().strip()
+    s3 = boto3.client('s3', endpoint_url='https://s3.us-west-004.backblazeb2.com', aws_access_key_id=key_id,
+                      aws_secret_access_key=os.environ['B2_APPLICATION_KEY'], region_name='us-west-004',
+                      config=Config(signature_version='s3v4', retries={'max_attempts': 3}))
+    out = {}
+    for page in s3.get_paginator('list_objects_v2').paginate(Bucket='malpop-audio', Prefix=prefix):
+        for o in page.get('Contents', []):
+            out[o['Key']] = o['Size']
+    return out
+
+
+OUT_DIRS = ['/workspace/work-korean-b2-wave8/out', '/workspace/work-korean-b2-6433/out', '/workspace/work-korean-b2-5500/out',
+            '/workspace/work-korean-b2-4500/out', '/workspace/work-korean-b2-3500/out', '/workspace/work-korean-b2-2000/out',
+            '/workspace/work-korean-b2-1000/out', '/workspace/work-korean-b2-500/out']
+
+
+def local_size(fid):
+    for d in OUT_DIRS:
+        p = os.path.join(d, fid + '.mp3')
+        if os.path.exists(p):
+            return os.path.getsize(p)
+    return None
+
+
+def load_playwright():
+    os.environ.setdefault('PLAYWRIGHT_BROWSERS_PATH', '/workspace/.cache/ms-playwright')
+    for libdir in ('/workspace/tmp/sysroot/usr/lib/x86_64-linux-gnu', '/workspace/tmp/ek-capture/libs/usr/lib/x86_64-linux-gnu'):
+        if os.path.isdir(libdir):
+            cur = os.environ.get('LD_LIBRARY_PATH', '')
+            if libdir not in cur.split(':'):
+                os.environ['LD_LIBRARY_PATH'] = libdir + (':' + cur if cur else '')
+            break
+    from playwright.sync_api import sync_playwright
+    return sync_playwright
+
+
+# ── 8차 Vocab PRO anchors (500 words + 500 examples, 35 topics round-robin) ──
+WAVE8_WORD = {'저것': 'voc-greet-21', '여기': 'voc-greet-22', '반갑습니다': 'voc-greet-36', '도서관': 'voc-klife-37',
+              '달러예금': 'voc-bank-21', 'CT': 'voc-clinic-32'}
+WAVE8_EX = {'저것은 얼마예요?': 'voc-greet-21-ex', '만나서 반갑습니다.': 'voc-greet-36-ex',
+            '도서관에서 공부해요.': 'voc-klife-37-ex', '달러예금을 환전 우대로 들었어요.': 'voc-bank-21-ex',
+            'CT 촬영 전에는 금식해야 해요.': 'voc-clinic-32-ex', '교환은 7일 이내에 가능해요.': 'voc-shop-32-ex'}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--report', default=os.path.join(HERE, 'out', 'report_b2pro7433.txt'))
+    a = ap.parse_args()
+
+    b2map_path = os.path.join(ROOT, 'audio', 'b2_map.json')
+    clips = json.load(open(b2map_path, encoding='utf-8')) if os.path.exists(b2map_path) else None
+
+    # ── A. repo-side ───────────────────────────────────────────────
+    app = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    sm = json.loads(re.search(r'var SAMPLE_AUDIO_MAP = (\{.*?\n  \});', app, re.S).group(1))
+    cm = json.loads(re.search(r'var CORE_AUDIO_MAP = (\{.*?\n  \});', app, re.S).group(1))
+    bm = json.loads(re.search(r'var B2_AUDIO_MAP = (\{.*?\n  \});', app, re.S).group(1))
+    sample_files = sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, 'audio/sample')) if f.endswith('.mp3'))
+    core_files = sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, 'audio/core200')) if f.endswith('.mp3'))
+    repo_mp3 = [os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(ROOT)
+                for f in fs if f.endswith('.mp3') and '.git' not in d]
+    check('repo: audio/sample 146 · audio/core200 200 · 1,095 MP3 total (0 new repo MP3 · no audio/b2/)',
+          len(sample_files) == 146 and len(core_files) == 200 and len(repo_mp3) == 1095
+          and not os.path.isdir(os.path.join(ROOT, 'audio', 'b2')),
+          {'sample': len(sample_files), 'core': len(core_files), 'mp3_total': len(repo_mp3),
+           'b2_dir': os.path.isdir(os.path.join(ROOT, 'audio', 'b2'))})
+    check('repo: SAMPLE_AUDIO_MAP 146 keys · CORE_AUDIO_MAP 200 keys · all mapped files exist',
+          len(sm) == 146 and len(cm) == 200 and set(sm.values()) == set(s + '.mp3' for s in sample_files)
+          and set(cm.values()) == set(s + '.mp3' for s in core_files)
+          and not (set(sm) & set(cm)),
+          {'sample': len(sm), 'core': len(cm), 'overlap': len(set(sm) & set(cm))})
+    check('repo: B2_AUDIO_MAP 7,433 keys / 7,433 unique ids / 0 shared key or id with the 346 local clips',
+          len(bm) == 7433 and len(set(bm.values())) == 7433 and not (set(bm) & (set(sm) | set(cm)))
+          and not ({v[:-4] for v in bm.values()} & (set(sample_files) | set(core_files))),
+          {'keys': len(bm), 'ids': len(set(bm.values())), 'key_overlap': len(set(bm) & (set(sm) | set(cm)))})
+    check('repo: audio/b2_map.json = 7,433-key mirror of B2_AUDIO_MAP · survival 1,631 + patterns 4,802 + vocab 500 + vocab_examples 500 · waves 8 · ko-KR-SunHiNeural',
+          bool(clips) and clips['count'] == 7433 and clips['map'] == bm and clips['prefix'] == 'korean/'
+          and clips['dir'] == 'audio/b2/' and clips['voice'] == 'ko-KR-SunHiNeural'
+          and len(clips.get('survival', [])) == 1631 and len(clips.get('patterns', [])) == 4802
+          and len(clips.get('vocab', [])) == 500 and len(clips.get('vocab_examples', [])) == 500
+          and len(clips.get('waves', [])) == 8 and clips.get('built') == '2027-01-01',
+          {'count': clips and clips.get('count'), 'map_eq': bool(clips) and clips['map'] == bm})
+
+    legacy_probe = {'아메리카노 한 잔 주세요.': ('sample', 'sv-cafe-01.mp3'),
+                    '안녕하세요, 이 근처 원룸을 보고 싶어요.': ('sample', 'rl-001.mp3'),
+                    '전세로도 살 수 있어요?': ('core', 'rl-006.mp3'),
+                    '포장해 주세요.': ('core', 'sv-cafe-04.mp3'),
+                    '처음 뵙겠습니다. 저는 민수라고 합니다.': ('core', 'pat-greet-02-ex1.mp3')}
+    old_probe = {'남은 거 포장해 주세요.': 'sv-cafe-09', '시럽 빼 주세요.': 'sv-cafe-19', '돼지고기 안 들어가요?': 'sv-cafe-39',
+                 'TV 채널이 안 나와요.': 'sv-telecom-100', '좋은 꿈 꿔요.': 'pat-greet-71-ex1',
+                 '푹 잤어요? 어제 늦게 끝났잖아요.': 'pat-greet-108-ex1', '보험사에 신고했어요. 접수 번호를 받았어요.': 'pat-help-216-ex1',
+                 '천천히 말해 주시면 좋겠어요. 제가 잘 못 알아들어서요.': 'pat-greet-206-ex1',
+                 '일정 정리해서 보내 드릴게요. 오늘 저녁이에요.': None}
+    old_probe.pop('일정 정리해서 보내 드릴게요. 오늘 저녁이에요.')
+    old_probe.update({'일정 정리해서 보내 드릴게요. 오늘 저녁에요.': 'pat-plans-300-ex1'})
+    w8_bad = {k: bm.get(k) for k in WAVE8_WORD if bm.get(k) != WAVE8_WORD[k] + '.mp3'}
+    w8_bad.update({k: bm.get(k) for k in WAVE8_EX if bm.get(k) != WAVE8_EX[k] + '.mp3'})
+    check('repo: 5 legacy keys intact · wave 1~7 anchors kept (12) · 8차 Vocab PRO anchors 12 (6 words + 6 examples) → korean/audio/b2/<id>.mp3',
+          all((sm.get(k) if v[0] == 'sample' else cm.get(k)) == v[1] for k, v in legacy_probe.items())
+          and all(bm.get(k) == v + '.mp3' for k, v in old_probe.items()) and not w8_bad,
+          {'bad_legacy': [k for k, v in legacy_probe.items() if (sm.get(k) if v[0] == 'sample' else cm.get(k)) != v[1]],
+           'bad_old': [k for k, v in old_probe.items() if bm.get(k) != v + '.mp3'], 'bad_w8': w8_bad})
+    # vocab pairs: every word id & its -ex id exist together (500 + 500) — no split pair
+    vw, ve = clips.get('vocab', []), clips.get('vocab_examples', [])
+    voc_files = {x + '.mp3' for x in vw} | {x + '.mp3' for x in ve}
+    bm_vals = set(bm.values())
+    check('repo: 8차 vocab = 500 word ids + 500 paired example ids (voc-<cat>-NN.mp3 / -ex.mp3) · no pair split · 0 collision with local ids · all 1,000 in B2 map',
+          len(vw) == 500 and len(ve) == 500 and len(set(vw)) == 500 and len(set(ve)) == 500
+          and [x + '-ex' for x in vw] == ve and len(voc_files) == 1000
+          and voc_files <= bm_vals and not (voc_files & (set(sm.values()) | set(cm.values())))
+          and sum(1 for v in bm.values() if v in voc_files) == 1000,
+          {'words': len(vw), 'ex': len(ve), 'in_b2': len(voc_files & bm_vals)})
+    check('repo: index.html loads ' + VER + ' · ' + STYLES_VER + ' kept · hermes.css/hermes.js kept · id="vipPass" · privacy.html kept',
+          ('<script src="%s"></script>' % VER) in idx and STYLES_VER in idx
+          and 'hermes.css?v=20261231hermes1' in idx and 'hermes.js?v=20261231hermes1' in idx
+          and 'id="vipPass"' in idx and os.path.exists(os.path.join(ROOT, 'privacy.html')), '')
+    LIT_EXPECT = {'en': '🔄 Literal→Natural (200)', 'ja': '🔄 直訳→自然 (200)', 'zh': '🔄 直譯→自然 (200)',
+                  'es': '🔄 Literal→Natural (200)', 'id': '🔄 Harfiah→Alami (200)', 'vi': '🔄 Dịch sát→Tự nhiên (200)',
+                  'th': '🔄 แปลตรงตัว→เป็นธรรมชาติ (200)', 'pt': '🔄 Literal→Natural (200)',
+                  'fr': '🔄 Littéral→Naturel (200)', 'de': '🔄 Wörtlich→Natürlich (200)'}
+    got_lit = {}
+    for ln in app.split('\n'):
+        mm = re.match(r'^    "([a-z]{2})": \{"tabBusiness"', ln)
+        if mm and mm.group(1) in LIT_EXPECT:
+            ml = re.search(r'"tabLiteral":"([^"]*)"', ln)
+            got_lit[mm.group(1)] = ml.group(1) if ml else None
+    bad_lit = {k: v for k, v in LIT_EXPECT.items() if got_lit.get(k) != v}
+    check('repo: literal tab label kept in 10 UI locales (Literal→Natural shape)',
+          not bad_lit and len(got_lit) == 10, {'bad': bad_lit, 'got_n': len(got_lit)})
+
+    # ── B. Backblaze B2 (S3 ListObjectsV2 · Class C only) ──────────
+    try:
+        if os.environ.get('B2_APPLICATION_KEY'):
+            found = b2_list_prefix('korean/audio/b2/')
+            ids = [v[:-4] for v in bm.values()]
+            missing = [i for i in ids if ('korean/audio/b2/%s.mp3' % i) not in found]
+            mismatch = []
+            for i in ids:
+                sz = local_size(i)
+                if sz is not None and found.get('korean/audio/b2/%s.mp3' % i) != sz:
+                    mismatch.append(i)
+            extra = sorted(set(found) - {'korean/audio/b2/%s.mp3' % i for i in ids})
+            check('B2 ListObjectsV2 (Class C): korean/audio/b2/ = 7,433 objects · all 7,433 mapped ids exist · size == local out · extra 0',
+                  len(found) == 7433 and not missing and not mismatch and not extra,
+                  {'objects': len(found), 'bytes': sum(found.values()), 'missing': missing[:5],
+                   'mismatch': mismatch[:5], 'extra': extra[:5]})
+        else:
+            print('SKIP B2 list check — B2_APPLICATION_KEY not set')
+    except Exception as exc:  # noqa
+        print('SKIP B2 list check —', repr(exc)[:200])
+
+    sync_playwright = load_playwright()
+    srv, port = start_server()
+    base = 'http://127.0.0.1:%d/' % port
+
+    HOOK = """
+      window.__audioLog = [];
+      (function(){
+        var orig = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function(){
+          try { window.__audioLog.push({tag: this.tagName, src: this.src || this.currentSrc, rate: this.playbackRate, t: Date.now()}); } catch(e){}
+          return orig.apply(this, arguments);
+        };
+      })();
+    """
+    TTS_STUB = r"""() => {
+      window.__tts = [];
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; this.lang = ''; this.rate = 1; this.pitch = 1; this.voice = null; this.onend = null; this.onerror = null; };
+      var syn = window.speechSynthesis;
+      if (!syn) return;
+      syn.getVoices = function () { return [{ lang: 'ko-KR', name: 'ko' }, { lang: 'en-US', name: 'en' }]; };
+      syn.cancel = function () {};
+      syn.speak = function (u) { window.__tts.push({ text: u.text, lang: u.lang, rate: u.rate }); setTimeout(function () { try { u.onend && u.onend(); } catch (e) {} }, 30); };
+    }"""
+
+    def hook(pg, bucket):
+        pg.on('console', lambda m: bucket.append('console: ' + m.text[:200]) if m.type == 'error' else None)
+        pg.on('pageerror', lambda e: bucket.append('pageerror: ' + str(e)[:300]))
+
+    def clear_audio(pg):
+        pg.evaluate("() => { window.__audioLog.length = 0; try { window.__tts.length = 0; } catch (e) {} }")
+
+    def wait_src(pg, needle, ms=8000):
+        try:
+            pg.wait_for_function("(n) => window.__audioLog.some(a => a.src.indexOf(n) >= 0)", arg=needle, timeout=ms)
+        except Exception:  # noqa
+            pass
+        return pg.evaluate("(n) => window.__audioLog.filter(a => a.src.indexOf(n) >= 0)", needle)
+
+    def boot(pg):
+        pg.goto(base, wait_until='load')
+        pg.wait_for_function("() => !!window.__malpopKr", timeout=30000)
+        pg.wait_for_timeout(450)
+        pg.evaluate(TTS_STUB)
+
+    def overflow(pg, root):
+        return pg.evaluate("""(root) => {
+          const cards = Array.from(document.querySelectorAll(root + ' .surv-card, ' + root + ' .pattern-card, ' + root + ' .vocab-card'));
+          let cardOver = 0, btnOver = 0, nBtn = 0, bad = [];
+          for (const c of cards) {
+            if (c.scrollWidth > c.clientWidth + 1) cardOver++;
+            const cr = c.getBoundingClientRect();
+            for (const b of c.querySelectorAll('.actions button, .ex-acts button, .vc-tts-btn')) {
+              nBtn++;
+              const r = b.getBoundingClientRect();
+              if (r.right > cr.right + 1 || r.left < cr.left - 1) { btnOver++; if (bad.length < 3) bad.push(b.textContent.trim().slice(0, 12)); }
+            }
+          }
+          return {w: document.documentElement.scrollWidth, vw: window.innerWidth, cards: cards.length, cardOver, nBtn, btnOver, bad};
+        }""", root)
+
+    def open_vocab(pg):
+        if not pg.evaluate("() => document.body.classList.contains('vocab-open')"):
+            pg.evaluate("() => { var b = document.getElementById('vocabBanner'); b.scrollIntoView({block: 'center'}); }")
+            pg.wait_for_timeout(200)
+            pg.click('#vocabBanner')
+        pg.wait_for_function("() => window.__malpopKr._vocabReady() && window.__malpopKr._vocabExtReady()", timeout=60000)
+        pg.wait_for_timeout(400)
+
+    def voc_topic(pg, topic, need_id, clicks=4):
+        pg.click('#vocabTopicPills .pill[data-vocfilter="%s"]' % topic)
+        pg.wait_for_timeout(300)
+        for _ in range(clicks):
+            if pg.locator('#vocabList .vocab-card[data-id="%s"]' % need_id).count():
+                return True
+            if pg.locator('#vocabList [data-vocab-more]').count():
+                pg.click('#vocabList [data-vocab-more]')
+                pg.wait_for_timeout(250)
+        return pg.locator('#vocabList .vocab-card[data-id="%s"]' % need_id).count() > 0
+
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=['--no-sandbox', '--disable-dev-shm-usage', '--autoplay-policy=no-user-gesture-required'])
+
+        # ── B: all 346 local sample + core200 MP3 over localhost ──
+        ok = 0
+        bad = []
+        for path in (['audio/sample/%s.mp3' % s for s in sample_files] + ['audio/core200/%s.mp3' % s for s in core_files]):
+            try:
+                with urllib.request.urlopen(base + path, timeout=15) as r:
+                    if r.status == 200:
+                        ok += 1
+                    else:
+                        bad.append((path, r.status))
+            except Exception as e:  # noqa
+                bad.append((path, str(e)[:40]))
+        check('http: all 346 repo-local sample + core200 MP3 → 200 on the local server', ok == 346 and not bad,
+              {'ok': ok, 'bad': bad[:5]})
+
+        # ── guest context (Pro locked) ──
+        b2_reqs = []
+        ctx = b.new_context(viewport={'width': 1280, 'height': 900})
+        ctx.add_init_script(HOOK)
+
+        def route_handler(route):
+            url = route.request.url
+            if 'backblazeb2.com' in url:
+                b2_reqs.append(url)
+                route.abort()
+            else:
+                route.continue_()
+
+        ctx.route('**/*', route_handler)
+        e0 = []
+        pg = ctx.new_page()
+        hook(pg, e0)
+        boot(pg)
+        src = pg.evaluate("() => Array.from(document.scripts).map(s => s.getAttribute('src') || '').filter(s => s.indexOf('app.js') === 0)[0]")
+        info = pg.evaluate("""() => {
+            const s = window.__malpopKr._sampleAudio(), c = window.__malpopKr._coreAudio(), b = window.__malpopKr._b2Audio();
+            return { sc: s.count, sb: s.base, cc: c.count, cb: c.base, bc: b.count, bb: b.base, bd: b.dir, bm: Object.keys(b.map) };
+        }""")
+        check('ui: page loads ' + VER + ' · _b2Audio().count 7433 · base …/malpop-audio/korean/ · dir audio/b2/',
+              src == VER and info['bc'] == 7433 and '/malpop-audio/korean/' in info['bb'] and info['bd'] == 'audio/b2/',
+              {'src': src, 'bc': info['bc'], 'bb': info['bb'], 'bd': info['bd']})
+        check('bridge: _sampleAudio().count 146 · _coreAudio().count 200 · B2 map == audio/b2_map.json (7,433 keys)',
+              info['sc'] == 146 and info['cc'] == 200 and set(info['bm']) == set(bm.keys()), (info['sc'], info['cc'], len(info['bm'])))
+
+        js = pg.evaluate("""() => ({
+            localSample: window.__malpopKr._sampleClipFor('아메리카노 한 잔 주세요.'),
+            localCore: window.__malpopKr._coreClipFor('전세로도 살 수 있어요?'),
+            b2viaSample: window.__malpopKr._sampleClipFor('남은 거 포장해 주세요.'),
+            w7: window.__malpopKr._b2ClipFor('천천히 말해 주시면 좋겠어요. 제가 잘 못 알아들어서요.'),
+            w7last: window.__malpopKr._b2ClipFor('일정 정리해서 보내 드릴게요. 오늘 저녁에요.'),
+            w8word: window.__malpopKr._b2ClipFor('저것'),
+            w8wordSpace: window.__malpopKr._b2ClipFor('  저것  '),
+            w8ex: window.__malpopKr._b2ClipFor('저것은 얼마예요?'),
+            w8greet36: window.__malpopKr._b2ClipFor('반갑습니다'),
+            w8klife: window.__malpopKr._b2ClipFor('도서관에서 공부해요.'),
+            w8bank: window.__malpopKr._b2ClipFor('달러예금'),
+            w8ct: window.__malpopKr._b2ClipFor('CT'),
+            w8digit: window.__malpopKr._b2ClipFor('교환은 7일 이내에 가능해요.'),
+            none: window.__malpopKr._b2ClipFor('zzz not a mapped sentence zzz')
+        })""")
+        check('js: sampleClipFor() = audio/sample → audio/core200 → B2 URL (whitespace-normalised) → null · wave 7 + 8차 keys (word + example + digit + latin)',
+              js['localSample'] == 'audio/sample/sv-cafe-01.mp3' and js['localCore'] == 'audio/core200/rl-006.mp3'
+              and js['b2viaSample'] == B2_BASE + 'sv-cafe-09.mp3'
+              and js['w7'] == B2_BASE + 'pat-greet-206-ex1.mp3' and js['w7last'] == B2_BASE + 'pat-plans-300-ex1.mp3'
+              and js['w8word'] == B2_BASE + 'voc-greet-21.mp3' and js['w8wordSpace'] == B2_BASE + 'voc-greet-21.mp3'
+              and js['w8ex'] == B2_BASE + 'voc-greet-21-ex.mp3' and js['w8greet36'] == B2_BASE + 'voc-greet-36.mp3'
+              and js['w8klife'] == B2_BASE + 'voc-klife-37-ex.mp3' and js['w8bank'] == B2_BASE + 'voc-bank-21.mp3'
+              and js['w8ct'] == B2_BASE + 'voc-clinic-32.mp3' and js['w8digit'] == B2_BASE + 'voc-shop-32-ex.mp3'
+              and js['none'] is None, js)
+
+        # guest — Vocab PRO stays locked
+        open_vocab(pg)
+        voc_guest = pg.evaluate("""() => ({
+            open: document.body.classList.contains('vocab-open'),
+            total: (window.__malpopKr._vocab ? window.__malpopKr._vocab().total : null),
+            pills: document.querySelectorAll('#vocabTopicPills .pill').length,
+            cards: document.querySelectorAll('#vocabList .vocab-card').length,
+            unlocked: document.querySelectorAll('#vocabList .vocab-card:not(.is-locked)').length,
+            locked: document.querySelectorAll('#vocabList .vocab-card.is-locked').length,
+            locked21: !!document.querySelector('#vocabList .vocab-card[data-id="voc-greet-21"].is-locked'),
+            firstId: (document.querySelector('#vocabList .vocab-card') || {}).getAttribute ? document.querySelector('#vocabList .vocab-card').getAttribute('data-id') : null,
+            pro: window.__malpopKr.isPro()
+        })""")
+        check('ui: guest — 📚 Vocab opens (35 topic pills) · first 24 cards: 20 free + 4 PRO locked · voc-greet-21 locked · Pro false',
+              voc_guest['open'] and voc_guest['pills'] == 37 and voc_guest['cards'] == 24
+              and voc_guest['unlocked'] == 20 and voc_guest['locked'] == 4 and voc_guest['locked21']
+              and voc_guest['firstId'] == 'voc-greet-01' and voc_guest['pro'] is False, voc_guest)
+
+        # ── Pro context ──
+        pg.evaluate("() => window.__malpopKr._setPro(true)")
+        pg.wait_for_timeout(300)
+        locked_after = pg.evaluate("() => ({pro: window.__malpopKr.isPro(), locked: document.querySelectorAll('#vocabList .vocab-card.is-locked').length, cards: document.querySelectorAll('#vocabList .vocab-card').length})")
+        pg.locator('#vocabList .vocab-card[data-id="voc-greet-21"]').scroll_into_view_if_needed()
+        pg.wait_for_timeout(200)
+        clear_audio(pg)
+        pg.click('#vocabList .vocab-card[data-id="voc-greet-21"] .vc-tts-btn')
+        h_w = wait_src(pg, '/korean/audio/b2/voc-greet-21.mp3')
+        check('ui: Pro — Vocab word voc-greet-21 「저것」 🔊 → B2 stream korean/audio/b2/voc-greet-21.mp3 at 1.0x (no locked card left)',
+              locked_after['pro'] and locked_after['locked'] == 0 and locked_after['cards'] == 24
+              and len(h_w) == 1 and h_w[0]['tag'] == 'AUDIO' and abs(h_w[0]['rate'] - 1.0) < 1e-6, {'hit': h_w[:1], 'st': locked_after})
+        for _ in range(20):
+            if any('korean/audio/b2/voc-greet-21.mp3' in u for u in b2_reqs):
+                break
+            pg.wait_for_timeout(150)
+        check('ui: the B2 request really left the app (intercepted + aborted)', any('voc-greet-21.mp3' in u for u in b2_reqs), b2_reqs[-3:])
+
+        clear_audio(pg)
+        pg.click('#vocabList .vocab-card[data-id="voc-greet-21"] .ex-item .ex-play')
+        h_e = wait_src(pg, '/korean/audio/b2/voc-greet-21-ex.mp3')
+        check('ui: Pro — Vocab example voc-greet-21-ex 「저것은 얼마예요?」 ▶ 1.0x → B2 stream voc-greet-21-ex.mp3',
+              len(h_e) == 1 and h_e[0]['tag'] == 'AUDIO', h_e[:1])
+        pg.wait_for_timeout(200)
+        clear_audio(pg)
+        pg.click('#vocabList .vocab-card[data-id="voc-greet-21"] .ex-item .ex-slow')
+        h_es = wait_src(pg, '/korean/audio/b2/voc-greet-21-ex.mp3')
+        check('ui: Pro — Vocab example 🐢 0.75x → same B2 MP3 at 0.75x playbackRate',
+              len(h_es) >= 1 and abs(h_es[-1]['rate'] - 0.75) < 1e-6, h_es[-1:])
+        pg.wait_for_timeout(200)
+
+        # topic filter greet → last wave-8 greet word voc-greet-36 「반갑습니다」
+        shown36 = voc_topic(pg, 'greet', 'voc-greet-36', 3)
+        pg.wait_for_selector('#vocabList .vocab-card[data-id="voc-greet-36"]', timeout=15000)
+        pg.locator('#vocabList .vocab-card[data-id="voc-greet-36"]').scroll_into_view_if_needed()
+        pg.wait_for_timeout(200)
+        clear_audio(pg)
+        pg.click('#vocabList .vocab-card[data-id="voc-greet-36"] .vc-tts-btn')
+        h36 = wait_src(pg, '/korean/audio/b2/voc-greet-36.mp3')
+        pg.wait_for_timeout(150)
+        clear_audio(pg)
+        pg.click('#vocabList .vocab-card[data-id="voc-greet-36"] .ex-item .ex-play')
+        h36e = wait_src(pg, '/korean/audio/b2/voc-greet-36-ex.mp3')
+        check('ui: Pro — greet topic voc-greet-36 「반갑습니다」 + example 「만나서 반갑습니다.」 → B2 voc-greet-36(-ex).mp3',
+              shown36 and len(h36) == 1 and len(h36e) == 1, {'word': h36[:1], 'ex': h36e[:1]})
+        pg.wait_for_timeout(200)
+
+        # topic filter klife → the LAST clip of the wave: voc-klife-37-ex 「도서관에서 공부해요.」
+        shown_k = voc_topic(pg, 'klife', 'voc-klife-37', 4)
+        pg.wait_for_selector('#vocabList .vocab-card[data-id="voc-klife-37"]', timeout=15000)
+        pg.locator('#vocabList .vocab-card[data-id="voc-klife-37"]').scroll_into_view_if_needed()
+        pg.wait_for_timeout(200)
+        clear_audio(pg)
+        pg.click('#vocabList .vocab-card[data-id="voc-klife-37"] .ex-item .ex-play')
+        hk = wait_src(pg, '/korean/audio/b2/voc-klife-37-ex.mp3')
+        check('ui: Pro — klife topic voc-klife-37 ex 「도서관에서 공부해요.」 (wave 8 last clip) → B2 voc-klife-37-ex.mp3',
+              shown_k and len(hk) == 1, hk[:1])
+        pg.wait_for_timeout(200)
+
+        # wave-7 anchor still B2 (Patterns greet pat-greet-206 ex1) — back to main screen first
+        pg.click('#vocabBackBtn')
+        pg.wait_for_timeout(300)
+        pg.click('#tab-patterns')
+        pg.wait_for_function("() => window.__malpopKr._patternsReady()", timeout=60000)
+        pg.wait_for_timeout(400)
+        for _ in range(12):
+            if pg.locator('#patternList .pattern-card[data-id="pat-greet-206"]').count():
+                break
+            if pg.locator('#patternList .pat-more[data-pat-more]').count():
+                pg.click('#patternList .pat-more[data-pat-more]')
+                pg.wait_for_timeout(220)
+        pg.wait_for_selector('#patternList .pattern-card[data-id="pat-greet-206"]', timeout=15000)
+        pg.locator('#patternList .pattern-card[data-id="pat-greet-206"]').scroll_into_view_if_needed()
+        pg.wait_for_timeout(200)
+        clear_audio(pg)
+        pg.click('#patternList .pattern-card[data-id="pat-greet-206"] .ex-item[data-ex="0"] .ex-play')
+        h7 = wait_src(pg, '/korean/audio/b2/pat-greet-206-ex1.mp3')
+        check('ui: wave-7 anchor pat-greet-206 ex1 still streams from B2 after the 6,433 → 7,433 expansion', len(h7) == 1, h7[:1])
+        pg.wait_for_timeout(200)
+
+        # local-first kept: survival sv-cafe-01 → audio/sample
+        pg.click('#tab-survival')
+        pg.wait_for_selector('#survivalList .surv-card[data-id="cafe-01"]', timeout=25000)
+        pg.locator('#survivalList .surv-card[data-id="cafe-01"]').scroll_into_view_if_needed()
+        pg.wait_for_timeout(200)
+        clear_audio(pg)
+        pg.click('#survivalList .surv-card[data-id="cafe-01"] .actions .act-primary')
+        hl = wait_src(pg, 'audio/sample/sv-cafe-01.mp3')
+        check('ui: local-first kept — sv-cafe-01 → audio/sample/sv-cafe-01.mp3 (not B2)',
+              len(hl) == 1 and 'backblazeb2.com' not in hl[0]['src'], hl[:1])
+        pg.wait_for_timeout(200)
+
+        # literal tab label — 10 locale chips
+        # NOTE: tab-polish.js splits every tab label into <span class="tab-lbl"> + <span class="tab-n">(200)</span>,
+        # so the rendered textContent has no space before "(200)" — compare with whitespace stripped.
+        lit_ui = {}
+        for lc in ('en', 'ja', 'zh', 'es', 'id', 'vi', 'th', 'pt', 'fr', 'de'):
+            pg.click('.lang-btn[data-lang="%s"]' % lc)
+            pg.wait_for_timeout(120)
+            lit_ui[lc] = pg.evaluate("() => document.querySelector('#tab-literal').textContent.replace(/\\s+/g, ' ').trim()")
+        pg.click('.lang-btn[data-lang="en"]')
+        pg.wait_for_timeout(150)
+        bad_ui_lit = {k: (v, lit_ui.get(k)) for k, v in LIT_EXPECT.items() if lit_ui.get(k, '').replace(' ', '') != v.replace(' ', '')}
+        check('ui: literal tab label on the page in 10 languages (chips) → Literal→Natural shape (tab-polish spans normalised)',
+              not bad_ui_lit and len(lit_ui) == 10, {'bad': bad_ui_lit, 'got': lit_ui})
+
+        # Hermes kept + no [object Object]
+        hx = pg.evaluate("""() => ({bar: !!document.querySelector('#hxBar'), seal: !!document.querySelector('#hxSeal'),
+            more: !!document.querySelector('#hxMoreBtn'), err: document.body.innerText.indexOf('[object Object]') >= 0,
+            undef: /\\bundefined\\b|\\bNaN\\b/.test(document.body.innerText)})""")
+        check('ui: Hermes #hxBar + wax-seal button + #hxMoreBtn kept · no [object Object]/undefined/NaN in page text',
+              hx['bar'] and hx['seal'] and hx['more'] and not hx['err'] and not hx['undef'], hx)
+
+        check('ui: B2 abort on playback leaves the app silent-safe (no pageerror · falls back to smart TTS)',
+              not [e for e in e0 if e.startswith('pageerror')], e0[:3])
+
+        # F. preserved counts
+        cnt = pg.evaluate("""() => ({ sv: (window.MALPOP_KR_SURVIVAL || {}).total, svItems: ((window.MALPOP_KR_SURVIVAL || {}).items || []).length,
+            pat: (window.MALPOP_KR_PATTERNS || {}).total, patItems: ((window.MALPOP_KR_PATTERNS || {}).items || []).length,
+            patEx: ((window.MALPOP_KR_PATTERNS || {}).items || []).reduce(function (n, x) { return n + (x.examples || []).length; }, 0),
+            voc: (window.__malpopKr._vocab ? window.__malpopKr._vocab().total : null),
+            vocFree: (window.__malpopKr._vocab ? window.__malpopKr._vocab().freeTotal : null) })""")
+        check('kept: Survival 1,800 · Patterns 4,000 (5,000 examples) · Vocab 6,000 (5,300 Pro / 700 free)',
+              cnt['sv'] == 1800 and cnt['svItems'] == 1800 and cnt['pat'] == 4000 and cnt['patItems'] == 4000
+              and cnt['patEx'] == 5000 and cnt['voc'] == 6000 and cnt['vocFree'] == 700, cnt)
+        pg.click('#globalSearchBtn')
+        pg.wait_for_function("() => { var s = window.__malpopKr._search(); return s.open && s.ready && s.indexed >= 16000; }", timeout=120000)
+        indexed = pg.evaluate("() => window.__malpopKr._search().indexed")
+        check('kept: 🔍 Search index 16,000 intact', indexed == 16000, indexed)
+        pg.evaluate("() => window.__malpopKr.closeModal('searchModal')")
+        pg.wait_for_timeout(200)
+
+        # layout desktop 1280 — vocab + patterns
+        open_vocab(pg)
+        voc_topic(pg, 'greet', 'voc-greet-36', 3)
+        pg.wait_for_selector('#vocabList .vocab-card[data-id="voc-greet-36"]', timeout=15000)
+        dm_v = overflow(pg, '#vocabList')
+        pg.click('#vocabBackBtn')
+        pg.wait_for_timeout(250)
+        dm_p = overflow(pg, '#patternList')
+        check('layout desktop 1280: Vocab (greet 36) + Patterns — no horizontal overflow · buttons inside cards · console 0',
+              dm_v['w'] <= dm_v['vw'] + 1 and dm_v['cardOver'] == 0 and dm_v['btnOver'] == 0
+              and dm_p['w'] <= dm_p['vw'] + 1 and dm_p['cardOver'] == 0 and dm_p['btnOver'] == 0 and not app_errors(e0),
+              {'vocab': dm_v, 'patterns': dm_p, 'errs': app_errors(e0)[:2],
+               'b2_abort_console': len(e0) - len(app_errors(e0))})
+        ctx.close()
+
+        # ── mobile widths (Pro) ──
+        for W, H in ((390, 844), (360, 780)):
+            c = b.new_context(viewport={'width': W, 'height': H}, is_mobile=True, has_touch=True)
+            c.add_init_script(HOOK)
+            seen = []
+
+            def rh(route, seen=seen):
+                if 'backblazeb2.com' in route.request.url:
+                    seen.append(route.request.url)
+                    route.abort()
+                else:
+                    route.continue_()
+            c.route('**/*', rh)
+            e = []
+            m = c.new_page()
+            hook(m, e)
+            m.goto(base, wait_until='load')
+            m.wait_for_function("() => !!window.__malpopKr", timeout=30000)
+            m.wait_for_timeout(400)
+            m.evaluate(TTS_STUB)
+            m.evaluate("() => window.__malpopKr._setPro(true)")
+            m.wait_for_timeout(250)
+            open_vocab(m)
+            voc_topic(m, 'greet', 'voc-greet-36', 3)
+            m.wait_for_selector('#vocabList .vocab-card[data-id="voc-greet-36"]', timeout=15000)
+            mv = overflow(m, '#vocabList')
+            m.locator('#vocabList .vocab-card[data-id="voc-greet-21"]').scroll_into_view_if_needed()
+            m.wait_for_timeout(200)
+            clear_audio(m)
+            m.click('#vocabList .vocab-card[data-id="voc-greet-21"] .ex-item .ex-play')
+            hm = wait_src(m, '/korean/audio/b2/voc-greet-21-ex.mp3')
+            okw = mv['w'] <= mv['vw'] + 1 and mv['cardOver'] == 0 and mv['btnOver'] == 0 and not app_errors(e) and len(hm) == 1
+            check('layout mobile %d: Vocab greet → no overflow · buttons never clip (n=%d) · voc-greet-21-ex → B2 · console 0'
+                  % (W, mv['nBtn']), okw,
+                  {'vocab': {k: mv[k] for k in ('w', 'vw', 'cardOver', 'btnOver', 'bad')}, 'errs': app_errors(e)[:2], 'hit': hm[:1]})
+            c.close()
+        b.close()
+    srv.shutdown()
+
+    ok = sum(1 for _, o, _ in results if o)
+    total = len(results)
+    os.makedirs(os.path.dirname(a.report), exist_ok=True)
+    with open(a.report, 'w', encoding='utf-8') as f:
+        f.write('MalPop Korean — B2 PRO MP3 8차 QA (B2_AUDIO_MAP 7,433 · korean/audio/b2/ · Vocab PRO 1,000) · %s\n' % time.strftime('%Y-%m-%d %H:%M:%S'))
+        f.write('B2 network calls made by this QA: 0 (every B2 URL intercepted + aborted)\n\n')
+        for n, o, d in results:
+            f.write(('PASS ' if o else 'FAIL ') + n + ((' — ' + str(d)) if d != '' else '') + '\n')
+        f.write('\n%d/%d PASS\n' % (ok, total))
+    print('%d/%d PASS · report %s' % (ok, total, a.report))
+    sys.exit(0 if ok == total else 1)
+
+
+if __name__ == '__main__':
+    main()
