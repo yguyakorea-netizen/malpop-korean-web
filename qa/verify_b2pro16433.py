@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ☁️ MalPop Korean — Backblaze B2 PRO MP3 17차 QA (B2_AUDIO_MAP 15,433 → 16,433 · korean/audio/b2/<id>.mp3 · 1,095 local + 16,433 B2 = 17,528 ·
-📚 Vocab PRO 1,000 = 500 items × word + example (17차: greet #183 … food #196 · 25 topics round-robin · greet 18 + numbers/food 21 + 22 topics × 20 items) · app.js?v=20270101b2pro16433).
+📚 Vocab PRO 1,000 = 500 items × word + example (17차: greet #183 … food #196 · 25 topics round-robin · greet 18 + numbers/food 21 + 22 topics × 20 items) · app.js?v=20270102biz200rl600).
 
 B2-SAFE: this script never HEADs or GETs a Backblaze URL itself. Every B2 request the page tries is
 intercepted in the browser and aborted (counted, not fetched).
@@ -11,7 +11,7 @@ A. repo  : audio/sample 146 · audio/core200 200 · repo MP3 total 1,095 (0 new 
            SAMPLE_AUDIO_MAP 146 keys · CORE_AUDIO_MAP 200 keys · B2_AUDIO_MAP 16,433 keys / 16,433 unique ids /
            0 overlap with SAMPLE & CORE · wave 1~16 anchors kept + 17차 Vocab PRO anchors (500 words + 500 examples) ·
            audio/b2_map.json 16,433-key mirror (survival 1,631 · patterns 4,802 · vocab 500 · vocab_examples 500 · waves 17) ·
-           index.html app.js?v=20270101b2pro16433 + styles.css?v=20261231ux2 + hermes.css/hermes.js + id="vipPass" + privacy.html ·
+           index.html app.js?v=20270102biz200rl600 + styles.css?v=20261231ux2 + hermes.css/hermes.js + id="vipPass" + privacy.html ·
            literal tab labels 10 locales kept
 B. http  : all 346 repo-local sample + core200 MP3 → 200 (localhost)
 C. js    : sampleClipFor() = audio/sample first → audio/core200 second → B2 URL third → null (smart ko-KR TTS)
@@ -39,7 +39,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = 'app.js?v=20270101b2pro16433'
+VER = 'app.js?v=20270102biz200rl600'
 STYLES_VER = 'styles.css?v=20261231ux2'
 B2_BASE = 'https://f004.backblazeb2.com/file/malpop-audio/korean/audio/b2/'
 PRO_KEY = 'malpop_kr_pro_v1'
