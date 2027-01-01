@@ -37,10 +37,10 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-3d-64x64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-3d-180.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css?v=20261231ux2">
+<link rel="stylesheet" href="styles.css?v=20270102why">
 <link rel="stylesheet" href="quiz.css">
 <link rel="stylesheet" href="stamp.css?v=20261231c">
-<link rel="stylesheet" href="hermes.css?v=20261231hermes1">
+<link rel="stylesheet" href="hermes.css?v=20270102why">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
 (function () {
@@ -209,8 +209,26 @@
       <div class="mascot"><img src="assets/malpop-3d-handflag-korean-512.webp?v=20261231-3d" alt="MalPop-i, the 3D MalPop Korean mascot holding a Taegeukgi" width="76" height="76" decoding="async"></div>
       <div class="hero-txt">
         <span class="streak" id="streakBadge">🔥 Day 1 streak</span>
-        <h1 id="heroTitle" data-i18n-html="heroTitle">Speak real Korean,<br>one pop at a time.</h1>
-        <p class="hero-sub" id="heroSub" data-i18n="heroSub">4,000 core patterns · 1,000 dialects · 1,800 survival · 3-min Hangul</p>
+        <h1 id="heroTitle" data-i18n-html="heroTitle">Order, joke, and connect<br>in real Korean.</h1>
+      </div>
+    </div>
+    <!-- ✨ WHY → 듣기: 3-second scene chips + slim sample card (existing B2 native MP3 only · no new audio) -->
+    <div class="why-try" id="whyTry">
+      <div class="why-chips" role="tablist" aria-label="Pick a scene" data-i18n-aria="whySceneAria">
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="travel" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">✈️</span><span data-i18n="whyChipTravel">Travel</span></button>
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="love" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💕</span><span data-i18n="whyChipLove">Love &amp; Daily</span></button>
+        <button class="why-chip" type="button" role="tab" aria-selected="false" data-scene="work" aria-controls="whyCard"><span class="why-chip-ico" aria-hidden="true">💼</span><span data-i18n="whyChipWork">Work &amp; Opportunity</span></button>
+      </div>
+      <div class="why-card" id="whyCard" role="tabpanel" aria-live="polite" hidden>
+        <div class="why-card-txt">
+          <p class="why-ko" id="whyKo" lang="ko"></p>
+          <p class="why-meaning" id="whyMeaning"></p>
+        </div>
+        <div class="why-actions">
+          <button class="why-play" type="button" id="whyPlay1x" data-rate="1" aria-label="Play at 1.0x"><span class="why-play-ico" aria-hidden="true">🔊</span><span>1.0x</span></button>
+          <button class="why-play" type="button" id="whyPlaySlow" data-rate="0.8" aria-label="Play slowly at 0.8x"><span class="why-play-ico" aria-hidden="true">🐢</span><span>0.8x</span></button>
+        </div>
+        <audio id="whyAudio" preload="none"></audio>
       </div>
     </div>
     <div class="phon-row">
@@ -223,6 +241,7 @@
         <span class="slider"></span>
       </label>
     </div>
+    <p class="hero-trust" id="heroTrust" data-i18n="heroTrust">16,090 items · native AI MP3 · by ONVIA</p>
   </section>
 
   <!-- 🔥 Daily 3-Min Quest + Flame Calendar — JS-rendered compact widget, persisted in localStorage malpop_kr_quest_v2 -->
@@ -1163,7 +1182,7 @@ document.documentElement.className += ' js';
 <script src="data-survival.js"></script>
 <script src="data-survival-ext3k.js"></script>
 <script src="data-hangul.js"></script>
-<script src="app.js?v=20270102biz200rl600"></script>
+<script src="app.js?v=20270102whyhero"></script>
 <script>
 /* 🎮 오늘의 1분 퀴즈 (v1.7) — quiz-engine.js 보다 먼저 옵션 선언.
    · 외국인용(global) 모드 고정 = data-single-mode="global"

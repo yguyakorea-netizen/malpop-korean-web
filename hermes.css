@@ -62,6 +62,7 @@
 .hero{padding:12px 14px 10px}
 .hero h1{font-size:22px}
 .hero-sub{margin-top:3px; font-size:12px}
+.hero-trust{margin-top:7px; font-size:11px}
 
 @media (max-width:899px){
   /* 10개 학습 언어 칩: 2줄 → 한 줄 스와이프 (높이 절반) */

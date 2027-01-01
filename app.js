@@ -46,7 +46,7 @@
   var I18N = {
     en: {
       docTitle: 'MalPop Korean — Learn Real Korean & Regional Dialects',
-      heroTitle: 'Speak real Korean,<br>one pop at a time.',
+      heroTitle: 'Order, joke, and connect<br>in real Korean.',
       heroSub: '4,000 core patterns · 1,000 dialects · 1,800 survival · 3-min Hangul',
       phonTitle: 'Easy Phonetic',
       phonSample: '“bop moot-nah?” style',
@@ -191,7 +191,7 @@
     },
     ja: {
       docTitle: 'MalPop Korean — 本物の韓国語と方言をひとくちずつ',
-      heroTitle: '本物の韓国語を、<br>ひとくちずつ。',
+      heroTitle: '注文も、冗談も、つながりも、<br>本物の韓国語で。',
       heroSub: '核心パターン 4,000 · 方言 1,000 · サバイバル 1,800 · 3分ハングル',
       phonTitle: 'かんたん発音',
       phonSample: '「パプ ムンナ？」みたいに',
@@ -336,7 +336,7 @@
     },
     zh: {
       docTitle: 'MalPop Korean — 學會真正的韓語與方言',
-      heroTitle: '說出真正的韓語，<br>一口一口學會。',
+      heroTitle: '點餐、說笑、與人連結，<br>用真正的韓語。',
       heroSub: '4,000 個核心句型 · 1,000 句方言 · 1,800 句生存韓語 · 3 分鐘韓文字',
       phonTitle: '注音發音',
       phonSample: '像「帕普 莫勾搜喲？」這樣',
@@ -482,7 +482,7 @@
     /* @langs-new:start */
     es: {
       docTitle: "MalPop Korean — Aprende coreano real y sus dialectos",
-      heroTitle: "Habla coreano de verdad,<br>poquito a poco.",
+      heroTitle: 'Pide, bromea y conecta<br>en coreano de verdad.',
       heroSub: '4.000 patrones clave · 1.000 dialectos · 1.800 de supervivencia · Hangul en 3 min',
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanización en inglés",
@@ -627,7 +627,7 @@
     },
     id: {
       docTitle: "MalPop Korean — Belajar Bahasa Korea Asli & Dialeknya",
-      heroTitle: "Bicara bahasa Korea asli,<br>sedikit demi sedikit.",
+      heroTitle: 'Pesan, bercanda, dan terhubung<br>dalam bahasa Korea asli.',
       heroSub: '4.000 pola inti · 1.000 dialek · 1.800 ungkapan darurat · Hangul 3 menit',
       phonTitle: "Ejaan mudah",
       phonSample: "“bop moot-nah?” — cara baca bahasa Inggris",
@@ -772,7 +772,7 @@
     },
     vi: {
       docTitle: "MalPop Korean — Học tiếng Hàn thực tế & phương ngữ",
-      heroTitle: "Nói tiếng Hàn thật,<br>từng chút một.",
+      heroTitle: 'Gọi món, đùa vui và kết nối<br>bằng tiếng Hàn thật.',
       heroSub: '4.000 mẫu câu cốt lõi · 1.000 phương ngữ · 1.800 câu sinh tồn · Hangul 3 phút',
       phonTitle: "Phiên âm dễ",
       phonSample: "“bop moot-nah?” — phiên âm tiếng Anh",
@@ -917,7 +917,7 @@
     },
     th: {
       docTitle: "MalPop Korean — เรียนภาษาเกาหลีจริง ๆ พร้อมภาษาถิ่น",
-      heroTitle: "พูดเกาหลีได้จริง<br>ทีละคำ",
+      heroTitle: 'สั่งอาหาร เล่นมุก และเชื่อมใจ<br>ด้วยภาษาเกาหลีจริง ๆ',
       heroSub: '4,000 สำนวนหลัก · 1,000 ภาษาถิ่น · 1,800 ประโยคเอาตัวรอด · ฮันกึล 3 นาที',
       phonTitle: "คำอ่านง่าย ๆ",
       phonSample: "“bop moot-nah?” — คำอ่านอักษรอังกฤษ",
@@ -1062,7 +1062,7 @@
     },
     pt: {
       docTitle: "MalPop Korean — Aprenda coreano de verdade e seus dialetos",
-      heroTitle: "Fale coreano de verdade,<br>aos pouquinhos.",
+      heroTitle: 'Peça, brinque e conecte-se<br>em coreano de verdade.',
       heroSub: '4.000 padrões essenciais · 1.000 dialetos · 1.800 de sobrevivência · Hangul em 3 min',
       phonTitle: "Fonética fácil",
       phonSample: "“bop moot-nah?” — romanização em inglês",
@@ -1207,7 +1207,7 @@
     },
     fr: {
       docTitle: "MalPop Korean — Apprenez le vrai coréen et ses dialectes",
-      heroTitle: "Parlez un vrai coréen,<br>petit à petit.",
+      heroTitle: 'Commander, plaisanter, créer du lien —<br>en vrai coréen.',
       heroSub: '4 000 schémas clés · 1 000 dialectes · 1 800 formules de survie · Hangul en 3 min',
       phonTitle: "Phonétique facile",
       phonSample: "“bop moot-nah?” — romanisation anglaise",
@@ -1352,7 +1352,7 @@
     },
     de: {
       docTitle: "MalPop Korean — Echtes Koreanisch & Dialekte lernen",
-      heroTitle: "Sprich echtes Koreanisch,<br>Schluck für Schluck.",
+      heroTitle: 'Bestellen, scherzen, verbinden —<br>in echtem Koreanisch.',
       heroSub: '4.000 Kernmuster · 1.000 Dialekte · 1.800 Survival-Sätze · Hangeul in 3 Min.',
       phonTitle: "Einfache Lautschrift",
       phonSample: "“bop moot-nah?” — englische Umschrift",
@@ -3352,6 +3352,23 @@
      EN is the base; JA/ZH carry their own phonetics (kana / zh_phon); the 7 new
      languages read the English romanization (easy / easy_phonetic). */
   var LANGS = ['en', 'ja', 'zh', 'es', 'id', 'vi', 'th', 'pt', 'fr', 'de'];
+  /* ───────── ✨ WHY hero i18n — 3-second scene chips + trust line (10 learner languages) ───────── */
+  var WHY_I18N = {
+    en: { heroTrust: "16,090 items · native AI MP3 · by ONVIA", whyChipTravel: "Travel", whyChipLove: "Love & Daily", whyChipWork: "Work & Opportunity", whySceneAria: "Pick a scene", whyPlayAria: "Play at 1.0x", whySlowAria: "Play slowly at 0.8x", whyError: "Couldn't load the sound — check your connection." },
+    ja: { heroTrust: "16,090 フレーズ · ネイティブ AI MP3 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "恋愛・日常", whyChipWork: "仕事・チャンス", whySceneAria: "場面を選ぶ", whyPlayAria: "1.0倍で再生", whySlowAria: "0.8倍でゆっくり再生", whyError: "音声を読み込めませんでした — 接続を確認してください。" },
+    zh: { heroTrust: "16,090 句 · 母語級 AI MP3 · by ONVIA", whyChipTravel: "旅行", whyChipLove: "戀愛・日常", whyChipWork: "職場・機會", whySceneAria: "選一個場景", whyPlayAria: "以 1.0 倍播放", whySlowAria: "以 0.8 倍慢速播放", whyError: "無法載入音效 — 請檢查網路連線。" },
+    es: { heroTrust: "16.090 elementos · MP3 de IA nativa · by ONVIA", whyChipTravel: "Viaje", whyChipLove: "Amor y día a día", whyChipWork: "Trabajo y oportunidad", whySceneAria: "Elige una escena", whyPlayAria: "Reproducir a 1.0x", whySlowAria: "Reproducir despacio a 0.8x", whyError: "No se pudo cargar el sonido — revisa tu conexión." },
+    id: { heroTrust: "16.090 frasa · MP3 AI penutur asli · by ONVIA", whyChipTravel: "Jalan-jalan", whyChipLove: "Cinta & sehari-hari", whyChipWork: "Kerja & peluang", whySceneAria: "Pilih adegan", whyPlayAria: "Putar 1.0x", whySlowAria: "Putar pelan 0.8x", whyError: "Tidak dapat memuat suara — periksa koneksi Anda." },
+    vi: { heroTrust: "16.090 câu · MP3 AI giọng bản xứ · by ONVIA", whyChipTravel: "Du lịch", whyChipLove: "Tình yêu & đời thường", whyChipWork: "Công việc & cơ hội", whySceneAria: "Chọn một cảnh", whyPlayAria: "Phát 1.0x", whySlowAria: "Phát chậm 0.8x", whyError: "Không tải được âm thanh — hãy kiểm tra kết nối." },
+    th: { heroTrust: "16,090 รายการ · MP3 AI เสียงเจ้าของภาษา · by ONVIA", whyChipTravel: "ท่องเที่ยว", whyChipLove: "ความรัก & ชีวิตประจำวัน", whyChipWork: "งาน & โอกาส", whySceneAria: "เลือกฉาก", whyPlayAria: "เล่นที่ 1.0x", whySlowAria: "เล่นช้า ๆ ที่ 0.8x", whyError: "โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ" },
+    pt: { heroTrust: "16.090 itens · MP3 de IA nativa · by ONVIA", whyChipTravel: "Viagem", whyChipLove: "Amor e dia a dia", whyChipWork: "Trabalho e oportunidade", whySceneAria: "Escolha uma cena", whyPlayAria: "Reproduzir em 1.0x", whySlowAria: "Reproduzir devagar em 0.8x", whyError: "Não foi possível carregar o som — verifique sua conexão." },
+    fr: { heroTrust: "16 090 éléments · MP3 IA voix natives · by ONVIA", whyChipTravel: "Voyage", whyChipLove: "Amour & quotidien", whyChipWork: "Travail & opportunité", whySceneAria: "Choisissez une scène", whyPlayAria: "Lire à 1.0x", whySlowAria: "Lire lentement à 0.8x", whyError: "Impossible de charger le son — vérifiez votre connexion." },
+    de: { heroTrust: "16.090 Einträge · KI-MP3 in Muttersprachler-Qualität · by ONVIA", whyChipTravel: "Reise", whyChipLove: "Liebe & Alltag", whyChipWork: "Beruf & Chance", whySceneAria: "Szene wählen", whyPlayAria: "Mit 1.0x abspielen", whySlowAria: "Langsam mit 0.8x abspielen", whyError: "Sound konnte nicht geladen werden — prüfe deine Verbindung." }
+  };
+  LANGS.forEach(function (code) {
+    if (!I18N[code] || !WHY_I18N[code]) return;
+    Object.keys(WHY_I18N[code]).forEach(function (k) { I18N[code][k] = WHY_I18N[code][k]; });
+  });
   function L(obj, base) {
     if (lang === 'en') return obj[base + 'en'];
     var v = obj[base + lang];
@@ -3430,6 +3447,7 @@
       if (delta > 1 || delta < -1) bar.scrollLeft = Math.max(0, bar.scrollLeft + delta);
     }
     applySearchI18n();
+    if (typeof whySyncLang === 'function') whySyncLang();
   }
 
   /* ───────── Dialects tab ───────── */
@@ -25518,6 +25536,7 @@
   var playingAudio = null;
 
   function stopAudio() {
+    if (typeof whyStop === 'function') whyStop();
     /* any other audio (card 🔊, song, tab / language switch, sheet) pauses the 🎧 Hands-Free Radio first —
        unless Hands-Free itself is the caller (hfGuard). hfPause() flips hf.playing off before it stops audio. */
     if (typeof hf !== 'undefined' && hf && hf.playing && !hfGuard) hfPause();
@@ -26380,6 +26399,125 @@
     } catch (e) { console.warn('[App] backButton listener failed', e); }
   }
 
+  /* ───────── ✨ WHY hero — 3-second scene chips + slim sample card ─────────
+     WHY headline → tap ✈️ / 💕 / 💼 → one real line plays from the existing B2 native MP3
+     (korean/audio/b2/sv-*.mp3 · already in B2_AUDIO_MAP). No new audio is generated.
+     Sentences come straight from the existing Survival data (10 learner languages). */
+  var WHY_SCENE_IDS = { travel: 'travel-09', love: 'flirting-09', work: 'work-09' };
+  var whySceneId = null;
+  var whyPlayingBtn = null;
+  var whyBound = false;
+  var whyErred = false;
+
+  function whyAudioEl() { return $('#whyAudio'); }
+
+  function whyItemFor(sceneId) {
+    var id = WHY_SCENE_IDS[sceneId];
+    if (!id || !S || !S.items) return null;
+    for (var i = 0; i < S.items.length; i++) if (S.items[i].id === id) return S.items[i];
+    return null;
+  }
+
+  function whySyncLang() {
+    var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
+    if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
+    if (p08) p08.setAttribute('aria-label', t('whySlowAria'));
+    if (!whySceneId) return;
+    var it = whyItemFor(whySceneId);
+    var mean = $('#whyMeaning');
+    if (it && mean) mean.textContent = sMeaning(it);
+  }
+
+  function whyPaint() {
+    var a = whyAudioEl();
+    var playing = !!(a && !a.paused && !a.ended && whyPlayingBtn);
+    $$('.why-play').forEach(function (b) {
+      var on = playing && b === whyPlayingBtn;
+      b.classList.toggle('is-playing', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function whyStop() {
+    var a = whyAudioEl();
+    if (a) { if (!a.paused) { try { a.pause(); } catch (e) { /* ignore */ } } }
+    whyPlayingBtn = null;
+    whyPaint();
+  }
+
+  function whySelect(sceneId, autoplay) {
+    var it = whyItemFor(sceneId);
+    if (!it) return;
+    whySceneId = sceneId;
+    whyErred = false;
+    var card = $('#whyCard'), ko = $('#whyKo'), mean = $('#whyMeaning');
+    if (ko) ko.textContent = it.hangul;
+    if (mean) mean.textContent = sMeaning(it);
+    if (card) card.hidden = false;
+    $$('.why-chip').forEach(function (b) {
+      var on = b.getAttribute('data-scene') === sceneId;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (autoplay) whyPlay(1.0);
+  }
+
+  function whyPlay(rate) {
+    var it = whySceneId ? whyItemFor(whySceneId) : null;
+    var a = whyAudioEl();
+    if (!it || !a) return;
+    var src = sampleClipFor(it.hangul) || b2AudioFor(it.hangul);
+    if (!src) return;
+    whyErred = false;
+    try { stopAudio(); } catch (e) { /* ignore */ }
+    try { a.pause(); } catch (e) { /* ignore */ }
+    if (a.getAttribute('data-src') !== src) {
+      a.setAttribute('data-src', src);
+      a.src = src;
+    }
+    try { a.currentTime = 0; } catch (e) { /* ignore */ }
+    a.defaultPlaybackRate = rate;
+    a.playbackRate = rate;
+    try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) { /* ignore */ }
+    whyPlayingBtn = rate < 1 ? $('#whyPlaySlow') : $('#whyPlay1x');
+    whyPaint();
+    var p = null;
+    try { p = a.play(); } catch (e) { whyPlayFailed(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { whyErred = false; whyPaint(); }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { whyPlayingBtn = null; whyPaint(); return; }
+        whyPlayFailed();
+      });
+    }
+  }
+
+  function whyPlayFailed() {
+    whyPlayingBtn = null;
+    whyPaint();
+    if (!whyErred) { whyErred = true; showToast(t('whyError')); }
+  }
+
+  function initWhy() {
+    if (whyBound) return;
+    var wrap = $('#whyTry');
+    if (!wrap) return;
+    whyBound = true;
+    $$('.why-chip').forEach(function (b) {
+      b.addEventListener('click', function () { whySelect(b.getAttribute('data-scene'), true); });
+    });
+    var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
+    if (p1) p1.addEventListener('click', function () { whyPlay(1.0); });
+    if (p08) p08.addEventListener('click', function () { whyPlay(0.8); });
+    var a = whyAudioEl();
+    if (a) {
+      a.addEventListener('playing', whyPaint);
+      a.addEventListener('pause', function () { if (a.paused) { whyPlayingBtn = null; whyPaint(); } });
+      a.addEventListener('ended', function () { whyPlayingBtn = null; whyPaint(); });
+      a.addEventListener('error', function () { if (a.getAttribute('data-src')) whyPlayFailed(); });
+    }
+  }
+
   /* ───────── init ───────── */
   function init() {
     var savedLang = store.get(LS_LANG);
@@ -26393,6 +26531,7 @@
     repeatTotal = readRepeatTotal();
     srsLoad();
     applyStaticI18n();
+    initWhy();
     renderQuest();
     renderRegionPills();
     renderSitPills();
