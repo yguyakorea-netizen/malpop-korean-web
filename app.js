@@ -3484,7 +3484,7 @@
         '<h3 class="hangul notranslate" translate="no" lang="ko">' + esc(it.ko) + '</h3>' +
         '<button class="speak-big" type="button" data-speak="' + esc(it.ko) + '"' + cAttr + ' data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
       '</div>' +
-      '<p class="phonetic notranslate" translate="no">' + esc(dPhon(it)) + '</p>' +
+      '<p class="phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, dPhon(it))) + '</p>' +
       '<p class="meaning">' + esc(dMeaning(it)) + '</p>' +
       '<div class="vibe"><i class="vibe-dot"></i>' + r.flag + ' ' + esc(rVibe(r)) + '</div>' +
       tipHTML +
@@ -3540,7 +3540,7 @@
           '<h3 class="hangul notranslate" translate="no" lang="ko">' + esc(it.hangul) + '</h3>' +
           '<button class="speak-big" type="button" data-speak="' + esc(it.hangul) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.hangul) + '">🔊</button>' +
         '</div>' +
-        '<p class="phonetic notranslate" translate="no">' + esc(sPhon(it)) + '</p>' +
+        '<p class="phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.hangul, sPhon(it))) + '</p>' +
         '<p class="meaning">' + esc(sMeaning(it)) + '</p>' +
         '<div class="tip-box"><span class="tip-tag">' + esc(t('tipTag')) + '</span><p>' + esc(sTip(it)) + '</p></div>' +
         '<div class="actions">' +
@@ -3560,7 +3560,7 @@
         '<h3 class="hangul notranslate" translate="no" lang="ko">' + esc(it.hangul) + '</h3>' +
         '<span class="lock-ico" aria-hidden="true">🔒</span>' +
       '</div>' +
-      '<p class="phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(sPhon(it)) + '</p>' +
+      '<p class="phonetic locked-phon notranslate"' + phonLangAttr() + ' translate="no" aria-hidden="true">' + esc(nativePhon(it.hangul, sPhon(it))) + '</p>' +
       '<p class="meaning">' + esc(sMeaning(it)) + '</p>' +
       '<button class="lock-row" type="button" data-pro-open="survival"><span>' + esc(t('lockRow')) + '</span><span class="lock-arrow">›</span></button>' +
     '</article>';
@@ -3617,7 +3617,7 @@
       var cAttr = clipAttr(clipForItem(it));
       return '<div class="cmp-row r-' + rid + '">' +
         '<div class="cmp-region"><span class="flag">' + r.flag + '</span><span>' + esc(rShort(r)) + '</span></div>' +
-        '<div class="cmp-phrase"><span class="cmp-ko notranslate" translate="no" lang="ko">' + esc(it.ko) + '</span><span class="phonetic notranslate" translate="no">' + esc(dPhon(it)) + '</span></div>' +
+        '<div class="cmp-phrase"><span class="cmp-ko notranslate" translate="no" lang="ko">' + esc(it.ko) + '</span><span class="phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, dPhon(it))) + '</span></div>' +
         '<button class="cmp-listen" type="button" data-speak="' + esc(it.ko) + '"' + cAttr + ' data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
       '</div>';
     }).join('');
@@ -3672,7 +3672,7 @@
     return '<div class="ex-item" data-ex="' + idx + '">' +
       '<div class="ex-head"><span class="ex-num" aria-hidden="true">' + (idx + 1) + '</span>' +
         '<p class="ex-ko notranslate" translate="no" lang="ko">' + ko + '</p></div>' +
-      '<p class="ex-phon notranslate" translate="no">' + esc(exPhon(ex)) + '</p>' +
+      '<p class="ex-phon notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(ex.ko, exPhon(ex))) + '</p>' +
       '<p class="ex-mean">' + esc(exMeaning(ex)) + '</p>' +
       '<div class="ex-acts">' +
         '<button class="ex-btn ex-play" type="button" data-speak="' + ko + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + ko + '">▶ 1.0x</button>' +
@@ -3699,7 +3699,7 @@
         '<div class="ko-row">' +
           '<h3 class="hangul pat-hangul notranslate" translate="no" lang="ko">' + esc(it.pattern) + '</h3>' +
         '</div>' +
-        '<p class="phonetic notranslate" translate="no">' + esc(patPhon(it)) + '</p>' +
+        '<p class="phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.pattern, patPhon(it))) + '</p>' +
         '<p class="meaning">' + esc(patMeaning(it)) + '</p>' +
         '<div class="tip-box"><span class="tip-tag">' + esc(t('tipTag')) + '</span><p>' + esc(patTip(it)) + '</p></div>' +
         '<div class="ex-list" aria-label="' + esc(t('examplesLabel')) + '">' + exs + '</div>' +
@@ -3710,7 +3710,7 @@
         '<h3 class="hangul pat-hangul notranslate" translate="no" lang="ko">' + esc(it.pattern) + '</h3>' +
         '<span class="lock-ico" aria-hidden="true">🔒</span>' +
       '</div>' +
-      '<p class="phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(patPhon(it)) + '</p>' +
+      '<p class="phonetic locked-phon notranslate"' + phonLangAttr() + ' translate="no" aria-hidden="true">' + esc(nativePhon(it.pattern, patPhon(it))) + '</p>' +
       '<p class="meaning">' + esc(patMeaning(it)) + '</p>' +
       '<button class="lock-row" type="button" data-pro-open="patterns"><span>' + esc(t('lockPatternRow')) + '</span><span class="lock-arrow">›</span></button>' +
     '</article>';
@@ -3814,7 +3814,7 @@
             '<button class="vc-tts-btn" type="button" data-speak="' + esc(it.ko) + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
           '</div>' +
         '</div>' +
-        '<p class="phonetic notranslate" translate="no">' + esc(vocPhon(it)) + '</p>' +
+        '<p class="phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, vocPhon(it))) + '</p>' +
         '<p class="meaning">' + esc(vocMeaning(it)) + '</p>';
       var vbody = vimg
         ? '<div class="vc-has-illus"><span class="vc-illus"><img src="' + vimg + '" alt="" width="400" height="400" loading="lazy" decoding="async"></span><div class="vc-info">' + vhead + '</div></div>'
@@ -3822,7 +3822,7 @@
       return '<article class="card pattern-card vocab-card' + (vimg ? ' has-illus' : '') + '" data-id="' + it.id + '">' + top + vbody +
         '<div class="ex-item vc-ex">' +
           '<p class="ex-ko notranslate" translate="no" lang="ko">' + exKo + '</p>' +
-          '<p class="ex-phon notranslate" translate="no">' + esc(vocExPhon(it)) + '</p>' +
+          '<p class="ex-phon notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ex_ko, vocExPhon(it))) + '</p>' +
           '<p class="ex-mean">' + esc(vocExMeaning(it)) + '</p>' +
           '<div class="ex-acts">' +
             '<button class="ex-btn ex-play" type="button" data-speak="' + exKo + '" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + exKo + '">▶ 1.0x</button>' +
@@ -3836,7 +3836,7 @@
         '<h3 class="hangul vc-hangul notranslate" translate="no" lang="ko">' + esc(it.ko) + '</h3>' +
         '<div class="vc-row-acts">' + saveBtn + '<span class="lock-ico" aria-hidden="true">🔒</span></div>' +
       '</div>' +
-      '<p class="phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(vocPhon(it)) + '</p>' +
+      '<p class="phonetic locked-phon notranslate"' + phonLangAttr() + ' translate="no" aria-hidden="true">' + esc(nativePhon(it.ko, vocPhon(it))) + '</p>' +
       '<p class="meaning">' + esc(vocMeaning(it)) + '</p>' +
       '<button class="lock-row" type="button" data-pro-open="vocab"><span>' + esc(t('lockVocabRow')) + '</span><span class="lock-arrow">›</span></button>' +
     '</article>';
@@ -4052,10 +4052,10 @@
         ? '<span class="vc-flash-hint">' + esc(t('vocabFlipHint')) + '</span>'
         : '<span class="vc-flash-lock">' + esc(t('vocabFlashLocked')) + '</span>');
     var back = unlocked
-      ? '<span class="vc-flash-phon notranslate" translate="no">' + esc(vocPhon(it)) + '</span>' +
+      ? '<span class="vc-flash-phon notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, vocPhon(it))) + '</span>' +
         '<span class="vc-flash-mean">' + esc(vocMeaning(it)) + '</span>' +
         '<span class="vc-flash-ex-ko notranslate" translate="no" lang="ko">' + esc(it.ex_ko) + '</span>' +
-        '<span class="vc-flash-ex-phon notranslate" translate="no">' + esc(vocExPhon(it)) + '</span>' +
+        '<span class="vc-flash-ex-phon notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ex_ko, vocExPhon(it))) + '</span>' +
         '<span class="vc-flash-ex-mean">' + esc(vocExMeaning(it)) + '</span>'
       : '<span class="vc-flash-mean">' + esc(vocMeaning(it)) + '</span>' +
         '<span class="vc-flash-lock">' + esc(t('vocabFlashLocked')) + '</span>';
@@ -21448,7 +21448,7 @@
           '<h3 class="hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
           '<span class="lock-ico" aria-hidden="true">🔒</span>' +
         '</div>' +
-        '<p class="phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(packPhon(it)) + '</p>' +
+        '<p class="phonetic locked-phon notranslate"' + phonLangAttr() + ' translate="no" aria-hidden="true">' + esc(nativePhon(it.ko, packPhon(it))) + '</p>' +
         '<p class="meaning notranslate" translate="no">' + esc(packMeaning(it)) + '</p>' +
         '<button class="lock-row" type="button" data-pro-open="cinema"><span>' + esc(t('cnLock')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
       '</article>';
@@ -21460,7 +21460,7 @@
         '<h3 class="hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
         '<button class="speak-big pack-play" type="button" data-rate="1" aria-label="' + esc(t('listen')) + ': ' + esc(it.ko) + '">🔊</button>' +
       '</div>' +
-      '<p class="phonetic notranslate" translate="no">' + esc(packPhon(it)) + '</p>' +
+      '<p class="phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, packPhon(it))) + '</p>' +
       '<p class="meaning notranslate" translate="no">' + esc(packMeaning(it)) + '</p>' +
       (toneTxt ? '<p class="pack-tone notranslate" translate="no"><span class="pack-tone-ico" aria-hidden="true">🎭</span><span>' + esc(toneTxt) + '</span></p>' : '') +
       '<div class="actions">' +
@@ -22379,7 +22379,7 @@
       '</div>' +
       '<div class="tone-now-body">' +
         '<h3 class="tone-ko hangul notranslate" lang="ko" translate="no">' + esc(ko) + '</h3>' +
-        '<p class="tone-rom phonetic notranslate" translate="no">' + esc(cur.rom || '') + '</p>' +
+        '<p class="tone-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(cur.ko || '', cur.rom || '')) + '</p>' +
         '<p class="tone-en" lang="en" translate="no">' + esc(cur.en || '') + '</p>' +
       '</div>' +
       toneVibeHTML(it) +
@@ -22403,7 +22403,7 @@
           '</span>' +
         '</div>' +
         '<h3 class="tone-ko hangul notranslate" lang="ko" translate="no">' + esc(ko) + '</h3>' +
-        '<p class="tone-rom phonetic notranslate" translate="no">' + esc(cur.rom || '') + '</p>' +
+        '<p class="tone-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(cur.ko || '', cur.rom || '')) + '</p>' +
         '<p class="tone-en" lang="en" translate="no">' + esc(cur.en || '') + '</p>' +
       '</div>';
     }
@@ -23029,7 +23029,7 @@
       return '<article class="card parity-card biz-card is-locked" data-biz-id="' + esc(it.id) + '" data-pro-open="business" role="button" tabindex="0" aria-label="' + esc(it.ko + ' — ' + t('bizLockAria')) + '">' +
         top +
         '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
-        '<p class="parity-rom phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(it.rom) + '</p>' +
+        '<p class="parity-rom phonetic locked-phon notranslate"' + phonLangAttr() + ' translate="no" aria-hidden="true">' + esc(nativePhon(it.ko, it.rom)) + '</p>' +
         '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
         '<button class="lock-row" type="button" data-pro-open="business"><span>' + esc(t('bizLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
       '</article>';
@@ -23037,7 +23037,7 @@
     return '<article class="card parity-card biz-card" data-biz-id="' + esc(it.id) + '">' +
       top +
       '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
-      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+      '<p class="parity-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, it.rom)) + '</p>' +
       '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
       '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('bizTipTag')) + '</span><p lang="en" translate="no">' + esc(it.tip) + '</p></div>' +
       parityActsHTML(it.ko, 'biz:' + it.id) +
@@ -23078,7 +23078,7 @@
       (unlocked ? (it.tier === 'sample' && !isPro() ? '<span class="pc-sample parity-sample">' + esc(t('pSample')) + '</span>' : '') : '<span class="pro-badge">👑 PRO</span>') +
     '</div>';
     var head = '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
-      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>';
+      '<p class="parity-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, it.rom)) + '</p>';
     var surface = '<div class="hm-box hm-surface"><span class="hm-tag">' + esc(t('humSurfaceTag')) + '</span><p lang="en" translate="no">' + esc(it.literal) + '</p></div>';
     if (!unlocked) {
       return '<article class="card parity-card hum-card is-locked" data-hum-id="' + esc(it.id) + '" data-pro-open="humor" role="button" tabindex="0" aria-label="' + esc(it.ko + ' — ' + t('humLockAria')) + '">' +
@@ -23131,7 +23131,7 @@
     '</div>';
     var wrong = '<div class="lit-row lit-wrong"><span class="lit-tag">' + esc(t('litWrongTag')) + '</span>' +
       '<p class="lit-ko hangul notranslate" lang="ko" translate="no">' + esc(it.wrong) + '</p>' +
-      '<p class="lit-rom phonetic notranslate" translate="no">' + esc(it.wrongRom) + '</p></div>';
+      '<p class="lit-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.wrong, it.wrongRom)) + '</p></div>';
     if (!unlocked) {
       return '<article class="card parity-card lit-card is-locked" data-lit-id="' + esc(it.id) + '" data-pro-open="literal" role="button" tabindex="0" aria-label="' + esc(it.wrong + ' — ' + t('litLockAria')) + '">' +
         top + wrong +
@@ -23146,7 +23146,7 @@
       '<div class="lit-arrow" aria-hidden="true">↓</div>' +
       '<div class="lit-row lit-right"><span class="lit-tag">' + esc(t('litRightTag')) + '</span>' +
         '<p class="lit-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</p>' +
-        '<p class="lit-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+        '<p class="lit-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, it.rom)) + '</p>' +
         '<p class="lit-en" lang="en" translate="no">' + esc(it.en) + '</p></div>' +
       '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('litWhyTag')) + '</span><p lang="en" translate="no">' + esc(it.why) + '</p></div>' +
       parityActsHTML(it.ko, 'lit:' + it.id) +
@@ -23229,7 +23229,7 @@
       return '<article class="card parity-card love-card is-locked" data-love-id="' + esc(it.id) + '" data-pro-open="love" role="button" tabindex="0" aria-label="' + esc(it.ko + ' — ' + t('loveLockAria')) + '">' +
         top +
         '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
-        '<p class="parity-rom phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(it.rom) + '</p>' +
+        '<p class="parity-rom phonetic locked-phon notranslate"' + phonLangAttr() + ' translate="no" aria-hidden="true">' + esc(nativePhon(it.ko, it.rom)) + '</p>' +
         '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
         '<button class="lock-row" type="button" data-pro-open="love"><span>' + esc(t('loveLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
       '</article>';
@@ -23237,7 +23237,7 @@
     return '<article class="card parity-card love-card" data-love-id="' + esc(it.id) + '">' +
       top +
       '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
-      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+      '<p class="parity-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, it.rom)) + '</p>' +
       '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
       '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('loveTipTag')) + '</span><p lang="en" translate="no">' + esc(it.tip) + '</p></div>' +
       parityActsHTML(it.ko, 'love:' + it.id) +
@@ -23321,14 +23321,14 @@
     var ex = it.ex || {};
     return '<div class="hm-box conn-ex"><span class="hm-tag">' + esc(t('connExTag')) + '</span>' +
       '<p class="conn-ex-ko hangul notranslate" lang="ko" translate="no">' + esc(ex.ko || '') + '</p>' +
-      '<p class="conn-ex-rom phonetic notranslate" translate="no">' + esc(ex.rom || '') + '</p>' +
+      '<p class="conn-ex-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(ex.ko || '', ex.rom || '')) + '</p>' +
       '<p class="conn-ex-en" lang="en" translate="no">' + esc(ex.en || '') + '</p></div>';
   }
   function connPairHTML(it, unlocked) {
     function row(cls, tag, ko, rom) {
       return '<div class="conn-pair-row ' + cls + '"><span class="conn-pair-tag">' + esc(t(tag)) + '</span>' +
         '<b class="conn-pair-ko hangul notranslate" lang="ko" translate="no">' + esc(ko) + '</b>' +
-        '<span class="conn-pair-rom phonetic notranslate" translate="no">' + esc(rom) + '</span>' +
+        '<span class="conn-pair-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(ko, rom)) + '</span>' +
         (unlocked ? '<button class="conn-say" type="button" data-speak="' + esc(ko) + '" data-rate="1" aria-label="' + esc(t('listen') + ': ' + ko) + '">🔊</button>' : '') +
       '</div>';
     }
@@ -23349,7 +23349,7 @@
     var head = it.cat === 'pair'
       ? connPairHTML(it, unlocked) + '<p class="parity-en conn-en" lang="en" translate="no">' + esc(it.en) + '</p>'
       : '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
-        '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+        '<p class="parity-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, it.rom)) + '</p>' +
         '<p class="parity-en conn-en" lang="en" translate="no">' + esc(it.en) + '</p>';
     var easy = '<div class="hm-box conn-easy' + (unlocked ? '' : ' is-blurred') + '"' + (unlocked ? '' : ' aria-hidden="true"') + '>' +
       '<span class="hm-tag">' + esc(t('connEasyTag')) + '</span><p lang="en" translate="no">' + esc(it.easy) + '</p></div>';
@@ -23451,7 +23451,7 @@
       return '<article class="card parity-card rl-card is-locked" data-rl-id="' + esc(it.id) + '" data-pro-open="reallife" role="button" tabindex="0" aria-label="' + esc(it.ko + ' — ' + t('rlLockAria')) + '">' +
         top +
         '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
-        '<p class="parity-rom phonetic locked-phon notranslate" translate="no" aria-hidden="true">' + esc(it.rom) + '</p>' +
+        '<p class="parity-rom phonetic locked-phon notranslate"' + phonLangAttr() + ' translate="no" aria-hidden="true">' + esc(nativePhon(it.ko, it.rom)) + '</p>' +
         '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
         '<button class="lock-row" type="button" data-pro-open="reallife"><span>' + esc(t('rlLockAria')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
       '</article>';
@@ -23459,7 +23459,7 @@
     return '<article class="card parity-card rl-card" data-rl-id="' + esc(it.id) + '">' +
       top +
       '<h3 class="parity-ko hangul notranslate" lang="ko" translate="no">' + esc(it.ko) + '</h3>' +
-      '<p class="parity-rom phonetic notranslate" translate="no">' + esc(it.rom) + '</p>' +
+      '<p class="parity-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(it.ko, it.rom)) + '</p>' +
       '<p class="parity-en" lang="en" translate="no">' + esc(it.en) + '</p>' +
       '<div class="tip-box parity-tip"><span class="tip-tag">' + esc(t('rlTipTag')) + '</span><p lang="en" translate="no">' + esc(it.tip) + '</p></div>' +
       parityActsHTML(it.ko, 'rl:' + it.id) +
@@ -24610,7 +24610,7 @@
       top += '<p class="srs-hint">' + esc(t('srsFront')) + '</p>' +
         '<button class="btn-primary big" type="button" data-srs-show="1">' + esc(t('srsShow')) + '</button>';
     } else {
-      top += '<p class="srs-rom phonetic notranslate" translate="no">' + esc(d.rom || '') + '</p>' +
+      top += '<p class="srs-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(d.ko || '', d.rom || '')) + '</p>' +
         '<p class="srs-mean notranslate" translate="no">' + esc(d.meaning || '') + '</p>';
       if (ss.rated === null) {
         top += '<div class="srs-rate">' +
@@ -24775,7 +24775,7 @@
         '</span>' +
       '</div>' +
       '<p class="tq-cmp-ko hangul notranslate" lang="ko" translate="no">' + ko + '</p>' +
-      '<p class="tq-cmp-rom phonetic notranslate" translate="no">' + esc(cur.rom || '') + '</p>' +
+      '<p class="tq-cmp-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(cur.ko || '', cur.rom || '')) + '</p>' +
       '<p class="tq-cmp-en notranslate" lang="en" translate="no">' + esc(cur.en || '') + '</p>' +
     '</div>';
   }
@@ -24866,7 +24866,7 @@
         }
         optsHTML += '<button class="' + ocls + '" type="button" data-tq-pick="' + j + '"' + (st.answered ? ' disabled' : '') + '>' +
           '<span class="tq-opt-ko hangul notranslate" lang="ko" translate="no">' + esc(part.ko || '') + '</span>' +
-          '<span class="tq-opt-rom phonetic notranslate" translate="no">' + esc(part.rom || '') + '</span>' +
+          '<span class="tq-opt-rom phonetic notranslate"' + phonLangAttr() + ' translate="no">' + esc(nativePhon(part.ko || '', part.rom || '')) + '</span>' +
           '<span class="tq-opt-mark" aria-hidden="true">' + omark + '</span>' +
         '</button>';
       }
@@ -25325,6 +25325,23 @@
     if (tab === 'kit') renderKit();
   }
 
+  /* 🈯 Native phonetic engine v1.1 (malpop-phonetic.min.js) — Korean-site pronunciation line:
+     ja UI → natural カタカナ (Hangul → Katakana) · ko UI → the Hangul original itself (engine '' → row hidden)
+     · every other UI (en · zh · es · id · vi · th · pt · fr · de) → the existing hint, unchanged. */
+  var SITE_LANG = 'ko';
+  function nativePhon(text, hint) {
+    var h = (hint == null) ? '' : String(hint);
+    try {
+      if (window.MalPopPhonetic && window.MalPopPhonetic.toNative) {
+        var out = window.MalPopPhonetic.toNative(SITE_LANG, String(text == null ? '' : text), lang, h);
+        if (out) return String(out);
+      }
+    } catch (e) {}
+    return h;
+  }
+  function phonLangAttr() {
+    return lang === 'ja' ? ' lang="ja"' : (lang === 'ko' ? ' lang="ko"' : '');
+  }
   function setLang(next) {
     if (vocFlashAuto) stopVocabFlashAuto();
     lang = LANGS.indexOf(next) >= 0 ? next : 'en';
