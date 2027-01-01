@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="quiz.css">
 <link rel="stylesheet" href="stamp.css?v=20261231c">
 <link rel="stylesheet" href="hermes.css?v=20270102why">
+<link rel="stylesheet" href="taboos.css?v=20270102a">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
 (function () {
@@ -245,6 +246,18 @@
     <p class="hero-trust" id="heroTrust" data-i18n="heroTrust">16,090 items · native AI MP3 · by ONVIA</p>
   </section>
 
+  <!-- 🚫 Don'ts 20 — slim home entry → tab-taboos (5 SAMPLE / 15 PRO · data-taboos-20.js lazy-loaded on first open) -->
+  <div class="taboo-entry quiz-entry">
+    <button class="taboo-entry-btn" id="tabooBanner" type="button" aria-label="Don'ts 20">
+      <span class="taboo-entry-ico" aria-hidden="true">🚫</span>
+      <span class="taboo-entry-txt">
+        <b><span data-i18n="tabooBannerTitle">Don'ts 20</span> <span class="taboo-entry-badge" data-i18n="tabooBannerBadge">5 sample</span></b>
+        <small data-i18n="tabooBannerSub">What not to do — and what to say instead</small>
+      </span>
+      <span class="taboo-entry-go" aria-hidden="true">›</span>
+    </button>
+  </div>
+
   <!-- 🔥 Daily 3-Min Quest + Flame Calendar — JS-rendered compact widget, persisted in localStorage malpop_kr_quest_v2 -->
   <section class="quest" id="questBar" aria-label="Daily 3-Min Quest"></section>
 
@@ -303,6 +316,7 @@
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="love" id="tab-love" data-i18n="tabLove">💘 Love &amp; Rizz (200)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="connectors" id="tab-connectors" data-i18n="tabConnectors">🔗 Glue Words (100)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="reallife" id="tab-reallife" data-i18n="tabRealLife">🎯 Real-Life (600)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="taboos" id="tab-taboos" data-i18n="tabTaboos">🚫 Don'ts (20)</button>
     </nav>
   </div>
 
@@ -1003,6 +1017,25 @@
     </section>
 
     <p class="foot"><span>© 2026 ONVIA Co., Ltd. · MalPop Korean</span> · <a href="privacy.html" target="_blank" rel="noopener" data-i18n="footPrivacy">Privacy Policy</a> · <a href="mailto:support@malpop.com">support@malpop.com</a> · <a href="https://malpop.com/" translate="no">malpop.com</a></p>
+    <!-- 🚫 Don'ts 20 — Cultural Taboos (5 SAMPLE / 15 PRO) · data-taboos-20.js lazy-loaded on first open -->
+    <section class="panel" id="panel-taboos" role="tabpanel" aria-labelledby="tab-taboos" hidden>
+      <h2 class="sr-only" id="tabooH2" data-i18n="tabTaboos">🚫 Don'ts (20)</h2>
+      <header class="taboo-hero">
+        <span class="taboo-hero-kicker" data-i18n="tabooHeroKicker">🚫 DON'TS 20 · CULTURAL TABOOS</span>
+        <h3 class="taboo-hero-title" data-i18n="tabooHeroTitle">20 things not to do</h3>
+        <p class="taboo-hero-sub" data-i18n="tabooHeroSub">Real etiquette and rules — and the exact phrase to say instead.</p>
+        <span class="taboo-hero-stats" id="tabooHeroStats" data-i18n="tabooHeroStats">20 don'ts · 5 SAMPLE · 15 PRO</span>
+      </header>
+      <div class="list-meta">
+        <span class="count" id="tabooCount">20 don'ts</span>
+        <span id="tabooMetaHint" data-i18n="tabooMetaHint">5 don'ts open to try · 15 more with Pro</span>
+      </div>
+      <div id="tabooProNote" hidden></div>
+      <div class="taboo-list" id="tabooList"></div>
+      <div class="empty" id="tabooEmpty" hidden data-i18n="tabooEmpty">No don'ts to show.</div>
+      <audio id="tabooAudio" preload="none"></audio>
+    </section>
+
   </main>
 </div>
 
@@ -1183,7 +1216,7 @@ document.documentElement.className += ' js';
 <script src="data-survival.js"></script>
 <script src="data-survival-ext3k.js"></script>
 <script src="data-hangul.js"></script>
-<script src="app.js?v=20270102whyphon"></script>
+<script src="app.js?v=20270102taboos"></script>
 <script>
 /* 🎮 오늘의 1분 퀴즈 (v1.7) — quiz-engine.js 보다 먼저 옵션 선언.
    · 외국인용(global) 모드 고정 = data-single-mode="global"

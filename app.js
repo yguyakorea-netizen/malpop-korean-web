@@ -25283,7 +25283,7 @@
 
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 630) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'love', 'connectors', 'reallife', 'kit'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'love', 'connectors', 'reallife', 'taboos', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (vocFlashAuto) stopVocabFlashAuto();
@@ -25295,6 +25295,7 @@
     stopPackAudio();
     stopSong();
     stopLoop();
+    stopTabooAudio();
     activeTab = tab;
     document.body.classList.toggle('quiz-open', tab === 'quiz');
     document.body.classList.toggle('vocab-open', tab === 'vocab');
@@ -25320,6 +25321,7 @@
     if (tab === 'love') ensureLove(function () { renderLove(); });
     if (tab === 'connectors') ensureConnectors(function () { renderConnectors(); });
     if (tab === 'reallife') ensureRealLife(function () { renderRealLife(); });
+    if (tab === 'taboos') ensureTaboos(function () { renderTaboos(); });
     if (tab === 'kit') renderKit();
   }
 
@@ -25352,6 +25354,7 @@
     if (loveReady) renderLove();
     if (connReady) renderConnectors();
     if (rlReady) renderRealLife();
+    if (tabooReady) renderTaboos();
     renderKit();
     refreshBmButtons();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
@@ -25424,6 +25427,7 @@
     if (loveReady) renderLove();
     if (connReady) renderConnectors();
     if (rlReady) renderRealLife();
+    if (tabooReady) renderTaboos();
     renderCinema();
     renderCompare();
     renderKit();
@@ -25926,7 +25930,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS', love: 'loveProNoteS', connectors: 'proNoteConnectors', reallife: 'proNoteRealLife', handsfree: 'proNoteHandsFree' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS', love: 'loveProNoteS', connectors: 'proNoteConnectors', reallife: 'proNoteRealLife', handsfree: 'proNoteHandsFree', taboos: 'proNoteTaboos' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -26129,6 +26133,11 @@
     if (tgt.closest('#kitBanner')) { setTab('kit'); return; }
     if (tgt.closest('#kitBackBtn')) { setTab(kitReturnTab || 'dialects'); return; }
     if (tgt.closest('#kitProPill')) { openPro('kit'); return; }
+
+    /* 🚫 Don'ts 20 — Cultural Taboos */
+    if (tgt.closest('#tabooBanner')) { setTab('taboos'); return; }
+    var tbPlayBtn = tgt.closest('[data-taboo-play]');
+    if (tbPlayBtn) { tabooPlay(tbPlayBtn.getAttribute('data-taboo-play'), Number(tbPlayBtn.getAttribute('data-rate')) || 1); return; }
     var vocSave = tgt.closest('[data-vocab-save]');
     if (vocSave) { toggleVocabSave(vocSave.getAttribute('data-vocab-save')); return; }
     var vocModeBtn = tgt.closest('[data-vocab-mode]');
@@ -26541,6 +26550,195 @@
     }
   }
 
+  /* ══════════════ 🚫 Don'ts 20 — Cultural Taboos (5 SAMPLE / 15 PRO) ══════════════
+     Data: data-taboos-20.js (window.MALPOP_KR_TABOOS · 20 don'ts × 10 UI languages) is lazy-loaded the first
+     time the 🚫 Don'ts tab (or the slim home button) opens (ensureTaboos) — never on initial load.
+     SAMPLE (free): kt-01 … kt-05 · PRO: kt-06 … kt-20 (locked card → MalPop Pro modal, reason 'taboos').
+     Audio: Backblaze B2 korean/audio/b2/<id>.mp3 — one shared <audio id="tabooAudio"> · 1.0x / 0.8x.
+     No MP3 is stored in the repo. */
+  var TABOOS_I18N = {"en":{"tabTaboos":"🚫 Don'ts (20)","tabooBannerTitle":"Don'ts 20","tabooBannerBadge":"5 sample","tabooHeroKicker":"🚫 DON'TS 20 · CULTURAL TABOOS","tabooHeroStats":"20 don'ts · 5 SAMPLE · 15 PRO","tabooCountTpl":"{n} don'ts","tabooMetaHint":"5 don'ts open to try · 15 more with Pro","tabooMetaPro":"All 20 don'ts unlocked with Pro","tabooSample":"SAMPLE","tabooPro":"👑 PRO","tabooDontTag":"❌ Don't","tabooWhyTag":"💡 Why","tabooSayTag":"✅ Say instead","tabooPlayAria":"Play at 1.0x","tabooSlowAria":"Play slowly at 0.8x","tabooError":"Couldn't load the sound — check your connection.","tabooProNoteT":"Unlock the other 15 don'ts with Pro","tabooProNoteS":"5 sample don'ts are open to try — 15 more with the exact phrase and native audio.","tabooLockRow":"🔒 Unlock with MalPop Pro","tabooLockAria":"Unlock this don't and 14 more with MalPop Pro","tabooEmpty":"No don'ts to show.","proNoteTaboos":"Don'ts 20: 5 don'ts are a free sample — the other 15 unlock with Pro.","tabooBannerSub":"What not to do in Korea — and what to say instead","tabooHeroTitle":"20 things not to do in Korea","tabooHeroSub":"Real etiquette and rules — and the exact Korean to say instead."},"ja":{"tabTaboos":"🚫 タブー (20)","tabooBannerTitle":"タブー 20","tabooBannerBadge":"お試し5","tabooHeroKicker":"🚫 タブー 20 · 文化マナー","tabooHeroStats":"20のタブー · お試し5 · Pro 15","tabooCountTpl":"{n} のタブー","tabooMetaHint":"5つはお試し · 残り15はProで解放","tabooMetaPro":"Proで全20のタブーが解放済み","tabooSample":"お試し","tabooPro":"👑 PRO","tabooDontTag":"❌ してはいけない","tabooWhyTag":"💡 理由","tabooSayTag":"✅ 代わりにこう言う","tabooPlayAria":"1.0倍で再生","tabooSlowAria":"0.8倍でゆっくり再生","tabooError":"音声を読み込めませんでした — 接続を確認してください。","tabooProNoteT":"残り15のタブーをProで解放","tabooProNoteS":"お試し5つは開放中 — 残り15はフレーズとネイティブ音声付き。","tabooLockRow":"🔒 MalPop Proで解放","tabooLockAria":"このタブーと残り14をMalPop Proで解放","tabooEmpty":"表示するタブーがありません。","proNoteTaboos":"タブー20：5つは無料お試し — 残り15はProで解放されます。","tabooBannerSub":"韓国でしてはいけないこと＋代わりの一言","tabooHeroTitle":"韓国でしてはいけない20のこと","tabooHeroSub":"実際のマナーとルール、そして代わりに使える韓国語。"},"zh":{"tabTaboos":"🚫 禁忌 (20)","tabooBannerTitle":"禁忌 20","tabooBannerBadge":"5 則試看","tabooHeroKicker":"🚫 禁忌 20 · 文化禮儀","tabooHeroStats":"20 條禁忌 · 5 則試看 · 15 則 Pro","tabooCountTpl":"{n} 條禁忌","tabooMetaHint":"5 則免費試看 · 15 則以 Pro 解鎖","tabooMetaPro":"Pro 已解鎖全部 20 條禁忌","tabooSample":"試看","tabooPro":"👑 PRO","tabooDontTag":"❌ 不該做","tabooWhyTag":"💡 原因","tabooSayTag":"✅ 改這樣說","tabooPlayAria":"以 1.0 倍播放","tabooSlowAria":"以 0.8 倍慢速播放","tabooError":"無法載入音效 — 請檢查網路連線。","tabooProNoteT":"以 Pro 解鎖其餘 15 條禁忌","tabooProNoteS":"5 則試看已開放 — 其餘 15 則附完整說法與原音。","tabooLockRow":"🔒 以 MalPop Pro 解鎖","tabooLockAria":"以 MalPop Pro 解鎖這則與其餘 14 則","tabooEmpty":"沒有可顯示的禁忌。","proNoteTaboos":"禁忌 20：5 則為免費試看 — 其餘 15 則以 Pro 解鎖。","tabooBannerSub":"在韓國不該做的事，以及該怎麼說","tabooHeroTitle":"在韓國不要做的 20 件事","tabooHeroSub":"真實的禮儀與規定，以及代替用的韓語說法。"},"es":{"tabTaboos":"🚫 Prohibido (20)","tabooBannerTitle":"Prohibido 20","tabooBannerBadge":"5 de muestra","tabooHeroKicker":"🚫 PROHIBIDO 20 · TABÚS CULTURALES","tabooHeroStats":"20 prohibiciones · 5 de muestra · 15 Pro","tabooCountTpl":"{n} prohibiciones","tabooMetaHint":"5 prohibiciones abiertas · 15 más con Pro","tabooMetaPro":"Las 20 prohibiciones desbloqueadas con Pro","tabooSample":"MUESTRA","tabooPro":"👑 PRO","tabooDontTag":"❌ No hagas","tabooWhyTag":"💡 Por qué","tabooSayTag":"✅ Di en su lugar","tabooPlayAria":"Reproducir a 1.0x","tabooSlowAria":"Reproducir despacio a 0.8x","tabooError":"No se pudo cargar el sonido — revisa tu conexión.","tabooProNoteT":"Desbloquea las otras 15 prohibiciones con Pro","tabooProNoteS":"5 prohibiciones de muestra están abiertas — 15 más con la frase exacta y audio nativo.","tabooLockRow":"🔒 Desbloquea con MalPop Pro","tabooLockAria":"Desbloquea esta prohibición y 14 más con MalPop Pro","tabooEmpty":"No hay prohibiciones para mostrar.","proNoteTaboos":"Prohibido 20: 5 son muestra gratuita — las otras 15 se desbloquean con Pro.","tabooBannerSub":"Lo que no se debe hacer en Corea y qué decir en su lugar","tabooHeroTitle":"20 cosas que no debes hacer en Corea","tabooHeroSub":"Etiqueta y reglas reales, y el coreano exacto para decir en su lugar."},"id":{"tabTaboos":"🚫 Jangan (20)","tabooBannerTitle":"Jangan 20","tabooBannerBadge":"5 contoh","tabooHeroKicker":"🚫 JANGAN 20 · TABU BUDAYA","tabooHeroStats":"20 larangan · 5 contoh · 15 Pro","tabooCountTpl":"{n} larangan","tabooMetaHint":"5 larangan bisa dicoba · 15 lagi dengan Pro","tabooMetaPro":"Semua 20 larangan terbuka dengan Pro","tabooSample":"CONTOH","tabooPro":"👑 PRO","tabooDontTag":"❌ Jangan","tabooWhyTag":"💡 Kenapa","tabooSayTag":"✅ Katakan ini","tabooPlayAria":"Putar 1.0x","tabooSlowAria":"Putar pelan 0.8x","tabooError":"Tidak dapat memuat suara — periksa koneksi Anda.","tabooProNoteT":"Buka 15 larangan lainnya dengan Pro","tabooProNoteS":"5 larangan contoh terbuka — 15 lagi lengkap dengan frasa dan audio penutur asli.","tabooLockRow":"🔒 Buka dengan MalPop Pro","tabooLockAria":"Buka larangan ini dan 14 lainnya dengan MalPop Pro","tabooEmpty":"Tidak ada larangan untuk ditampilkan.","proNoteTaboos":"Jangan 20: 5 larangan adalah contoh gratis — 15 lainnya terbuka dengan Pro.","tabooBannerSub":"Yang tidak boleh dilakukan di Korea — dan apa yang sebaiknya dikatakan","tabooHeroTitle":"20 hal yang tidak boleh dilakukan di Korea","tabooHeroSub":"Etiket dan aturan nyata — serta bahasa Korea yang tepat untuk menggantikannya."},"vi":{"tabTaboos":"🚫 Đừng làm (20)","tabooBannerTitle":"Đừng làm 20","tabooBannerBadge":"5 mẫu","tabooHeroKicker":"🚫 ĐỪNG LÀM 20 · KIÊNG KỴ VĂN HÓA","tabooHeroStats":"20 điều cấm · 5 mẫu · 15 Pro","tabooCountTpl":"{n} điều cấm","tabooMetaHint":"5 điều mở xem thử · 15 điều nữa với Pro","tabooMetaPro":"Đã mở khóa cả 20 điều với Pro","tabooSample":"MẪU","tabooPro":"👑 PRO","tabooDontTag":"❌ Đừng làm","tabooWhyTag":"💡 Vì sao","tabooSayTag":"✅ Nên nói thay","tabooPlayAria":"Phát 1.0x","tabooSlowAria":"Phát chậm 0.8x","tabooError":"Không tải được âm thanh — hãy kiểm tra kết nối.","tabooProNoteT":"Mở khóa 15 điều cấm còn lại với Pro","tabooProNoteS":"5 điều mẫu đang mở — 15 điều nữa kèm câu nói và âm thanh bản xứ.","tabooLockRow":"🔒 Mở khóa với MalPop Pro","tabooLockAria":"Mở khóa điều này và 14 điều nữa với MalPop Pro","tabooEmpty":"Không có điều cấm nào để hiển thị.","proNoteTaboos":"Đừng làm 20: 5 điều là mẫu miễn phí — 15 điều còn lại mở khóa với Pro.","tabooBannerSub":"Điều không nên làm ở Hàn Quốc — và nên nói gì thay thế","tabooHeroTitle":"20 điều không nên làm ở Hàn Quốc","tabooHeroSub":"Phép lịch sự và quy định thực tế — cùng câu tiếng Hàn nên nói thay thế."},"th":{"tabTaboos":"🚫 ข้อห้าม (20)","tabooBannerTitle":"ข้อห้าม 20","tabooBannerBadge":"ตัวอย่าง 5","tabooHeroKicker":"🚫 ข้อห้าม 20 · วัฒนธรรม","tabooHeroStats":"20 ข้อห้าม · ตัวอย่าง 5 · Pro 15","tabooCountTpl":"{n} ข้อห้าม","tabooMetaHint":"เปิดให้ลอง 5 ข้อ · อีก 15 ข้อด้วย Pro","tabooMetaPro":"ปลดล็อกครบ 20 ข้อด้วย Pro","tabooSample":"ตัวอย่าง","tabooPro":"👑 PRO","tabooDontTag":"❌ ห้ามทำ","tabooWhyTag":"💡 เพราะอะไร","tabooSayTag":"✅ พูดแบบนี้แทน","tabooPlayAria":"เล่นที่ 1.0x","tabooSlowAria":"เล่นช้าๆ ที่ 0.8x","tabooError":"โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ","tabooProNoteT":"ปลดล็อกข้อห้ามอีก 15 ข้อด้วย Pro","tabooProNoteS":"ตัวอย่าง 5 ข้อเปิดให้ลอง — อีก 15 ข้อพร้อมวลีและเสียงเจ้าของภาษา","tabooLockRow":"🔒 ปลดล็อกด้วย MalPop Pro","tabooLockAria":"ปลดล็อกข้อนี้และอีก 14 ข้อด้วย MalPop Pro","tabooEmpty":"ไม่มีข้อห้ามให้แสดง","proNoteTaboos":"ข้อห้าม 20: ตัวอย่างฟรี 5 ข้อ — อีก 15 ข้อปลดล็อกด้วย Pro","tabooBannerSub":"สิ่งที่ไม่ควรทำในเกาหลี และคำพูดที่ควรใช้แทน","tabooHeroTitle":"20 สิ่งที่ไม่ควรทำในเกาหลี","tabooHeroSub":"มารยาทและกฎจริง พร้อมประโยคภาษาเกาหลีที่ควรพูดแทน"},"pt":{"tabTaboos":"🚫 Proibido (20)","tabooBannerTitle":"Proibido 20","tabooBannerBadge":"5 amostras","tabooHeroKicker":"🚫 PROIBIDO 20 · TABUS CULTURAIS","tabooHeroStats":"20 proibições · 5 amostras · 15 Pro","tabooCountTpl":"{n} proibições","tabooMetaHint":"5 proibições abertas · 15 mais com Pro","tabooMetaPro":"As 20 proibições liberadas com Pro","tabooSample":"AMOSTRA","tabooPro":"👑 PRO","tabooDontTag":"❌ Não faça","tabooWhyTag":"💡 Por quê","tabooSayTag":"✅ Diga em vez disso","tabooPlayAria":"Reproduzir em 1.0x","tabooSlowAria":"Reproduzir devagar em 0.8x","tabooError":"Não foi possível carregar o som — verifique sua conexão.","tabooProNoteT":"Desbloqueie as outras 15 proibições com Pro","tabooProNoteS":"5 proibições de amostra estão abertas — 15 mais com a frase exata e áudio nativo.","tabooLockRow":"🔒 Desbloqueie com MalPop Pro","tabooLockAria":"Desbloqueie esta proibição e mais 14 com MalPop Pro","tabooEmpty":"Nenhuma proibição para mostrar.","proNoteTaboos":"Proibido 20: 5 são amostra grátis — as outras 15 são liberadas com Pro.","tabooBannerSub":"O que não fazer na Coreia — e o que dizer no lugar","tabooHeroTitle":"20 coisas para não fazer na Coreia","tabooHeroSub":"Etiqueta e regras reais — e o coreano exato para dizer no lugar."},"fr":{"tabTaboos":"🚫 Interdits (20)","tabooBannerTitle":"Interdits 20","tabooBannerBadge":"5 aperçus","tabooHeroKicker":"🚫 INTERDITS 20 · TABOUS CULTURELS","tabooHeroStats":"20 interdits · 5 aperçus · 15 Pro","tabooCountTpl":"{n} interdits","tabooMetaHint":"5 interdits ouverts · 15 de plus avec Pro","tabooMetaPro":"Les 20 interdits débloqués avec Pro","tabooSample":"APERÇU","tabooPro":"👑 PRO","tabooDontTag":"❌ À ne pas faire","tabooWhyTag":"💡 Pourquoi","tabooSayTag":"✅ Dites plutôt","tabooPlayAria":"Lire à 1.0x","tabooSlowAria":"Lire lentement à 0.8x","tabooError":"Impossible de charger le son — vérifiez votre connexion.","tabooProNoteT":"Débloquez les 15 autres interdits avec Pro","tabooProNoteS":"5 interdits d'aperçu sont ouverts — 15 de plus avec la phrase exacte et l'audio natif.","tabooLockRow":"🔒 Débloquez avec MalPop Pro","tabooLockAria":"Débloquez cet interdit et 14 autres avec MalPop Pro","tabooEmpty":"Aucun interdit à afficher.","proNoteTaboos":"Interdits 20 : 5 sont un aperçu gratuit — les 15 autres se débloquent avec Pro.","tabooBannerSub":"Ce qu'il ne faut pas faire en Corée — et quoi dire à la place","tabooHeroTitle":"20 choses à ne pas faire en Corée","tabooHeroSub":"L'étiquette et les règles réelles — et la phrase en coréen à dire à la place."},"de":{"tabTaboos":"🚫 Tabus (20)","tabooBannerTitle":"Tabus 20","tabooBannerBadge":"5 Proben","tabooHeroKicker":"🚫 TABUS 20 · KULTURELLE TABUS","tabooHeroStats":"20 Tabus · 5 Proben · 15 Pro","tabooCountTpl":"{n} Tabus","tabooMetaHint":"5 Tabus offen · 15 weitere mit Pro","tabooMetaPro":"Alle 20 Tabus mit Pro freigeschaltet","tabooSample":"PROBE","tabooPro":"👑 PRO","tabooDontTag":"❌ Nicht tun","tabooWhyTag":"💡 Warum","tabooSayTag":"✅ Sag stattdessen","tabooPlayAria":"Mit 1.0x abspielen","tabooSlowAria":"Langsam mit 0.8x abspielen","tabooError":"Sound konnte nicht geladen werden — prüfe deine Verbindung.","tabooProNoteT":"Die anderen 15 Tabus mit Pro freischalten","tabooProNoteS":"5 Probe-Tabus sind offen — 15 weitere mit dem genauen Satz und Muttersprachler-Audio.","tabooLockRow":"🔒 Mit MalPop Pro freischalten","tabooLockAria":"Diesen Tabu und 14 weitere mit MalPop Pro freischalten","tabooEmpty":"Keine Tabus anzuzeigen.","proNoteTaboos":"Tabus 20: 5 Tabus sind eine kostenlose Probe — die anderen 15 werden mit Pro freigeschaltet.","tabooBannerSub":"Was man in Korea nicht tun sollte — und was man stattdessen sagt","tabooHeroTitle":"20 Dinge, die man in Korea nicht tun sollte","tabooHeroSub":"Echte Etikette und Regeln — und was man stattdessen auf Koreanisch sagt."}};
+  LANGS.forEach(function (code) {
+    if (!I18N[code] || !TABOOS_I18N[code]) return;
+    Object.keys(TABOOS_I18N[code]).forEach(function (k) { I18N[code][k] = TABOOS_I18N[code][k]; });
+  });
+  var TB = null;
+  var tabooReady = false, tabooLoading = false, tabooWaiters = [];
+  var tabooPlaying = null, tabooErred = false, tabooAudioBound = false;
+  var TABOO_DATA_GLOB = 'MALPOP_KR_TABOOS';
+
+  function tabooList() { return (TB && TB.items) ? TB.items : []; }
+  function tabooItem(id) { var l = tabooList(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  function tabooUnlocked(it) { return !!(it && (it.tier === 'sample' || isPro())); }
+  function tabooCountText(n) { return String(t('tabooCountTpl') || '{n}').replace('{n}', n); }
+  function tabooLangNow() { return lang; }
+  function tabooPhonFor(it) {
+    var p = (it && it.phon) || {}, l = tabooLangNow();
+    if (l === 'ja') return p.kana || ''; if (l === 'zh') return p.zh || ''; return p.roman || '';
+  }
+  function tabooPhonLang() {
+    var l = tabooLangNow();
+    if (l === 'ja') return 'ja'; if (l === 'zh') return 'zh-Hant'; return 'ko-Latn';
+  }
+  function tabooPick(it, field) {
+    var v = it && it[field];
+    if (!v) return '';
+    var l = tabooLangNow();
+    return v[l] || v.en || '';
+  }
+
+  function ensureTaboos(cb) {
+    if (tabooReady) { if (cb) cb(); return; }
+    if (cb) tabooWaiters.push(cb);
+    if (tabooLoading) return;
+    tabooLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-taboos-20.js';
+    sc.async = true;
+    sc.onload = function () {
+      tabooLoading = false;
+      TB = window[TABOO_DATA_GLOB];
+      tabooReady = true;
+      initTabooAudio();
+      var ws = tabooWaiters; tabooWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[taboos]', e); } });
+      document.dispatchEvent(new Event('malpop:taboos-ready'));
+    };
+    sc.onerror = function () { tabooLoading = false; console.error('MalPop: data-taboos-20.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  function tabooCardHTML(it) {
+    var unlocked = tabooUnlocked(it);
+    var num = '#' + String(it.rank).padStart(2, '0');
+    var badge = unlocked
+      ? (it.tier === 'sample' && !isPro() ? '<span class="tb-tier is-sample">' + esc(t('tabooSample')) + '</span>' : '')
+      : '<span class="tb-tier is-pro">' + esc(t('tabooPro')) + '</span>';
+    var dont = tabooPick(it, 'dont'), why = tabooPick(it, 'why'), sayT = tabooPick(it, 'sayT');
+    var phon = tabooPhonFor(it), plang = tabooPhonLang();
+    var top = '<div class="tb-top"><span class="tb-num">' + num + '</span>' + badge + '</div>' +
+      '<div class="tb-block tb-dont"><span class="tb-tag">' + esc(t('tabooDontTag')) + '</span>' +
+        '<p class="tb-dont-text" translate="no">' + esc(dont) + '</p></div>';
+    if (!unlocked) {
+      return '<article class="card taboo-card is-locked" data-taboo-id="' + esc(it.id) + '" data-pro-open="taboos" role="button" tabindex="0" aria-label="' + esc(dont + ' — ' + t('tabooLockAria')) + '">' + top +
+        '<div class="tb-locked" aria-hidden="true">' +
+          '<div class="tb-block tb-why"><span class="tb-tag">' + esc(t('tabooWhyTag')) + '</span>' +
+            '<p class="tb-why-text tb-blur" translate="no">' + esc(why) + '</p></div>' +
+          '<div class="tb-block tb-say"><span class="tb-tag">' + esc(t('tabooSayTag')) + '</span>' +
+            '<p class="tb-say-line tb-blur notranslate" lang="ko" translate="no">' + esc(it.say) + '</p>' +
+            '<p class="tb-phon tb-blur notranslate" lang="' + esc(plang) + '" translate="no">' + esc(phon) + '</p>' +
+            '<p class="tb-mean tb-blur" translate="no">' + esc(sayT) + '</p></div>' +
+        '</div>' +
+        '<button class="lock-row tb-lock" type="button" data-pro-open="taboos"><span>' + esc(t('tabooLockRow')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="card taboo-card" data-taboo-id="' + esc(it.id) + '">' + top +
+      '<div class="tb-block tb-why"><span class="tb-tag">' + esc(t('tabooWhyTag')) + '</span>' +
+        '<p class="tb-why-text" translate="no">' + esc(why) + '</p></div>' +
+      '<div class="tb-block tb-say"><span class="tb-tag">' + esc(t('tabooSayTag')) + '</span>' +
+        '<p class="tb-say-line notranslate" lang="ko" translate="no">' + esc(it.say) + '</p>' +
+        '<p class="tb-phon notranslate" lang="' + esc(plang) + '" translate="no">' + esc(phon) + '</p>' +
+        '<p class="tb-mean" translate="no">' + esc(sayT) + '</p>' +
+        '<div class="tb-actions">' +
+          '<button class="tb-play" type="button" data-taboo-play="' + esc(it.id) + '" data-rate="1" aria-pressed="false" aria-label="' + esc(t('tabooPlayAria')) + ': ' + esc(it.say) + '"><span aria-hidden="true">🔊</span><span>1.0x</span></button>' +
+          '<button class="tb-play" type="button" data-taboo-play="' + esc(it.id) + '" data-rate="0.8" aria-pressed="false" aria-label="' + esc(t('tabooSlowAria')) + ': ' + esc(it.say) + '"><span aria-hidden="true">🐢</span><span>0.8x</span></button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderTaboos() {
+    if (!tabooReady) return;
+    var list = $('#tabooList');
+    if (!list) return;
+    var items = tabooList();
+    var cnt = $('#tabooCount');
+    if (cnt) cnt.textContent = tabooCountText(items.length);
+    var hint = $('#tabooMetaHint');
+    if (hint) hint.textContent = isPro() ? t('tabooMetaPro') : t('tabooMetaHint');
+    var pn = $('#tabooProNote');
+    if (pn) {
+      if (isPro()) { pn.hidden = true; pn.innerHTML = ''; }
+      else {
+        pn.hidden = false;
+        pn.innerHTML = '<button class="tb-pro-btn" type="button" data-pro-open="taboos">' +
+          '<span class="tb-pro-ico" aria-hidden="true">👑</span>' +
+          '<span class="tb-pro-txt"><b>' + esc(t('tabooProNoteT')) + '</b><small>' + esc(t('tabooProNoteS')) + '</small></span>' +
+          '<span class="lock-arrow" aria-hidden="true">›</span></button>';
+      }
+    }
+    list.innerHTML = items.map(tabooCardHTML).join('');
+    var em = $('#tabooEmpty');
+    if (em) em.hidden = items.length > 0;
+    tabooPaint();
+  }
+
+  /* ── one shared <audio> · 1.0x / 0.8x B2 native MP3 ── */
+  function tabooAudioEl() { return $('#tabooAudio'); }
+  function tabooPaint() {
+    $$('#tabooList .tb-play').forEach(function (b) {
+      var on = !!(tabooPlaying && b.getAttribute('data-taboo-play') === tabooPlaying.id && Number(b.getAttribute('data-rate')) === tabooPlaying.rate);
+      b.classList.toggle('is-playing', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function stopTabooAudio() {
+    var a = tabooAudioEl();
+    if (a && !a.paused) { try { a.pause(); } catch (e) { /* ignore */ } }
+    tabooPlaying = null;
+    if (tabooReady) tabooPaint();
+  }
+  function tabooPlay(id, rate) {
+    var it = tabooItem(id), a = tabooAudioEl();
+    if (!it || !a) return;
+    rate = rate < 1 ? 0.8 : 1.0;
+    var src = TB.audioBase + it.audio;
+    try { stopAudio(); stopPackAudio(); stopSong(); stopLoop(); if (typeof whyStop === 'function') whyStop(); } catch (e) { /* ignore */ }
+    try { a.pause(); } catch (e) { /* ignore */ }
+    if (a.getAttribute('data-src') !== src) { a.setAttribute('data-src', src); a.src = src; }
+    try { a.currentTime = 0; } catch (e) { /* ignore */ }
+    a.defaultPlaybackRate = rate;
+    a.playbackRate = rate;
+    try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) { /* ignore */ }
+    tabooPlaying = { id: id, rate: rate };
+    tabooErred = false;
+    tabooPaint();
+    var p = null;
+    try { p = a.play(); } catch (e) { tabooPlayFailed(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { tabooErred = false; tabooPaint(); }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { tabooPlaying = null; tabooPaint(); return; }
+        tabooPlayFailed();
+      });
+    }
+  }
+  function tabooPlayFailed() {
+    tabooPlaying = null;
+    tabooPaint();
+    if (!tabooErred) { tabooErred = true; showToast(t('tabooError')); }
+  }
+  function initTabooAudio() {
+    if (tabooAudioBound) return;
+    var a = tabooAudioEl();
+    if (!a) return;
+    tabooAudioBound = true;
+    a.addEventListener('playing', tabooPaint);
+    a.addEventListener('pause', function () { if (a.paused) { tabooPlaying = null; tabooPaint(); } });
+    a.addEventListener('ended', function () { tabooPlaying = null; tabooPaint(); });
+    a.addEventListener('error', function () { if (a.getAttribute('data-src')) tabooPlayFailed(); });
+  }
+  var TABOO_EXPORT = {
+    ready: function () { return tabooReady; }, total: function () { return tabooList().length; },
+    cards: function () { return document.querySelectorAll('#tabooList .taboo-card').length; },
+    unlocked: function () { return document.querySelectorAll('#tabooList .taboo-card:not(.is-locked)').length; },
+    locked: function () { return document.querySelectorAll('#tabooList .taboo-card.is-locked').length; },
+    sampleBadges: function () { return document.querySelectorAll('#tabooList .tb-tier.is-sample').length; },
+    proBadges: function () { return document.querySelectorAll('#tabooList .tb-tier.is-pro').length; },
+    playButtons: function () { return document.querySelectorAll('#tabooList [data-taboo-play]').length; },
+    audio: function () { var a = tabooAudioEl(); return { src: a ? a.src : '', paused: a ? a.paused : true, rate: a ? a.playbackRate : 0, t: a ? a.currentTime : 0, dur: a ? a.duration : 0, ready: a ? a.readyState : 0, err: a && a.error ? a.error.code : 0 }; },
+    play: tabooPlay, stop: stopTabooAudio
+  };
+
   /* ───────── init ───────── */
   function init() {
     var savedLang = store.get(LS_LANG);
@@ -26818,6 +27016,7 @@
       var r = runSearchQuery(q);
       return { total: r.total, shown: r.list.length, list: r.list.map(function (e) { return { kind: e.kind, tab: e.tab, id: e.id, ko: e.ko, mean: e.mean, clip: e.clip || null }; }) };
     },
+    _taboos: TABOO_EXPORT,
     openSearch: openSearch,
     speak: speakPhrase,
     _sampleAudio: function () { return { count: Object.keys(SAMPLE_AUDIO_MAP).length, base: SAMPLE_AUDIO_BASE, map: SAMPLE_AUDIO_MAP }; },
