@@ -26418,6 +26418,27 @@
     return null;
   }
 
+  /* 🈯 WHY pronunciation line — follows the UI language's own script:
+     ja UI → natural Katakana (kana data) · zh UI → the existing zh phonetic · every other UI → the existing Easy Phonetic roman.
+     (The Korean original is the hangul line itself, so a Korean UI needs no roman line.) */
+  function whyPhonFor(it) {
+    if (!it || lang === 'ko') return '';
+    return sPhon(it);
+  }
+  function whyPhonLang() {
+    if (lang === 'ja') return 'ja';
+    if (lang === 'zh') return 'zh-Hant';
+    return 'ko-Latn';
+  }
+  function whyPaintPhon(it) {
+    var rom = $('#whyRoman');
+    if (!rom) return;
+    var txt = whyPhonFor(it);
+    rom.textContent = txt;
+    rom.lang = whyPhonLang();
+    rom.hidden = !txt;
+  }
+
   function whySyncLang() {
     var p1 = $('#whyPlay1x'), p08 = $('#whyPlaySlow');
     if (p1) p1.setAttribute('aria-label', t('whyPlayAria'));
@@ -26426,6 +26447,7 @@
     var it = whyItemFor(whySceneId);
     var mean = $('#whyMeaning');
     if (it && mean) mean.textContent = sMeaning(it);
+    whyPaintPhon(it);
   }
 
   function whyPaint() {
@@ -26452,6 +26474,7 @@
     whyErred = false;
     var card = $('#whyCard'), ko = $('#whyKo'), mean = $('#whyMeaning');
     if (ko) ko.textContent = it.hangul;
+    whyPaintPhon(it);
     if (mean) mean.textContent = sMeaning(it);
     if (card) card.hidden = false;
     $$('.why-chip').forEach(function (b) {
