@@ -11,7 +11,35 @@
 (function () {
   'use strict';
   var CORE = ['dialects', 'survival', 'patterns', 'compare', 'hangul'];
-  var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  /* 🌐 Wave 1 (2027-01-02) — hx-bar labels · weekday · More/Less follow the selected UI language (were hard-coded English) */
+  var HX_L10N = {
+    en: { more: 'More', less: 'Less', bar: 'Today · 3-min course · Passport', stamp: 'Stamp today’s passport', ticket: 'Save today’s passport ticket', l3: 'Listen 3× ', s1: 'Bookmark or review 1 ', q1: 'Finish 1 quiz ', unit: 'd', wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] },
+    ko: { more: '더보기', less: '접기', bar: '오늘의 3분 코스 · 말팝 여권', stamp: '오늘의 여권 도장 찍기', ticket: '오늘의 여권 티켓 저장', l3: '듣기 3회 ', s1: '북마크 또는 복습 1회 ', q1: '퀴즈 1회 ', unit: '일', wd: ['일', '월', '화', '수', '목', '금', '토'] },
+    ja: { more: 'もっと見る', less: '閉じる', bar: '今日の3分コース · パスポート', stamp: '今日のパスポートにスタンプを押す', ticket: '今日のパスポート券を保存', l3: '3回聞く ', s1: 'ブックマークまたは復習 1 ', q1: 'クイズ1回 ', unit: '日', wd: ['日', '月', '火', '水', '木', '金', '土'] },
+    zh: { more: '更多', less: '收起', bar: '今日3分钟课程 · 护照', stamp: '盖今日护照章', ticket: '储存今日护照票', l3: '听3次 ', s1: '收藏或复习 1 ', q1: '完成1次测验 ', unit: '天', wd: ['日', '一', '二', '三', '四', '五', '六'] },
+    es: { more: 'Más', less: 'Menos', bar: 'Curso de 3 min de hoy · Pasaporte', stamp: 'Sellar el pasaporte de hoy', ticket: 'Guardar el billete de pasaporte de hoy', l3: 'Escuchar 3× ', s1: 'Guardar o repasar 1 ', q1: 'Terminar 1 quiz ', unit: 'd', wd: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] },
+    id: { more: 'Lainnya', less: 'Tutup', bar: 'Kursus 3 menit hari ini · Paspor', stamp: 'Stempel paspor hari ini', ticket: 'Simpan tiket paspor hari ini', l3: 'Dengar 3× ', s1: 'Simpan atau ulas 1 ', q1: 'Selesaikan 1 kuis ', unit: 'h', wd: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'] },
+    vi: { more: 'Xem thêm', less: 'Thu gọn', bar: 'Khóa 3 phút hôm nay · Hộ chiếu', stamp: 'Đóng dấu hộ chiếu hôm nay', ticket: 'Lưu vé hộ chiếu hôm nay', l3: 'Nghe 3× ', s1: 'Lưu hoặc ôn 1 ', q1: 'Hoàn thành 1 bài quiz ', unit: ' ngày', wd: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] },
+    th: { more: 'เพิ่มเติม', less: 'ย่อ', bar: 'คอร์ส 3 นาทีวันนี้ · พาสปอร์ต', stamp: 'ประทับตราพาสปอร์ตวันนี้', ticket: 'บันทึกตั๋วพาสปอร์ตวันนี้', l3: 'ฟัง 3 ครั้ง ', s1: 'บุ๊กมาร์กหรือทบทวน 1 ', q1: 'ทำแบบทดสอบ 1 ครั้ง ', unit: ' วัน', wd: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'] },
+    pt: { more: 'Mais', less: 'Menos', bar: 'Curso de 3 min de hoje · Passaporte', stamp: 'Carimbar o passaporte de hoje', ticket: 'Salvar o bilhete do passaporte de hoje', l3: 'Ouvir 3× ', s1: 'Salvar ou revisar 1 ', q1: 'Concluir 1 quiz ', unit: 'd', wd: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'] },
+    fr: { more: 'Plus', less: 'Moins', bar: 'Cours de 3 min du jour · Passeport', stamp: 'Tamponner le passeport du jour', ticket: 'Enregistrer le billet de passeport du jour', l3: 'Écouter 3× ', s1: 'Enregistrer ou réviser 1 ', q1: 'Terminer 1 quiz ', unit: 'j', wd: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'] },
+    de: { more: 'Mehr', less: 'Weniger', bar: 'Heutiger 3-Minuten-Kurs · Pass', stamp: 'Heutigen Pass stempeln', ticket: 'Heutiges Pass-Ticket speichern', l3: '3× hören ', s1: '1× merken oder wiederholen ', q1: '1 Quiz abschließen ', unit: 'T', wd: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'] }
+  };
+  function hxLang() {
+    var c = '';
+    try { if (window.MalPopLangPick && window.MalPopLangPick._current) c = window.MalPopLangPick._current() || ''; } catch (e) {}
+    if (!c) c = String(document.documentElement.lang || 'en');
+    c = String(c).toLowerCase().split('-')[0];
+    return HX_L10N[c] ? c : 'en';
+  }
+  var T = HX_L10N.en, WD = T.wd;
+  function hxRefresh() {
+    T = HX_L10N[hxLang()] || HX_L10N.en;
+    WD = T.wd;
+    if (bar) bar.setAttribute('aria-label', T.bar);
+    var mb = document.getElementById('hxMoreBtn');
+    if (mb) { var mt = mb.querySelector('.hx-more-t'); if (mt) mt.textContent = mb.classList.contains('is-open') ? T.less : T.more; }
+  }
   var LS_QUEST = 'malpop_kr_quest_v2';
   var LS_VISIT = 'malpop_kr_streak_v1';
   var SEAL_IMG = 'assets/malpop-3d-handflag-korean-256.webp';
@@ -27,7 +55,7 @@
     var sec = document.createElement('section');
     sec.className = 'hx-bar';
     sec.id = 'hxBar';
-    sec.setAttribute('aria-label', 'Today · 3-min course · Passport');
+    sec.setAttribute('aria-label', T.bar);
     sec.innerHTML =
       '<span class="hx-date"><b id="hxDateMd"></b><i id="hxDateWd"></i></span>' +
       '<span class="hx-rule" aria-hidden="true"></span>' +
@@ -79,6 +107,7 @@
 
   function sync(force) {
     if (!bar) return;
+    hxRefresh();
     var now = new Date();
     var today = todayStr();
     var q = readJson(LS_QUEST) || {};
@@ -96,23 +125,23 @@
     var stamped = false;
     try { stamped = !!(S && S.hasToday()); } catch (e) { stamped = false; }
 
-    var sig = [today, done, dayN, stamped, streak].join('|');
+    var sig = [today, done, dayN, stamped, streak, hxLang()].join('|');
     if (!force && sig === lastState) return;
     lastState = sig;
 
     elMd.textContent = (now.getMonth() + 1) + '·' + now.getDate();
     elWd.textContent = WD[now.getDay()];
-    elStreak.textContent = '🔥 ' + dayN + 'd';
+    elStreak.textContent = '🔥 ' + dayN + T.unit;
     elStreak.classList.toggle('zero', streak === 0);
     dots[0].classList.toggle('is-on', dL);
     dots[1].classList.toggle('is-on', dR);
     dots[2].classList.toggle('is-on', dQ);
-    dots[0].setAttribute('aria-label', 'Listen 3× ' + listen + '/3');
-    dots[1].setAttribute('aria-label', 'Bookmark or review 1 ' + (save ? '1/1' : '0/1'));
-    dots[2].setAttribute('aria-label', 'Finish 1 quiz ' + (quiz ? '1/1' : '0/1'));
+    dots[0].setAttribute('aria-label', T.l3 + listen + '/3');
+    dots[1].setAttribute('aria-label', T.s1 + (save ? '1/1' : '0/1'));
+    dots[2].setAttribute('aria-label', T.q1 + (quiz ? '1/1' : '0/1'));
     elCount.textContent = done + '/3';
     bar.classList.toggle('is-done', stamped);
-    var al = stamped ? 'Save today’s passport ticket' : 'Stamp today’s passport';
+    var al = stamped ? T.ticket : T.stamp;
     seal.setAttribute('aria-label', al);
     seal.setAttribute('title', al);
     seal.setAttribute('aria-pressed', stamped ? 'true' : 'false');
@@ -134,7 +163,7 @@
     btn.className = 'hx-more-btn';
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'hxTabsNav');
-    btn.innerHTML = '<span class="hx-more-t">More</span><span class="hx-more-c" aria-hidden="true">▾</span><span class="hx-more-n">' + extra.length + '</span>';
+    btn.innerHTML = '<span class="hx-more-t">' + T.more + '</span><span class="hx-more-c" aria-hidden="true">▾</span><span class="hx-more-n">' + extra.length + '</span>';
     nav.parentNode.appendChild(btn);
 
     btn.addEventListener('click', function () {
@@ -147,7 +176,7 @@
       nav.classList.toggle('is-collapsed', !open);
       btn.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.querySelector('.hx-more-t').textContent = open ? 'Less' : 'More';
+      btn.querySelector('.hx-more-t').textContent = open ? HX_L10N[hxLang()].less : HX_L10N[hxLang()].more;
       if (open) {
         extra.forEach(function (t, i) { t.style.animationDelay = Math.min(i * 16, 160) + 'ms'; });
       } else {
