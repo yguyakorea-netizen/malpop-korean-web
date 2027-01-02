@@ -1,0 +1,120 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MalPop — 🌐 language auto-detect + [🌐 언어 ▾] picker (Wave 1 · 2027-01-02 · korean·jp·cn·en·es)
+   The old 10-chip rail (.lang-switch) stays in the DOM (app.js keeps toggling .is-active on it)
+   but is hidden on every viewport; in its place one quiet Hermes pill shows the current UI
+   language and opens a 2-column sheet (5 × 2 = 10 learner languages).
+   Tokens only: cream page · white card · hairline --line · --ink text · coral accent for the tick.
+   z-index: scrim 69 · sheet 70 → above .modal (60) · .hf-bar (50) · .st-top (40) · .tabs-wrap (30).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. hide the 10-chip rail · pill row right-aligned in the same spot ── */
+.lang-bar-wrap .lang-switch { display: none !important; }
+.lang-bar-wrap { display: flex; align-items: center; justify-content: flex-end; }
+
+/* ── 2. the pill — [🌐 한국어 ▾] ── */
+.lp-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 12px 0 11px; margin: 0;
+  border-radius: 999px;
+  background: var(--card, #FFFFFF);
+  border: 1px solid var(--line, #EFE5D3);
+  color: var(--ink, #15243F);
+  font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(21, 36, 63, .04);
+  transition: background .15s ease, border-color .15s ease, transform .12s ease;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.lp-btn:active { transform: scale(.97); }
+.lp-btn[aria-expanded="true"] { background: #FFFDF8; border-color: #D9C9AE; }
+.lp-btn:focus-visible { outline: 2px solid var(--accent-btn, var(--coral-btn, #CE440B)); outline-offset: 2px; }
+.lp-ico { font-size: 12px; line-height: 1; }
+.lp-cur { max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+.lp-caret { font-size: 9px; color: var(--ink-3, #5F6879); line-height: 1; transform: translateY(1px); transition: transform .18s ease; }
+.lp-btn[aria-expanded="true"] .lp-caret { transform: translateY(-1px) rotate(180deg); }
+
+/* ── 3. scrim + bottom sheet (phone) ── */
+.lp-scrim {
+  position: fixed; inset: 0; z-index: 69;
+  background: rgba(21, 36, 63, .42);
+  opacity: 0; transition: opacity .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.lp-scrim.is-open { opacity: 1; }
+
+.lp-sheet {
+  position: fixed; left: 50%; bottom: 0; z-index: 70;
+  width: 100%; max-width: 430px;
+  box-sizing: border-box;
+  padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: #FFFDF8;
+  border: 1px solid var(--line, #EFE5D3); border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -18px 44px -26px rgba(21, 36, 63, .5);
+  color: var(--ink, #15243F);
+  opacity: 0; transform: translate(-50%, 16px);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), opacity .18s ease;
+}
+.lp-sheet.is-open { opacity: 1; transform: translate(-50%, 0); }
+
+.lp-grab { width: 36px; height: 4px; margin: 2px auto 8px; border-radius: 999px; background: #E4D8C3; }
+
+.lp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 10px; }
+.lp-title {
+  display: inline-flex; align-items: center; gap: 6px; margin: 0;
+  font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3, #5F6879); line-height: 1;
+}
+.lp-title .lp-ico { font-size: 13px; }
+.lp-close {
+  flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #F3ECDE; color: var(--ink-2, #4A5870);
+  font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.lp-close:focus-visible { outline: 2px solid var(--accent-btn, var(--coral-btn, #CE440B)); outline-offset: 2px; }
+
+/* 2 columns × 5 rows */
+.lp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lp-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 46px; min-width: 0; padding: 0 12px 0 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--line, #EFE5D3);
+  color: var(--ink, #15243F);
+  font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.15; text-align: left;
+  transition: background .12s ease, border-color .12s ease;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.lp-opt:active { background: #F7EFE1; }
+.lp-opt[aria-selected="true"] { border-color: #D8C3A6; background: #FFF7EE; box-shadow: inset 0 0 0 1px #D8C3A6; }
+.lp-opt:focus-visible { outline: 2px solid var(--accent-btn, var(--coral-btn, #CE440B)); outline-offset: 2px; }
+.lp-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-tick { flex: none; font-size: 13px; font-weight: 800; line-height: 1; color: var(--accent-btn, var(--coral-btn, #CE440B)); opacity: 0; }
+.lp-opt[aria-selected="true"] .lp-tick { opacity: 1; }
+
+/* page scroll stays put while the sheet is open */
+body.lp-lock { overflow: hidden; }
+
+/* ── 4. desktop (≥ 900px): quiet centred dialog instead of a bottom sheet ── */
+@media (min-width: 900px) {
+  .lp-sheet {
+    top: 50%; bottom: auto;
+    max-width: 420px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line, #EFE5D3);
+    border-radius: 24px;
+    transform: translate(-50%, -46%);
+  }
+  .lp-sheet.is-open { transform: translate(-50%, -50%); }
+  .lp-grab { display: none; }
+  .lp-head { padding-top: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-scrim, .lp-sheet, .lp-btn, .lp-caret { transition: none; }
+}

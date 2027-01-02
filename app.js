@@ -27103,6 +27103,8 @@
   function init() {
     var savedLang = store.get(LS_LANG);
     lang = LANGS.indexOf(savedLang) >= 0 ? savedLang : 'en';
+    /* 🌐 Wave 1 (2027-01-02) — URL ?lang= → localStorage → navigator.languages auto-detect */
+    if (window.MalPopLangPick) { var lpPick = window.MalPopLangPick.initial(LANGS, savedLang); if (lpPick && LANGS.indexOf(lpPick) >= 0) lang = lpPick; }
     phonOn = store.get(LS_PHON) !== '0';
     var toggle = $('#phonToggle');
     toggle.checked = phonOn;
