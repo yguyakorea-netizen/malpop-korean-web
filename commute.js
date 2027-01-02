@@ -712,7 +712,8 @@
     var T = L();
     var th = getTheme(cm.themeId);
     var item = cm.items[cm.idx] || null;
-    setText('cmBarKicker', T.playerKicker + ' · ' + (T['t' + THEME_KEY[th.id]] || th.id));
+    setText('cmBarKicker', th.icon + ' ' + (T['t' + THEME_KEY[th.id]] || th.id));
+    bar.setAttribute('aria-label', T.playerKicker + ' · ' + (T['t' + THEME_KEY[th.id]] || th.id));
     setText('cmCount', cm.items.length ? (cm.idx + 1) + ' / ' + cm.items.length : '0 / 0');
     setText('cmKo', item ? item.ko : '');
     setText('cmMean', item ? (item.mean || '') : '');
