@@ -2,6 +2,8 @@
 
 MalPop Korean의 독립 웹 사이트 저장소입니다. GitHub Pages(`main` 브랜치 루트)에서 **https://korean.malpop.com/** 로 서비스됩니다.
 
+- 🎙️ **P0 맛보기(SAMPLE) 누락 Wave 5 (2027-01-02 · +1,454 클립 → B2 18,109)**: 전수 감사(`surface_gaps.csv` · `surface2.json`)의 korean SAMPLE 값 누락 1,469 중 패턴 예문 백필(19차)이 덮은 13값을 제외한 잔여 **1,456값 → 1,454클립**(동일 문장 2건은 클립 1개 공유) — Business 20 · Connectors 24 · Humor 29 · Literal 16 · Survival EXT3K 30 · Vocab 555 + EXT2K 380 + EXT3K 400 — 을 **ko-KR-SunHiNeural**로 합성 → B2 `korean/audio/b2/` 업로드(ETag==MD5 1,454/1,454) → `B2_AUDIO_MAP`·`audio/b2_map.json` 반영 (16,655 → 18,109) · ASR faster-whisper small 1차 1,327 + 문맥 프롬프트 115 + 재합성 1 = 1,442/1,454 ≥ 0.80 (99.2%) · `app.js?v=20270102p0sample5`.
+
 - 🎙️ **P0 패턴 예문 누락 백필 Wave 2 (2027-01-02 · +132 클립 → B2 16,655)**: 전수 감사(`missing_pattern_examples.csv`)에서 텍스트맵에 없어 기기 TTS로 폴백되던 패턴 예문 132개(`pat-work-01-ex1` 「회의를 시작하겠습니다. 오늘 안건은 세 가지입니다.」 … `pat-help-97-ex2` 「계단을 올라오니 가슴이 답답해요.」 · MALPOP_KR_PATTERNS 122 + EXT3K 10 · 첫 예문 52 · 둘째 예문 80)를 **ko-KR-SunHiNeural**로 합성 → B2 `korean/audio/b2/` 업로드(ETag==MD5 132/132) → `B2_AUDIO_MAP`·`audio/b2_map.json` 반영 · ASR 132/132 ≥ 0.80 (median 1.000 · mean 0.992 · min 0.829) · `app.js?v=20270102pat366`.
 
 - 앱 버전: **MalPop Korean v3.1** (웹 앱) — 10개 학습 언어(EN·日本語·中文·ES·ID·VI·TH·PT·FR·DE)
