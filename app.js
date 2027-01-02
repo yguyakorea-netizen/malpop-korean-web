@@ -1638,7 +1638,7 @@
       "kpStage": "Stage & Fancam",
       "kpTalk": "Fan Talk",
       "kpopNote": "Original fan lines — no artist names or song lyrics",
-      "songKicker": "🎤 SING-ALONG · FREE",
+      "songKicker": "SING-ALONG",
       "songTitle": "K-Pop Korean Sing-Along",
       "songSub": "Four short original, copyright-free songs — pick a track and sing along!",
       "songPlay": "Play",
@@ -1665,7 +1665,7 @@
       "kpStage": "ステージ・直カム",
       "kpTalk": "ファンからひとこと",
       "kpopNote": "オリジナルのファン表現 — アーティスト名・歌詞の引用はありません",
-      "songKicker": "🎤 一緒に歌おう · 無料",
+      "songKicker": "一緒に歌おう",
       "songTitle": "K-POP韓国語 歌って覚えるミニプレイリスト",
       "songSub": "著作権フリーのオリジナル曲が4曲。トラックを選んで一緒に歌おう！",
       "songPlay": "再生",
@@ -1692,7 +1692,7 @@
       "kpStage": "舞台・直拍",
       "kpTalk": "粉絲的話",
       "kpopNote": "原創粉絲表達 — 不含藝人名與歌詞",
-      "songKicker": "🎤 跟唱 · 免費",
+      "songKicker": "跟唱",
       "songTitle": "K-POP 韓語跟唱小歌單",
       "songSub": "4 首原創、無版權問題的短歌 — 選一首一起唱！",
       "songPlay": "播放",
@@ -1719,7 +1719,7 @@
       "kpStage": "Escenario y fancam",
       "kpTalk": "Palabras de fan",
       "kpopNote": "Frases originales de fan — sin nombres de artistas ni letras de canciones",
-      "songKicker": "🎤 CANTA CON NOSOTROS · GRATIS",
+      "songKicker": "CANTA CON NOSOTROS",
       "songTitle": "K-Pop Coreano: canta y aprende",
       "songSub": "Cuatro canciones originales cortas y libres de derechos — ¡elige una y canta!",
       "songPlay": "Reproducir",
@@ -1746,7 +1746,7 @@
       "kpStage": "Panggung & Fancam",
       "kpTalk": "Kata Fan",
       "kpopNote": "Ungkapan fan orisinal — tanpa nama artis atau lirik lagu",
-      "songKicker": "🎤 NYANYI BARENG · GRATIS",
+      "songKicker": "NYANYI BARENG",
       "songTitle": "Nyanyi Bareng K-Pop Korea",
       "songSub": "Empat lagu orisinal pendek bebas hak cipta — pilih trek dan nyanyi bareng!",
       "songPlay": "Putar",
@@ -1773,7 +1773,7 @@
       "kpStage": "Sân khấu & Fancam",
       "kpTalk": "Lời fan nói",
       "kpopNote": "Lời fan nguyên bản — không có tên nghệ sĩ hay lời bài hát",
-      "songKicker": "🎤 HÁT CÙNG · MIỄN PHÍ",
+      "songKicker": "HÁT CÙNG",
       "songTitle": "Hát cùng K-Pop tiếng Hàn",
       "songSub": "Bốn bài hát ngắn nguyên bản, không bản quyền — chọn bài và hát cùng nhé!",
       "songPlay": "Phát",
@@ -1800,7 +1800,7 @@
       "kpStage": "เวที & แฟนแคม",
       "kpTalk": "คำจากแฟน",
       "kpopNote": "คำสแลงแฟนคลับออริจินัล — ไม่มีชื่อศิลปินหรือเนื้อเพลง",
-      "songKicker": "🎤 ร้องตาม · ฟรี",
+      "songKicker": "ร้องตาม",
       "songTitle": "ร้องเพลงเกาหลีสไตล์ K-Pop",
       "songSub": "เพลงสั้นออริจินัล 4 เพลง ไม่มีลิขสิทธิ์ — เลือกแทร็กแล้วร้องตามได้เลย!",
       "songPlay": "เล่น",
@@ -1827,7 +1827,7 @@
       "kpStage": "Palco & Fancam",
       "kpTalk": "Recado de fã",
       "kpopNote": "Frases originais de fã — sem nomes de artistas nem letras de músicas",
-      "songKicker": "🎤 CANTO JUNTOS · GRÁTIS",
+      "songKicker": "CANTO JUNTOS",
       "songTitle": "K-Pop Coreano para Cantar",
       "songSub": "Quatro músicas originais curtas e livres de direitos — escolha uma e cante junto!",
       "songPlay": "Tocar",
@@ -1854,7 +1854,7 @@
       "kpStage": "Scène & Fancam",
       "kpTalk": "Paroles de fan",
       "kpopNote": "Expressions de fan originales — sans noms d'artistes ni paroles de chansons",
-      "songKicker": "🎤 CHANTONS ENSEMBLE · GRATUIT",
+      "songKicker": "CHANTONS ENSEMBLE",
       "songTitle": "K-Pop coréen à chanter",
       "songSub": "Quatre chansons originales courtes et libres de droits — choisissez une piste et chantez !",
       "songPlay": "Lire",
@@ -1881,7 +1881,7 @@
       "kpStage": "Bühne & Fancam",
       "kpTalk": "Fan-Worte",
       "kpopNote": "Eigene Fan-Zeilen – keine Künstlernamen oder Songtexte",
-      "songKicker": "🎤 MITSINGEN · GRATIS",
+      "songKicker": "MITSINGEN",
       "songTitle": "K-Pop-Koreanisch zum Mitsingen",
       "songSub": "Vier kurze eigene, rechtefreie Lieder – wähle einen Track und sing mit!",
       "songPlay": "Abspielen",
@@ -2025,7 +2025,7 @@
   /* ───────── 🎧 K-Pop Mini-Album · 100 songs (Vol. 1 #05–#34 + Vol. 2 #35–#64 + Vol. 3 #65–#104) player — i18n (10 learner languages) ───────── */
   var KPALBUM_I18N = {
     "en": {
-      "kpaKicker": "🎧 K-POP MINI-ALBUM · FREE",
+      "kpaKicker": "K-POP MINI-ALBUM",
       "kpaTitle": "K-Pop Mini-Album · 100 Songs",
       "kpaSub": "100 short original songs (#05–#104) in three volumes — everyday Korean from the subway to a Seoul night, plus real life in Korea. Pick a track and sing along!",
       "kpaPlaylist": "Tracklist · 100 songs (#05–#104)",
@@ -2046,7 +2046,7 @@
       "kpaVolLabel": "Album volume filter"
     },
     "ja": {
-      "kpaKicker": "🎧 K-POP ミニアルバム · 無料",
+      "kpaKicker": "K-POP ミニアルバム",
       "kpaTitle": "K-POP ミニアルバム · 100曲",
       "kpaSub": "オリジナル短曲100曲（#05〜#104）を3つのボリュームで — 地下鉄からソウルの夜まで、さらに韓国の実生活の韓国語。曲を選んで一緒に歌おう！",
       "kpaPlaylist": "曲リスト · 100曲 (#05–#104)",
@@ -2067,7 +2067,7 @@
       "kpaVolLabel": "アルバムのボリューム切り替え"
     },
     "zh": {
-      "kpaKicker": "🎧 K-POP 迷你專輯 · 免費",
+      "kpaKicker": "K-POP 迷你專輯",
       "kpaTitle": "K-POP 迷你專輯 · 100 首",
       "kpaSub": "100 首原創短歌（#05–#104）分為三輯 — 從地鐵到首爾之夜，還有韓國實戰生活韓語。選一首一起唱吧！",
       "kpaPlaylist": "曲目 · 100 首 (#05–#104)",
@@ -2088,7 +2088,7 @@
       "kpaVolLabel": "專輯分輯篩選"
     },
     "es": {
-      "kpaKicker": "🎧 MINIÁLBUM K-POP · GRATIS",
+      "kpaKicker": "MINIÁLBUM K-POP",
       "kpaTitle": "Miniálbum K-Pop · 100 canciones",
       "kpaSub": "100 canciones originales cortas (#05–#104) en tres volúmenes: coreano cotidiano del metro a una noche en Seúl y la vida real en Corea. ¡Elige una pista y canta!",
       "kpaPlaylist": "Lista · 100 canciones (#05–#104)",
@@ -2109,7 +2109,7 @@
       "kpaVolLabel": "Filtro de volumen del álbum"
     },
     "id": {
-      "kpaKicker": "🎧 MINI ALBUM K-POP · GRATIS",
+      "kpaKicker": "MINI ALBUM K-POP",
       "kpaTitle": "Mini Album K-Pop · 100 Lagu",
       "kpaSub": "100 lagu orisinal pendek (#05–#104) dalam tiga volume — bahasa Korea sehari-hari dari kereta bawah tanah sampai malam di Seoul, plus kehidupan nyata di Korea. Pilih lagu dan nyanyi bersama!",
       "kpaPlaylist": "Daftar lagu · 100 lagu (#05–#104)",
@@ -2130,7 +2130,7 @@
       "kpaVolLabel": "Filter volume album"
     },
     "vi": {
-      "kpaKicker": "🎧 MINI ALBUM K-POP · MIỄN PHÍ",
+      "kpaKicker": "MINI ALBUM K-POP",
       "kpaTitle": "Mini Album K-Pop · 100 Bài",
       "kpaSub": "100 bài hát ngắn nguyên bản (#05–#104) trong ba tập — tiếng Hàn hằng ngày từ tàu điện ngầm đến đêm Seoul, cùng cuộc sống thực tế ở Hàn Quốc. Chọn bài và hát cùng nhé!",
       "kpaPlaylist": "Danh sách bài · 100 bài (#05–#104)",
@@ -2151,7 +2151,7 @@
       "kpaVolLabel": "Lọc tập của album"
     },
     "th": {
-      "kpaKicker": "🎧 มินิอัลบั้ม K-POP · ฟรี",
+      "kpaKicker": "มินิอัลบั้ม K-POP",
       "kpaTitle": "มินิอัลบั้ม K-Pop · 100 เพลง",
       "kpaSub": "เพลงสั้นออริจินัล 100 เพลง (#05–#104) ในสามเล่ม — เกาหลีในชีวิตประจำวันตั้งแต่รถไฟใต้ดินถึงค่ำคืนในโซล และชีวิตจริงในเกาหลี เลือกเพลงแล้วร้องตามได้เลย!",
       "kpaPlaylist": "รายการเพลง · 100 เพลง (#05–#104)",
@@ -2172,7 +2172,7 @@
       "kpaVolLabel": "ตัวกรองเล่มอัลบั้ม"
     },
     "pt": {
-      "kpaKicker": "🎧 MINIÁLBUM K-POP · GRÁTIS",
+      "kpaKicker": "MINIÁLBUM K-POP",
       "kpaTitle": "Miniálbum K-Pop · 100 Músicas",
       "kpaSub": "100 músicas originais e curtas (#05–#104) em três volumes — coreano do dia a dia do metrô a uma noite em Seul e a vida real na Coreia. Escolha uma faixa e cante junto!",
       "kpaPlaylist": "Lista · 100 músicas (#05–#104)",
@@ -2193,7 +2193,7 @@
       "kpaVolLabel": "Filtro de volume do álbum"
     },
     "fr": {
-      "kpaKicker": "🎧 MINI-ALBUM K-POP · GRATUIT",
+      "kpaKicker": "MINI-ALBUM K-POP",
       "kpaTitle": "Mini-album K-Pop · 100 chansons",
       "kpaSub": "100 courtes chansons originales (#05–#104) en trois volumes — le coréen du quotidien, du métro à une nuit à Séoul, et la vie réelle en Corée. Choisissez une piste et chantez !",
       "kpaPlaylist": "Liste des pistes · 100 chansons (#05–#104)",
@@ -2214,7 +2214,7 @@
       "kpaVolLabel": "Filtre de volume de l'album"
     },
     "de": {
-      "kpaKicker": "🎧 K-POP-MINIALBUM · GRATIS",
+      "kpaKicker": "K-POP-MINIALBUM",
       "kpaTitle": "K-Pop-Minialbum · 100 Songs",
       "kpaSub": "100 kurze Originalsongs (#05–#104) in drei Volumes — Alltagskoreanisch von der U-Bahn bis zur Nacht in Seoul, plus echtes Leben in Korea. Wähle einen Track und sing mit!",
       "kpaPlaylist": "Titelliste · 100 Songs (#05–#104)",

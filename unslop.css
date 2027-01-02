@@ -1,0 +1,205 @@
+/* ═════════════════════════════════════════════════════════════
+   MalPop Korean (korean.malpop.com) — unslop pass · 2027-01-02
+   4px spacing grid · calm neutral surfaces + one accent (#C2412B)
+   · 16–18px monochrome line icons · weights 400–600 · tabular-nums
+   · 1px hairline borders, no elevation shadows
+   ═════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#FAF7F2; --bg-2:#F2EDE4; --card:#FFFFFF;
+  --ink:#18212F; --ink-2:#4B5668; --ink-3:#667082;
+  --accent:#C2412B; --accent-d:#A53522;
+  --accent-soft:#F6E9E4; --accent-line:#E2C7BE;
+  --line:#E6E0D5; --line-2:#D6CFC2;
+  --coral:#C2412B; --coral-d:#A53522; --coral-cta:#C2412B; --coral-btn:#C2412B;
+  --coral-soft:#F6E9E4; --coral-line:#E2C7BE;
+  --mint:#F2EDE4; --mint-ink:#4B5668;
+  --sky:#F2EDE4; --sky-ink:#4B5668;
+  --sand:#F2EDE4; --sand-ink:#4B5668; --sand-line:#E6E0D5;
+  --green:#3E6B57;
+  --shadow:none; --shadow-lift:none;
+  --hx-o:#C2412B; --hx-o-d:#A53522; --hx-ink-o:#A53522; --hx-cream:#FAF7F2; --hx-line:#E6E0D5;
+  --hx-soft:#F6E9E4; --hx-soft-line:#E2C7BE; --hx-dot:#D6CFC2; --hx-muted:#667082;
+}
+html,body{background:var(--bg) !important;color:var(--ink)}
+body{font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,b,strong{font-weight:600}
+button,input{font-variant-numeric:tabular-nums}
+/* no elevation — 1px hairlines only */
+body, body *{box-shadow:none !important}
+
+/* ── line icons (unslop.js) ── */
+.ui-ico{width:18px;height:18px;flex:none;display:inline-block;vertical-align:-3px}
+.ui-ico.ui-ico-sm{width:16px;height:16px;vertical-align:-2px}
+.ui-ico-slot{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.ui-ico-inline{display:inline-flex;align-items:center;vertical-align:-3px;margin-right:2px}
+.ui-ico-inline.ui-ico-sm{margin-right:1px}
+
+/* ── header ── */
+.top{padding:12px 16px 8px;gap:8px}
+.brand{gap:8px}
+.logo-img{border-radius:8px;border:1px solid var(--line)}
+.brand-name{font-weight:600;letter-spacing:-.02em}
+.brand-name .pop{color:var(--accent-d)}
+.brand-sub{font-weight:500;letter-spacing:.08em;background:var(--ink);padding:4px 8px;border-radius:8px}
+.top-right{gap:8px}
+.search-pill{background:var(--card) !important;border:1px solid var(--line) !important;color:var(--ink) !important;min-height:40px;padding:0 12px;border-radius:999px;font-weight:500;font-size:12.5px;gap:6px}
+.search-pill:hover{border-color:var(--line-2) !important}
+.search-pill > span[aria-hidden]{display:inline-flex;align-items:center;font-size:13px;line-height:0}
+.pro-pill{background:var(--ink);color:#FAF7F2;font-weight:500;min-height:40px;padding:8px 12px;border-radius:999px;font-size:12.5px;gap:4px}
+.pro-pill span{display:inline-flex;align-items:center;line-height:0}
+
+/* ── language chips ── */
+.lang-bar-wrap{padding:0 16px 4px}
+.lang-switch{background:var(--bg-2);border-radius:999px;padding:4px;gap:4px}
+.lang-btn{font-weight:500;font-size:12px;min-height:36px;padding:6px 4px;border-radius:999px}
+.lang-btn.is-active{background:var(--card);color:var(--ink);border:1px solid var(--line-2)}
+
+/* ── hero ── */
+.hero{padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.hero::after{display:none}
+.hero-main{gap:12px}
+.mascot{border-radius:16px;border:1px solid var(--line);background:var(--bg-2)}
+.hero h1{font-size:22px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.hero-sub{font-size:12.5px;font-weight:400;color:var(--ink-2)}
+.why-try{margin-top:12px}
+.why-chips{gap:8px}
+.why-chip{min-height:40px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink-2);font-size:12.5px;font-weight:500;gap:6px}
+.why-chip:hover{background:var(--bg-2);border-color:var(--line-2);color:var(--ink)}
+.why-chip.is-active{background:var(--ink);border-color:var(--ink);color:#FAF7F2}
+.why-card{margin-top:8px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);gap:8px 12px}
+.why-ko{font-size:16px;font-weight:600}
+.why-roman{font-weight:400;color:var(--ink-3)}
+.why-meaning{font-weight:400;color:var(--ink-2)}
+.why-actions{gap:8px}
+.why-play{min-height:36px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:11px;font-weight:500;gap:6px}
+.why-play:hover{background:var(--bg-2);border-color:var(--line-2);color:var(--ink)}
+.why-play.is-playing{background:var(--ink);border-color:var(--ink);color:#FAF7F2}
+.phon-row{margin-top:8px;padding:8px 8px 8px 12px;border:1px solid var(--line);background:var(--bg);border-radius:12px}
+.phon-title{font-weight:500;font-size:12.5px}
+.slider{background:var(--line-2)}
+.switch input:checked + .slider{background:var(--accent)}
+.slider::after{border:1px solid var(--line)}
+.hero-trust{margin-top:8px;font-size:11px;font-weight:400;color:var(--ink-3)}
+
+/* ── Don'ts 20 · Mini Roleplay 10 home entries ── */
+.taboo-entry{margin:8px 16px 0}
+.taboo-entry-btn{padding:12px;min-height:56px;border-radius:12px;gap:12px;background:var(--card) !important;border:1px solid var(--line);color:var(--ink)}
+.taboo-entry-ico{width:36px;height:36px;border-radius:8px;background:var(--bg-2);border:1px solid var(--line);font-size:18px;color:var(--ink-2)}
+.taboo-entry-txt b{font-weight:600;font-size:14px;gap:8px}
+.taboo-entry-badge{font-weight:500;letter-spacing:0;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line);padding:2px 8px;border-radius:999px;font-size:10.5px}
+.taboo-entry-txt small{font-weight:400;color:var(--ink-3);font-size:12px}
+.taboo-entry-go{font-size:18px;font-weight:400;color:var(--ink-3)}
+
+/* ── hx bar (hermes slim card) ── */
+.hx-bar{padding:8px 8px 8px 16px;border-radius:16px;background:var(--card) !important;border:1px solid var(--line);gap:8px;min-height:56px}
+.hx-date b{font-weight:600}
+.hx-date i{font-weight:500;color:var(--ink-3)}
+.hx-rule{background:var(--line)}
+.hx-streak{font-weight:500;color:var(--accent-d);gap:4px}
+.hx-streak.zero{color:var(--ink-3)}
+.hx-count{font-weight:500;color:var(--ink-3)}
+.hx-seal{border:1px solid var(--line-2);background:var(--bg)}
+.hx-bar.is-done .hx-seal{border:1px solid var(--accent-d);background:var(--accent-soft)}
+.hx-bar.is-done .hx-seal::after{border-color:var(--accent-line)}
+.hx-more-btn{font-weight:500;letter-spacing:.02em;font-size:11px;min-height:32px;color:var(--ink-3)}
+.hx-more-btn .hx-more-n{font-weight:500;background:var(--bg-2);color:var(--ink-2)}
+
+/* ── home banners (quiz · vocab · kit) ── */
+.quiz-banner{padding:12px;border-radius:12px;gap:12px;background:var(--card) !important;border:1px solid var(--line) !important;color:var(--ink)}
+.quiz-banner .qb-ico{width:36px;height:36px;border-radius:8px;background:var(--bg-2) !important;border:1px solid var(--line);color:var(--ink-2) !important;font-size:18px}
+.quiz-banner .qb-txt b{font-weight:600;font-size:14px;letter-spacing:-.01em;gap:8px}
+.quiz-banner .qb-badge{font-size:10.5px;font-weight:500;color:var(--ink-2) !important;background:var(--bg-2) !important;border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.quiz-banner .qb-txt small{font-size:12px;font-weight:400;color:var(--ink-3);line-height:1.35}
+.quiz-banner .qb-go{font-size:18px;font-weight:400;color:var(--ink-3)}
+.quiz-entry{margin-top:8px}
+
+/* ── mode tabs ── */
+.tabs-wrap{padding:12px 16px 8px;background:var(--bg)}
+.mode-tabs{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.mode-tab{font-weight:500;font-size:12px;border-radius:8px;color:var(--ink-2);letter-spacing:-.01em}
+.mode-tab.is-active{background:var(--card);color:var(--ink);border:1px solid var(--line-2)}
+
+/* ── panels · pills · list ── */
+main{padding:0 16px 40px}
+.pills{gap:8px}
+.pill{font-weight:500;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:36px;gap:6px}
+.pill.is-active{background:var(--ink);border-color:var(--ink);color:#FAF7F2}
+.r-seoul,.r-gyeongsang,.r-jeolla,.r-chungcheong,.r-jeju{--reg-bg:#F2EDE4;--reg-ink:#4B5668;--reg-dot:#C2412B}
+.pill.reg.is-active{background:var(--ink) !important;border-color:var(--ink) !important;color:#FAF7F2 !important}
+.list-meta{font-weight:400;color:var(--ink-3);font-size:12px}
+.list-meta .count{color:var(--ink-2);font-weight:500}
+.card-list{gap:12px}
+
+/* ── cards ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.card-top{gap:8px}
+.chip{font-weight:500;font-size:11px;padding:4px 8px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line);border-radius:999px;gap:4px}
+.chip.region-chip,.chip.level-polite,.chip.level-casual{background:var(--bg-2);color:var(--ink-2)}
+.pro-badge{background-image:none !important;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line);font-weight:500;letter-spacing:.04em;border-radius:999px;padding:4px 8px}
+.hangul{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.speak-big{width:40px;height:40px;background:var(--bg-2);border:1px solid var(--line);color:var(--ink);font-size:18px}
+.speak-big.is-playing{background:var(--accent);border-color:var(--accent);color:#fff}
+.phonetic{font-weight:500;color:var(--accent-d)}
+.meaning{font-weight:400;color:var(--ink-2)}
+.vibe{font-weight:400;color:var(--ink-3);font-size:12px;gap:6px}
+.tip-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;gap:8px}
+.tip-tag{font-weight:500;letter-spacing:.02em;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.tip-box.is-locked .tip-tag{background:var(--bg-2);color:var(--ink-2)}
+.tip-box p{font-weight:400;color:var(--ink-2)}
+.tip-lock{width:24px;height:24px;background:var(--card);border:1px solid var(--line);color:var(--ink-3);font-size:11px}
+.actions{gap:8px;margin-top:12px}
+.act{font-weight:500;font-size:12px;border-radius:8px;min-height:40px;padding:8px 6px;gap:4px}
+.act-primary{background:var(--accent);color:#fff}
+.act-soft{background:var(--bg-2);color:var(--ink)}
+.act-ink{background:var(--ink);color:#FAF7F2}
+.more-btn{font-weight:500;border:1px solid var(--line);background:var(--card);min-height:40px;padding:8px 16px;font-size:13px;color:var(--ink)}
+.cat-banner{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.cat-ico{background:var(--bg-2) !important;color:var(--ink-2);border-radius:8px;font-size:18px}
+
+/* ── per-tab heroes: one calm ink surface instead of rainbow gradients ── */
+.tone-hero,.places-hero,.kfood-hero,.biz-hero,.hum-hero,.lit-hero,.love-hero,.conn-hero,.rl-hero,.taboo-hero,.rp-hero{
+  background-image:none !important;background-color:var(--ink) !important;color:#FAF7F2 !important;border-radius:16px;padding:16px;
+}
+.tone-hero-kicker,.places-hero-kicker,.taboo-hero-kicker,.rp-hero-kicker{color:#E7C3B5 !important;font-weight:500}
+.tone-hero-title,.places-hero-title,.taboo-hero-title,.rp-hero-title{font-weight:600}
+.tone-hero-sub,.places-hero-sub,.taboo-hero-sub,.rp-hero-sub{color:rgba(250,247,242,.82) !important;font-weight:400}
+.tone-hero-stats,.places-hero-stats,.taboo-hero-stats,.rp-hero-stats{background:transparent !important;border:1px solid rgba(250,247,242,.28);font-weight:500;color:#FAF7F2 !important}
+.kit-hero,.hg-head{background-image:none !important;background-color:var(--card) !important;border:1px solid var(--line) !important;border-radius:16px}
+.hg-blk-res,.kit-unlock,.tone-pro-btn,.pack-pro,.pc-pro,.vc-hf-btn,.lock-row{background-image:none !important;background:var(--bg-2) !important;border:1px solid var(--line) !important;color:var(--ink) !important}
+.surv-card.is-locked,.pattern-card.is-locked,.pack-card.is-locked,.kit-card.is-locked,.tone-card.is-locked,.place-card.is-locked{background-image:none !important;background:var(--bg) !important}
+.pro-crown{background-image:none !important;background:var(--bg-2) !important;border:1px solid var(--line);color:var(--ink-2)}
+.sheet{border-radius:20px 20px 0 0}
+.price-card{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.price-card.is-selected{border:1px solid var(--accent)}
+.btn-primary,.cta{border-radius:12px}
+.quest.is-complete{background-image:none !important;background:var(--card) !important}
+
+/* ── taboos / roleplay tab panels ── */
+.taboo-card,.rp-card{background:var(--card) !important;border:1px solid var(--line) !important;border-radius:16px;padding:12px 16px}
+.taboo-card.is-locked,.rp-card.is-locked{background:var(--bg) !important}
+.tb-tier,.rp-tier{font-weight:500;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
+.tb-tier.is-pro,.rp-tier.is-pro{background-image:none !important;background:var(--bg-2) !important;color:var(--ink-2) !important}
+.tb-play,.rp-play{background:var(--card);border:1px solid var(--line);border-radius:999px;font-weight:500}
+.tb-play.is-playing,.rp-play.is-playing{background:var(--ink);border-color:var(--ink);color:#FAF7F2}
+.tb-dont-text,.tb-say-line,.tb-title,.rp-title,.rp-bubble-en,.rp-correct-en{font-weight:600}
+.rp-badge{background-image:none !important;background:var(--ink) !important;border-radius:16px}
+.rp-bubble,.rp-result,.rp-tip,.rp-correct-line{background:var(--bg) !important;border:1px solid var(--line) !important;border-radius:12px}
+.rp-pro-btn,.tb-pro-btn{background-image:none !important;background:var(--card) !important;border:1px solid var(--line) !important;color:var(--ink) !important;border-radius:12px}
+.rp-pro-btn small,.tb-pro-btn small{color:var(--ink-3) !important}
+.rp-pro-btn .rp-pro-ico,.tb-pro-btn .tb-pro-ico{background:var(--bg-2) !important;border-radius:8px;color:var(--ink-2)}
+
+/* ── sheets & toast ── */
+.toast{background:var(--ink);color:#FAF7F2;border-radius:999px}
+
+/* ── wide (≥900px) ── */
+@media (min-width:900px){
+  .top{padding:16px 24px 8px}
+  .lang-bar-wrap{padding:0 24px 4px}
+  .hero{margin-left:24px;margin-right:24px;padding:24px;border-radius:24px}
+  .hero h1{font-size:26px}
+  .taboo-entry{margin-left:24px;margin-right:24px}
+  .tabs-wrap{padding:12px 24px 8px}
+  main{padding:0 24px 48px}
+  .hx-bar{margin-left:24px;margin-right:24px}
+}
