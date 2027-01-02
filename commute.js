@@ -884,7 +884,7 @@
 
   /* ───────── story card (canvas 1080 × 1920 · 9:16) ───────── */
   var CM_FONT_B = CM_FONT;
-  var shareFull = null, shareBlob = null, shareInfo = null, shareImg = null, shareImgTried = false;
+  var shareFull = null, shareBlob = null, shareInfo = null, shareImg = null, shareImgTried = false, shareGen = 0;
   var CM_STORY_FILE = STORY_FILE;
 
   function loadShareLogo() {
@@ -892,7 +892,7 @@
     shareImgTried = true;
     var im = new Image();
     im.onload = function () { shareImg = im; if (shareInfo) { drawShare(shareInfo); } };
-    im.onerror = function () { shareImg = null; };
+    im.onerror = function () { shareImg = null; shareImgTried = false; };
     im.src = 'assets/malpop-3d-handflag-korean-256.webp';
   }
 
@@ -1039,7 +1039,8 @@
       pc.drawImage(shareFull, 0, 0, pv.width, pv.height);
     }
     shareBlob = null;
-    try { shareFull.toBlob(function (b) { shareBlob = b; }, 'image/png'); } catch (e) { shareBlob = null; }
+    var myGen = ++shareGen;
+    try { shareFull.toBlob(function (b) { if (myGen === shareGen) shareBlob = b; }, 'image/png'); } catch (e) { shareBlob = null; }
   }
 
   function openShare(info) {
@@ -1077,13 +1078,12 @@
       triggerDownload(blob, shareFileName());
       setText('cmShareStatus', T.imgSaved);
     };
-    if (shareBlob) { go(shareBlob); return; }
-    try { shareFull.toBlob(function (b) { shareBlob = b; go(b); }, 'image/png'); } catch (e) { setText('cmShareStatus', T.shareErr); }
+    /* always encode the current canvas (never a stale blob from before the mascot image loaded) */
+    try { shareFull.toBlob(function (b) { go(b); }, 'image/png'); } catch (e) { setText('cmShareStatus', T.shareErr); }
   }
   function cmShareSend() {
     var T = L();
     if (!shareFull || !shareInfo) return;
-    var fallback = function () { triggerDownload(shareBlob || null, shareFileName()); };
     var send = function (blob) {
       if (!blob) { setText('cmShareStatus', T.shareErr); return; }
       shareBlob = blob;
@@ -1101,8 +1101,7 @@
       }
       triggerDownload(blob, shareFileName()); setText('cmShareStatus', T.shareFallback);
     };
-    if (shareBlob) { send(shareBlob); return; }
-    try { shareFull.toBlob(function (b) { shareBlob = b; send(b); }, 'image/png'); } catch (e) { setText('cmShareStatus', T.shareErr); }
+    try { shareFull.toBlob(function (b) { send(b); }, 'image/png'); } catch (e) { setText('cmShareStatus', T.shareErr); }
   }
 
   /* ───────── extract { ko, phon, mean } from a rendered card ───────── */
@@ -1337,6 +1336,7 @@
     cmApplyLang();
     lastLang = lang();
     initDecorator();
+    try { loadShareLogo(); } catch (e) {}
     document.addEventListener('click', onDocClick, false);
     setInterval(langWatch, 700);
   }
