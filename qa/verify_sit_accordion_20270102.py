@@ -501,8 +501,8 @@ def run_playwright(base):
         result['facts']['d.before_docH'] = bd
         check('pw.d.collapsed', d['items'] == 9 and d['open'] == 0 and d['overflowX'] == 0, d)
         check('pw.d.docH.compressed', d['docH'] < bd * 0.65, '%d -> %d (-%.1f%%)' % (bd, d['docH'], 100 * (1 - d['docH'] / bd)))
-        pg.evaluate("""() => { const box = document.querySelector('#panel-survival .sit-search'); const bar = document.querySelector('.tabs-wrap');
-          const bt = Math.max(0, bar.getBoundingClientRect().bottom); window.scrollTo(0, Math.max(0, scrollY + box.getBoundingClientRect().top - bt - 4)); }""")
+        pg.evaluate("""() => { const box = document.querySelector('#panel-survival .sit-search');
+          window.scrollTo(0, Math.max(0, box.getBoundingClientRect().top + scrollY - 150)); }""")
         pg.wait_for_timeout(500)
         pg.screenshot(path=os.path.join(SHOTS, 'collapsed_d1280.png'))
         pg.locator('#sitAccordion .sit-item[data-group="shop"] .sit-row').click(); pg.wait_for_timeout(900)
