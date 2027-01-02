@@ -25565,6 +25565,8 @@
     /* any other audio (card 🔊, song, tab / language switch, sheet) pauses the 🎧 Hands-Free Radio first —
        unless Hands-Free itself is the caller (hfGuard). hfPause() flips hf.playing off before it stops audio. */
     if (typeof hf !== 'undefined' && hf && hf.playing && !hfGuard) hfPause();
+    /* 🚇 Commute 10 (commute.js) pauses too whenever any other audio starts */
+    if (window.MalPopCommute && typeof window.MalPopCommute.onOtherAudio === 'function') { try { window.MalPopCommute.onOtherAudio(); } catch (e) {} }
     audioSeq++;
     stopPackAudio();
     stopVocabSong();
@@ -27323,6 +27325,11 @@
       };
     },
     _hfOpen: hfOpen, _hfClose: hfClose, _hfPlay: hfPlay, _hfPause: hfPause, _hfToggleSpeed: hfToggleSpeed,
+    _stopMedia: function () {
+      try { stopAudio(); stopSong(); stopLoop(); stopTabooAudio(); rpStopAudio(); } catch (e) {}
+      try { stopPackAudio(); stopVocabSong(); stopKpopAlbum(); } catch (e) {}
+      try { if (hf && hf.open) hfClose(); } catch (e) {}
+    },
     _bookmarks: function () { return Object.keys(readBookmarks()); },
     _loop: function () { return loopState ? { active: true, i: loopState.i, text: loopState.btn ? loopState.btn.getAttribute('data-loop-speak') : '' } : { active: false }; },
     _pLoop: playLoop,
