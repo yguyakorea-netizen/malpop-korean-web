@@ -1,0 +1,66 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MalPop — 📱 mobile reading scroll UX (Wave 1 · 2027-01-02 · korean·jp·cn·en·es)
+   Same Hermès customer-view scroll rules as kr.malpop.com b684f39, applied to the
+   single-language apps without touching any existing colour, chip, card or audio:
+   1) compact tab strip (.tabs-wrap.is-compact, scroll-tabs.js) — a hair slimmer (54 → 50px)
+      and it slides up out of sight on a 4px+ downward scroll, returns on a 4px+ upward scroll
+      → 0px while reading (screen = 100% card). scroll-ux.js toggles .is-hidden.
+   2) ↑ Back-to-top button — fixed bottom-right, only when scrollY > 400, smooth scroll,
+      above the bottom safe area (and above the hands-free bar while it is open).
+   3) chip rails (.pills · .lang-switch) — the right-edge fade hint switches off once the rail
+      has reached its end (.rail-end), so nothing looks cut off at the last chip.
+   4) modals (.modal z 60/80) stay above the ↑ button (z 40) — nothing changes inside them.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 899px) {
+  .tabs-wrap.is-compact {
+    padding: calc(4px + env(safe-area-inset-top, 0px)) 0 4px 16px;   /* 54 → 50px */
+    transition: transform .22s ease;
+    will-change: transform;
+  }
+  .tabs-wrap.is-compact.is-hidden {
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+  }
+  .pills.rail-end, .lang-switch.rail-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ↑ Back to top (hidden until scrollY > 400) */
+.st-top {
+  position: fixed;
+  right: 16px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  width: 44px; height: 44px; padding: 0;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--card, #FFFFFF);
+  color: var(--ink-2, #4A5870);
+  border: 1px solid var(--line, #EFE5D3);
+  box-shadow: 0 10px 22px -14px rgba(21, 36, 63, .45);
+  font-family: inherit;
+  font-size: 18px; font-weight: 800; line-height: 1;
+  opacity: 0;
+  transform: translateY(8px) scale(.94);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.st-top.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.st-top:active { transform: scale(.94); }
+.st-top:focus-visible { outline: 2px solid var(--accent-btn, var(--coral-btn, #CE440B)); outline-offset: 2px; }
+
+/* keep it aligned with the 430px phone column on tablets and the 1080px app column on desktop */
+@media (min-width: 480px) and (max-width: 899px) {
+  .st-top { right: calc((100vw - 430px) / 2 + 16px); }
+}
+@media (min-width: 900px) {
+  .st-top { right: calc((100vw - 1080px) / 2 + 24px); bottom: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-wrap.is-compact, .st-top { transition: none; }
+}
