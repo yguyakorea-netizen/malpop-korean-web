@@ -10,9 +10,9 @@
 .taboo-entry-btn {
   width: 100%; display: flex; align-items: center; gap: 10px;
   padding: 9px 13px 9px 10px; min-height: 52px; box-sizing: border-box;
-  background:var(--card);
+  background: linear-gradient(135deg, #FFFDF8 0%, #FFFFFF 68%);
   border: 1px solid #E9DEC9; border-radius: 18px; text-align: left; color: var(--ink);
-  
+  box-shadow: 0 1px 2px rgba(21,36,63,.04), 0 12px 26px -24px rgba(21,36,63,.4);
   transition: transform .12s ease, border-color .18s ease;
 }
 .taboo-entry-btn:active { transform: scale(.985); }
@@ -22,51 +22,51 @@
   font-size: 18px; background: #F7F1E5; border: 1px solid #EADFCB;
 }
 .taboo-entry-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.taboo-entry-txt b { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; font-weight:600; letter-spacing: -.02em; line-height: 1.25; }
+.taboo-entry-txt b { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
 .taboo-entry-badge {
-  flex: none; font-size: 10px; font-weight:600; letter-spacing: .05em; padding: 2px 7px; border-radius: 999px;
+  flex: none; font-size: 10px; font-weight: 800; letter-spacing: .05em; padding: 2px 7px; border-radius: 999px;
   background: #EFE6D4; color: #6F5E46; line-height: 1.3; white-space: nowrap;
 }
-.taboo-entry-txt small { font-size: 11px; font-weight: 600; color: var(--ink-3); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; display: block; white-space: nowrap; }
-.taboo-entry-go { flex: none; font-size: 19px; font-weight:600; color: #A3927A; line-height: 1; }
+.taboo-entry-txt small { font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; display: block; white-space: nowrap; }
+.taboo-entry-go { flex: none; font-size: 19px; font-weight: 800; color: #A3927A; line-height: 1; }
 body.quiz-open .taboo-entry, body.vocab-open .taboo-entry, body.kit-open .taboo-entry { display: none; }
 
 /* ── 2. panel hero ── */
 .taboo-hero {
   position: relative; overflow: hidden; margin-top: 2px;
-  background:var(--card);
-  color: #F9F2E4; border-radius: 22px; padding: 16px 16px 14px; 
+  background: linear-gradient(140deg, #14213A 0%, #243650 58%, #6E5836 145%);
+  color: #F9F2E4; border-radius: 22px; padding: 16px 16px 14px; box-shadow: var(--shadow);
 }
-.taboo-hero-kicker { display: inline-block; font-size: 10.5px; font-weight:600; letter-spacing: .1em; color: #E3C98E; }
-.taboo-hero-title { margin-top: 5px; font-size: 20px; font-weight:600; line-height: 1.22; letter-spacing: -.02em; }
+.taboo-hero-kicker { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: #E3C98E; }
+.taboo-hero-title { margin-top: 5px; font-size: 20px; font-weight: 800; line-height: 1.22; letter-spacing: -.02em; }
 .taboo-hero-sub { margin-top: 5px; font-size: 12.5px; line-height: 1.45; color: rgba(249,242,228,.9); font-weight: 600; }
-.taboo-hero-stats { display: inline-block; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.13); font-size: 11px; font-weight:600; color: #F9F2E4; line-height: 1.2; }
+.taboo-hero-stats { display: inline-block; margin-top: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.13); font-size: 11px; font-weight: 800; color: #F9F2E4; line-height: 1.2; }
 
 /* ── 3. cards ── */
 .taboo-list { display: flex; flex-direction: column; gap: 12px; }
 .taboo-card {
   padding: 14px 15px 15px; background: #fff; border: 1px solid var(--line); border-radius: 22px;
-   position: relative; min-width: 0;
+  box-shadow: var(--shadow); position: relative; min-width: 0;
 }
 .taboo-card .tb-top { display: flex; align-items: center; gap: 8px; }
-.tb-num { font-family: Georgia, "Times New Roman", serif; font-size: 13px; font-weight:500; letter-spacing: .06em; color: #8B7A5E; font-variant-numeric: tabular-nums; line-height: 1; }
+.tb-num { font-family: Georgia, "Times New Roman", serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #8B7A5E; font-variant-numeric: tabular-nums; line-height: 1; }
 .tb-tier {
-  margin-left: auto; font-size: 10px; font-weight:600; letter-spacing: .08em; padding: 3px 8px; border-radius: 999px;
+  margin-left: auto; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 3px 8px; border-radius: 999px;
   background: #F4EEE2; color: #7C6A50; line-height: 1.1; white-space: nowrap;
 }
-.tb-tier.is-pro { background:var(--card); color: #6E4B0C; }
+.tb-tier.is-pro { background: linear-gradient(135deg, #F6E7BF, #EAD198); color: #6E4B0C; }
 .taboo-card .tb-block { margin-top: 11px; }
-.taboo-card .tb-tag { display: block; font-size: 10.5px; font-weight:600; letter-spacing: .07em; color: #8B7A5E; line-height: 1.2; }
-.tb-dont-text { margin: 3px 0 0; font-size: 16.5px; font-weight:600; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); overflow-wrap: anywhere; }
+.taboo-card .tb-tag { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; color: #8B7A5E; line-height: 1.2; }
+.tb-dont-text { margin: 3px 0 0; font-size: 16.5px; font-weight: 800; line-height: 1.3; letter-spacing: -.015em; color: var(--ink); overflow-wrap: anywhere; }
 .tb-why-text { margin: 3px 0 0; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
 .taboo-card .tb-say { border-top: 1px solid #F1E9DA; padding-top: 11px; }
-.tb-say-line { margin: 4px 0 0; font-size: 18px; font-weight:600; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
+.tb-say-line { margin: 4px 0 0; font-size: 18px; font-weight: 800; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
 .tb-phon { margin: 2px 0 0; font-size: 12px; font-weight: 600; color: #8B7A5E; line-height: 1.35; overflow-wrap: anywhere; }
 .tb-mean { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink-3); line-height: 1.4; overflow-wrap: anywhere; }
 .tb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .tb-play {
   display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 7px 13px; border-radius: 999px;
-  background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 12px; font-weight:600;
+  background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 12px; font-weight: 800;
   font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; cursor: pointer;
   transition: background .18s, border-color .18s, color .18s, transform .12s;
 }
@@ -74,21 +74,21 @@ body.quiz-open .taboo-entry, body.vocab-open .taboo-entry, body.kit-open .taboo-
 .tb-play.is-playing { background: var(--ink); border-color: var(--ink); color: #FFF4E8; }
 
 /* locked PRO card */
-.taboo-card.is-locked { cursor: pointer; background:var(--bg); }
+.taboo-card.is-locked { cursor: pointer; background: linear-gradient(180deg, #fff 0%, #FFFBF3 100%); }
 .taboo-card.is-locked .tb-blur { filter: blur(4.5px); opacity: .6; user-select: none; pointer-events: none; }
 .taboo-card .tb-lock { margin-top: 12px; }
 
 /* pro note button */
 .tb-pro-btn {
   width: 100%; display: flex; align-items: center; gap: 9px; text-align: left;
-  background:var(--card); border: 1px dashed #EBC97C; border-radius: 16px;
+  background: linear-gradient(120deg, #FFF3D8, #FFE9C2); border: 1px dashed #EBC97C; border-radius: 16px;
   padding: 9px 12px; min-height: 48px; color: #7A4B05; cursor: pointer;
 }
 .tb-pro-btn .tb-pro-ico { flex: none; width: 30px; height: 30px; border-radius: 10px; background: #fff; display: grid; place-items: center; font-size: 16px; }
 .tb-pro-btn .tb-pro-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.tb-pro-btn b { font-size: 12.5px; font-weight:600; line-height: 1.25; }
-.tb-pro-btn small { font-size: 11px; font-weight: 600; line-height: 1.3; color: #8A5A12; }
-.tb-pro-btn .lock-arrow { margin-left: auto; font-size: 18px; font-weight:600; flex: none; }
+.tb-pro-btn b { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+.tb-pro-btn small { font-size: 11.5px; font-weight: 600; line-height: 1.3; color: #8A5A12; }
+.tb-pro-btn .lock-arrow { margin-left: auto; font-size: 18px; font-weight: 800; flex: none; }
 
 @media (min-width: 900px) {
   .taboo-entry { margin: 8px 32px 0; }
