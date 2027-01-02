@@ -3519,22 +3519,45 @@
   }
 
   /* ───────── Survival tab ───────── */
-  function renderCatPills() {
-    var html = '';
-    S.categories.forEach(function (c) {
-      html += '<button class="pill' + (catFilter === c.id ? ' is-active' : '') + '" type="button" data-cat="' + c.id + '">' + c.icon + ' ' + esc(catName(c)) + '</button>';
-    });
-    $('#catPills').innerHTML = html;
+  /* 🧳 2027-01-02 v3.0 (Wave 3) — the classic category pills + card list are retired. The top search box +
+     1-line category accordion live in sit-accordion.js (8 groups + ⭐ Saved · 1,800 phrases · 26 categories 100%
+     covered). renderSurvival() stays as the single delegate so init / setLang / setPro / ⭐ star toggles refresh it.
+     ⭐ Saved: this browser only · localStorage malpop_kr_surv_saved_v1 (array of phrase ids). */
+  var LS_SURV_SAVED = 'malpop_kr_surv_saved_v1';
+  var survSavedCache = null;
+  function readSurvSaved() {
+    if (survSavedCache) return survSavedCache;
+    var arr = [];
+    try { arr = JSON.parse(store.get(LS_SURV_SAVED) || '[]'); } catch (e) { arr = []; }
+    if (!Array.isArray(arr)) arr = [];
+    survSavedCache = {};
+    arr.forEach(function (id) { if (typeof id === 'string' && id && survById[id]) survSavedCache[id] = true; });
+    return survSavedCache;
   }
+  function survSavedCount() { return Object.keys(readSurvSaved()).length; }
+  function toggleSurvSaved(id) {
+    if (!survById[id]) return;
+    var m = readSurvSaved(), on = !m[id];
+    if (on) { m[id] = true; questStep('save'); } else delete m[id];
+    store.set(LS_SURV_SAVED, JSON.stringify(Object.keys(m)));
+    var msg = (window.MalPopSitAcc && window.MalPopSitAcc.t) ? window.MalPopSitAcc.t(on ? 'starToastOn' : 'starToastOff') : '';
+    if (msg && msg !== (on ? 'starToastOn' : 'starToastOff')) showToast(msg);
+    renderSurvival();
+  }
+  function renderCatPills() {}
 
   function survCardHTML(it) {
     var c = catById[it.category];
     var lvl = it.polite_level === 'polite' ? t('politeLabel') : t('casualLabel');
     if (it.free || isPro()) {
+      var starred = !!readSurvSaved()[it.id];
+      var starT = (window.MalPopSitAcc && window.MalPopSitAcc.t) ? window.MalPopSitAcc.t : null;
+      var starLabel = starT ? starT(starred ? 'starAriaOn' : 'starAria') : (starred ? 'Remove from saved' : 'Save');
       return '<article class="card surv-card" data-id="' + it.id + '">' +
         '<div class="card-top">' +
           '<span class="chip level-' + it.polite_level + '">' + esc(lvl) + '</span>' +
           '<span class="chip sit-chip">' + c.icon + ' ' + esc(catName(c)) + '</span>' +
+          '<button class="star-btn' + (starred ? ' is-on' : '') + '" type="button" data-star="' + esc(it.id) + '" aria-pressed="' + (starred ? 'true' : 'false') + '" aria-label="' + esc(starLabel) + '">' + (starred ? '★' : '☆') + '</button>' +
         '</div>' +
         '<div class="ko-row">' +
           '<h3 class="hangul notranslate" translate="no" lang="ko">' + esc(it.hangul) + '</h3>' +
@@ -3576,17 +3599,10 @@
     if (typeof fn === 'function') return fn(freeN, proN);
     return freeN + ' free · ' + proN + ' pro';
   }
+  /* 🧳 2027-01-02 v3.0 (Wave 3) — Survival renders through sit-accordion.js (top search box + 1-line category
+     accordion · collapsed by default). Kept as one delegate so init / setLang / setPro / ⭐ star toggles refresh it. */
   function renderSurvival() {
-    var c = catById[catFilter];
-    var items = S.items.filter(function (it) { return it.category === c.id; });
-    var freeN = items.filter(function (it) { return !!it.free; }).length;
-    $('#catBanner').innerHTML =
-      '<div class="cat-ico tint-' + c.tint + '">' + c.icon + '</div>' +
-      '<div class="cat-txt"><b>' + esc(catName(c)) + '</b><small>' + esc(catTagline(c)) + '</small></div>' +
-      '<span class="cat-free">' + esc(catFreeLabel(freeN, items.length - freeN)) + '</span>';
-    $('#survivalList').innerHTML = slicePage('survival', items).map(survCardHTML).join('');
-    $('#survivalCount').textContent = tFn('countExpr', items.length);
-    updateMore('survival', items.length);
+    if (window.MalPopSitAcc && typeof window.MalPopSitAcc.render === 'function') window.MalPopSitAcc.render();
   }
 
   /* ───────── Compare tab ───────── */
@@ -26558,7 +26574,8 @@
     if (tab === 'dialects') {
       dialectFiltered().forEach(function (it) { push(it.ko, dMeaning(it), it.id); });
     } else if (tab === 'survival') {
-      S.items.filter(function (it) { return it.category === catFilter; }).forEach(function (it) { push(it.hangul, sMeaning(it), it.id); });
+      var survNow = (window.MalPopSitAcc && window.MalPopSitAcc.currentItems) ? window.MalPopSitAcc.currentItems() : S.items.filter(function (it) { return it.category === catFilter; });
+      survNow.forEach(function (it) { push(it.hangul, sMeaning(it), it.id); });
     } else if (tab === 'patterns') {
       if (patReady && P) P.items.filter(function (it) { return it.category === patCatFilter; }).forEach(function (it) { push(it.pattern, patMeaning(it), it.id); });
     } else if (tab === 'compare') {
@@ -27693,6 +27710,10 @@
     var closeEl = tgt.closest('[data-close]');
     if (closeEl) { closeModal(closeEl.getAttribute('data-close')); return; }
 
+    /* ⭐ Survival saved (Wave 3) — before [data-pro-open] so a locked card's star never opens the Pro sheet */
+    var starBtn = tgt.closest('[data-star]');
+    if (starBtn) { ev.preventDefault(); toggleSurvSaved(starBtn.getAttribute('data-star')); return; }
+
     /* 🔥 Daily 3-Min Quest · 🔁 Review Notebook (SRS) · 🌡️ Tone Lab Quiz */
     var qGo = tgt.closest('[data-quest-go]');
     if (qGo) { setTab(qGo.getAttribute('data-quest-go')); return; }
@@ -27768,9 +27789,6 @@
 
     var sitPill = tgt.closest('#sitPills .pill');
     if (sitPill) { sitFilter = sitPill.getAttribute('data-sit'); resetShown('dialects'); renderSitPills(); renderDialects(); return; }
-
-    var catPill = tgt.closest('#catPills .pill');
-    if (catPill) { catFilter = catPill.getAttribute('data-cat'); resetShown('survival'); renderCatPills(); renderSurvival(); return; }
 
     var patMoreBtn = tgt.closest('[data-pat-more]');
     if (patMoreBtn) { patLimit += PAT_PAGE; renderPatterns(); return; }
@@ -28771,6 +28789,11 @@
   init();
   window.__malpopKr = {
     getLang: function () { return lang; },
+    survival: function () { return S; },
+    _survCard: survCardHTML,
+    _survSavedCount: survSavedCount,
+    _survSaved: readSurvSaved,
+    _survToggle: toggleSurvSaved,
     _patternsReady: function () { return patReady; },
     _ensurePatterns: ensurePatterns,
     _vocabReady: function () { return vocReady; },

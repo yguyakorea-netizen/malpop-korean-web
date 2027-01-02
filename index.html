@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="lang-picker.css?v=20270102lp1">
 <link rel="stylesheet" href="roleplay.css?v=20270102roleplay1">
 <link rel="stylesheet" href="commute.css?v=20270102cm1">
+<link rel="stylesheet" href="sit-accordion.css?v=20270102acc1">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
 (function () {
@@ -356,6 +357,20 @@
 
     <section class="panel" id="panel-survival" role="tabpanel" aria-labelledby="tab-survival" hidden>
       <h2 class="sr-only" data-i18n="tabSurvival">Survival (1,800)</h2>
+      <!-- 🔍 Survival v3.0 (2027-01-02 · Wave 3) — top search box + 1-line category accordion (sit-accordion.css · sit-accordion.js) -->
+      <div class="sit-search" role="search" aria-label="Search situations and phrases">
+        <div class="sit-search-box">
+          <svg class="sit-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8L20.5 20.5"/></svg>
+          <input id="sitSearchInput" class="sit-search-in" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search situations &amp; phrases…" aria-label="Search situations and phrases">
+          <button type="button" class="sit-search-clear" id="sitSearchClear" aria-label="Clear search" hidden>×</button>
+        </div>
+      </div>
+      <div id="sitAccordion" class="sit-acc" role="region" aria-label="Situation categories"></div>
+      <div id="sitSearchPanel" class="sit-search-res" hidden></div>
+      <div class="sit-hf">
+        <button class="vc-hf-btn" type="button" data-hf-open="1" data-i18n-aria="hfAria" aria-label="Hands-Free Radio — listen to this tab with your eyes closed"><span aria-hidden="true">🎧</span> <span data-i18n="hfBtn">Hands-Free</span> <small data-i18n="hfBtnSub">Tap to listen · 3-line preview</small></button>
+      </div>
+
       <!-- 🆘 Emergency numbers — one-tap tel: bar (official Korean emergency lines: 112 · 119 · 1339 · 1330 · 114) -->
       <section class="emg-bar" id="emgBar" aria-labelledby="emgTitle">
         <span class="emg-kicker" data-i18n="emgKicker">🆘 EMERGENCY NUMBERS · TAP TO CALL</span>
@@ -421,14 +436,6 @@
           </div>
         </div>
       </section>
-      <div class="pills" id="catPills" aria-label="Category filter"></div>
-      <div class="cat-banner" id="catBanner"></div>
-      <div class="list-meta">
-        <span class="count" id="survivalCount">10 expressions</span>
-        <span data-i18n="metaHintSurvival">First 3 free in every category</span>
-      </div>
-      <div class="card-list" id="survivalList"></div>
-      <div class="more-row"><button class="more-btn" type="button" id="survivalMore" data-more="survival" hidden></button></div>
     </section>
 
     <section class="panel" id="panel-patterns" role="tabpanel" aria-labelledby="tab-patterns" hidden>
@@ -1323,5 +1330,6 @@ window.MALPOP_STAMP_CFG = {
 <script src="hermes.js?v=20270102l10n1"></script>
 <!-- 🚇 Commute 10 — 10-minute audio playlist · offline pack (Cache API) · 1080×1920 story card -->
 <script src="commute.js?v=20270102cm3" defer></script>
+<script src="sit-accordion.js?v=20270102acc1" defer></script>
 </body>
 </html>
