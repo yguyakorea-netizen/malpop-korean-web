@@ -25283,7 +25283,7 @@
 
   /* ───────── Tabs & language ───────── */
   /* v1.8 core tabs + 2 web-exclusive pack tabs (Slang 500 · Cinema 630) */
-  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'love', 'connectors', 'reallife', 'taboos', 'kit'];
+  var TABS = ['dialects', 'survival', 'patterns', 'compare', 'hangul', 'quiz', 'slang', 'cinema', 'kpop', 'tone', 'places', 'kfood', 'business', 'humor', 'literal', 'love', 'connectors', 'reallife', 'taboos', 'roleplay', 'kit'];
   function setTab(tab) {
     if (TABS.indexOf(tab) === -1 && tab !== 'vocab') return;
     if (vocFlashAuto) stopVocabFlashAuto();
@@ -25296,6 +25296,7 @@
     stopSong();
     stopLoop();
     stopTabooAudio();
+    rpStopAudio();
     activeTab = tab;
     document.body.classList.toggle('quiz-open', tab === 'quiz');
     document.body.classList.toggle('vocab-open', tab === 'vocab');
@@ -25322,6 +25323,7 @@
     if (tab === 'connectors') ensureConnectors(function () { renderConnectors(); });
     if (tab === 'reallife') ensureRealLife(function () { renderRealLife(); });
     if (tab === 'taboos') ensureTaboos(function () { renderTaboos(); });
+    if (tab === 'roleplay') ensureRoleplay(function () { renderRoleplay(); });
     if (tab === 'kit') renderKit();
   }
 
@@ -25372,6 +25374,7 @@
     if (connReady) renderConnectors();
     if (rlReady) renderRealLife();
     if (tabooReady) renderTaboos();
+    if (rpReady) renderRoleplay();
     renderKit();
     refreshBmButtons();
     if (songAudio) { paintSongTrack(); paintSongButton(); }
@@ -25445,6 +25448,7 @@
     if (connReady) renderConnectors();
     if (rlReady) renderRealLife();
     if (tabooReady) renderTaboos();
+    if (rpReady) renderRoleplay();
     renderCinema();
     renderCompare();
     renderKit();
@@ -25947,7 +25951,7 @@
 
   /* ───────── Pro modal ───────── */
   var proReason = null;
-  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS', love: 'loveProNoteS', connectors: 'proNoteConnectors', reallife: 'proNoteRealLife', handsfree: 'proNoteHandsFree', taboos: 'proNoteTaboos' };
+  var REASON_KEY = { repeat: 'proNoteRepeat', compare: 'proNoteCompare', tip: 'proNoteTip', survival: 'proNoteSurvival', patterns: 'proNotePatterns', quiz: 'proNoteQuiz', vocab: 'proNoteVocab', kit: 'proNoteKit', tone: 'proNoteTone', places: 'proNotePlaces', kfood: 'proNoteKfood', cinema: 'proNoteCinema', srs: 'proNoteSrs', tonequiz: 'proNoteToneQuiz', business: 'bizProNoteS', humor: 'humProNoteS', literal: 'litProNoteS', love: 'loveProNoteS', connectors: 'proNoteConnectors', reallife: 'proNoteRealLife', handsfree: 'proNoteHandsFree', taboos: 'proNoteTaboos', roleplay: 'proNoteRoleplay' };
   function openPro(reason) {
     proReason = reason || null;
     $('#proModal').hidden = false;
@@ -26756,6 +26760,345 @@
     play: tabooPlay, stop: stopTabooAudio
   };
 
+  /* ══════════════ 🎭 MINI ROLEPLAY 10 — 3-turn real-life roleplay (3 SAMPLE / 7 PRO) ══════════════
+     Data: data-roleplay-10.js (window.MALPOP_KR_ROLEPLAY) is lazy-loaded the first time the 🎭 Roleplay
+     tab (or the slim home button) opens (ensureRoleplay) — never on initial load.
+     Flow: TURN 1 what they say (native AI MP3 · 1.0x / 0.8x) → TURN 2 pick your reply
+     (❌ awkward · ✅ what Koreans really say, both with B2 MP3) → TURN 3 instant reaction + one-line
+     nuance tip → finishing all 3 turns marks the set done + shows the 🎭 3-turn completion badge.
+     SAMPLE (free): rp-01 … rp-03 · PRO: rp-04 … rp-10 (locked card → MalPop Pro modal, reason 'roleplay').
+     Every clip is an existing Backblaze B2 MP3 (korean/audio/b2/<file>.mp3) — 0 new audio, 0 API calls.
+     One shared <audio id="rpAudio"> (in #panel-roleplay) — no MP3 is stored in the repo. */
+  var ROLEPLAY_I18N = {"en":{"tabRoleplay":"🎭 Roleplay (10)","rpBannerTitle":"Mini Roleplay 10","rpBannerBadge":"3 sample","rpBannerSub":"3-turn real-life Korean — hear it, say it, get it right","rpHeroKicker":"🎭 MINI ROLEPLAY 10 · 3-TURN REAL-LIFE KOREAN","rpHeroTitle":"Real situations, three turns each","rpHeroSub":"Hear what they really say → pick the reply Koreans actually use → get the nuance in one line.","rpHeroStats":"10 sets · 3 SAMPLE · 7 PRO · native AI MP3","rpCountTpl":"{n} sets","rpMetaHint":"3 sets open to try · 7 more with Pro","rpMetaPro":"All 10 sets unlocked with Pro","rpSample":"SAMPLE","rpPro":"👑 PRO","rpStart":"Start","rpDone":"✓ Done","rpStep1":"TURN 1 / 3 · WHAT THEY SAY","rpStep2":"TURN 2 / 3 · YOUR REPLY","rpStep3":"TURN 3 / 3 · REACTION & TIP","rpPlayAria":"Play at 1.0x","rpSlowAria":"Play slowly at 0.8x","rpError":"Couldn't load the sound — check your connection.","rpPickHint":"Pick the reply a Korean would actually use","rpCorrect":"Perfect — that's the natural one!","rpWrong":"Not quite — this sounds off here","rpWhyTag":"💡 Why","rpTipTag":"🎭 One-line nuance tip","rpNextSet":"Next set ▶","rpNextTurn":"Next ▶","rpAgain":"Try again","rpClose":"Close","rpComplete":"🎭 3 turns complete!","rpCompleteSub":"Nice — you finished this situation.","rpProNoteT":"Unlock the other 7 roleplays with Pro","rpProNoteS":"3 sets are open to try — 7 more with native audio and nuance tips.","rpLockRow":"🔒 Unlock with MalPop Pro","rpLockAria":"Unlock this roleplay and 6 more with MalPop Pro","rpEmpty":"No roleplays to show.","rpDataNote":"Meanings and tips are shown in English.","proNoteRoleplay":"Roleplay 10: 3 sets are an open sample — Pro unlocks the other 7.","rpSaysTag":"THEY SAY","rpOpenAria":"Open Mini Roleplay 10","rpTurns":"3 turns"},"ja":{"tabRoleplay":"🎭 ロールプレイ (10)","rpBannerTitle":"ミニ・ロールプレイ 10","rpBannerBadge":"お試し3","rpBannerSub":"3ターンの実生活韓国語 — 聞いて、答えて、身につける","rpHeroKicker":"🎭 ミニ・ロールプレイ 10 · 3ターン実生活韓国語","rpHeroTitle":"リアルな場面を、3ターンずつ","rpHeroSub":"相手のひとことを聞く → 韓国人が本当に使う返事を選ぶ → ニュアンスを1行で。","rpHeroStats":"10セット · お試し3 · Pro 7 · ネイティブAI MP3","rpCountTpl":"{n} セット","rpMetaHint":"お試し3セット · 残り7セットはProで","rpMetaPro":"Proで10セットすべて解放済み","rpSample":"お試し","rpPro":"👑 PRO","rpStart":"はじめる","rpDone":"✓ 完了","rpStep1":"ターン 1 / 3 · 相手のことば","rpStep2":"ターン 2 / 3 · あなたの返事","rpStep3":"ターン 3 / 3 · 反応とヒント","rpPlayAria":"1.0倍で再生","rpSlowAria":"0.8倍でゆっくり再生","rpError":"音声を読み込めませんでした — 接続を確認してください。","rpPickHint":"韓国人が実際に使う返事を選ぼう","rpCorrect":"完璧！それが自然な答えです","rpWrong":"惜しい — この場面では少し不自然です","rpWhyTag":"💡 なぜ","rpTipTag":"🎭 1行ニュアンス・ヒント","rpNextSet":"次のセット ▶","rpNextTurn":"次へ ▶","rpAgain":"もう一度","rpClose":"閉じる","rpComplete":"🎭 3ターン完了！","rpCompleteSub":"お見事 — この場面はもうあなたのもの。","rpProNoteT":"残り7セットのロールプレイをProで解放","rpProNoteS":"お試し3セットが開いています — 残り7セットはネイティブ音声とヒント付き。","rpLockRow":"🔒 MalPop Proで解放","rpLockAria":"このロールプレイと残り6をMalPop Proで解放","rpEmpty":"表示するロールプレイがありません。","rpDataNote":"意味とヒントは英語で表示されます。","proNoteRoleplay":"ロールプレイ10：お試し3セットが開放中 — 残り7セットはProで解放。","rpSaysTag":"相手のことば","rpOpenAria":"ミニ・ロールプレイを開く","rpTurns":"3ターン"},"zh":{"tabRoleplay":"🎭 情境演練 (10)","rpBannerTitle":"迷你情境演練 10","rpBannerBadge":"3 則試看","rpBannerSub":"3 回合真實韓語 — 聽懂、回答、學會語感","rpHeroKicker":"🎭 迷你情境演練 10 · 3 回合真實韓語","rpHeroTitle":"真實場景，每個 3 回合","rpHeroSub":"聽對方說什麼 → 選出韓國人真的會回的答案 → 一行語感提示。","rpHeroStats":"10 組 · 3 則試看 · 7 則 Pro · 原音 AI MP3","rpCountTpl":"{n} 組","rpMetaHint":"3 組試看已開放 · 其餘 7 組以 Pro 解鎖","rpMetaPro":"Pro 已解鎖全部 10 組","rpSample":"試看","rpPro":"👑 PRO","rpStart":"開始","rpDone":"✓ 完成","rpStep1":"第 1 / 3 回合 · 對方說","rpStep2":"第 2 / 3 回合 · 你的回答","rpStep3":"第 3 / 3 回合 · 反應與提示","rpPlayAria":"以 1.0 倍播放","rpSlowAria":"以 0.8 倍慢速播放","rpError":"無法載入音效 — 請檢查網路連線。","rpPickHint":"選出韓國人實際會用的回答","rpCorrect":"完美！這才是最自然的說法","rpWrong":"差一點 — 這句話在這裡有點不自然","rpWhyTag":"💡 為什麼","rpTipTag":"🎭 一行語感提示","rpNextSet":"下一組 ▶","rpNextTurn":"下一步 ▶","rpAgain":"再試一次","rpClose":"關閉","rpComplete":"🎭 3 回合完成！","rpCompleteSub":"做得好 — 這個場景已經是你的了。","rpProNoteT":"以 Pro 解鎖其餘 7 組情境演練","rpProNoteS":"3 組試看已開放 — 其餘 7 組附原音與語感提示。","rpLockRow":"🔒 以 MalPop Pro 解鎖","rpLockAria":"以 MalPop Pro 解鎖這組與其餘 6 組","rpEmpty":"沒有可顯示的情境演練。","rpDataNote":"意思與提示以英文顯示。","proNoteRoleplay":"情境演練 10：3 組為開放試看 — 其餘 7 組以 Pro 解鎖。","rpSaysTag":"對方說","rpOpenAria":"開啟迷你情境演練","rpTurns":"3 回合"},"es":{"tabRoleplay":"🎭 Juego de rol (10)","rpBannerTitle":"Mini rol 10","rpBannerBadge":"3 de muestra","rpBannerSub":"Coreano real en 3 turnos — escucha, responde, acierta","rpHeroKicker":"🎭 MINI ROL 10 · COREANO REAL EN 3 TURNOS","rpHeroTitle":"Situaciones reales, tres turnos cada una","rpHeroSub":"Oye lo que dicen → elige la respuesta que los coreanos usan de verdad → recibe el matiz en una línea.","rpHeroStats":"10 sets · 3 de muestra · 7 Pro · MP3 nativo con IA","rpCountTpl":"{n} sets","rpMetaHint":"3 sets abiertos para probar · 7 más con Pro","rpMetaPro":"Los 10 sets desbloqueados con Pro","rpSample":"MUESTRA","rpPro":"👑 PRO","rpStart":"Empezar","rpDone":"✓ Hecho","rpStep1":"TURNO 1 / 3 · LO QUE DICEN","rpStep2":"TURNO 2 / 3 · TU RESPUESTA","rpStep3":"TURNO 3 / 3 · REACCIÓN Y CONSEJO","rpPlayAria":"Reproducir a 1.0x","rpSlowAria":"Reproducir despacio a 0.8x","rpError":"No se pudo cargar el sonido — revisa tu conexión.","rpPickHint":"Elige la respuesta que un coreano usaría de verdad","rpCorrect":"¡Perfecto — esa es la natural!","rpWrong":"Casi — aquí suena raro","rpWhyTag":"💡 Por qué","rpTipTag":"🎭 Consejo de matiz en una línea","rpNextSet":"Siguiente set ▶","rpNextTurn":"Siguiente ▶","rpAgain":"Reintentar","rpClose":"Cerrar","rpComplete":"🎭 ¡3 turnos completos!","rpCompleteSub":"Bien hecho — esta situación ya es tuya.","rpProNoteT":"Desbloquea los otros 7 roles con Pro","rpProNoteS":"3 sets abiertos de muestra — 7 más con audio nativo y consejos de matiz.","rpLockRow":"🔒 Desbloquea con MalPop Pro","rpLockAria":"Desbloquea este rol y 6 más con MalPop Pro","rpEmpty":"No hay roles para mostrar.","rpDataNote":"Los significados y consejos se muestran en inglés.","proNoteRoleplay":"Rol 10: 3 sets son muestra abierta — Pro desbloquea los otros 7.","rpSaysTag":"DICEN","rpOpenAria":"Abrir el mini rol","rpTurns":"3 turnos"},"id":{"tabRoleplay":"🎭 Roleplay (10)","rpBannerTitle":"Mini Roleplay 10","rpBannerBadge":"3 contoh","rpBannerSub":"Bahasa Korea nyata 3 giliran — dengar, jawab, tepat","rpHeroKicker":"🎭 MINI ROLEPLAY 10 · BAHASA KOREA NYATA 3 GILIRAN","rpHeroTitle":"Situasi nyata, tiga giliran tiap set","rpHeroSub":"Dengar yang mereka katakan → pilih jawaban yang benar-benar dipakai orang Korea → dapatkan nuansanya dalam satu baris.","rpHeroStats":"10 set · 3 contoh · 7 Pro · MP3 AI penutur asli","rpCountTpl":"{n} set","rpMetaHint":"3 set bisa dicoba · 7 lagi dengan Pro","rpMetaPro":"Semua 10 set terbuka dengan Pro","rpSample":"CONTOH","rpPro":"👑 PRO","rpStart":"Mulai","rpDone":"✓ Selesai","rpStep1":"GILIRAN 1 / 3 · YANG MEREKA KATAKAN","rpStep2":"GILIRAN 2 / 3 · JAWABANMU","rpStep3":"GILIRAN 3 / 3 · REAKSI & TIPS","rpPlayAria":"Putar 1.0x","rpSlowAria":"Putar pelan 0.8x","rpError":"Tidak dapat memuat suara — periksa koneksi Anda.","rpPickHint":"Pilih jawaban yang benar-benar dipakai orang Korea","rpCorrect":"Sempurna — itu yang paling alami!","rpWrong":"Hampir — di sini terdengar janggal","rpWhyTag":"💡 Kenapa","rpTipTag":"🎭 Tips nuansa satu baris","rpNextSet":"Set berikutnya ▶","rpNextTurn":"Lanjut ▶","rpAgain":"Coba lagi","rpClose":"Tutup","rpComplete":"🎭 3 giliran selesai!","rpCompleteSub":"Bagus — situasi ini sudah jadi milikmu.","rpProNoteT":"Buka 7 roleplay lainnya dengan Pro","rpProNoteS":"3 set contoh terbuka — 7 lagi lengkap dengan audio penutur asli dan tips nuansa.","rpLockRow":"🔒 Buka dengan MalPop Pro","rpLockAria":"Buka roleplay ini dan 6 lainnya dengan MalPop Pro","rpEmpty":"Tidak ada roleplay untuk ditampilkan.","rpDataNote":"Arti dan tips ditampilkan dalam bahasa Inggris.","proNoteRoleplay":"Roleplay 10: 3 set contoh terbuka — Pro membuka 7 lainnya.","rpSaysTag":"MEREKA BILANG","rpOpenAria":"Buka mini roleplay","rpTurns":"3 giliran"},"vi":{"tabRoleplay":"🎭 Nhập vai (10)","rpBannerTitle":"Nhập vai mini 10","rpBannerBadge":"3 mẫu","rpBannerSub":"Tiếng Hàn thực tế 3 lượt — nghe, đáp, đúng","rpHeroKicker":"🎭 NHẬP VAI MINI 10 · TIẾNG HÀN THỰC TẾ 3 LƯỢT","rpHeroTitle":"Tình huống thật, mỗi bộ ba lượt","rpHeroSub":"Nghe họ nói gì → chọn câu trả lời người Hàn thật sự dùng → nhận sắc thái trong một dòng.","rpHeroStats":"10 bộ · 3 mẫu · 7 Pro · MP3 AI bản xứ","rpCountTpl":"{n} bộ","rpMetaHint":"3 bộ mở xem thử · 7 bộ nữa với Pro","rpMetaPro":"Đã mở khóa cả 10 bộ với Pro","rpSample":"MẪU","rpPro":"👑 PRO","rpStart":"Bắt đầu","rpDone":"✓ Xong","rpStep1":"LƯỢT 1 / 3 · HỌ NÓI GÌ","rpStep2":"LƯỢT 2 / 3 · CÂU TRẢ LỜI CỦA BẠN","rpStep3":"LƯỢT 3 / 3 · PHẢN ỨNG & MẸO","rpPlayAria":"Phát 1.0x","rpSlowAria":"Phát chậm 0.8x","rpError":"Không tải được âm thanh — hãy kiểm tra kết nối.","rpPickHint":"Chọn câu người Hàn thật sự dùng","rpCorrect":"Hoàn hảo — đó là câu tự nhiên nhất!","rpWrong":"Gần đúng — câu này nghe hơi lạ trong tình huống này","rpWhyTag":"💡 Vì sao","rpTipTag":"🎭 Mẹo sắc thái một dòng","rpNextSet":"Bộ tiếp theo ▶","rpNextTurn":"Tiếp ▶","rpAgain":"Thử lại","rpClose":"Đóng","rpComplete":"🎭 Hoàn thành 3 lượt!","rpCompleteSub":"Tốt lắm — tình huống này đã thuộc về bạn.","rpProNoteT":"Mở khóa 7 bộ nhập vai còn lại với Pro","rpProNoteS":"3 bộ mẫu đang mở — 7 bộ nữa kèm âm thanh bản xứ và mẹo sắc thái.","rpLockRow":"🔒 Mở khóa với MalPop Pro","rpLockAria":"Mở khóa bộ này và 6 bộ nữa với MalPop Pro","rpEmpty":"Không có bộ nhập vai nào để hiển thị.","rpDataNote":"Nghĩa và mẹo được hiển thị bằng tiếng Anh.","proNoteRoleplay":"Nhập vai 10: 3 bộ mở xem thử — Pro mở khóa 7 bộ còn lại.","rpSaysTag":"HỌ NÓI","rpOpenAria":"Mở nhập vai mini","rpTurns":"3 lượt"},"th":{"tabRoleplay":"🎭 บทบาทสมมติ (10)","rpBannerTitle":"บทบาทสมมติสั้น 10","rpBannerBadge":"ตัวอย่าง 3","rpBannerSub":"ภาษาเกาหลีจริง 3 เทิร์น — ฟัง ตอบ ให้ถูก","rpHeroKicker":"🎭 บทบาทสมมติสั้น 10 · ภาษาเกาหลีจริง 3 เทิร์น","rpHeroTitle":"สถานการณ์จริง ชุดละ 3 เทิร์น","rpHeroSub":"ฟังสิ่งที่เขาพูด → เลือกคำตอบที่คนเกาหลีใช้จริง → เข้าใจน้ำเสียงในบรรทัดเดียว","rpHeroStats":"10 ชุด · ตัวอย่าง 3 · Pro 7 · MP3 AI เจ้าของภาษา","rpCountTpl":"{n} ชุด","rpMetaHint":"เปิดให้ลอง 3 ชุด · อีก 7 ชุดด้วย Pro","rpMetaPro":"ปลดล็อกครบ 10 ชุดด้วย Pro","rpSample":"ตัวอย่าง","rpPro":"👑 PRO","rpStart":"เริ่ม","rpDone":"✓ เสร็จ","rpStep1":"เทิร์น 1 / 3 · สิ่งที่เขาพูด","rpStep2":"เทิร์น 2 / 3 · คำตอบของคุณ","rpStep3":"เทิร์น 3 / 3 · ปฏิกิริยา & เคล็ดลับ","rpPlayAria":"เล่นที่ 1.0x","rpSlowAria":"เล่นช้าๆ ที่ 0.8x","rpError":"โหลดเสียงไม่สำเร็จ — โปรดตรวจสอบการเชื่อมต่อ","rpPickHint":"เลือกคำตอบที่คนเกาหลีใช้จริง","rpCorrect":"เยี่ยม — นั่นคือคำตอบที่เป็นธรรมชาติ!","rpWrong":"เกือบแล้ว — ประโยคนี้ฟังดูแปลกในสถานการณ์นี้","rpWhyTag":"💡 เพราะอะไร","rpTipTag":"🎭 เคล็ดลับน้ำเสียงหนึ่งบรรทัด","rpNextSet":"ชุดถัดไป ▶","rpNextTurn":"ถัดไป ▶","rpAgain":"ลองอีกครั้ง","rpClose":"ปิด","rpComplete":"🎭 ครบ 3 เทิร์น!","rpCompleteSub":"เก่งมาก — สถานการณ์นี้เป็นของคุณแล้ว","rpProNoteT":"ปลดล็อกอีก 7 ชุดด้วย Pro","rpProNoteS":"ตัวอย่าง 3 ชุดเปิดให้ลอง — อีก 7 ชุดพร้อมเสียงเจ้าของภาษาและเคล็ดลับ","rpLockRow":"🔒 ปลดล็อกด้วย MalPop Pro","rpLockAria":"ปลดล็อกชุดนี้และอีก 6 ชุดด้วย MalPop Pro","rpEmpty":"ไม่มีบทบาทสมมติให้แสดง","rpDataNote":"คำอธิบายและเคล็ดลับแสดงเป็นภาษาอังกฤษ","proNoteRoleplay":"บทบาทสมมติ 10: ตัวอย่าง 3 ชุดเปิดอยู่ — อีก 7 ชุดปลดล็อกด้วย Pro","rpSaysTag":"เขาพูดว่า","rpOpenAria":"เปิดบทบาทสมมติสั้น","rpTurns":"3 เทิร์น"},"pt":{"tabRoleplay":"🎭 Roleplay (10)","rpBannerTitle":"Mini roleplay 10","rpBannerBadge":"3 amostras","rpBannerSub":"Coreano real em 3 turnos — ouça, responda, acerte","rpHeroKicker":"🎭 MINI ROLEPLAY 10 · COREANO REAL EM 3 TURNOS","rpHeroTitle":"Situações reais, três turnos cada","rpHeroSub":"Ouça o que dizem → escolha a resposta que os coreanos usam de verdade → receba a nuance em uma linha.","rpHeroStats":"10 sets · 3 amostras · 7 Pro · MP3 nativo com IA","rpCountTpl":"{n} sets","rpMetaHint":"3 sets abertos para testar · 7 mais com Pro","rpMetaPro":"Os 10 sets liberados com Pro","rpSample":"AMOSTRA","rpPro":"👑 PRO","rpStart":"Começar","rpDone":"✓ Feito","rpStep1":"TURNO 1 / 3 · O QUE ELES DIZEM","rpStep2":"TURNO 2 / 3 · SUA RESPOSTA","rpStep3":"TURNO 3 / 3 · REAÇÃO E DICA","rpPlayAria":"Reproduzir em 1.0x","rpSlowAria":"Reproduzir devagar em 0.8x","rpError":"Não foi possível carregar o som — verifique sua conexão.","rpPickHint":"Escolha a resposta que um coreano usaria de verdade","rpCorrect":"Perfeito — essa é a natural!","rpWrong":"Quase — aqui soa estranho","rpWhyTag":"💡 Por quê","rpTipTag":"🎭 Dica de nuance em uma linha","rpNextSet":"Próximo set ▶","rpNextTurn":"Próximo ▶","rpAgain":"Tentar de novo","rpClose":"Fechar","rpComplete":"🎭 3 turnos completos!","rpCompleteSub":"Muito bem — esta situação já é sua.","rpProNoteT":"Desbloqueie os outros 7 roleplays com Pro","rpProNoteS":"3 sets de amostra abertos — 7 mais com áudio nativo e dicas de nuance.","rpLockRow":"🔒 Desbloqueie com MalPop Pro","rpLockAria":"Desbloqueie este roleplay e mais 6 com MalPop Pro","rpEmpty":"Nenhum roleplay para mostrar.","rpDataNote":"Os significados e dicas são exibidos em inglês.","proNoteRoleplay":"Roleplay 10: 3 sets são amostra aberta — o Pro libera os outros 7.","rpSaysTag":"ELES DIZEM","rpOpenAria":"Abrir o mini roleplay","rpTurns":"3 turnos"},"fr":{"tabRoleplay":"🎭 Jeu de rôle (10)","rpBannerTitle":"Mini jeu de rôle 10","rpBannerBadge":"3 aperçus","rpBannerSub":"Coréen réel en 3 tours — écoutez, répondez, visez juste","rpHeroKicker":"🎭 MINI JEU DE RÔLE 10 · CORÉEN RÉEL EN 3 TOURS","rpHeroTitle":"Des situations réelles, trois tours chacune","rpHeroSub":"Écoutez ce qu'on vous dit → choisissez la réponse que les Coréens emploient vraiment → la nuance en une ligne.","rpHeroStats":"10 sets · 3 aperçus · 7 Pro · MP3 natif par IA","rpCountTpl":"{n} sets","rpMetaHint":"3 sets ouverts à l'essai · 7 de plus avec Pro","rpMetaPro":"Les 10 sets débloqués avec Pro","rpSample":"APERÇU","rpPro":"👑 PRO","rpStart":"Commencer","rpDone":"✓ Terminé","rpStep1":"TOUR 1 / 3 · CE QU'ILS DISENT","rpStep2":"TOUR 2 / 3 · VOTRE RÉPONSE","rpStep3":"TOUR 3 / 3 · RÉACTION ET ASTUCE","rpPlayAria":"Lire à 1.0x","rpSlowAria":"Lire lentement à 0.8x","rpError":"Impossible de charger le son — vérifiez votre connexion.","rpPickHint":"Choisissez la réponse qu'un Coréen emploierait vraiment","rpCorrect":"Parfait — c'est la réponse naturelle !","rpWrong":"Presque — ici, ça sonne faux","rpWhyTag":"💡 Pourquoi","rpTipTag":"🎭 Astuce de nuance en une ligne","rpNextSet":"Set suivant ▶","rpNextTurn":"Suivant ▶","rpAgain":"Réessayer","rpClose":"Fermer","rpComplete":"🎭 3 tours terminés !","rpCompleteSub":"Bravo — cette situation est à vous.","rpProNoteT":"Débloquez les 7 autres jeux de rôle avec Pro","rpProNoteS":"3 sets d'aperçu ouverts — 7 de plus avec audio natif et astuces de nuance.","rpLockRow":"🔒 Débloquez avec MalPop Pro","rpLockAria":"Débloquez ce jeu de rôle et 6 autres avec MalPop Pro","rpEmpty":"Aucun jeu de rôle à afficher.","rpDataNote":"Les sens et astuces sont affichés en anglais.","proNoteRoleplay":"Jeu de rôle 10 : 3 sets en aperçu ouvert — Pro débloque les 7 autres.","rpSaysTag":"ILS DISENT","rpOpenAria":"Ouvrir le mini jeu de rôle","rpTurns":"3 tours"},"de":{"tabRoleplay":"🎭 Rollenspiel (10)","rpBannerTitle":"Mini-Rollenspiel 10","rpBannerBadge":"3 Proben","rpBannerSub":"Echtes Koreanisch in 3 Zügen — hör zu, antworte, triff es","rpHeroKicker":"🎭 MINI-ROLLENSPIEL 10 · ECHTES KOREANISCH IN 3 ZÜGEN","rpHeroTitle":"Echte Situationen, je drei Züge","rpHeroSub":"Hör, was sie sagen → wähle die Antwort, die Koreaner wirklich nutzen → die Nuance in einer Zeile.","rpHeroStats":"10 Sets · 3 Proben · 7 Pro · Muttersprachler-KI-MP3","rpCountTpl":"{n} Sets","rpMetaHint":"3 Sets offen zum Testen · 7 weitere mit Pro","rpMetaPro":"Alle 10 Sets mit Pro freigeschaltet","rpSample":"PROBE","rpPro":"👑 PRO","rpStart":"Starten","rpDone":"✓ Fertig","rpStep1":"ZUG 1 / 3 · WAS SIE SAGEN","rpStep2":"ZUG 2 / 3 · DEINE ANTWORT","rpStep3":"ZUG 3 / 3 · REAKTION & TIPP","rpPlayAria":"Mit 1.0x abspielen","rpSlowAria":"Langsam mit 0.8x abspielen","rpError":"Sound konnte nicht geladen werden — prüfe deine Verbindung.","rpPickHint":"Wähle die Antwort, die ein Koreaner wirklich nutzen würde","rpCorrect":"Perfekt — das ist die natürliche Antwort!","rpWrong":"Fast — hier klingt das daneben","rpWhyTag":"💡 Warum","rpTipTag":"🎭 Nuance-Tipp in einer Zeile","rpNextSet":"Nächstes Set ▶","rpNextTurn":"Weiter ▶","rpAgain":"Nochmal","rpClose":"Schließen","rpComplete":"🎭 3 Züge geschafft!","rpCompleteSub":"Gut gemacht — diese Situation gehört dir.","rpProNoteT":"Die anderen 7 Rollenspiele mit Pro freischalten","rpProNoteS":"3 Sets sind offen zum Testen — 7 weitere mit Muttersprachler-Audio und Nuance-Tipps.","rpLockRow":"🔒 Mit MalPop Pro freischalten","rpLockAria":"Dieses Rollenspiel und 6 weitere mit MalPop Pro freischalten","rpEmpty":"Keine Rollenspiele anzuzeigen.","rpDataNote":"Bedeutungen und Tipps werden auf Englisch angezeigt.","proNoteRoleplay":"Rollenspiel 10: 3 Sets sind offene Probe — Pro schaltet die anderen 7 frei.","rpSaysTag":"SIE SAGEN","rpOpenAria":"Mini-Rollenspiel öffnen","rpTurns":"3 Züge"}};
+  LANGS.forEach(function (code) {
+    if (!I18N[code] || !ROLEPLAY_I18N[code]) return;
+    Object.keys(ROLEPLAY_I18N[code]).forEach(function (k) { I18N[code][k] = ROLEPLAY_I18N[code][k]; });
+  });
+  var RPD = null;
+  var rpReady = false, rpLoading = false, rpWaiters = [];
+  var rpAudioBound = false, rpPlayingKey = null, rpErred = false;
+  var rpState = null;   /* { setId, step: 1|2|3, picked: idx|null, ok: bool } */
+  var RP_LS = 'malpop_kr_roleplay_v1';
+  var rpDoneMap = {};
+  try { rpDoneMap = JSON.parse(store.get(RP_LS) || '{}') || {}; } catch (e) { rpDoneMap = {}; }
+  var RP_DATA_GLOB = 'MALPOP_KR_ROLEPLAY';
+
+  function rpSets() { return (RPD && RPD.sets) ? RPD.sets : []; }
+  function rpSetById(id) { var l = rpSets(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  function rpUnlocked(s) { return !!(s && (s.tier === 'sample' || isPro())); }
+  function rpSaveDone(id) { rpDoneMap[id] = 1; try { store.set(RP_LS, JSON.stringify(rpDoneMap)); } catch (e) {} if (rpReady) { try { renderRoleplay(); } catch (e) {} } }
+
+  function ensureRoleplay(cb) {
+    if (rpReady) { if (cb) cb(); return; }
+    if (cb) rpWaiters.push(cb);
+    if (rpLoading) return;
+    rpLoading = true;
+    var sc = document.createElement('script');
+    sc.src = 'data-roleplay-10.js';
+    sc.async = true;
+    sc.onload = function () {
+      rpLoading = false;
+      RPD = window[RP_DATA_GLOB] || null;
+      rpReady = !!(RPD && RPD.sets && RPD.sets.length);
+      initRpAudio();
+      var ws = rpWaiters; rpWaiters = [];
+      ws.forEach(function (fn) { try { fn(); } catch (e) { console.warn('[roleplay]', e); } });
+      document.dispatchEvent(new Event('malpop:roleplay-ready'));
+    };
+    sc.onerror = function () { rpLoading = false; console.error('MalPop: data-roleplay-10.js failed to load'); };
+    document.head.appendChild(sc);
+  }
+
+  /* ── 🔊 one shared <audio id="rpAudio"> · 1.0x / 0.8x B2 native MP3 ── */
+  function rpAudioEl() { return $('#rpAudio'); }
+  function rpPaintPlay() {
+    $$('#rpList [data-rp-play], #rpSheet [data-rp-play]').forEach(function (b) {
+      var on = !!(rpPlayingKey && b.getAttribute('data-rp-key') === rpPlayingKey && Number(b.getAttribute('data-rate')) === (rpRateNow || 1));
+      b.classList.toggle('is-playing', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  var rpRateNow = 1;
+  function rpStopAudio() {
+    var a = rpAudioEl();
+    if (a && !a.paused) { try { a.pause(); } catch (e) {} }
+    rpPlayingKey = null; rpPaintPlay();
+  }
+  function rpPlay(file, key, rate) {
+    var a = rpAudioEl();
+    if (!a || !RPD) return;
+    rate = rate < 1 ? 0.8 : 1.0;
+    var src = RPD.audioBase + file;
+    try { stopAudio(); stopPackAudio(); stopSong(); stopLoop(); stopTabooAudio(); if (typeof whyStop === 'function') whyStop(); } catch (e) {}
+    try { a.pause(); } catch (e) {}
+    if (a.getAttribute('data-src') !== src) { a.setAttribute('data-src', src); a.src = src; }
+    try { a.currentTime = 0; } catch (e) {}
+    a.defaultPlaybackRate = rate; a.playbackRate = rate;
+    try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) {}
+    rpPlayingKey = key; rpRateNow = rate; rpErred = false;
+    rpPaintPlay();
+    var p = null;
+    try { p = a.play(); } catch (e) { rpPlayFailed(); return; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { rpErred = false; rpPaintPlay(); }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError') { rpPlayingKey = null; rpPaintPlay(); return; }
+        rpPlayFailed();
+      });
+    }
+  }
+  function rpPlayFailed() { rpPlayingKey = null; rpPaintPlay(); if (!rpErred) { rpErred = true; showToast(t('rpError')); } }
+  function initRpAudio() {
+    if (rpAudioBound) return;
+    var a = rpAudioEl();
+    if (!a) return;
+    rpAudioBound = true;
+    a.addEventListener('playing', rpPaintPlay);
+    a.addEventListener('pause', function () { if (a.paused) { rpPlayingKey = null; rpPaintPlay(); } });
+    a.addEventListener('ended', function () { rpPlayingKey = null; rpPaintPlay(); });
+    a.addEventListener('error', function () { if (a.getAttribute('data-src')) rpPlayFailed(); });
+  }
+
+  /* ── set card ── */
+  function rpCardHTML(s, idx) {
+    var unlocked = rpUnlocked(s);
+    var num = '#' + String(s.rank || idx + 1).padStart(2, '0');
+    var badge = unlocked
+      ? (s.tier === 'sample' && !isPro() ? '<span class="rp-tier">' + esc(t('rpSample')) + '</span>' : '')
+      : '<span class="rp-tier is-pro">' + esc(t('rpPro')) + '</span>';
+    var done = (unlocked && rpDoneMap[s.id]) ? '<span class="rp-done">' + esc(t('rpDone')) + '</span>' : '';
+    var top = '<div class="rp-card-top"><span class="rp-num">' + num + '</span><span class="rp-ico" aria-hidden="true">' + esc(s.icon || '🎭') + '</span>' + done + badge + '</div>' +
+      '<h3 class="rp-title' + (unlocked ? '' : ' rp-blur') + '">' + esc(s.title) + '</h3>' +
+      '<p class="rp-scene' + (unlocked ? '' : ' rp-blur') + '">' + esc(s.scene || '') + '</p>' +
+      '<div class="rp-say-row' + (unlocked ? '' : ' rp-blur') + '"><span class="rp-say-chip">' + esc(t('rpSaysTag')) + '</span>' +
+        '<span class="rp-say-ko notranslate" lang="ko" translate="no">' + esc(s.say.ko) + '</span></div>';
+    if (!unlocked) {
+      return '<article class="rp-card is-locked" data-rp-card="' + esc(s.id) + '" data-pro-open="roleplay" role="button" tabindex="0" aria-label="' + esc(s.title + ' — ' + t('rpLockAria')) + '">' + top +
+        '<button class="lock-row" type="button" data-pro-open="roleplay"><span>' + esc(t('rpLockRow')) + '</span><span class="lock-arrow" aria-hidden="true">›</span></button>' +
+      '</article>';
+    }
+    return '<article class="rp-card" data-rp-card="' + esc(s.id) + '" data-tier="' + esc(s.tier) + '">' + top +
+      '<div class="rp-foot">' +
+        '<button class="rp-start" type="button" data-rp-open="' + esc(s.id) + '" aria-label="' + esc(t('rpStart') + ': ' + s.title) + '">' + esc(t('rpStart')) + ' <span aria-hidden="true">▶</span></button>' +
+        '<span class="rp-turns">' + esc(t('rpTurns')) + '</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderRoleplay() {
+    if (!rpReady) return;
+    var list = $('#rpList');
+    if (!list) return;
+    var sets = rpSets();
+    var cnt = $('#rpCount');
+    if (cnt) cnt.textContent = String(t('rpCountTpl') || '{n}').replace('{n}', sets.length);
+    var hint = $('#rpMetaHint');
+    if (hint) hint.textContent = isPro() ? t('rpMetaPro') : t('rpMetaHint');
+    var dn = $('#rpDataNote');
+    if (dn) dn.hidden = (lang === 'en');
+    var pn = $('#rpProNote');
+    if (pn) {
+      if (isPro()) { pn.hidden = true; pn.innerHTML = ''; }
+      else {
+        pn.hidden = false;
+        pn.innerHTML = '<button class="rp-pro-btn" type="button" data-pro-open="roleplay">' +
+          '<span class="tb-pro-ico" aria-hidden="true">👑</span>' +
+          '<span class="tb-pro-txt"><b>' + esc(t('rpProNoteT')) + '</b><small>' + esc(t('rpProNoteS')) + '</small></span>' +
+          '<span class="lock-arrow" aria-hidden="true">›</span></button>';
+      }
+    }
+    list.innerHTML = sets.map(rpCardHTML).join('');
+    var em = $('#rpEmpty');
+    if (em) em.hidden = sets.length > 0;
+    rpPaintPlay();
+  }
+
+  /* ── play sheet (3 turns) ── */
+  function rpSheet() { return $('#rpSheet'); }
+  function rpOptOrder(s) {
+    /* alternate which option sits on top so the answer is not always in the same slot */
+    var o = s.opts.slice();
+    if ((s.rank || 1) % 2 === 1) o.reverse();
+    return o;
+  }
+  function rpRenderSheet() {
+    var host = rpSheet();
+    if (!host || !rpState) return;
+    var s = rpSetById(rpState.setId);
+    if (!s) return;
+    var step = rpState.step;
+    var bars = '<div class="rp-steps" aria-hidden="true">' +
+      '<span class="rp-step' + (step >= 1 ? (step > 1 ? ' is-past' : ' is-on') : '') + '"></span>' +
+      '<span class="rp-step' + (step >= 2 ? (step > 2 ? ' is-past' : ' is-on') : '') + '"></span>' +
+      '<span class="rp-step' + (step >= 3 ? ' is-on' : '') + '"></span>' +
+      '</div>';
+    var label = t(step === 1 ? 'rpStep1' : step === 2 ? 'rpStep2' : 'rpStep3');
+    var head = '<div class="rp-sheet-head"><span class="rp-sheet-ico" aria-hidden="true">' + esc(s.icon || '🎭') + '</span>' +
+      '<div><div class="rp-sheet-title" id="rpSheetTitle">' + esc(s.title) + '</div>' +
+      '<p class="rp-sheet-scene">' + esc(s.scene || '') + '</p></div></div>' + bars +
+      '<div class="rp-step-label">' + esc(label) + '</div>';
+    var body = '';
+    if (step === 1) {
+      body = '<div class="rp-stage"><div class="rp-bubble">' +
+        '<span class="rp-bubble-kicker">' + esc(t('rpSaysTag')) + '</span>' +
+        '<p class="rp-bubble-ko notranslate" lang="ko" translate="no">' + esc(s.say.ko) + '</p>' +
+        '<p class="rp-bubble-rom notranslate" translate="no">' + esc(s.say.rom) + '</p>' +
+        '<p class="rp-bubble-en">' + esc(s.say.en) + '</p>' +
+        '<div class="rp-actions">' +
+          '<button class="rp-play" type="button" data-rp-play="say" data-rp-file="' + esc(s.say.audio) + '" data-rp-key="say" data-rate="1" aria-pressed="false" aria-label="' + esc(t('rpPlayAria')) + '"><span aria-hidden="true">🔊</span><span>1.0x</span></button>' +
+          '<button class="rp-play" type="button" data-rp-play="say" data-rp-file="' + esc(s.say.audio) + '" data-rp-key="say" data-rate="0.8" aria-pressed="false" aria-label="' + esc(t('rpSlowAria')) + '"><span aria-hidden="true">🐢</span><span>0.8x</span></button>' +
+        '</div></div>' +
+        '<div class="rp-sheet-foot"><button class="rp-btn-ink" type="button" data-rp-next="1">' + esc(t('rpNextTurn')) + '</button></div>' +
+      '</div>';
+    } else if (step === 2) {
+      var opts = rpOptOrder(s);
+      body = '<div class="rp-stage"><p class="rp-hint">' + esc(t('rpPickHint')) + '</p>' +
+        opts.map(function (o, i) {
+          var key = 'opt' + i;
+          return '<div class="rp-opt-wrap">' +
+            '<button class="rp-opt" type="button" data-rp-opt="' + esc(o.ko) + '" data-rp-idx="' + i + '">' +
+              '<span class="rp-opt-ko notranslate" lang="ko" translate="no">' + esc(o.ko) + '</span>' +
+              '<span class="rp-opt-rom notranslate" translate="no">' + esc(o.rom) + '</span>' +
+              '<span class="rp-opt-en">' + esc(o.en) + '</span>' +
+              '<span class="rp-opt-mark" aria-hidden="true">' + (o.ok ? '' : '') + '</span>' +
+            '</button>' +
+            '<div class="rp-opt-actions">' +
+              '<button class="rp-play" type="button" data-rp-play="opt" data-rp-file="' + esc(o.audio) + '" data-rp-key="' + esc(s.id + ':' + key) + '" data-rate="1" aria-pressed="false" aria-label="' + esc(t('rpPlayAria')) + '"><span aria-hidden="true">🔊</span><span>1.0x</span></button>' +
+              '<button class="rp-play" type="button" data-rp-play="opt" data-rp-file="' + esc(o.audio) + '" data-rp-key="' + esc(s.id + ':' + key) + '" data-rate="0.8" aria-pressed="false" aria-label="' + esc(t('rpSlowAria')) + '"><span aria-hidden="true">🐢</span><span>0.8x</span></button>' +
+            '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+    } else {
+      var chosen = rpState.picked != null ? rpOptOrder(s)[rpState.picked] : null;
+      var ok = !!(chosen && chosen.ok);
+      var good = null, badOpt = null;
+      s.opts.forEach(function (o) { if (o.ok) good = o; else badOpt = o; });
+      body = '<div class="rp-stage">' +
+        '<div class="rp-result ' + (ok ? 'is-ok' : 'is-no') + '">' +
+          '<div class="rp-result-head">' + (ok ? '✅ ' + esc(t('rpCorrect')) : '❌ ' + esc(t('rpWrong'))) + '</div>' +
+          '<p class="rp-result-react notranslate" lang="ko" translate="no">' + esc(ok ? s.react.ok : s.react.no) + '</p>' +
+          (ok ? '' : (badOpt && badOpt.why ? '<p class="rp-result-why"><b>' + esc(t('rpWhyTag')) + '</b> ' + esc(badOpt.why) + '</p>' : '')) +
+        '</div>' +
+        (ok ? '' : '<div class="rp-correct-line"><span class="rp-bubble-kicker">✅ ' + esc(t('rpPickHint')) + '</span>' +
+          '<p class="rp-correct-ko notranslate" lang="ko" translate="no">' + esc(good.ko) + '</p>' +
+          '<p class="rp-correct-rom notranslate" translate="no">' + esc(good.rom) + '</p>' +
+          '<p class="rp-correct-en">' + esc(good.en) + '</p>' +
+          '<div class="rp-actions">' +
+            '<button class="rp-play" type="button" data-rp-play="good" data-rp-file="' + esc(good.audio) + '" data-rp-key="good" data-rate="1" aria-pressed="false" aria-label="' + esc(t('rpPlayAria')) + '"><span aria-hidden="true">🔊</span><span>1.0x</span></button>' +
+            '<button class="rp-play" type="button" data-rp-play="good" data-rp-file="' + esc(good.audio) + '" data-rp-key="good" data-rate="0.8" aria-pressed="false" aria-label="' + esc(t('rpSlowAria')) + '"><span aria-hidden="true">🐢</span><span>0.8x</span></button>' +
+          '</div></div>') +
+        '<div class="rp-tip"><span class="rp-tip-tag">' + esc(t('rpTipTag')) + '</span><p class="rp-tip-text">' + esc(s.tip) + '</p></div>' +
+        '<div class="rp-badge"><div class="rp-badge-ico" aria-hidden="true">🎭</div><div class="rp-badge-title">' + esc(t('rpComplete')) + '</div><div class="rp-badge-sub">' + esc(t('rpCompleteSub')) + '</div></div>' +
+        '<div class="rp-sheet-foot">' +
+          (rpNextSetId(s.id) ? '<button class="rp-btn-ink" type="button" data-rp-open="' + esc(rpNextSetId(s.id)) + '">' + esc(t('rpNextSet')) + '</button>' : '') +
+          '<button class="rp-btn-line" type="button" data-rp-again="' + esc(s.id) + '">' + esc(t('rpAgain')) + '</button>' +
+        '</div>' +
+      '</div>';
+    }
+    host.innerHTML = head + body;
+    rpPaintPlay();
+  }
+  function rpNextSetId(id) {
+    var l = rpSets();
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) {
+      for (var j = i + 1; j < l.length; j++) if (rpUnlocked(l[j])) return l[j].id;
+      return null;
+    }
+    return null;
+  }
+  function rpOpenSet(id) {
+    var s = rpSetById(id);
+    if (!s) return;
+    if (!rpUnlocked(s)) { openPro('roleplay'); return; }
+    stopAudio(); stopPackAudio(); stopSong(); stopLoop(); stopTabooAudio();
+    rpState = { setId: id, step: 1, picked: null };
+    var m = $('#rpModal');
+    if (m) m.hidden = false;
+    document.body.classList.add('modal-open');
+    rpRenderSheet();
+    window.scrollTo(0, 0);
+  }
+  function rpCloseSheet() {
+    rpStopAudio();
+    var m = $('#rpModal');
+    if (m) m.hidden = true;
+    rpState = null;
+    if ($('#repeatModal').hidden && $('#proModal').hidden && $('#searchModal').hidden && $('#srsModal').hidden && $('#toneQuizModal').hidden) document.body.classList.remove('modal-open');
+  }
+  function rpNext() {
+    if (!rpState) return;
+    if (rpState.step === 1) { rpState.step = 2; rpRenderSheet(); return; }
+  }
+  function rpPick(ko) {
+    if (!rpState) return;
+    var s = rpSetById(rpState.setId);
+    if (!s) return;
+    var opts = rpOptOrder(s);
+    var idx = -1;
+    for (var i = 0; i < opts.length; i++) if (opts[i].ko === ko) idx = i;
+    if (idx < 0) return;
+    rpState.picked = idx;
+    rpState.step = 3;
+    if (opts[idx].ok) rpSaveDone(s.id);
+    rpRenderSheet();
+    var chosen = opts[idx];
+    try { rpPlay(chosen.audio, 'picked', 1); } catch (e) {}
+  }
+
+  var ROLEPLAY_EXPORT = {
+    ready: function () { return rpReady; },
+    total: function () { return rpSets().length; },
+    cards: function () { return document.querySelectorAll('#rpList .rp-card').length; },
+    unlocked: function () { return document.querySelectorAll('#rpList .rp-card:not(.is-locked)').length; },
+    locked: function () { return document.querySelectorAll('#rpList .rp-card.is-locked').length; },
+    sets: function () { return rpSets(); },
+    done: function () { return Object.keys(rpDoneMap); },
+    open: rpOpenSet, close: rpCloseSheet, next: rpNext, pick: rpPick, stop: rpStopAudio,
+    state: function () { return rpState ? { setId: rpState.setId, step: rpState.step, picked: rpState.picked } : null; },
+    audio: function () {
+      var a = rpAudioEl();
+      return { src: a ? a.src : '', paused: a ? a.paused : true, rate: a ? a.playbackRate : 0, t: a ? a.currentTime : 0, dur: a ? a.duration : 0, ready: a ? a.readyState : 0, err: a && a.error ? a.error.code : 0 };
+    },
+    modalHidden: function () { var m = $('#rpModal'); return m ? m.hidden : true; }
+  };
+
+  /* ── delegated events (banner · cards · sheet) ── */
+  document.addEventListener('click', function (ev) {
+    var tgt = ev.target;
+    if (!tgt || !tgt.closest) return;
+    if (tgt.closest('#roleplayBanner')) { setTab('roleplay'); return; }
+    var playEl = tgt.closest('[data-rp-play]');
+    if (playEl) {
+      ev.stopPropagation();
+      ev.preventDefault();
+      var f = playEl.getAttribute('data-rp-file') || '';
+      var k = playEl.getAttribute('data-rp-key') || '';
+      var r = Number(playEl.getAttribute('data-rate')) || 1;
+      if (rpPlayingKey === k && rpRateNow === r) { rpStopAudio(); }
+      else rpPlay(f, k, r);
+      return;
+    }
+    var openEl = tgt.closest('[data-rp-open]');
+    if (openEl) { ev.preventDefault(); rpOpenSet(openEl.getAttribute('data-rp-open')); return; }
+    var optEl = tgt.closest('[data-rp-opt]');
+    if (optEl) { ev.preventDefault(); rpPick(optEl.getAttribute('data-rp-opt')); return; }
+    var nextEl = tgt.closest('[data-rp-next]');
+    if (nextEl) { ev.preventDefault(); rpNext(); return; }
+    var againEl = tgt.closest('[data-rp-again]');
+    if (againEl) { ev.preventDefault(); rpOpenSet(againEl.getAttribute('data-rp-again')); return; }
+    if (tgt.closest('[data-close="rpModal"]')) { rpStopAudio(); rpState = null; document.body.classList.remove('modal-open'); return; }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var tgt = ev.target;
+    if (!tgt || !tgt.closest) return;
+    var playEl = tgt.closest('.rp-play[data-rp-play]');
+    if (playEl) { ev.preventDefault(); rpPlay(playEl.getAttribute('data-rp-file') || '', playEl.getAttribute('data-rp-key') || '', Number(playEl.getAttribute('data-rate')) || 1); return; }
+    var card = tgt.closest('.rp-card.is-locked');
+    if (card) { ev.preventDefault(); openPro('roleplay'); }
+  });
+
   /* ───────── init ───────── */
   function init() {
     var savedLang = store.get(LS_LANG);
@@ -27034,6 +27377,7 @@
       return { total: r.total, shown: r.list.length, list: r.list.map(function (e) { return { kind: e.kind, tab: e.tab, id: e.id, ko: e.ko, mean: e.mean, clip: e.clip || null }; }) };
     },
     _taboos: TABOO_EXPORT,
+    _roleplay: ROLEPLAY_EXPORT,
     openSearch: openSearch,
     speak: speakPhrase,
     _sampleAudio: function () { return { count: Object.keys(SAMPLE_AUDIO_MAP).length, base: SAMPLE_AUDIO_BASE, map: SAMPLE_AUDIO_MAP }; },

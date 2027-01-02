@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="stamp.css?v=20261231c">
 <link rel="stylesheet" href="hermes.css?v=20270102why">
 <link rel="stylesheet" href="taboos.css?v=20270102a">
+<link rel="stylesheet" href="roleplay.css?v=20270102roleplay1">
 <!-- 👑 MalPop Chairman VIP pass (SHA-256 digest only — token never stored in source) -->
 <script id="vipPass">
 (function () {
@@ -258,6 +259,18 @@
     </button>
   </div>
 
+  <!-- 🎭 Mini Roleplay 10 — slim home entry → tab-roleplay (3 SAMPLE / 7 PRO · data-roleplay-10.js lazy-loaded on first open) -->
+  <div class="taboo-entry quiz-entry">
+    <button class="taboo-entry-btn" id="roleplayBanner" type="button" aria-label="Mini Roleplay 10">
+      <span class="taboo-entry-ico" aria-hidden="true">🎭</span>
+      <span class="taboo-entry-txt">
+        <b><span data-i18n="rpBannerTitle">Mini Roleplay 10</span> <span class="taboo-entry-badge" data-i18n="rpBannerBadge">3 sample</span></b>
+        <small data-i18n="rpBannerSub">3-turn real-life Korean — hear it, say it, get it right</small>
+      </span>
+      <span class="taboo-entry-go" aria-hidden="true">›</span>
+    </button>
+  </div>
+
   <!-- 🔥 Daily 3-Min Quest + Flame Calendar — JS-rendered compact widget, persisted in localStorage malpop_kr_quest_v2 -->
   <section class="quest" id="questBar" aria-label="Daily 3-Min Quest"></section>
 
@@ -317,6 +330,7 @@
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="connectors" id="tab-connectors" data-i18n="tabConnectors">🔗 Glue Words (100)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="reallife" id="tab-reallife" data-i18n="tabRealLife">🎯 Real-Life (600)</button>
       <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="taboos" id="tab-taboos" data-i18n="tabTaboos">🚫 Don'ts (20)</button>
+      <button class="mode-tab pack-tab" type="button" role="tab" aria-selected="false" data-tab="roleplay" id="tab-roleplay" data-i18n="tabRoleplay">🎭 Roleplay (10)</button>
     </nav>
   </div>
 
@@ -1035,8 +1049,38 @@
       <audio id="tabooAudio" preload="none"></audio>
     </section>
 
+    <!-- 🎭 Mini Roleplay 10 — 3-turn real-life roleplay (3 SAMPLE / 7 PRO) · data-roleplay-10.js lazy-loaded on first open -->
+    <section class="panel" id="panel-roleplay" role="tabpanel" aria-labelledby="tab-roleplay" hidden>
+      <h2 class="sr-only" id="roleplayH2" data-i18n="tabRoleplay">🎭 Roleplay (10)</h2>
+      <header class="taboo-hero rp-hero">
+        <span class="taboo-hero-kicker" data-i18n="rpHeroKicker">🎭 MINI ROLEPLAY 10 · 3-TURN REAL-LIFE KOREAN</span>
+        <h3 class="taboo-hero-title" data-i18n="rpHeroTitle">Real situations, three turns each</h3>
+        <p class="taboo-hero-sub" data-i18n="rpHeroSub">Hear what they really say → pick the reply Koreans actually use → get the nuance in one line.</p>
+        <span class="taboo-hero-stats" id="rpHeroStats" data-i18n="rpHeroStats">10 sets · 3 SAMPLE · 7 PRO · native AI MP3</span>
+      </header>
+      <div class="list-meta">
+        <span class="count" id="rpCount">10 sets</span>
+        <span id="rpMetaHint" data-i18n="rpMetaHint">3 sets open to try · 7 more with Pro</span>
+      </div>
+      <p class="rp-data-note" id="rpDataNote" data-i18n="rpDataNote">Meanings and tips are shown in English.</p>
+      <div id="rpProNote" hidden></div>
+      <div class="rp-list" id="rpList"></div>
+      <div class="empty" id="rpEmpty" hidden data-i18n="rpEmpty">No roleplays to show.</div>
+      <audio id="rpAudio" preload="none"></audio>
+    </section>
+
     <p class="foot"><span>© 2026 ONVIA Co., Ltd. · MalPop Korean</span> · <a href="privacy.html" target="_blank" rel="noopener" data-i18n="footPrivacy">Privacy Policy</a> · <a href="mailto:support@malpop.com">support@malpop.com</a> · <a href="https://malpop.com/" translate="no">malpop.com</a></p>
   </main>
+</div>
+
+<!-- ───────── 🎭 Mini Roleplay play sheet ───────── -->
+<div class="modal" id="rpModal" hidden>
+  <div class="modal-backdrop" data-close="rpModal"></div>
+  <div class="sheet rp-sheet" role="dialog" aria-modal="true" aria-labelledby="rpSheetTitle">
+    <div class="sheet-grip"></div>
+    <button class="sheet-close" type="button" data-close="rpModal" aria-label="Close">✕</button>
+    <div id="rpSheet"></div>
+  </div>
 </div>
 
 <!-- ───────── 3-Step Repeat Loop Modal ───────── -->
@@ -1217,7 +1261,7 @@ document.documentElement.className += ' js';
 <script src="data-survival-ext3k.js"></script>
 <script src="data-hangul.js"></script>
 <script src="malpop-phonetic.min.js?v=20270102v11" defer></script>
-<script src="app.js?v=20270102nativephon1"></script>
+<script src="app.js?v=20270102roleplay1"></script>
 <script>
 /* 🎮 오늘의 1분 퀴즈 (v1.7) — quiz-engine.js 보다 먼저 옵션 선언.
    · 외국인용(global) 모드 고정 = data-single-mode="global"
